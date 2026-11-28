@@ -1,0 +1,2 @@
+# Kubernetes Python client aligned with the Kind v1.34 control plane.
+kubernetes==34.1.0

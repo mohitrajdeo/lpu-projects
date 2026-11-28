@@ -1,19 +1,14 @@
 @inproceedings{microras2020,
   author = {Li Wu and Johan Tordsson and Alexander Acker and Odej Kao},
   title = {MicroRAS: Automatic Recovery in the Absence of Historical Failure Data for Microservice Systems},
-  booktitle = {2020 IEEE/ACM 13th International Conference on Utility and Cloud Computing},
+  booktitle = {2020 IEEE/ACM 13th International Conference on Utility and Cloud Computing (UCC)},
+  pages = {227--236},
   year = {2020},
-  url = {https://openreview.net/forum?id=MJ6H1H53Gx}
+  publisher = {IEEE},
+  doi = {10.1109/UCC48980.2020.00041},
+  url = {https://doi.org/10.1109/UCC48980.2020.00041}
 }
 
-@inproceedings{gandalf2020,
-  author    = {Ze Li and Qian Cheng and Ken Hsieh and Yingnong Dang and Peng Huang and Pankaj Singh and Xinsheng Yang and Qingwei Lin and Youjiang Wu and Sebastien Levy and Murali Chintalapati},
-  title     = {Gandalf: An Intelligent, End-To-End Analytics Service for Safe Deployment in Large-Scale Cloud Infrastructure},
-  booktitle = {17th USENIX Symposium on Networked Systems Design and Implementation (NSDI)},
-  pages     = {389--402},
-  year      = {2020},
-  publisher = {USENIX Association}
-}
 
 @inproceedings{rcacopilot2024,
   author = {Yinfang Chen and Huaibing Xie and Minghua Ma and Yu Kang and Xin Gao and Liu Shi and Yunjie Cao and Xuedong Gao and Hao Fan and Ming Wen and Jun Zeng and Supriyo Ghosh and Xuchao Zhang and Chaoyun Zhang and Qingwei Lin and Saravan Rajmohan and Dongmei Zhang and Tianyin Xu},
@@ -24,10 +19,30 @@
   doi = {10.1145/3627703.3629553}
 }
 
-@article{sre_google2016,
+@inproceedings{narya2020,
+  author = {Sebastien Levy and Randolph Yao and Youjiang Wu and Yingnong Dang and Peng Huang and Zheng Mu and Pu Zhao and Tarun Ramani and Naga Govindaraju and Xukun Li and Qingwei Lin and Gil Lapid Shafriri and Murali Chintalapati},
+  title = {Predictive and Adaptive Failure Mitigation to Avert Production Cloud {VM} Interruptions},
+  booktitle = {14th USENIX Symposium on Operating Systems Design and Implementation (OSDI 20)},
+  pages = {1155--1170},
+  year = {2020},
+  publisher = {USENIX Association},
+  url = {https://www.usenix.org/conference/osdi20/presentation/levy}
+}
+
+@inproceedings{matsuo_cnsm2021,
+  author = {Yoichi Matsuo and Daisuke Ikegami},
+  title = {Performance Analysis of Anomaly Detection Methods for Application System on Kubernetes with Auto-scaling and Self-healing},
+  booktitle = {17th International Conference on Network and Service Management (CNSM)},
+  pages = {464--472},
+  year = {2021},
+  publisher = {IEEE},
+  doi = {10.23919/CNSM52442.2021.9615544}
+}
+
+@book{sre_google2016,
   author    = {Betsy Beyer and Chris Jones and Jennifer Petoff and Niall Richard Murphy},
   title     = {Site Reliability Engineering: How Google Runs Production Systems},
-  journal   = {O'Reilly Media},
+  publisher = {O'Reilly Media},
   year      = {2016}
 }
 
@@ -64,14 +79,8 @@
   booktitle = {IEEE/IFIP Network Operations and Management Symposium (NOMS)},
   pages     = {1--9},
   year      = {2020},
-  publisher = {IEEE}
-}
-
-@article{dbot2024,
-  author = {Xuanhe Zhou and Guoliang Li and Zhaoyan Sun and Zhiyuan Liu and Weize Chen and Jianming Wu and Jiesi Liu and Ruohang Feng and Guoyang Zeng},
-  title = {D-Bot: Database Diagnosis System using Large Language Models},
-  journal = {Proceedings of the VLDB Endowment},
-  volume = {17}, number = {10}, pages = {2514--2527}, year = {2024}, doi = {10.14778/3675034.3675043}
+  publisher = {IEEE},
+  doi       = {10.1109/NOMS47738.2020.9110353}
 }
 
 @inproceedings{automap2020,
@@ -80,7 +89,8 @@
   booktitle = {Proceedings of The Web Conference (WWW)},
   pages     = {246--258},
   year      = {2020},
-  publisher = {ACM}
+  publisher = {ACM},
+  doi = {10.1145/3366423.3380111}
 }
 
 @article{aiops_survey2025,
@@ -91,26 +101,10 @@
   number    = {1},
   pages     = {1--55},
   year      = {2025},
-  publisher = {ACM}
+  publisher = {ACM},
+  doi       = {10.1145/3715005}
 }
 
-@article{rag_lewis2020,
-  author    = {Patrick Lewis and Ethan Perez and Aleksandara Piktus and Fabio Petroni and Vladimir Karpukhin and Naman Goyal and Heinrich K{\"u}ttler and Mike Lewis and Wen-tau Yih and Tim Rockt{\"a}schel and Sebastian Riedel and Douwe Kiela},
-  title     = {Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks},
-  journal   = {Advances in Neural Information Processing Systems (NeurIPS)},
-  volume    = {33},
-  pages     = {9459--9474},
-  year      = {2020}
-}
-
-@inproceedings{chaos_mesh,
-  author    = {C. Wang and Y. Zhou and J. Dong},
-  title     = {Chaos Mesh: A Cloud-Native Chaos Engineering Platform},
-  booktitle = {IEEE International Conference on Cloud Engineering (IC2E)},
-  pages     = {112--119},
-  year      = {2021},
-  publisher = {IEEE}
-}
 
 @article{microservices_faults,
   author    = {Xiang Zhou and Xin Peng and Tao Xie and Jun Sun and Chao Ji and Wenhai Li and Dan Ding},
@@ -123,22 +117,15 @@
   publisher = {IEEE}
 }
 
-@article{prometheus_monitoring,
-  author    = {Julius Volz and Bj{\"o}rn Rabenstein},
-  title     = {Prometheus: A Next-Generation Monitoring System},
-  journal   = {The Cloud Native Computing Foundation (CNCF)},
-  year      = {2018}
-}
-
-@inproceedings{llm_devops2023,
-  author    = {Yujia Qin and Shengding Hu and Yankai Lin and Chi-Min Chan and Ning Ding and Huadong Wang and Yujia Zhou and Haodong Duan and Tao Shen and Xiaozhi Wang},
-  title     = {Tool Learning with Foundation Models},
-  journal   = {arXiv preprint arXiv:2304.08354},
-  year      = {2023}
+@misc{prometheus_monitoring,
+  author = {Julius Volz and Bj{\"o}rn Rabenstein},
+  title = {Prometheus: A Next-Generation Monitoring System},
+  howpublished = {SREcon15 Europe, talk}, year = {2015},
+  url = {https://www.usenix.org/conference/srecon15europe/program}
 }
 
 @article{nab2017,
-  author    = {Subutai Ahmad and Alexander Lavin and Scott Purdy and Zaman Agha},
+  author    = {Subutai Ahmad and Alexander Lavin and Scott Purdy and Zuha Agha},
   title     = {Unsupervised real-time anomaly detection for streaming data},
   journal   = {Neurocomputing},
   volume    = {262},
@@ -147,9 +134,9 @@
   publisher = {Elsevier}
 }
 
-@misc{loghub2020,
-  author       = {Jieming Zhu and Pinjia He and Qi Lin and Michael R. Lyu},
-  title        = {Loghub: A Large Collection of System Log Datasets for Automated Log Analytics},
-  year         = {2020},
-  howpublished = {arXiv preprint arXiv:2008.06448}
+@inproceedings{loghub2020,
+  author = {Jieming Zhu and Shilin He and Pinjia He and Jinyang Liu and Michael R. Lyu},
+  title = {Loghub: A Large Collection of System Log Datasets for AI-driven Log Analytics},
+  booktitle = {2023 IEEE 34th International Symposium on Software Reliability Engineering},
+  year = {2023}, doi = {10.1109/ISSRE59848.2023.00071}
 }

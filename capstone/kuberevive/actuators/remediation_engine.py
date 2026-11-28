@@ -50,6 +50,24 @@ class RemediationEngine:
             "details": {}
         }
 
+        # These actions are implemented only through an explicit service adapter.
+        # A missing adapter must never be reported as a successful intervention.
+        adapter_methods = {
+            "restart_service": "restart",
+            "rollback_deployment": "rollback",
+            "scale_replicas": "scale",
+            "circuit_breaker_trip": "trip_circuit_breaker",
+            "flush_cache": "flush_cache",
+        }
+        if not self.dry_run:
+            required = adapter_methods.get(action)
+            if required is None or not callable(getattr(service_instance, required, None)):
+                result["status"] = "NOT_EXECUTED"
+                result["details"] = {"message": "No executable adapter is configured for this action."}
+                result["duration_ms"] = round((time.time() - start_time) * 1000, 2)
+                self.execution_history.append(result)
+                return result
+
         if not self.dry_run:
             if action == "restart_service":
                 if service_instance and hasattr(service_instance, "restart"):

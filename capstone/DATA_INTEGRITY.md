@@ -8,9 +8,14 @@ This file records the corrections made after auditing the paper, its artifacts a
 |---|---|
 | `benchmark/benchmark_results.json` | E1 labelled detection + E2 closed-loop trial summary, with seed/versions/hashes |
 | `benchmark/empirical_wallclock_trials.json` | 40 per-trial records (ticks to detect / stabilise) |
-| `benchmark/official_public_benchmark_results.json` | Official NAB scores + labelled BGL log results |
+| `benchmark/official_public_benchmark_results.json` | Project NAB scores checked against upstream sweeper on three series + BGL alert-tag results |
 | `benchmark/heldout_analysis_results.json` | Chronological holdout: train on first 250, test on remaining 1,250 |
+| `benchmark/multi_seed_holdout_results.json` | Fixed-configuration chronological holdouts over 40 random seeds from the same synthetic generator; noise varies, fault shapes/locations/labels do not |
+| `benchmark/alert_suppression_results.json` | Exploratory burst-confirmation sensitivity: 146 raw healthy alert episodes become 100 confirmed notification episodes, while every one of 40 healthy trials still alerts; single-seed holdout recall collapses to 1.54%. Not independently calibrated. |
 | `benchmark/post_action_analysis_results.json` | Stabilisation measured only from post-action observations |
+| `benchmark/nab_parity_results.json` | Side-by-side parity check against the official numenta/NAB scorer (`parity_established: true`) |
+| `benchmark/cluster_recovery_results.json` | Unverified pilot: ready-replica status can be stale after deletion; distinct replacement UIDs and service health were not checked. Do not use its timings as recovery measurements. |
+| `benchmark/cluster_podkill_corrected_results.json` | Corrected pod-kill measurement-control arm: UID/resourceVersion delete preconditions, watch-based victim/replacement identity, monotonic clocks, EndpointSlice readiness, timeouts and independent client metrics. Measurement control only — no detector or actuator evaluated. |
 | `paper/IEEE_Research_Paper_KubeRevive.tex` | Current paper, generated from the above |
 | `paper/figures/*.png` | Generated only from the JSON artifacts |
 
@@ -21,7 +26,17 @@ python benchmark/run_benchmark.py
 python benchmark/generate_charts.py
 python benchmark/run_official_public_benchmark.py
 python benchmark/heldout_analysis.py
+python benchmark/multi_seed_holdout.py
+python benchmark/alert_suppression_analysis.py
 python benchmark/post_action_analysis.py
+python benchmark/nab_parity_check.py
+# Historical pilot only: do not use cluster/chaos_benchmark.sh timings.
+```
+
+Requires a running k3d cluster (see `cluster/README.md`):
+```
+wsl -e bash -lc "kubectl apply -f /mnt/d/MOHIT/lpu-projects/capstone/cluster/k8s/app_with_probes.yaml"
+wsl -e bash -lc "PYTHONPATH=/root/krv-pylibs python3 /mnt/d/MOHIT/lpu-projects/capstone/cluster/corrected_pod_kill_benchmark.py"
 ```
 
 ## Corrections
@@ -31,7 +46,7 @@ python benchmark/post_action_analysis.py
 | Traditional SRE baseline 69.01 s / 313.69 s | Fabricated with `np.random.normal` | Removed. Baseline is a measured static-threshold detector: 6.075 s detect, 9.075 s stabilise |
 | 95.98% MTTD / 97.91% MTTR reduction | Computed against invented baseline | 83.54% alert-latency / 55.92% stabilisation-latency reduction |
 | 94.2% precision, 93.0% F1 | Contradicted by stored artifact | Hybrid: 33.84% precision, 94.62% recall, 49.85% F1 |
-| 40/40 success with 0.039 ms "MTTR" | Micsecond software call mislabelled as recovery | 40/40 detected and stabilised; actuator call 0.006 ms; not physical recovery |
+| 40/40 success with 0.039 ms "MTTR" | Micsecond software call mislabelled as recovery | 40/40 detected and stabilised in simulation; in-process actuator timing varies and is not physical recovery |
 | "100% window detection on NAB" | Non-standard project metric | Official NAB standard scores: EC2 2.6793 (norm 0.9466), RDS 0.8431 (0.7108), ASG -0.5448 (0.2276) |
 | "Apache log file missing; 595 errors unlabelled" | File is present; no labels exist | File is checked in; 595 lines flagged is a smoke test only. Labelled BGL: 62.94% recall, 15.20% precision, F1 24.49% |
 | Rolling z-score "prior-only window" | Code appended point before computing stats | Fixed in `kuberevive/anomaly_detection/metrics_detector.py` |

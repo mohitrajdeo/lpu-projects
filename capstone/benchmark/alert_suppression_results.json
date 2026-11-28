@@ -1,0 +1,180 @@
+{
+  "generated_at_utc": "2026-11-28T07:43:49.304921+00:00",
+  "provenance": {
+    "generated_at_utc": "2026-11-28T07:41:39.021431+00:00",
+    "seed": 42,
+    "python": "3.13.1",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "sklearn": "1.9.1",
+      "scipy": "1.18.1"
+    },
+    "dataset_sha256": "fd42dd8df5f8531f4a673d08c557f0f927849ec8d212c186a5cea1441f33c89f",
+    "commands": [
+      "python benchmark/alert_suppression_analysis.py"
+    ],
+    "note": "Sensitivity sweep of post-detection burst suppression; not a tuned or calibrated result."
+  },
+  "description": "Burst-confirmation suppression applied to raw hybrid alerts; threshold settings unchanged.",
+  "healthy_trials": 40,
+  "healthy_ticks_per_trial": 60,
+  "holdout_rows": 1250,
+  "holdout_anomalies": 260,
+  "results": [
+    {
+      "rule": "raw",
+      "healthy_raw_alert_ticks": 1991,
+      "healthy_raw_alert_episodes": 146,
+      "healthy_emitted_notifications": 1991,
+      "healthy_notification_episodes": 146,
+      "healthy_trials_with_notification": 40,
+      "holdout": {
+        "tp": 246,
+        "fp": 481,
+        "fn": 14,
+        "tn": 509,
+        "precision_pct": 33.84,
+        "recall_pct": 94.62,
+        "f1_pct": 49.85,
+        "false_alarm_rate_pct": 48.59
+      },
+      "holdout_regions": {
+        "regions": 3,
+        "covered": 3,
+        "coverage_pct": 100.0,
+        "mean_delay_ticks": 0.0,
+        "uncovered_regions": 0
+      }
+    },
+    {
+      "rule": "burst_k2",
+      "healthy_raw_alert_ticks": 1991,
+      "healthy_raw_alert_episodes": 146,
+      "healthy_emitted_notifications": 100,
+      "healthy_notification_episodes": 100,
+      "healthy_trials_with_notification": 40,
+      "holdout": {
+        "tp": 4,
+        "fp": 43,
+        "fn": 256,
+        "tn": 947,
+        "precision_pct": 8.51,
+        "recall_pct": 1.54,
+        "f1_pct": 2.61,
+        "false_alarm_rate_pct": 4.34
+      },
+      "holdout_regions": {
+        "regions": 3,
+        "covered": 2,
+        "coverage_pct": 66.67,
+        "mean_delay_ticks": 1.0,
+        "uncovered_regions": 1
+      }
+    },
+    {
+      "rule": "burst_k3",
+      "healthy_raw_alert_ticks": 1991,
+      "healthy_raw_alert_episodes": 146,
+      "healthy_emitted_notifications": 83,
+      "healthy_notification_episodes": 83,
+      "healthy_trials_with_notification": 40,
+      "holdout": {
+        "tp": 3,
+        "fp": 20,
+        "fn": 257,
+        "tn": 970,
+        "precision_pct": 13.04,
+        "recall_pct": 1.15,
+        "f1_pct": 2.12,
+        "false_alarm_rate_pct": 2.02
+      },
+      "holdout_regions": {
+        "regions": 3,
+        "covered": 2,
+        "coverage_pct": 66.67,
+        "mean_delay_ticks": 8.0,
+        "uncovered_regions": 1
+      }
+    },
+    {
+      "rule": "burst_k5",
+      "healthy_raw_alert_ticks": 1991,
+      "healthy_raw_alert_episodes": 146,
+      "healthy_emitted_notifications": 67,
+      "healthy_notification_episodes": 67,
+      "healthy_trials_with_notification": 40,
+      "holdout": {
+        "tp": 2,
+        "fp": 10,
+        "fn": 258,
+        "tn": 980,
+        "precision_pct": 16.67,
+        "recall_pct": 0.77,
+        "f1_pct": 1.47,
+        "false_alarm_rate_pct": 1.01
+      },
+      "holdout_regions": {
+        "regions": 3,
+        "covered": 2,
+        "coverage_pct": 66.67,
+        "mean_delay_ticks": 14.0,
+        "uncovered_regions": 1
+      }
+    },
+    {
+      "rule": "window_2of5",
+      "healthy_raw_alert_ticks": 1991,
+      "healthy_raw_alert_episodes": 146,
+      "healthy_emitted_notifications": 176,
+      "healthy_notification_episodes": 141,
+      "healthy_trials_with_notification": 40,
+      "holdout": {
+        "tp": 8,
+        "fp": 107,
+        "fn": 252,
+        "tn": 883,
+        "precision_pct": 6.96,
+        "recall_pct": 3.08,
+        "f1_pct": 4.27,
+        "false_alarm_rate_pct": 10.81
+      },
+      "holdout_regions": {
+        "regions": 3,
+        "covered": 2,
+        "coverage_pct": 66.67,
+        "mean_delay_ticks": 0.5,
+        "uncovered_regions": 1
+      }
+    },
+    {
+      "rule": "window_3of10",
+      "healthy_raw_alert_ticks": 1991,
+      "healthy_raw_alert_episodes": 146,
+      "healthy_emitted_notifications": 208,
+      "healthy_notification_episodes": 130,
+      "healthy_trials_with_notification": 40,
+      "holdout": {
+        "tp": 9,
+        "fp": 144,
+        "fn": 251,
+        "tn": 846,
+        "precision_pct": 5.88,
+        "recall_pct": 3.46,
+        "f1_pct": 4.36,
+        "false_alarm_rate_pct": 14.55
+      },
+      "holdout_regions": {
+        "regions": 3,
+        "covered": 2,
+        "coverage_pct": 66.67,
+        "mean_delay_ticks": 4.0,
+        "uncovered_regions": 1
+      }
+    }
+  ],
+  "limitation": "Parameters swept on the same data used for reporting; independent calibration required before any claim of improvement."
+}

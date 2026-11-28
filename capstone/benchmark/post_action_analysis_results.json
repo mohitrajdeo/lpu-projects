@@ -2,7 +2,7 @@
   "description": "Simulated recovery using three observations collected after action execution.",
   "limitations": "Scenario-known action; matched random seeds; no healthy-only trials or Kubernetes testbed.",
   "provenance": {
-    "generated_at_utc": "2026-11-28T06:16:25.852052+00:00",
+    "generated_at_utc": "2026-11-28T06:55:27.171201+00:00",
     "seed": 42,
     "python": "3.13.1",
     "platform": "Windows-11-10.0.26300-SP0",
@@ -176,10 +176,10 @@
       },
       "actuation_duration_ms": {
         "n": 40,
-        "mean": 0.007,
-        "std": 0.005,
+        "mean": 0.009,
+        "std": 0.003,
         "min": 0.0,
-        "max": 0.01
+        "max": 0.02
       },
       "detect_reduction_pct": 83.54,
       "recover_reduction_pct": 55.92
@@ -203,8 +203,10 @@
       "static_recover_tick": 11,
       "kuberevive_recover_tick": 4,
       "action": "scale_replicas",
-      "actuation_duration_ms": 0.01,
+      "actuation_duration_ms": 0.02,
       "actuation_status": "SUCCESS",
+      "static_actuation_duration_ms": 0.02,
+      "static_actuation_status": "SUCCESS",
       "max_ticks": 60,
       "healthy_bounds": {
         "cpu_usage_pct": [
@@ -236,6 +238,8 @@
       "action": "scale_replicas",
       "actuation_duration_ms": 0.01,
       "actuation_status": "SUCCESS",
+      "static_actuation_duration_ms": 0.01,
+      "static_actuation_status": "SUCCESS",
       "max_ticks": 60,
       "healthy_bounds": {
         "cpu_usage_pct": [
@@ -267,6 +271,8 @@
       "action": "scale_replicas",
       "actuation_duration_ms": 0.01,
       "actuation_status": "SUCCESS",
+      "static_actuation_duration_ms": 0.01,
+      "static_actuation_status": "SUCCESS",
       "max_ticks": 60,
       "healthy_bounds": {
         "cpu_usage_pct": [
@@ -298,6 +304,8 @@
       "action": "scale_replicas",
       "actuation_duration_ms": 0.01,
       "actuation_status": "SUCCESS",
+      "static_actuation_duration_ms": 0.01,
+      "static_actuation_status": "SUCCESS",
       "max_ticks": 60,
       "healthy_bounds": {
         "cpu_usage_pct": [
@@ -329,6 +337,8 @@
       "action": "scale_replicas",
       "actuation_duration_ms": 0.01,
       "actuation_status": "SUCCESS",
+      "static_actuation_duration_ms": 0.01,
+      "static_actuation_status": "SUCCESS",
       "max_ticks": 60,
       "healthy_bounds": {
         "cpu_usage_pct": [
@@ -360,6 +370,8 @@
       "action": "scale_replicas",
       "actuation_duration_ms": 0.01,
       "actuation_status": "SUCCESS",
+      "static_actuation_duration_ms": 0.01,
+      "static_actuation_status": "SUCCESS",
       "max_ticks": 60,
       "healthy_bounds": {
         "cpu_usage_pct": [
@@ -391,6 +403,8 @@
       "action": "scale_replicas",
       "actuation_duration_ms": 0.01,
       "actuation_status": "SUCCESS",
+      "static_actuation_duration_ms": 0.01,
+      "static_actuation_status": "SUCCESS",
       "max_ticks": 60,
       "healthy_bounds": {
         "cpu_usage_pct": [
@@ -422,6 +436,8 @@
       "action": "scale_replicas",
       "actuation_duration_ms": 0.01,
       "actuation_status": "SUCCESS",
+      "static_actuation_duration_ms": 0.01,
+      "static_actuation_status": "SUCCESS",
       "max_ticks": 60,
       "healthy_bounds": {
         "cpu_usage_pct": [
@@ -453,6 +469,8 @@
       "action": "scale_replicas",
       "actuation_duration_ms": 0.01,
       "actuation_status": "SUCCESS",
+      "static_actuation_duration_ms": 0.01,
+      "static_actuation_status": "SUCCESS",
       "max_ticks": 60,
       "healthy_bounds": {
         "cpu_usage_pct": [
@@ -484,6 +502,8 @@
       "action": "scale_replicas",
       "actuation_duration_ms": 0.01,
       "actuation_status": "SUCCESS",
+      "static_actuation_duration_ms": 0.01,
+      "static_actuation_status": "SUCCESS",
       "max_ticks": 60,
       "healthy_bounds": {
         "cpu_usage_pct": [
@@ -515,6 +535,8 @@
       "action": "restart_service",
       "actuation_duration_ms": 0.01,
       "actuation_status": "SUCCESS",
+      "static_actuation_duration_ms": 0.01,
+      "static_actuation_status": "SUCCESS",
       "max_ticks": 60,
       "healthy_bounds": {
         "cpu_usage_pct": [
@@ -546,6 +568,8 @@
       "action": "restart_service",
       "actuation_duration_ms": 0.01,
       "actuation_status": "SUCCESS",
+      "static_actuation_duration_ms": 0.01,
+      "static_actuation_status": "SUCCESS",
       "max_ticks": 60,
       "healthy_bounds": {
         "cpu_usage_pct": [
@@ -577,6 +601,8 @@
       "action": "restart_service",
       "actuation_duration_ms": 0.01,
       "actuation_status": "SUCCESS",
+      "static_actuation_duration_ms": 0.0,
+      "static_actuation_status": "SUCCESS",
       "max_ticks": 60,
       "healthy_bounds": {
         "cpu_usage_pct": [
@@ -608,6 +634,8 @@
       "action": "restart_service",
       "actuation_duration_ms": 0.01,
       "actuation_status": "SUCCESS",
+      "static_actuation_duration_ms": 0.0,
+      "static_actuation_status": "SUCCESS",
       "max_ticks": 60,
       "healthy_bounds": {
         "cpu_usage_pct": [
@@ -639,6 +667,8 @@
       "action": "restart_service",
       "actuation_duration_ms": 0.01,
       "actuation_status": "SUCCESS",
+      "static_actuation_duration_ms": 0.01,
+      "static_actuation_status": "SUCCESS",
       "max_ticks": 60,
       "healthy_bounds": {
         "cpu_usage_pct": [
@@ -668,8 +698,10 @@
       "static_recover_tick": 15,
       "kuberevive_recover_tick": 4,
       "action": "restart_service",
-      "actuation_duration_ms": 0.0,
+      "actuation_duration_ms": 0.01,
       "actuation_status": "SUCCESS",
+      "static_actuation_duration_ms": 0.01,
+      "static_actuation_status": "SUCCESS",
       "max_ticks": 60,
       "healthy_bounds": {
         "cpu_usage_pct": [
@@ -699,8 +731,10 @@
       "static_recover_tick": 15,
       "kuberevive_recover_tick": 4,
       "action": "restart_service",
-      "actuation_duration_ms": 0.0,
+      "actuation_duration_ms": 0.01,
       "actuation_status": "SUCCESS",
+      "static_actuation_duration_ms": 0.01,
+      "static_actuation_status": "SUCCESS",
       "max_ticks": 60,
       "healthy_bounds": {
         "cpu_usage_pct": [
@@ -730,8 +764,10 @@
       "static_recover_tick": 15,
       "kuberevive_recover_tick": 4,
       "action": "restart_service",
-      "actuation_duration_ms": 0.0,
+      "actuation_duration_ms": 0.01,
       "actuation_status": "SUCCESS",
+      "static_actuation_duration_ms": 0.01,
+      "static_actuation_status": "SUCCESS",
       "max_ticks": 60,
       "healthy_bounds": {
         "cpu_usage_pct": [
@@ -761,8 +797,10 @@
       "static_recover_tick": 15,
       "kuberevive_recover_tick": 4,
       "action": "restart_service",
-      "actuation_duration_ms": 0.0,
+      "actuation_duration_ms": 0.01,
       "actuation_status": "SUCCESS",
+      "static_actuation_duration_ms": 0.01,
+      "static_actuation_status": "SUCCESS",
       "max_ticks": 60,
       "healthy_bounds": {
         "cpu_usage_pct": [
@@ -794,6 +832,8 @@
       "action": "restart_service",
       "actuation_duration_ms": 0.01,
       "actuation_status": "SUCCESS",
+      "static_actuation_duration_ms": 0.01,
+      "static_actuation_status": "SUCCESS",
       "max_ticks": 60,
       "healthy_bounds": {
         "cpu_usage_pct": [
@@ -825,6 +865,8 @@
       "action": "rollback_deployment",
       "actuation_duration_ms": 0.01,
       "actuation_status": "SUCCESS",
+      "static_actuation_duration_ms": 0.01,
+      "static_actuation_status": "SUCCESS",
       "max_ticks": 60,
       "healthy_bounds": {
         "cpu_usage_pct": [
@@ -856,6 +898,8 @@
       "action": "rollback_deployment",
       "actuation_duration_ms": 0.01,
       "actuation_status": "SUCCESS",
+      "static_actuation_duration_ms": 0.0,
+      "static_actuation_status": "SUCCESS",
       "max_ticks": 60,
       "healthy_bounds": {
         "cpu_usage_pct": [
@@ -885,8 +929,10 @@
       "static_recover_tick": 4,
       "kuberevive_recover_tick": 4,
       "action": "rollback_deployment",
-      "actuation_duration_ms": 0.0,
+      "actuation_duration_ms": 0.01,
       "actuation_status": "SUCCESS",
+      "static_actuation_duration_ms": 0.01,
+      "static_actuation_status": "SUCCESS",
       "max_ticks": 60,
       "healthy_bounds": {
         "cpu_usage_pct": [
@@ -918,6 +964,8 @@
       "action": "rollback_deployment",
       "actuation_duration_ms": 0.01,
       "actuation_status": "SUCCESS",
+      "static_actuation_duration_ms": 0.01,
+      "static_actuation_status": "SUCCESS",
       "max_ticks": 60,
       "healthy_bounds": {
         "cpu_usage_pct": [
@@ -947,8 +995,10 @@
       "static_recover_tick": 4,
       "kuberevive_recover_tick": 4,
       "action": "rollback_deployment",
-      "actuation_duration_ms": 0.0,
+      "actuation_duration_ms": 0.01,
       "actuation_status": "SUCCESS",
+      "static_actuation_duration_ms": 0.01,
+      "static_actuation_status": "SUCCESS",
       "max_ticks": 60,
       "healthy_bounds": {
         "cpu_usage_pct": [
@@ -980,6 +1030,8 @@
       "action": "rollback_deployment",
       "actuation_duration_ms": 0.01,
       "actuation_status": "SUCCESS",
+      "static_actuation_duration_ms": 0.01,
+      "static_actuation_status": "SUCCESS",
       "max_ticks": 60,
       "healthy_bounds": {
         "cpu_usage_pct": [
@@ -1011,6 +1063,8 @@
       "action": "rollback_deployment",
       "actuation_duration_ms": 0.01,
       "actuation_status": "SUCCESS",
+      "static_actuation_duration_ms": 0.01,
+      "static_actuation_status": "SUCCESS",
       "max_ticks": 60,
       "healthy_bounds": {
         "cpu_usage_pct": [
@@ -1040,8 +1094,10 @@
       "static_recover_tick": 4,
       "kuberevive_recover_tick": 4,
       "action": "rollback_deployment",
-      "actuation_duration_ms": 0.0,
+      "actuation_duration_ms": 0.01,
       "actuation_status": "SUCCESS",
+      "static_actuation_duration_ms": 0.0,
+      "static_actuation_status": "SUCCESS",
       "max_ticks": 60,
       "healthy_bounds": {
         "cpu_usage_pct": [
@@ -1073,6 +1129,8 @@
       "action": "rollback_deployment",
       "actuation_duration_ms": 0.01,
       "actuation_status": "SUCCESS",
+      "static_actuation_duration_ms": 0.01,
+      "static_actuation_status": "SUCCESS",
       "max_ticks": 60,
       "healthy_bounds": {
         "cpu_usage_pct": [
@@ -1104,6 +1162,8 @@
       "action": "rollback_deployment",
       "actuation_duration_ms": 0.01,
       "actuation_status": "SUCCESS",
+      "static_actuation_duration_ms": 0.01,
+      "static_actuation_status": "SUCCESS",
       "max_ticks": 60,
       "healthy_bounds": {
         "cpu_usage_pct": [
@@ -1135,6 +1195,8 @@
       "action": "circuit_breaker_trip",
       "actuation_duration_ms": 0.01,
       "actuation_status": "SUCCESS",
+      "static_actuation_duration_ms": 0.01,
+      "static_actuation_status": "SUCCESS",
       "max_ticks": 60,
       "healthy_bounds": {
         "cpu_usage_pct": [
@@ -1164,8 +1226,10 @@
       "static_recover_tick": 6,
       "kuberevive_recover_tick": 4,
       "action": "circuit_breaker_trip",
-      "actuation_duration_ms": 0.0,
+      "actuation_duration_ms": 0.01,
       "actuation_status": "SUCCESS",
+      "static_actuation_duration_ms": 0.01,
+      "static_actuation_status": "SUCCESS",
       "max_ticks": 60,
       "healthy_bounds": {
         "cpu_usage_pct": [
@@ -1195,8 +1259,10 @@
       "static_recover_tick": 6,
       "kuberevive_recover_tick": 4,
       "action": "circuit_breaker_trip",
-      "actuation_duration_ms": 0.0,
+      "actuation_duration_ms": 0.01,
       "actuation_status": "SUCCESS",
+      "static_actuation_duration_ms": 0.01,
+      "static_actuation_status": "SUCCESS",
       "max_ticks": 60,
       "healthy_bounds": {
         "cpu_usage_pct": [
@@ -1226,8 +1292,10 @@
       "static_recover_tick": 6,
       "kuberevive_recover_tick": 4,
       "action": "circuit_breaker_trip",
-      "actuation_duration_ms": 0.0,
+      "actuation_duration_ms": 0.01,
       "actuation_status": "SUCCESS",
+      "static_actuation_duration_ms": 0.01,
+      "static_actuation_status": "SUCCESS",
       "max_ticks": 60,
       "healthy_bounds": {
         "cpu_usage_pct": [
@@ -1259,6 +1327,8 @@
       "action": "circuit_breaker_trip",
       "actuation_duration_ms": 0.01,
       "actuation_status": "SUCCESS",
+      "static_actuation_duration_ms": 0.01,
+      "static_actuation_status": "SUCCESS",
       "max_ticks": 60,
       "healthy_bounds": {
         "cpu_usage_pct": [
@@ -1290,6 +1360,8 @@
       "action": "circuit_breaker_trip",
       "actuation_duration_ms": 0.01,
       "actuation_status": "SUCCESS",
+      "static_actuation_duration_ms": 0.01,
+      "static_actuation_status": "SUCCESS",
       "max_ticks": 60,
       "healthy_bounds": {
         "cpu_usage_pct": [
@@ -1319,8 +1391,10 @@
       "static_recover_tick": 6,
       "kuberevive_recover_tick": 4,
       "action": "circuit_breaker_trip",
-      "actuation_duration_ms": 0.01,
+      "actuation_duration_ms": 0.0,
       "actuation_status": "SUCCESS",
+      "static_actuation_duration_ms": 0.01,
+      "static_actuation_status": "SUCCESS",
       "max_ticks": 60,
       "healthy_bounds": {
         "cpu_usage_pct": [
@@ -1350,8 +1424,10 @@
       "static_recover_tick": 6,
       "kuberevive_recover_tick": 4,
       "action": "circuit_breaker_trip",
-      "actuation_duration_ms": 0.01,
+      "actuation_duration_ms": 0.0,
       "actuation_status": "SUCCESS",
+      "static_actuation_duration_ms": 0.0,
+      "static_actuation_status": "SUCCESS",
       "max_ticks": 60,
       "healthy_bounds": {
         "cpu_usage_pct": [
@@ -1383,6 +1459,8 @@
       "action": "circuit_breaker_trip",
       "actuation_duration_ms": 0.0,
       "actuation_status": "SUCCESS",
+      "static_actuation_duration_ms": 0.0,
+      "static_actuation_status": "SUCCESS",
       "max_ticks": 60,
       "healthy_bounds": {
         "cpu_usage_pct": [
@@ -1414,6 +1492,8 @@
       "action": "circuit_breaker_trip",
       "actuation_duration_ms": 0.0,
       "actuation_status": "SUCCESS",
+      "static_actuation_duration_ms": 0.01,
+      "static_actuation_status": "SUCCESS",
       "max_ticks": 60,
       "healthy_bounds": {
         "cpu_usage_pct": [

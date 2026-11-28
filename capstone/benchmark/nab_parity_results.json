@@ -1,0 +1,174 @@
+{
+  "generated_at_utc": "2026-11-28T06:46:54.858841+00:00",
+  "purpose": "Parity audit: project NAB reimplementation vs official numenta/NAB",
+  "official_sources": {
+    "sweeper.py": {
+      "url": "https://raw.githubusercontent.com/numenta/NAB/master/nab/sweeper.py",
+      "sha256": "281b616a795d17ae517d048a48da2b75db247f7b691b6761f724bd12d8f85255",
+      "functions_verified": [
+        "def sigmoid(",
+        "def scaledSigmoid(",
+        "class Sweeper",
+        "def calcSweepScore(",
+        "def calcScoreByThreshold(",
+        "def scoreDataSet("
+      ],
+      "missing_functions": [],
+      "constants": {
+        "scaledSigmoid_cutoff": 3.0,
+        "sigmoid_slope": -5.0,
+        "maxTP": "scaledSigmoid(-1.0)",
+        "probationPercent_default": 0.15,
+        "probation_cap": "probationPercent * 5000",
+        "initial_threshold": 1.1
+      }
+    },
+    "profiles.json": {
+      "url": "https://raw.githubusercontent.com/numenta/NAB/master/config/profiles.json",
+      "sha256": "fc018b9a29ae900ab22de167baf06c36f2be528a5a3a1406d6775e238aeb9565",
+      "standard_CostMatrix": {
+        "tpWeight": 1.0,
+        "fnWeight": 1.0,
+        "fpWeight": 0.11,
+        "tnWeight": 1.0
+      },
+      "project_cost_matrix_matches_standard": true
+    },
+    "optimizer.py": {
+      "url": "https://raw.githubusercontent.com/numenta/NAB/master/nab/optimizer.py",
+      "sha256": "42572d5e1cc6065255f133df57d09d4d5a7337f2c7fc08e342b4f81a9f5cad24",
+      "best_threshold_rule_verified": true
+    }
+  },
+  "settings": {
+    "profile": "standard",
+    "probationary_percent": 0.15,
+    "anomaly_scores": "RollingZScoreDetector(window_size=25, z_threshold=2.5), min(z/10, 1.0)",
+    "threshold_selection": "official optimizer.py stable sort of calcScoreByThreshold by score desc, first row"
+  },
+  "comparisons": [
+    {
+      "dataset": "aws_asg_misconfiguration.csv",
+      "nab_key": "realKnownCause/cpu_utilization_asg_misconfiguration.csv",
+      "total_points": 18050,
+      "num_windows": 1,
+      "probationary_points": 750.0,
+      "project": {
+        "nab_standard_score": -0.5448,
+        "best_threshold": 0.573624,
+        "null_score": -1.0,
+        "perfect_score": 1.0,
+        "normalised_score": 0.2276,
+        "total_alerts_at_best_threshold": 15
+      },
+      "official": {
+        "nab_standard_score": -0.5448,
+        "best_threshold": 0.573624,
+        "null_score": -1.0,
+        "perfect_score": 1.0,
+        "normalised_score": 0.2276,
+        "optimizer_row_index": 15,
+        "num_threshold_rows": 17301,
+        "rows_with_same_threshold": 1,
+        "optimizer_chose_final_duplicate_threshold_row": false
+      },
+      "delta": {
+        "score": 0.0,
+        "best_threshold": 0.0,
+        "normalised": 0.0
+      },
+      "point_level_diagnostics": {
+        "max_abs_sweep_score_difference": 0.0,
+        "sweep_scores_identical": true,
+        "window_names_identical": true,
+        "anomaly_scores_identical": true
+      },
+      "archived_json_matches_recomputed_project": true,
+      "csv_sha256": "f86f392d18bd1d1f7b9ba2330a92a3e0147e9bdb87c16797024c81049ade9986"
+    },
+    {
+      "dataset": "aws_ec2_latency_failure.csv",
+      "nab_key": "realKnownCause/ec2_request_latency_system_failure.csv",
+      "total_points": 4032,
+      "num_windows": 3,
+      "probationary_points": 604,
+      "project": {
+        "nab_standard_score": 2.6793,
+        "best_threshold": 0.620748,
+        "null_score": -3.0,
+        "perfect_score": 3.0,
+        "normalised_score": 0.9466,
+        "total_alerts_at_best_threshold": 5
+      },
+      "official": {
+        "nab_standard_score": 2.6793,
+        "best_threshold": 0.620748,
+        "null_score": -3.0,
+        "perfect_score": 3.0,
+        "normalised_score": 0.9466,
+        "optimizer_row_index": 4,
+        "num_threshold_rows": 3428,
+        "rows_with_same_threshold": 1,
+        "optimizer_chose_final_duplicate_threshold_row": false
+      },
+      "delta": {
+        "score": 0.0,
+        "best_threshold": 0.0,
+        "normalised": 0.0
+      },
+      "point_level_diagnostics": {
+        "max_abs_sweep_score_difference": 0.0,
+        "sweep_scores_identical": true,
+        "window_names_identical": true,
+        "anomaly_scores_identical": true
+      },
+      "archived_json_matches_recomputed_project": true,
+      "csv_sha256": "1a0112add1e69052d2b2075624fc8c3ec436a9fc94ae6be31347db0aac8f9dd7"
+    },
+    {
+      "dataset": "aws_rds_cpu_utilization.csv",
+      "nab_key": "realAWSCloudwatch/rds_cpu_utilization_cc0c53.csv",
+      "total_points": 4032,
+      "num_windows": 2,
+      "probationary_points": 604,
+      "project": {
+        "nab_standard_score": 0.8431,
+        "best_threshold": 0.566319,
+        "null_score": -2.0,
+        "perfect_score": 2.0,
+        "normalised_score": 0.7108,
+        "total_alerts_at_best_threshold": 10
+      },
+      "official": {
+        "nab_standard_score": 0.8431,
+        "best_threshold": 0.566319,
+        "null_score": -2.0,
+        "perfect_score": 2.0,
+        "normalised_score": 0.7108,
+        "optimizer_row_index": 10,
+        "num_threshold_rows": 3424,
+        "rows_with_same_threshold": 1,
+        "optimizer_chose_final_duplicate_threshold_row": false
+      },
+      "delta": {
+        "score": 0.0,
+        "best_threshold": 0.0,
+        "normalised": 0.0
+      },
+      "point_level_diagnostics": {
+        "max_abs_sweep_score_difference": 0.0,
+        "sweep_scores_identical": true,
+        "window_names_identical": true,
+        "anomaly_scores_identical": true
+      },
+      "archived_json_matches_recomputed_project": true,
+      "csv_sha256": "698012a0195ffdbc234493586531e47a8bb96d75126f7bf2dcd622a3f57a8c0f"
+    }
+  ],
+  "verdict": {
+    "all_raw_scores_match_exactly": true,
+    "all_best_thresholds_match_exactly": true,
+    "all_point_level_sweep_scores_match_exactly": true,
+    "parity_established": true
+  }
+}

@@ -1,0 +1,5 @@
+# Cluster credentials and machine-specific downloaded tools.
+kubeconfig
+tools/
+__pycache__/
+.venv/

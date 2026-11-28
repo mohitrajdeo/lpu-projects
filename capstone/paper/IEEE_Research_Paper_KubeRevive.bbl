@@ -1,0 +1,86 @@
+\begin{thebibliography}{10}
+
+\bibitem{microservices_faults}
+X.~Zhou, X.~Peng, T.~Xie, J.~Sun, C.~Ji, W.~Li, and D.~Ding, ``Fault analysis
+  and debugging of microservice systems: Industrial survey, benchmark system,
+  and empirical study,'' {\em IEEE Transactions on Software Engineering},
+  vol.~47, no.~2, pp.~243--260, 2021.
+
+\bibitem{sre_google2016}
+B.~Beyer, C.~Jones, J.~Petoff, and N.~R. Murphy, {\em Site Reliability
+  Engineering: How Google Runs Production Systems}.
+\newblock O'Reilly Media, 2016.
+
+\bibitem{prometheus_monitoring}
+J.~Volz and B.~Rabenstein, ``Prometheus: A next-generation monitoring system.''
+  SREcon15 Europe, talk, 2015.
+
+\bibitem{automap2020}
+M.~Ma, J.~Xu, Y.~Wang, P.~Chen, Z.~Zhang, and P.~Wang, ``Automap: Diagnose your
+  microservice-based web applications automatically,'' in {\em Proceedings of
+  The Web Conference (WWW)}, pp.~246--258, ACM, 2020.
+
+\bibitem{aiops_survey2025}
+S.~Zhang, S.~Xia, W.~Fan, B.~Shi, X.~Xiong, Z.~Zhong, M.~Ma, Y.~Sun, and
+  D.~Pei, ``Failure diagnosis in microservice systems: A comprehensive survey
+  and analysis,'' {\em ACM Transactions on Software Engineering and Methodology
+  (TOSEM)}, vol.~35, no.~1, pp.~1--55, 2025.
+
+\bibitem{drain_log_parser}
+P.~He, J.~Zhu, Z.~Zheng, and M.~R. Lyu, ``Drain: An online log parsing approach
+  with fixed depth tree,'' in {\em IEEE International Conference on Web
+  Services (ICWS)}, pp.~33--40, IEEE, 2017.
+
+\bibitem{deeplog2017}
+M.~Du, F.~Li, G.~Zheng, and V.~Srikumar, ``Deeplog: Anomaly detection and
+  diagnosis from system logs through deep learning,'' in {\em Proceedings of
+  the 2017 ACM SIGSAC Conference on Computer and Communications Security
+  (CCS)}, pp.~1285--1298, ACM, 2017.
+
+\bibitem{isolation_forest}
+F.~T. Liu, K.~M. Ting, and Z.-H. Zhou, ``Isolation forest,'' in {\em Eighth
+  IEEE International Conference on Data Mining (ICDM)}, pp.~413--422, IEEE,
+  2008.
+
+\bibitem{microrca2020}
+L.~Wu, J.~Tordsson, E.~Elmroth, and O.~Kao, ``Microrca: Root cause localization
+  of performance issues in microservices,'' in {\em IEEE/IFIP Network
+  Operations and Management Symposium (NOMS)}, pp.~1--9, IEEE, 2020.
+
+\bibitem{microras2020}
+L.~Wu, J.~Tordsson, A.~Acker, and O.~Kao, ``Microras: Automatic recovery in the
+  absence of historical failure data for microservice systems,'' in {\em 2020
+  IEEE/ACM 13th International Conference on Utility and Cloud Computing (UCC)},
+  pp.~227--236, IEEE, 2020.
+
+\bibitem{narya2020}
+S.~Levy, R.~Yao, Y.~Wu, Y.~Dang, P.~Huang, Z.~Mu, P.~Zhao, T.~Ramani,
+  N.~Govindaraju, X.~Li, Q.~Lin, G.~L. Shafriri, and M.~Chintalapati,
+  ``Predictive and adaptive failure mitigation to avert production cloud {VM}
+  interruptions,'' in {\em 14th USENIX Symposium on Operating Systems Design
+  and Implementation (OSDI 20)}, pp.~1155--1170, USENIX Association, 2020.
+
+\bibitem{matsuo_cnsm2021}
+Y.~Matsuo and D.~Ikegami, ``Performance analysis of anomaly detection methods
+  for application system on kubernetes with auto-scaling and self-healing,'' in
+  {\em 17th International Conference on Network and Service Management (CNSM)},
+  pp.~464--472, IEEE, 2021.
+
+\bibitem{rcacopilot2024}
+Y.~Chen, H.~Xie, M.~Ma, Y.~Kang, X.~Gao, L.~Shi, Y.~Cao, X.~Gao, H.~Fan,
+  M.~Wen, J.~Zeng, S.~Ghosh, X.~Zhang, C.~Zhang, Q.~Lin, S.~Rajmohan, D.~Zhang,
+  and T.~Xu, ``Automatic root cause analysis via large language models for
+  cloud incidents,'' in {\em Proceedings of the Nineteenth European Conference
+  on Computer Systems}, pp.~674--688, 2024.
+
+\bibitem{nab2017}
+S.~Ahmad, A.~Lavin, S.~Purdy, and Z.~Agha, ``Unsupervised real-time anomaly
+  detection for streaming data,'' {\em Neurocomputing}, vol.~262, pp.~134--147,
+  2017.
+
+\bibitem{loghub2020}
+J.~Zhu, S.~He, P.~He, J.~Liu, and M.~R. Lyu, ``Loghub: A large collection of
+  system log datasets for ai-driven log analytics,'' in {\em 2023 IEEE 34th
+  International Symposium on Software Reliability Engineering}, 2023.
+
+\end{thebibliography}

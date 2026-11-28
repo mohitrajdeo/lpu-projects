@@ -1,0 +1,148 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: kuberevive-app-code
+data:
+  server.py: |
+    import json, os
+    from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+    class H(BaseHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+        def do_GET(self):
+            if self.path.startswith('/healthz'):
+                body, code = b'ok', 200
+            elif self.path.startswith('/version'):
+                body = json.dumps({
+                    "hostname": os.environ.get("POD_NAME", "?"),
+                    "uid": os.environ.get("POD_UID", "?"),
+                }).encode()
+                code = 200
+            else:
+                body, code = b'not found', 404
+            self.send_response(code)
+            self.send_header('Content-Type', 'application/json')
+            self.send_header('Content-Length', str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+    ThreadingHTTPServer(('0.0.0.0', 80), H).serve_forever()
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: kuberevive-loadgen-code
+data:
+  loadgen.py: |
+    import json, os, time, urllib.request
+    url = os.environ.get("TARGET_URL", "http://kuberevive-app:80/version")
+    while True:
+        t0 = time.time()
+        status, target, target_uid = 0, "?", "?"
+        try:
+            with urllib.request.urlopen(url, timeout=2) as r:
+                status = r.status
+                body = json.loads(r.read().decode())
+                target = body.get("hostname", "?")
+                target_uid = body.get("uid", "?")
+        except Exception as e:
+            status = getattr(e, "code", 0)
+        print(json.dumps({"t": round(t0, 6), "status": status,
+                          "latency_ms": round((time.time() - t0) * 1000, 2),
+                          "target": target, "target_uid": target_uid}), flush=True)
+        time.sleep(0.2)
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kuberevive-app
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: kuberevive-app
+  template:
+    metadata:
+      labels:
+        app: kuberevive-app
+    spec:
+      containers:
+        - name: app
+          image: python:3.12-alpine
+          command: ["python", "/app/server.py"]
+          env:
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            - name: POD_UID
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.uid
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 80
+            periodSeconds: 1
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 80
+            periodSeconds: 5
+            failureThreshold: 3
+          resources:
+            requests:
+              cpu: 10m
+              memory: 32Mi
+            limits:
+              cpu: 100m
+              memory: 96Mi
+          volumeMounts:
+            - name: code
+              mountPath: /app
+      volumes:
+        - name: code
+          configMap:
+            name: kuberevive-app-code
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: kuberevive-app
+spec:
+  selector:
+    app: kuberevive-app
+  ports:
+    - port: 80
+      targetPort: 80
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kuberevive-loadgen
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kuberevive-loadgen
+  template:
+    metadata:
+      labels:
+        app: kuberevive-loadgen
+    spec:
+      containers:
+        - name: loadgen
+          image: python:3.12-alpine
+          command: ["python", "-u", "/app/loadgen.py"]
+          env:
+            - name: TARGET_URL
+              value: "http://kuberevive-app:80/version"
+          volumeMounts:
+            - name: code
+              mountPath: /app
+      volumes:
+        - name: code
+          configMap:
+            name: kuberevive-loadgen-code

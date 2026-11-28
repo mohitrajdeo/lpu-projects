@@ -19,3 +19,7 @@ Compare (1) no intervention, (2) Kubernetes-native recovery where applicable, (3
 5. Repeat paired scenarios with matched conditions and distinct seeds. Report trial-level outcomes, per-scenario results and uncertainty; do not treat correlated samples as independent trials.
 
 The current mock-service experiments do not establish these Kubernetes results. Document deviations and failures rather than silently discarding them.
+
+## Current pilot limitations
+
+`pilot_trial.py` is a manual restart smoke check. It records command completion times and sequential service probes, and polls for a different ready pod. The first successful readiness poll is an upper bound on when readiness was observed, not the exact transition time. Probes are interleaved with Kubernetes polling rather than generated continuously by an independent client. It does not evaluate a KubeRevive detector, hold a representative workload, or measure a controlled baseline. Pilot durations must not be presented as comparative recovery results.

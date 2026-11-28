@@ -1,0 +1,70 @@
+{
+  "generated_at_utc": "2026-11-28T06:39:30.179999+00:00",
+  "experiment": "pod_deletion_end_to_end_recovery",
+  "environment": "k3d Kubernetes in WSL2 (Ubuntu 24.04, k3s v1.35.5)",
+  "kubectl_client_version": "v1.37.3",
+  "nodes": [
+    "node/k3d-kuberevive-agent-0",
+    "node/k3d-kuberevive-server-0"
+  ],
+  "trials": [
+    {
+      "trial": 1,
+      "victim": "kuberevive-smoke-574846f5d6-gllng",
+      "recovery_seconds": 5.781
+    },
+    {
+      "trial": 2,
+      "victim": "kuberevive-smoke-574846f5d6-hqz6s",
+      "recovery_seconds": 0.814
+    },
+    {
+      "trial": 3,
+      "victim": "kuberevive-smoke-574846f5d6-hqz6s",
+      "recovery_seconds": 4.046
+    },
+    {
+      "trial": 4,
+      "victim": "kuberevive-smoke-574846f5d6-hs5kn",
+      "recovery_seconds": 3.95
+    },
+    {
+      "trial": 5,
+      "victim": "kuberevive-smoke-574846f5d6-tb89g",
+      "recovery_seconds": 4.893
+    },
+    {
+      "trial": 6,
+      "victim": "kuberevive-smoke-574846f5d6-sspqw",
+      "recovery_seconds": 6.253
+    },
+    {
+      "trial": 7,
+      "victim": "kuberevive-smoke-574846f5d6-9x6t5",
+      "recovery_seconds": 2.898
+    },
+    {
+      "trial": 8,
+      "victim": "kuberevive-smoke-574846f5d6-5wxjs",
+      "recovery_seconds": 3.119
+    },
+    {
+      "trial": 9,
+      "victim": "kuberevive-smoke-574846f5d6-v4ndb",
+      "recovery_seconds": 3.031
+    },
+    {
+      "trial": 10,
+      "victim": "kuberevive-smoke-574846f5d6-9nmzm",
+      "recovery_seconds": 0.349
+    }
+  ],
+  "summary": {
+    "n": 10,
+    "mean_seconds": 3.513,
+    "std_seconds": 1.918,
+    "min_seconds": 0.349,
+    "max_seconds": 6.253
+  },
+  "caveat": "Measures Kubernetes replica replacement after pod deletion; not a KubeRevive actuator or a fault-specific SLO."
+}

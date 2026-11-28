@@ -1,0 +1,72 @@
+\relax 
+\citation{microservices_faults}
+\citation{sre_google2016}
+\citation{prometheus_monitoring}
+\citation{automap2020}
+\citation{aiops_survey2025}
+\citation{prometheus_monitoring}
+\citation{automap2020}
+\citation{drain_log_parser}
+\citation{deeplog2017}
+\citation{isolation_forest}
+\citation{microrca2020}
+\citation{microras2020}
+\citation{narya2020}
+\citation{matsuo_cnsm2021}
+\citation{rcacopilot2024}
+\@writefile{toc}{\contentsline {section}{\numberline {I}Introduction}{1}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {II}Related Work}{1}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-A}}Monitoring and thresholding}{1}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-B}}Log and metric anomaly detection}{1}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-C}}Root cause analysis and automated remediation}{1}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Designed KubeRevive control architecture. The E1/E2 evaluation uses scenario-assigned actions and does not evaluate autonomous diagnosis or action selection.}}{2}{}\protected@file@percent }
+\newlabel{fig:arch}{{1}{2}{}{figure.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {III}System Architecture}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {IV}Methodology}{2}{}\protected@file@percent }
+\newlabel{sec:method}{{IV}{2}{}{section.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-A}}Prior-only rolling z-score}{2}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Detection and healing flow used by the prototype. Log and retrieval stages are described but were not evaluated in E1/E2.}}{2}{}\protected@file@percent }
+\newlabel{alg:healing}{{2}{2}{}{figure.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-B}}Isolation Forest and hybrid rule}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-C}}Logs, triage and retrieval}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {V}Experimental Evaluation}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-A}}Overview and reproducibility}{2}{}\protected@file@percent }
+\citation{nab2017}
+\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces E1: full-series detector results on the seed-42 trace (1{,}500 samples, 260 anomalies); the Forest training prefix is included.}}{3}{}\protected@file@percent }
+\newlabel{tab:det}{{I}{3}{}{table.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-B}}E1: labelled detection and component comparison}{3}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Component comparison on labelled telemetry (values read from the versioned result JSON).}}{3}{}\protected@file@percent }
+\newlabel{fig:ablation}{{3}{3}{}{figure.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces E2: measured latency by scenario (seconds, mean $\pm $ sd over 10 trials).}}{3}{}\protected@file@percent }
+\newlabel{tab:loop}{{II}{3}{}{table.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-C}}E2: closed-loop fault response}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-D}}Public datasets: exploratory NAB scoring and labelled logs}{3}{}\protected@file@percent }
+\citation{loghub2020}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Measured detection and stabilisation latency over 40 seeded trials (log scale).}}{4}{}\protected@file@percent }
+\newlabel{fig:mttd_mttr}{{4}{4}{}{figure.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces NAB standard-profile scores on AWS series; parity with the official numenta/NAB scorer verified on these three series.}}{4}{}\protected@file@percent }
+\newlabel{tab:nab}{{III}{4}{}{table.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-E}}Healthy-operation alert check}{4}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {VI}Discussion}{4}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {VII}Limitations and Threats to Validity}{4}{}\protected@file@percent }
+\bibstyle{ieeetr}
+\bibdata{references}
+\bibcite{microservices_faults}{1}
+\bibcite{sre_google2016}{2}
+\bibcite{prometheus_monitoring}{3}
+\bibcite{automap2020}{4}
+\bibcite{aiops_survey2025}{5}
+\bibcite{drain_log_parser}{6}
+\bibcite{deeplog2017}{7}
+\bibcite{isolation_forest}{8}
+\bibcite{microrca2020}{9}
+\bibcite{microras2020}{10}
+\bibcite{narya2020}{11}
+\bibcite{matsuo_cnsm2021}{12}
+\bibcite{rcacopilot2024}{13}
+\bibcite{nab2017}{14}
+\bibcite{loghub2020}{15}
+\@writefile{toc}{\contentsline {section}{\numberline {VIII}Reproducibility}{5}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {IX}Conclusion and Future Work}{5}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{References}{5}{}\protected@file@percent }
+\gdef \@abspage@last{5}

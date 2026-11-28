@@ -270,6 +270,10 @@ def _run_one_policy(scenario, trial_seed, policy):
             actuation_ms = result.get("duration_ms")
             actuation_status = result.get("status")
             action_done = True
+            # A rejected or unexecuted action cannot be counted as a
+            # successful post-action stabilization in this experiment.
+            if actuation_status != "SUCCESS":
+                break
 
         # The current sample was collected before execution on the detection
         # tick; only subsequent observations can establish post-action health.
@@ -308,6 +312,8 @@ def run_closed_loop_trials():
                 "action": kube["action"],
                 "actuation_duration_ms": kube["actuation_duration_ms"],
                 "actuation_status": kube["actuation_status"],
+                "static_actuation_duration_ms": static["actuation_duration_ms"],
+                "static_actuation_status": static["actuation_status"],
                 "max_ticks": MAX_TICKS,
                 "healthy_bounds": NORMAL_BOUNDS,
             })

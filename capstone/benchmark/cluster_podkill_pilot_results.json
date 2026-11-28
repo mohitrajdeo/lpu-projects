@@ -1,0 +1,218 @@
+{
+  "generated_at_utc": "2026-11-28T07:06:47.246485+00:00",
+  "experiment": "pod_kill_uid_watch_recovery",
+  "environment": "k3d Kubernetes in WSL2; workload from cluster/k8s/app_with_probes.yaml",
+  "kubernetes_server_version": "1.35",
+  "kubernetes_server_git_version": "v1.35.5+k3s1",
+  "node_names": [
+    "k3d-kuberevive-agent-0",
+    "k3d-kuberevive-server-0"
+  ],
+  "grace_period_seconds": 0,
+  "configuration": {
+    "trials_requested": 5,
+    "replicas": 3,
+    "timeouts_s": {
+      "termination": 60,
+      "replacement": 60,
+      "endpoint": 60
+    }
+  },
+  "summary": {
+    "trials_completed": 5,
+    "trials_ok": 5,
+    "failed_by_status": {},
+    "unique_victim_uids": 5,
+    "duplicate_victim_uids": 0,
+    "delete_ack_latency_ms": {
+      "n": 5,
+      "mean": 32.911,
+      "median": 26.617,
+      "min": 18.295,
+      "max": 62.285
+    },
+    "original_termination_latency_ms": {
+      "n": 5,
+      "mean": 18.326,
+      "median": 14.988,
+      "min": 10.91,
+      "max": 28.181
+    },
+    "replacement_latency_ms": {
+      "n": 5,
+      "mean": 11819.759,
+      "median": 11445.106,
+      "min": 10333.015,
+      "max": 14387.115
+    },
+    "endpoint_latency_ms": {
+      "n": 5,
+      "mean": 11956.259,
+      "median": 11464.388,
+      "min": 10520.573,
+      "max": 14400.465
+    },
+    "client_service_recovery_s": {
+      "n": 0
+    },
+    "trials_with_client_visible_failure": 0
+  },
+  "trials": [
+    {
+      "trial": 1,
+      "status": "ok",
+      "fault_injected_epoch": 1795849521.2741432,
+      "victim_uid": "805c067e-2505-4e23-9648-51fc5311820e",
+      "victim_name": "kuberevive-app-557b66d7f5-nhwxv",
+      "victim_resourceVersion": "2372",
+      "delete_request_sent_ns": 5530746432205,
+      "delete_ack_received_ns": 5530764726861,
+      "delete_http_status": 200,
+      "delete_ack_latency_ms": 18.295,
+      "victim_deletion_marked_ns": 5530775111364,
+      "victim_terminated_ns": 5530779715271,
+      "replacement_uid": "d965bcc8-38e3-4e5d-993a-c1a0f419f38a",
+      "replacement_created_ns": 5530782269379,
+      "replacement_ready_ns": 5543194065620,
+      "endpoint_ready_ns": 5543209281693,
+      "client": {
+        "baseline_requests": 0,
+        "baseline_success_pct": null,
+        "incident_requests": 76,
+        "incident_error_rate_pct": 0.0,
+        "incident_p95_latency_ms": 5.99,
+        "first_client_failure_epoch": null,
+        "sustained_recovery_epoch": null,
+        "service_recovery_s": null
+      },
+      "original_termination_latency_ms": 14.988,
+      "replacement_latency_ms": 12429.339,
+      "endpoint_latency_ms": 12444.555
+    },
+    {
+      "trial": 2,
+      "status": "ok",
+      "fault_injected_epoch": 1795849538.8889098,
+      "victim_uid": "d965bcc8-38e3-4e5d-993a-c1a0f419f38a",
+      "victim_name": "kuberevive-app-557b66d7f5-klw2q",
+      "victim_resourceVersion": "2471",
+      "delete_request_sent_ns": 5547747206286,
+      "delete_ack_received_ns": 5547768740709,
+      "delete_http_status": 200,
+      "delete_ack_latency_ms": 21.534,
+      "victim_deletion_marked_ns": 5547777795064,
+      "victim_terminated_ns": 5547779651193,
+      "replacement_uid": "c111765a-390f-4b1a-b3ed-dcdee27621b5",
+      "replacement_created_ns": 5547790118671,
+      "replacement_ready_ns": 5558272962186,
+      "endpoint_ready_ns": 5558289313354,
+      "client": {
+        "baseline_requests": 0,
+        "baseline_success_pct": null,
+        "incident_requests": 66,
+        "incident_error_rate_pct": 0.0,
+        "incident_p95_latency_ms": 5.94,
+        "first_client_failure_epoch": null,
+        "sustained_recovery_epoch": null,
+        "service_recovery_s": null
+      },
+      "original_termination_latency_ms": 10.91,
+      "replacement_latency_ms": 10504.221,
+      "endpoint_latency_ms": 10520.573
+    },
+    {
+      "trial": 3,
+      "status": "ok",
+      "fault_injected_epoch": 1795849554.888915,
+      "victim_uid": "d7c8e43e-bbd0-4530-aec2-ab85c58d0de6",
+      "victim_name": "kuberevive-app-557b66d7f5-zjvzx",
+      "victim_resourceVersion": "2398",
+      "delete_request_sent_ns": 5563747211938,
+      "delete_ack_received_ns": 5563773828874,
+      "delete_http_status": 200,
+      "delete_ack_latency_ms": 26.617,
+      "victim_deletion_marked_ns": 5563784632067,
+      "victim_terminated_ns": 5563787078693,
+      "replacement_uid": "2cd6f7e2-e201-43a5-aa90-9a44e025a7e2",
+      "replacement_created_ns": 5563807162472,
+      "replacement_ready_ns": 5574106843871,
+      "endpoint_ready_ns": 5574725143471,
+      "client": {
+        "baseline_requests": 0,
+        "baseline_success_pct": null,
+        "incident_requests": 69,
+        "incident_error_rate_pct": 0.0,
+        "incident_p95_latency_ms": 6.24,
+        "first_client_failure_epoch": null,
+        "sustained_recovery_epoch": null,
+        "service_recovery_s": null
+      },
+      "original_termination_latency_ms": 13.25,
+      "replacement_latency_ms": 10333.015,
+      "endpoint_latency_ms": 10951.315
+    },
+    {
+      "trial": 4,
+      "status": "ok",
+      "fault_injected_epoch": 1795849571.5494614,
+      "victim_uid": "2cd6f7e2-e201-43a5-aa90-9a44e025a7e2",
+      "victim_name": "kuberevive-app-557b66d7f5-gqtbq",
+      "victim_resourceVersion": "2594",
+      "delete_request_sent_ns": 5579765138235,
+      "delete_ack_received_ns": 5579800963954,
+      "delete_http_status": 200,
+      "delete_ack_latency_ms": 35.826,
+      "victim_deletion_marked_ns": 5579826170046,
+      "victim_terminated_ns": 5579829144622,
+      "replacement_uid": "d2ddd51e-1064-44b3-b17e-0c34677b129a",
+      "replacement_created_ns": 5579830659815,
+      "replacement_ready_ns": 5594188079338,
+      "endpoint_ready_ns": 5594201428561,
+      "client": {
+        "baseline_requests": 0,
+        "baseline_success_pct": null,
+        "incident_requests": 85,
+        "incident_error_rate_pct": 0.0,
+        "incident_p95_latency_ms": 7.99,
+        "first_client_failure_epoch": null,
+        "sustained_recovery_epoch": null,
+        "service_recovery_s": null
+      },
+      "original_termination_latency_ms": 28.181,
+      "replacement_latency_ms": 14387.115,
+      "endpoint_latency_ms": 14400.465
+    },
+    {
+      "trial": 5,
+      "status": "ok",
+      "fault_injected_epoch": 1795849592.1832645,
+      "victim_uid": "d2ddd51e-1064-44b3-b17e-0c34677b129a",
+      "victim_name": "kuberevive-app-557b66d7f5-wpv4v",
+      "victim_resourceVersion": "2661",
+      "delete_request_sent_ns": 5599780380160,
+      "delete_ack_received_ns": 5599842664929,
+      "delete_http_status": 200,
+      "delete_ack_latency_ms": 62.285,
+      "victim_deletion_marked_ns": 5599861832176,
+      "victim_terminated_ns": 5599866967410,
+      "replacement_uid": "43e818b7-4f8f-44ab-be46-951008a136c4",
+      "replacement_created_ns": 5599864284921,
+      "replacement_ready_ns": 5611287771343,
+      "endpoint_ready_ns": 5611307052552,
+      "client": {
+        "baseline_requests": 0,
+        "baseline_success_pct": null,
+        "incident_requests": 73,
+        "incident_error_rate_pct": 0.0,
+        "incident_p95_latency_ms": 7.53,
+        "first_client_failure_epoch": null,
+        "sustained_recovery_epoch": null,
+        "service_recovery_s": null
+      },
+      "original_termination_latency_ms": 24.302,
+      "replacement_latency_ms": 11445.106,
+      "endpoint_latency_ms": 11464.388
+    }
+  ],
+  "caveat": "Measurement-control arm only. No detector or actuator is evaluated; client recovery is measured from an independent load-generator pod."
+}

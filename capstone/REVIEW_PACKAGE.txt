@@ -1,0 +1,427 @@
+================================================================================
+KUBEREVIVE — CONSOLIDATED REVIEW PACKAGE
+Generated: 2026-11-28
+Workspace: D:\MOHIT\lpu-projects\capstone
+Purpose: one text file containing the review prompt, handoff documents,
+         three independent review reports, the Gemini-plan extraction, and
+         current manuscript-state checks.
+================================================================================
+
+CURRENT STATE AT TIME OF PACKAGING
+- paper/IEEE_Research_Paper_KubeRevive.tex  modified 2026-11-28 13:26:04
+- paper/IEEE_Research_Paper_KubeRevive.pdf  rebuilt   2026-11-28 13:26:26
+- Abstract: 213 words (IEEE limit 250). Keywords: 5 (AIOps, anomaly detection,
+  microservices, fault response, reproducibility).
+- Author block already contains an IEEE AI-use acknowledgment (verify exact
+  venue policy and coauthor agreement).
+- Related work already mentions Narya (OSDI 2020) and the CNSM 2021 study;
+  RCACopilot and retrieval wording were corrected by another editor.
+- STILL UNFIXED: Section IV-D says "minus one for EC2, minus three for RDS, and
+  minus two for ASG". Correct values are EC2 -3, RDS -2, ASG -1
+  (official_public_benchmark_results.json -> nab_series[].null_score).
+- HANDOFF.md line 42 has an unclosed backtick; line 47 says abstract is 228
+  words (actual count 213); line 7 says actuator 0.006 ms (artifacts 0.008/
+  0.009 ms). The paper quotes neither actuator value.
+
+================================================================================
+SECTION 1 — PASTE-READY PROMPT FOR THE OTHER AI
+(Use this to produce the revised manuscript. Some items below may already be
+ applied; treat the prompt as a verification checklist.)
+================================================================================
+
+You are revising the KubeRevive manuscript for an IEEE regional/student conference submission. Work in D:\MOHIT\lpu-projects\capstone.
+
+STEP 0 — READ FIRST (authoritative)
+- HANDOFF.md, DATA_INTEGRITY.md
+- paper/IEEE_Research_Paper_KubeRevive.tex (current source, modified 2026-11-28 13:26)
+- paper/references.bib
+- The JSON artifacts named in HANDOFF.md, especially benchmark_results.json, heldout_analysis_results.json, multi_seed_holdout_results.json, post_action_analysis_results.json, official_public_benchmark_results.json, nab_parity_results.json, healthy_alert_results.json, alert_suppression_results.json, rca_action_selection_results.json, cluster_podkill_corrected_results.json.
+Do not guess file contents. If you cannot read a file, ask for it.
+
+STEP 1 — OUTPUT FILES
+Write:
+(a) paper/IEEE_Research_Paper_KubeRevive_REVIEW_REVISION.tex — complete revised manuscript
+(b) paper/REVIEW_RESPONSE.md — table mapping every item below to APPLIED (section/line + evidence), DEFERRED (reason), or NOT APPLICABLE
+(c) paper/BIB_UPDATES.bib — bibliography changes only
+Do NOT rebuild or overwrite the existing PDF. Do NOT edit paper/IEEE_Research_Paper_KubeRevive.tex, references.bib, HANDOFF.md or DATA_INTEGRITY.md in place; put proposed doc edits in REVIEW_RESPONSE.md.
+
+STEP 2 — HARD CONSTRAINTS (violation = failure)
+- k3d pod-kill is a measurement control and future-work preparation only. No KubeRevive end-to-end Kubernetes recovery result; no pod-kill numbers in Results.
+- E2 actions are assigned from the injected fault type. Never claim autonomous diagnosis, autonomous action selection, or evaluated RCA-driven remediation.
+- No live AWS deployment; only archived NAB CSVs.
+- NAB scorer parity IS verified. Do not reintroduce an "unverified scorer" caveat.
+- Never invent a number, baseline, citation, p-value or result. Every number must trace to a named JSON field.
+- No "[EXPERIMENT REQUIRED]" text in the manuscript, no "guaranteed acceptance", no "first"/novelty superlatives, no meta-references to drafts, reviewers, AI tools or earlier versions.
+- Do NOT use the abstract or v2 text from the Gemini transformation plan; it contains unfilled placeholders. Its metric vocabulary and integrity checklist are guidance only.
+- Keep author names, affiliations and emails exactly as in the current .tex. Do not add a second AI-disclosure section; one is already present.
+
+STEP 3 — AUTHORITATIVE NUMBERS
+- E1 full series: static precision 100.00 / recall 56.92; hybrid 32.67 / 94.62.
+- Single-seed holdout (seed 42): hybrid 33.84 precision, 94.62 recall, 49.85 F1.
+- 40-seed holdout: hybrid recall 95.16 +/- 0.96, precision 32.09 +/- 0.97, F1 47.99 +/- 1.11; static recall 57.58 +/- 1.07. State seeds 42-81 explicitly wherever these appear.
+- E2: detection 6.075 +/- 4.428 s vs static 1.000 +/- 0.000 s (83.54%); stabilisation 9.075 +/- 4.428 s vs 4.000 +/- 0.000 s (55.92%). Keep the caveat that stabilisation minus detection is a fixed 3 s mock-reset artifact.
+- NAB raw/normalised: EC2 2.6793 / 0.9466, RDS 0.8431 / 0.7108, ASG -0.5448 / 0.2276. NULL SCORES ARE EC2 -3, RDS -2, ASG -1 (see fix 1 below).
+- BGL_2k: 2,000 lines, 143 alert-labelled across 12 categories, recall 62.94%, precision 15.20%, F1 24.49%.
+- Healthy simulation: 1,991 hybrid alerts / 2,400 ticks; static 0. Suppression sweep: 146 raw episodes -> 100 notification episodes with 2-tick confirmation; holdout recall 94.62% -> 1.54%; parameters swept, not calibrated.
+- RCA probe: 56.25% telemetry-only, 81.25% with mechanism context; memory leak 3/12 in both conditions.
+
+STEP 4 — REQUIRED FIXES
+
+Factual / provenance (must fix)
+1. CRITICAL: Section IV-D currently says the null scores are "minus one for EC2, minus three for RDS, and minus two for ASG". This mapping is reversed. Correct to "minus three for EC2, minus two for RDS, and minus one for ASG". Verified in official_public_benchmark_results.json: nab_series[].null_score.
+2. The Discussion quotes 146 raw episodes and 100 notification episodes; confirm alert_suppression_results.json now stores these fields. If not, re-run `python benchmark/alert_suppression_analysis.py` or mark DEFERRED with the exact field names needed. Add generator/analysis SHA-256 to that artifact's provenance.
+3. Keep the BGL wording "143 are alert-labelled across 12 categories"; add distinct_alert_categories: 12 to the labeled_logs artifact (proposed edit in REVIEW_RESPONSE.md).
+4. Clarify that 94.62% -> 1.54% comes from the single seed-42 suppression sweep, not the 40-seed mean.
+5. Reproducibility paragraph: "The evaluation uses seed 42" is incomplete. Say base seed 42; holdout and healthy sweeps use seeds 42-81; E2 uses per-scenario seed offsets.
+6. Verify the abstract (currently ~213 words) and keywords (currently 5) stay within IEEE limits; do not expand them. Define AIOps, NAB and BGL on first use. Remove inline math from the abstract if you add numbers.
+7. Move the algorithm/figure caption below the enumerated figure. Keep the caveat that log and retrieval stages were not evaluated in E1/E2.
+8. Note that nab_parity_check.py fetches upstream files over the network; propose caching them locally with recorded hashes.
+9. Proposed metadata fixes in BIB_UPDATES.bib: loghub -> ISSRE 2023, pages 355-366; aiops_survey2025 -> articleno 2; Prometheus -> specific SREcon15 Europe talk URL; add Oliner & Stearley DSN 2007 (original BGL) and Saha & Hoi ICSE-SEIP 2022 (incident retrieval). Keep \bibliographystyle{ieeetr} locally and note Overleaf may use IEEEtran.bst.
+
+Related work / framing (verify already applied; fix if not)
+10. Narya (Levy et al., OSDI 2020): proactive prediction and adaptive mitigation vs a static strategy in production Azure. Distinguish our mock service, scenario-assigned actions and detection-policy comparison.
+11. CNSM 2021 study on anomaly detection with Kubernetes auto-scaling/self-healing; distinguish their native K8s recovery from our offline detector isolation.
+12. Gandalf: it automatically stops unsafe rollouts in Azure production, not merely "correlates telemetry".
+13. RCACopilot: LLM handlers assist on-call engineers and reduce human involvement; do not say it relies on a responder for each decision.
+14. Replace the RAG framing: the prototype has no generator. Cite incident-retrieval prior art and present deterministic embedding/Jaccard retrieval as an established AIOps pattern.
+15. Soften "CloudWatch relies largely on static hand-tuned rules": static thresholds remain common but modern CloudWatch has ML anomaly-detection alarms; our baseline is a controlled comparator. Cite AWS docs.
+16. Reframe contributions: rolling z-score, Isolation Forest and OR-fusion are standard. The defensible contributions are the matched-policy controlled comparison, chronological holdout with provenance, and explicit trade-off/negative results. Add Chandola et al. 2009 survey.
+17. "Sub-linear average path complexity" -> "average isolation path length grows logarithmically with subsample size".
+18. State that NAB numbers are per-series retrospective applications of the scoring profile, not leaderboard entries; mention NAB's own sliding-threshold and RCF baselines.
+19. Name the BGL severity/keyword-filter baseline and note 15.20% precision reflects that coarse baseline.
+20. Add one limitations sentence: synthetic labels are mechanically coupled to injected faults (no leakage, but not independent ground truth).
+
+Use selectively from the transformation plan (guidance only, no new results)
+21. In Limitations/Future Work, separate actuator dispatch time, Kubernetes convergence time and externally verified SLO recovery; mention false alerts/hour, Affiliation P/R and VUS-PR as proposed future metrics.
+22. Describe a future validation-only calibration protocol (chronological train/validation/test with embargo, thresholds frozen on validation) and connect it to our negative suppression result. Do not claim it was run.
+23. Reproducibility text should mention pinned requirements, one-command regeneration and an archived artifact release as future packaging steps.
+
+Documentation fixes to record in REVIEW_RESPONSE.md (do not edit docs directly)
+24. HANDOFF.md line 47 says abstract is 228 words; actual count is 213. Line 42 has an unclosed backtick.
+25. HANDOFF.md line 7 says actuator 0.006 ms; artifacts say 0.008 ms (benchmark_results.json) and 0.009 ms (post_action_analysis_results.json). The paper quotes neither; fix the handoff.
+26. DATA_INTEGRITY.md still frames the holdout as the single-seed 1,250-row result; update it to lead with the multi-seed artifact.
+27. Record both local and upstream SHA-256 for NAB/BGL files (differences are only line endings), and add Loghub/NAB license notices under data/real_world/.
+
+STEP 5 — PRESERVATION RULES
+Keep all honest limitations: false-alert burden, one synthetic generator, scenario-assigned actions, no autonomous diagnosis, no live Kubernetes comparison, weak NAB series, failed memory-leak retrieval cases, fixed 3 s mock reset. Keep the conclusion's statement that no Kubernetes comparison is reported and the k3d harness is preparation only. Natural academic prose, no defensive wording. Target 5-6 IEEE two-column pages; no padding.
+
+STEP 6 — VERIFICATION
+Report abstract word count, keyword count, page estimate, all citations resolved, all references used, and any manuscript number not traceable to an artifact. If a requested fix needs an experiment you cannot run, mark it DEFERRED in REVIEW_RESPONSE.md and leave the manuscript unchanged there. Return a concise change summary plus the three output file paths.
+
+================================================================================
+SECTION 2 — HANDOFF.md (current contents)
+================================================================================
+
+# KubeRevive — handoff summary (verified against artifacts)
+
+## 1. Authoritative evaluation artifacts (do not use older files)
+
+| Artifact | Key result |
+|---|---|
+| `benchmark/benchmark_results.json` | E1 full-series: static 100% precision / 56.92% recall; hybrid 32.67% / 94.62%. E2: detect 6.075±4.428 s vs 1.000±0.000 s (83.54%), stabilise 9.075±4.428 s vs 4.000±0.000 s (55.92%), actuator 0.006 ms. Seed 42, full provenance. |
+| `benchmark/heldout_analysis_results.json` | Seed-42 chronological holdout (train 250, test 1,250); retained for per-seed parity. Lead with the multi-seed artifact below. |
+| `benchmark/multi_seed_holdout_results.json` | 40 seeds from the same synthetic generator, fixed fault shapes/positions: hybrid precision 32.09±0.97%, recall 95.16±0.96%, F1 47.99±1.11%, FPR 52.95±2.36%; noise robustness only, not workload generalization. |
+| `benchmark/post_action_analysis_results.json` | Stabilisation measured from post-action observations (4.000 s, not 3.500 s). |
+| `benchmark/official_public_benchmark_results.json` | NAB standard scores: EC2 2.6793 (norm 0.9466), RDS 0.8431 (0.7108), ASG −0.5448 (0.2276). BGL: 62.94% recall, 15.20% precision, F1 24.49%. |
+| `benchmark/nab_parity_results.json` | **parity_established: true** — project scorer matches official numenta/NAB sweeper exactly on 26,114 points. The "parity unverified" caveat is obsolete. |
+| `benchmark/healthy_alert_results.json` | 1,991 hybrid alerts / 2,400 healthy ticks; static 0. Serious false-trigger burden — must stay prominent. |
+| `benchmark/rca_action_selection_results.json` | 96-query probe: 56.25% telemetry-only, 81.25% with injector-mechanism context. Retrieval is in the loop but formulation-sensitive; memory_leak 3/12 in both conditions. |
+| `benchmark/alert_suppression_results.json` | Burst confirmation: 146 raw healthy alert episodes -> 100 two-consecutive notification episodes; all 40 healthy trials still alert. Single-seed holdout recall 94.62% -> 1.54%, 2/3 regions covered. Units are now matched; sensitivity analysis only, not calibrated. |
+| `benchmark/cluster_podkill_corrected_results.json` | Corrected pod-kill measurement control: **10/10 OK, 10 unique victim UIDs, zero duplicates, zero timeouts, zero client-visible failures**. Replacement latency mean 10,217 ms / median 10,356 ms. Baseline client requests present (13 in trial 1). Not detector-driven; no actuator evaluated. |
+
+`benchmark/cluster_recovery_results.json` (3.513±1.918 s) is a **quarantined pilot** — stale ready-replica counts, duplicated victim name, no UIDs, no client probe. Never cite it.
+
+## 2. Three independent reviews already completed
+
+1. **Kubernetes experiment review:** reported pilot numbers not defensible; specified UID/resourceVersion delete preconditions, watch-based victim/replacement identity, monotonic clocks, EndpointSlice checks, independent client metrics, timeouts, four arms (N/K/S/R), healthy-only and wrong-action trials, train/tune/test separation.
+2. **NAB parity audit:** ran official numenta/NAB `Sweeper` side by side with our implementation — exact score/threshold/normalized agreement, zero point-level differences. Caveat removed from paper.
+3. **RCA action-selection experiment:** implemented and ran `benchmark/rca_action_selection.py`; retrieval mechanically selects actions but is unreliable for memory leaks and sensitive to one token of context. Does **not** close "RCA not evaluated".
+
+All three full reports were relayed in chat. Details are in the new JSONs and scripts.
+
+## 3. Cluster work (WSL2)
+
+- WSL2 Ubuntu 24.04 already present; Docker daemon in WSL works.
+- Installed k3d v5.9.0 + kubectl v1.37.3; cluster `kuberevive` (1 server + 1 agent, k3s v1.35.5).
+- `cluster/k8s/app_with_probes.yaml`: 3-replica HTTP app with readiness + liveness probes, `/version` returning own Pod UID, and a separate load-generator pod logging status/latency/target.
+- `cluster/corrected_pod_kill_benchmark.py`: orchestrator using Kubernetes Python client (installed to `/root/krv-pylibs`, run with `PYTHONPATH=/root/krv-pylibs`). UID selection, UID/RV preconditions (409 races rejected), monotonic timestamps, watch-based `DELETED` for victim + `ADDED` distinct replacement, readiness and EndpointSlice checks, timeouts, client metrics, duplicate-UID detection.
+- Commands and rationale in `cluster/README.md`.
+- Old `chaos_benchmark.sh` / `chaos_test.sh` are historical pilots only.
+
+## 4. Paper state
+
+- Source: `paper/IEEE_Research_Paper_KubeRevive.tex`. All 15 cited references resolve; bibliography contains no uncited entries; reproduction commands all exist.
+- Language pass in progress: removed draft/reviewer meta-references and stiff phrasing; abstract now leads with chronological holdout numbers; NAB wording says "verified against the official numenta/NAB scorer".
+- Future work now mentions the k3d testbed and corrected harness as **preparation** for a controlled four-arm comparison, not as evidence.
+- **PDF rebuilt after the latest manuscript changes; final page count and metadata are recorded below after visual QA.
+- Local toolchain: MiKTeX at `C:\Users\Souvik\AppData\Local\Programs\MiKTeX\miktex\bin\x64\pdflatex.exe`. `IEEEtran.cls` fetched from CTAN into `paper/`; `url.sty` also present. The preamble was simplified to remove unavailable `cite`, `algorithm` and `algorithmic` packages; the algorithm is now a plain enumerated figure. Bibliography style switched to the standard `ieeetr.bst` because `IEEEtran.bst` is unavailable locally. On Overleaf you may switch back to `IEEEtran` style if desired.
+
+## 5. Current manuscript build
+
+- The abstract is 228 words with five IEEE keywords.
+- Related work now compares Narya (OSDI 2020) and the CNSM 2021 Kubernetes anomaly-detection/self-healing study; RCACopilot and retrieval wording were corrected.
+- IEEE AI-use acknowledgment is included; verify exact venue policy and coauthor agreement before submission.
+- Gemini transformation plan reviewed. It is based on an older manuscript and proposes a separate v2 research programme; POT-EVT calibration, policy gates, broader cluster experiments, and all proposed results remain future work.
+
+## 6. Do NOT claim
+
+- The 3.513 s pilot as recovery/MTTR, or any KubeRevive end-to-end Kubernetes result.
+- That RCA/autonomous action selection is evaluated (it is not in E2; actions are scenario-assigned).
+- That NAB parity is unverified (it is verified).
+- That the healthy-only alerts were suppressed or caused no harm.
+- A live AWS deployment (only archived NAB CSVs were used).
+
+## 7. Outstanding
+
+- Finish PDF compile + visual inspection (page count, two-column layout, tables, figures).
+- If adding the k3d result, label narrowly: "replica-replacement control experiment", mean 10.2 s, no detector, no service outage observed. Keep detector-driven Kubernetes recovery in future work.
+- Consider item 1 from the K8s review: add readme-level note that pod kill is a measurement control, not detector evidence (already in `cluster/README.md`).
+
+================================================================================
+SECTION 3 — DATA_INTEGRITY.md (current contents)
+================================================================================
+
+# Data integrity and corrected figures
+
+This file records the corrections made after auditing the paper, its artifacts and the project's presentation/report generators. **Use the figures in this file only.** Documents marked *historical* below were written before the artifacts were reproducible and still contain unsupported numbers.
+
+## Authoritative artifacts
+
+| Artifact | Contents |
+|---|---|
+| `benchmark/benchmark_results.json` | E1 labelled detection + E2 closed-loop trial summary, with seed/versions/hashes |
+| `benchmark/empirical_wallclock_trials.json` | 40 per-trial records (ticks to detect / stabilise) |
+| `benchmark/official_public_benchmark_results.json` | Project NAB scores checked against upstream sweeper on three series + BGL alert-tag results |
+| `benchmark/heldout_analysis_results.json` | Chronological holdout: train on first 250, test on remaining 1,250 |
+| `benchmark/multi_seed_holdout_results.json` | Fixed-configuration chronological holdouts over 40 random seeds from the same synthetic generator; noise varies, fault shapes/locations/labels do not |
+| `benchmark/alert_suppression_results.json` | Exploratory burst-confirmation sensitivity: 146 raw healthy alert episodes become 100 confirmed notification episodes, while every one of 40 healthy trials still alerts; single-seed holdout recall collapses to 1.54%. Not independently calibrated. |
+| `benchmark/post_action_analysis_results.json` | Stabilisation measured only from post-action observations |
+| `benchmark/nab_parity_results.json` | Side-by-side parity check against the official numenta/NAB scorer (`parity_established: true`) |
+| `benchmark/cluster_recovery_results.json` | Unverified pilot: ready-replica status can be stale after deletion; distinct replacement UIDs and service health were not checked. Do not use its timings as recovery measurements. |
+| `benchmark/cluster_podkill_corrected_results.json` | Corrected pod-kill measurement-control arm: UID/resourceVersion delete preconditions, watch-based victim/replacement identity, monotonic clocks, EndpointSlice readiness, timeouts and independent client metrics. Measurement control only — no detector or actuator evaluated. |
+| `paper/IEEE_Research_Paper_KubeRevive.tex` | Current paper, generated from the above |
+| `paper/figures/*.png` | Generated only from the JSON artifacts |
+
+Reproduce with:
+```
+python benchmark/generate_telemetry_data.py
+python benchmark/run_benchmark.py
+python benchmark/generate_charts.py
+python benchmark/run_official_public_benchmark.py
+python benchmark/heldout_analysis.py
+python benchmark/multi_seed_holdout.py
+python benchmark/alert_suppression_analysis.py
+python benchmark/post_action_analysis.py
+python benchmark/nab_parity_check.py
+# Historical pilot only: do not use cluster/chaos_benchmark.sh timings.
+```
+
+Requires a running k3d cluster (see `cluster/README.md`):
+```
+wsl -e bash -lc "kubectl apply -f /mnt/d/MOHIT/lpu-projects/capstone/cluster/k8s/app_with_probes.yaml"
+wsl -e bash -lc "PYTHONPATH=/root/krv-pylibs python3 /mnt/d/MOHIT/lpu-projects/capstone/cluster/corrected_pod_kill_benchmark.py"
+```
+
+## Corrections
+
+| Old claim | Status | Correct figure / action |
+|---|---|---|
+| Traditional SRE baseline 69.01 s / 313.69 s | Fabricated with `np.random.normal` | Removed. Baseline is a measured static-threshold detector: 6.075 s detect, 9.075 s stabilise |
+| 95.98% MTTD / 97.91% MTTR reduction | Computed against invented baseline | 83.54% alert-latency / 55.92% stabilisation-latency reduction |
+| 94.2% precision, 93.0% F1 | Contradicted by stored artifact | Hybrid: 33.84% precision, 94.62% recall, 49.85% F1 |
+| 40/40 success with 0.039 ms "MTTR" | Micsecond software call mislabelled as recovery | 40/40 detected and stabilised in simulation; in-process actuator timing varies and is not physical recovery |
+| "100% window detection on NAB" | Non-standard project metric | Official NAB standard scores: EC2 2.6793 (norm 0.9466), RDS 0.8431 (0.7108), ASG -0.5448 (0.2276) |
+| "Apache log file missing; 595 errors unlabelled" | File is present; no labels exist | File is checked in; 595 lines flagged is a smoke test only. Labelled BGL: 62.94% recall, 15.20% precision, F1 24.49% |
+| Rolling z-score "prior-only window" | Code appended point before computing stats | Fixed in `kuberevive/anomaly_detection/metrics_detector.py` |
+| Optional PyTorch branch broke import | Hard import failed without torch | Made genuinely optional with fallback |
+| Circuit breaker did not clear injected fault | Actuator name mismatch + mock bug | Fixed in benchmark mapping and `mock_microservice.py` |
+| Hardcoded figure values | `generate_charts.py` had literal result numbers | All figures now read from JSON |
+| 70%+ false alarms / $9,000 per minute | Uncited specific claims | Removed or softened |
+| 22,082 real data points | Omitted RDS series | 18,050 + 4,032 + 4,032 = 26,114 points across three series |
+| E1 evaluated on full 1,500 rows (including 250 training rows) | Optimistic train/test overlap | Chronological holdout on 1,250 rows: hybrid precision 33.84%, recall 94.62%, F1 49.85% |
+| Stabilisation counted a pre-action sample | Off-by-one in recovery measurement | Three post-action observations: KubeRevive 4.000 s, reduction 55.92% |
+
+## Historical documents (do not quote numbers from these)
+
+The following contain pre-correction claims and are retained only as records of earlier drafts:
+
+- `paper/IEEE_Research_Paper_KubeRevive.md` (superseded draft)
+- `paper/submission/KubeRevive_Submission.tex` (conservative early draft)
+- `team_division/VIVA_DEFENSE_GUIDE.md`
+- `team_division/MEMBER_3_AIML_METRICS.md`
+- `team_division/MEMBER_6_DEVOPS_CHAOS_BENCHMARKS.md`
+- `team_division/RESEARCH_LINEAGE_AND_STORY.md`
+- `team_division/DEEP_RESEARCH_COMPARISON.md`
+- `team_division/WORK_BREAKDOWN_STRUCTURE.md`
+
+The following were corrected and are current: `README.md`, `final_report/generate_capstone_report.py`, `presentation/generate_presentation.py`, `presentation/Slide_Deck_Script_and_Notes.md`, and the IEEE paper `.tex`.
+
+================================================================================
+SECTION 4 — NOVELTY AND RELATED-WORK REVIEW (read-only, severity-labelled)
+================================================================================
+
+Top-line verdict: no literal "first"/"unlike"/"to our knowledge" claims. Defensible novelty is evaluation discipline and explicit negative/trade-off reporting, not new detection algorithms. No hallucinated/wrong-venue/wrong-year bibliography entries among 15 records, but several overgeneralized baseline claims, mischaracterized citations, one factual wording error, and missing related systems.
+
+Claim inventory (highlights):
+- Line 32 keyword "autonomous remediation" contradicts lines 207/234 (actions scenario-assigned). Change to "policy-governed simulated remediation" or "simulated fault response". (now partially addressed in current build)
+- Line 38 "Prometheus Alertmanager and AWS CloudWatch rely largely on static, hand-tuned rules" is overgeneralized; CloudWatch has ML anomaly-detection alarms.
+- Lines 42-47: "prior-only" z-score is standard streaming practice, not a distinguishing contribution.
+- Line 51 "Static thresholding remains the dominant industrial baseline" unsupported by a single 2015 talk.
+- Line 54 "sub-linear average path complexity" conflates iTree path length O(log n) with the original paper's linear training time.
+- Line 57 "Gandalf correlates telemetry for safe rollouts" understates production automated stop decisions (92.4%/100% precision/recall).
+- Line 57 "RCACopilot ... still relies on an on-call responder" is a mischaracterization.
+- Line 57 "our retrieval module implements the retrieval and rule-selection part of [RAG]" misattributes a generative framework.
+- Line 60 and Fig. caption imply retrieval-driven action selection, which was not evaluated in E1/E2.
+- Line 177 NAB usage is per-series threshold selection, not the canonical corpus-wide NAB workflow.
+- Line 196 "143 non-dash alert tags" wording error (already corrected in current build).
+- Line 204 juxtaposes 40-seed FAR with single-seed suppression recall (94.62% -> 1.54%) misleadingly.
+- Lines 207-211 limitations list is excellent; preserve. Line 234 k3d future-work caveat is correct; preserve.
+
+Genuinely distinct:
+1. Matched-policy closed-loop comparison with fixed action mapping (detector isolation).
+2. Explicit quantification of precision/recall and alert-volume cost, including a negative suppression result and 1,991/2,400 healthy alerts.
+3. Chronological holdout with 40 seeds + provenance and scorer parity against upstream NAB.
+4. Coupling into one small fully specified prototype with clear scope limits.
+
+Well established (must be described as such): NAB sliding threshold and RCF detectors; z-score/anomaly detection survey (Chandola et al. 2009); Isolation Forest on telemetry/Kubernetes (SciCloud 2018); RCF streams (ICML 2016); CloudWatch ML anomaly detection; Narya (OSDI 2020); CNSM 2021 K8s detector + auto-scaling/self-healing; MicroRAS (UCC 2020); incident retrieval over postmortems (Saha & Hoi ICSE-SEIP 2022; ASE 2021; TOSEM survey 4.5); guarded auto-remediation (SREcon16); BGL original (Oliner & Stearley DSN 2007; Xu et al. SOSP 2009).
+
+Bibliography: all 15 entries authentic. Minor fixes: loghub -> ISSRE 2023 pages 355-366 (key says 2020); aiops_survey2025 add articleno 2; prometheus_monitoring use specific SREcon15 Europe talk URL; optional DOIs.
+
+Factual errors:
+- FE-1 (MINOR, line 196): "143 non-dash alert tags" -> "143 alert-labelled lines spanning 12 distinct alert categories". (already fixed)
+- FE-2 (MINOR, line 57): RCACopilot -> "uses LLM-based handlers to categorise incidents and assist on-call engineers, reducing—but not eliminating—human involvement". (already fixed)
+- FE-3 (MINOR, line 57): remove/demote RAG citation; cite incident-retrieval prior art instead. (already fixed)
+
+Acceptance risks (selected):
+- AR-1 (HIGH): missing Narya (OSDI 2020) — closest "early signal -> proactive mitigation vs static strategy" work. (now added)
+- AR-2 (HIGH): missing CNSM 2021 K8s anomaly detection + self-healing study. (now added)
+- AR-3 (MED): retrieval-over-postmortems prior art missing.
+- AR-4 (MED): CloudWatch/static-threshold generalization.
+- AR-5 (MED): contribution framing — components are standard; novelty is controlled evaluation + negative results.
+- AR-6 (MED): keyword and architecture figure imply evaluated autonomous action selection.
+- AR-7 (MED): Gandalf understated.
+- AR-8 (MED): NAB numbers are per-series retrospective, not leaderboard entries.
+- AR-9 (MED): IF-only recall 93.85% is within ~1 pp of hybrid 94.62%; add RCF as future baseline.
+- AR-10 (MINOR): clarify seed-42 suppression sweep.
+- AR-11 (MINOR): name BGL severity-filter baseline; cite DSN 2007 and SOSP 2009.
+- AR-12 (MINOR): path-complexity wording.
+
+Sources cited by the review include:
+https://www.usenix.org/conference/osdi20/presentation/levy
+https://ieeexplore.ieee.org/document/9615544
+https://dl.acm.org/doi/10.1145/3510457.3513030
+https://research.ibm.com/publications/log-anomaly-to-resolution-ai-based-proactive-incident-remediation
+https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Anomaly_Detection.html
+https://doi.org/10.1145/1541880.1541882
+https://github.com/numenta/NAB
+https://proceedings.mlr.press/v48/guha16
+https://www.usenix.org/conference/nsdi20/presentation/li
+https://ieeexplore.ieee.org/document/4273008
+https://dl.acm.org/doi/10.1145/1629575.1629587
+
+No files were modified by this review.
+
+================================================================================
+SECTION 5 — SUBMISSION INTEGRITY AND VENUE-POLICY REVIEW
+================================================================================
+
+Factual errors:
+- F1 (BLOCKER at review time): PDF was stale vs .tex. Both have since been rebuilt (13:26), so this is resolved; re-verify before submission.
+- F2 (FACTUAL): the NAB null-score sentence was wrong at review time. Current manuscript still has swapped null scores (EC2 -1, RDS -3, ASG -2); correct is EC2 -3, RDS -2, ASG -1. STILL OPEN.
+- F3 (HANDOFF metadata): stale page/ref counts; HANDOFF still says 228-word abstract (actual 213) and actuator 0.006 ms (artifacts 0.008/0.009). STILL OPEN.
+- F4: paper/submission/README.md references a KubeRevive_Submission.tex that does not exist. Fix or exclude that directory from the submission package.
+
+Acceptance risks:
+- A1 (double-blind): full author names, affiliation and emails are embedded; some IEEE regional/student venues require anonymized PDFs. Public GitHub also reveals authorship. Create anonymized copy if venue requires.
+- A2 (page size/limit): current PDF is US Letter; some venues require A4 (e.g., TENCON). Fix venue first, then compile with correct class options.
+- A3 (IEEE format): abstract limit 250 words, 3-5 keywords, no inline equations, abbreviations defined. Current build is now compliant (213 words, 5 keywords).
+- A4 (AI disclosure): IEEE requires disclosure if AI-generated content was used; an AI-use acknowledgment is now present in the manuscript. Verify exact venue policy and coauthor agreement.
+- A5 (preprint/repo): GitHub is not an IEEE-approved preprint server; blind venues may treat identity-revealing postings as disqualifying. Do not link the repo from the submission.
+- A6 (package hygiene): exclude paper/submission/, superseded .md, review notes, stale text dump.
+- A7 (keyword): "autonomous remediation" conflicted with scenario-assigned actions. Current keywords no longer contain it.
+
+Minor:
+- M1: ieeetr.bst vs IEEEtran.bst (visible artifacts like "W. tau Yih"); switch on Overleaf if desired.
+- M2: figure caption placement (below figure).
+- M3: seed provenance incomplete.
+- M4-M5: affiliation/email formatting.
+- M6: no page numbers/copyright block in review copy (acceptable).
+- M7: bib metadata gaps.
+
+Originality: no verbatim plagiarism found in current manuscript; no meta-references; exact-phrase web checks found no matches. Formal iThenticate/CrossCheck still required by most venues.
+
+Citation integrity: 15/15 citations resolve, in order of appearance, no uncited entries, no "et al." misuse, abstract has no citations.
+
+Official sources consulted include IEEE Author Center (structure/submission/posting), IEEEtran HOWTO, INDICON 2026, CONECCT 2026, TENCON 2026, TENSYMP 2026/2027, DISCOVER 2026, R10 student contest, IEEE preprint policy, and an example strict AI-declaration venue (ICA 2026).
+
+Prioritized: P0 rebuild PDF (done), P0 fix NAB null sentence (open), P0 venue-specific anonymized copy, P0 abstract/keywords (done), P0 AI disclosure confirmation (acknowledgment present; confirm), P1 sanitize package, P1 public-repo policy, P1 bib style/metadata, P1 keyword (done), P2 figure caption/seed/affiliation, P2 formal similarity check.
+
+No files were modified by this review.
+
+================================================================================
+SECTION 6 — DATA AND ARTIFACT PROVENANCE AUDIT
+================================================================================
+
+Factual error F1 (MUST FIX): Section IV-D null scores swapped.
+- Manuscript: "minus one for EC2, minus three for RDS, and minus two for ASG".
+- Artifact official_public_benchmark_results.json -> nab_series[]:
+  EC2 null_score = -3.0, RDS null_score = -2.0, ASG null_score = -1.0.
+- Fix: "minus three for EC2, minus two for RDS, and minus one for ASG".
+- Producer: run_official_public_benchmark.py:62-156; parity in nab_parity_results.json.
+No other numeric statement in the current .tex contradicted its artifact.
+
+R1 (provenance): Discussion numbers 146 episodes and 100 notifications have no JSON field at audit time; current script emits healthy_raw_alert_episodes / healthy_notification_episodes but the JSON had not been regenerated. Re-run alert_suppression_analysis.py and cite exact fields; add generator/analysis SHA-256.
+
+R2 (docs): HANDOFF leads with single-seed holdout while paper leads with 40-seed means; HANDOFF actuator 0.006 ms vs artifacts 0.008/0.009 ms; DATA_INTEGRITY still frames holdout as single-seed 1,250 rows. Update docs.
+
+R3 (seed): "The evaluation uses seed 42" incomplete. E1 full-series seed 42; multi-seed holdout 42-81; E2 seeds 42-51, 1042-1051, 2042-2051, 3042-3051; healthy checks 42-81.
+
+R4 (hashes): Local NAB/BGL CSVs differ from upstream only by line endings. Store both sha256_local and sha256_upstream_raw, or normalize line endings and document it.
+
+R5 (licenses): Loghub requires URL + citation + license notice in copies; NAB is MIT. No LICENSE/NOTICE file exists under data/real_world/. Add notices.
+
+R6: "12 categories" not in JSON; add distinct_alert_categories: 12 to labeled_logs.
+
+R7: nab_parity_check.py fetches upstream files over network (timeout in this environment); cache locally with hashes.
+
+R8: requirements.txt unpinned; sentence-transformers installation may change retrieval path; document.
+
+Number trace: all other values check out (list omitted here for brevity; full trace was: abstract/results from multi_seed_holdout_results.json; 1,500 samples/260 anomalies from benchmark_results.json; E2 6.075/9.075 and reductions from benchmark_results.json and post_action_analysis_results.json; per-scenario means from benchmark_results.json; NAB scores/window counts from official_public_benchmark_results.json; parity from nab_parity_results.json; BGL 2,000/143/62.94/15.20/24.49 from official_public_benchmark_results.json; Apache 595 from real_world_benchmark_results.json; healthy 1,991/2,400/0/1,920/478/0 from healthy_alert_results.json; drift 534/671/715 of 800 from healthy_drift_results.json; figures from paper/figures/*.png generated by generate_charts.py).
+
+Dataset provenance: synthetic generator uses seed 42 with sinusoidal/noise formulas; labels are mechanically coupled to injected faults (detector never sees label column; memory labels start 70 ticks after injection onset). No holdout leakage: first 250 rows have zero anomalies, Forest fitted on those only, confusion computed on df[250:]. NAB windows applied with 15% probationary cap and exact parity. BGL file is upstream Loghub BGL_2k (no local sampling).
+
+Hard constraints confirmed: no manuscript number from quarantined cluster_recovery_results.json; k3d pod-kill not treated as recovery; no live AWS; NAB parity verified; E2 actions fault-type-assigned.
+
+Prioritized: fix F1; version 146/100 episodes; update docs; clarify seeds; artifact hash/license fixes; optional label-coupling sentence; no action needed on quarantined pilot/k3d/AWS/parity.
+
+No files were modified by this review.
+
+================================================================================
+SECTION 7 — GEMINI TRANSFORMATION PLAN: WHAT IS USABLE
+================================================================================
+
+Source file: C:\Users\Souvik\Downloads\KubeRevive Research Transformation Plan - Google Gemini.html (5.3 MB, 2026-11-28 13:21). Extracted plain text: C:\Users\Souvik\AppData\Local\Temp\opencode\gemini_plan.txt. The plan is based on an OLD six-page manuscript and proposes a separate v2 research programme; most of it is not applicable to the current paper.
+
+USE NOW (no new experiments):
+- Phase 13 scientific-integrity gate list (never fabricate results/citations, never claim unimplemented components, never present a custom metric as official, never hide unfavourable results). Matches our hard constraints.
+- Section 8.3 metric taxonomy and timestamp decomposition: separate actuator dispatch time, Kubernetes convergence time, externally verified SLO recovery; add false alerts/hour, Affiliation P/R, VUS-PR as proposed future metrics.
+- Section 8.4 statistical protocol: paired Wilcoxon, Holm-Bonferroni, BCa CIs, Cliff's delta, power justification — for FUTURE trials only.
+- Section 8.5 reproducibility checklist: pinned requirements, one-command regeneration, Zenodo/GitHub DOI — the genuinely missing packaging steps.
+- Section 1.4/3.1 "evaluated system ≠ claimed system" framing; combine with our novelty review (which adds Narya and CNSM 2021, missing from Gemini).
+- Cheap BGL improvement: chronological 80/20 split and explicit severity/keyword-filter baseline; cite Le & Zhang ICSE 2022 and Oliner & Stearley DSN 2007.
+- Baseline list for future work: MAD/EWMA, RCF, CloudWatch anomaly detection, LOF, OCSVM, BARO, native HPA/probes.
+- Venue shortlist: UCC/CloudAM 2027, INDICON/CONECCT/COMSNETS 2027, SPE/JGC/SOCA. Warning: ISEC 2026 prohibited generative-AI tools for writing; all 2026 deadlines have passed; re-verify 2027 dates.
+
+ALREADY FIXED HERE (ignore plan claims): NAB "unverified custom scorer" (now verified); six PDF rendering glitches and old title (current PDF clean, 13:26 rebuild); Prometheus/Loghub citation errors (bib updated); fabricated baselines and missing source/JSONs (all corrected); no Kubernetes testbed (k3d exists but only as measurement control).
+
+USE ONLY AS FUTURE WORK: POT-EVT/conformal calibration, load-normalized MAD/EWMA, k-of-m persistence, OPA gate, rollback, SLO verifier, Online Boutique + Chaos Mesh + k6 + RCAEval, STRATUS/LLM-SRE comparisons, INR cost tables and quartiles.
+
+DO NOT USE: v2 abstract with [EXPERIMENT REQUIRED] placeholders; "first controlled study"/"high novelty"/Q1-Q2 readiness/zero unnecessary remediations/live Kubernetes recovery; old numbers (82.96% FPR, 2.64% ASG F1) without re-deriving from current artifacts.
+
+Useful tension: the plan proposes k-of-m persistence as the false-alarm fix, but our suppression sweep shows naive burst confirmation cuts healthy alerts 89-97% while collapsing holdout recall to 0.77-3.46%. It only works if calibrated on a validation split — exactly the plan's leak-free protocol.
+
+Integration priority: (1) rebuild/check PDF and fix NAB null scores and venue anonymization; (2) related-work corrections (mostly applied); (3) if a real evidence upgrade is wanted, do a small validation-only calibration experiment plus chronological BGL re-analysis, not the full v2 build.
+
+================================================================================
+END OF REVIEW PACKAGE
+================================================================================

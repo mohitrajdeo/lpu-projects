@@ -1,0 +1,102 @@
+{
+  "scope": "manual restart pilot; no detector evaluated",
+  "events": [
+    {
+      "event": "baseline_probe",
+      "utc": "2026-11-28T06:39:44.152825+00:00",
+      "monotonic_s": 4021.707434168,
+      "elapsed_s": 0.11687800799973047,
+      "returncode": 0,
+      "stdout": "200",
+      "stderr": ""
+    },
+    {
+      "event": "inject",
+      "utc": "2026-11-28T06:39:44.275218+00:00",
+      "monotonic_s": 4021.829818099,
+      "elapsed_s": 0.12233325700026398,
+      "returncode": 0,
+      "stdout": "204",
+      "stderr": ""
+    },
+    {
+      "event": "fault_probe",
+      "utc": "2026-11-28T06:39:44.406256+00:00",
+      "monotonic_s": 4021.960873328,
+      "elapsed_s": 0.13098720199968739,
+      "returncode": 0,
+      "stdout": "503",
+      "stderr": ""
+    },
+    {
+      "event": "manual_restart",
+      "utc": "2026-11-28T06:39:44.813188+00:00",
+      "monotonic_s": 4022.367803692,
+      "elapsed_s": 0.40685723100023097,
+      "returncode": 0,
+      "stdout": "deployment.apps/fault-workload restarted",
+      "stderr": ""
+    },
+    {
+      "event": "post_action_probe",
+      "utc": "2026-11-28T06:39:45.022984+00:00",
+      "monotonic_s": 4022.577592954,
+      "elapsed_s": 0.2097170339998229,
+      "returncode": 0,
+      "stdout": "503",
+      "stderr": ""
+    },
+    {
+      "event": "post_action_probe",
+      "utc": "2026-11-28T06:39:46.187727+00:00",
+      "monotonic_s": 4023.742337,
+      "elapsed_s": 0.16445870500001547,
+      "returncode": 0,
+      "stdout": "503",
+      "stderr": ""
+    },
+    {
+      "event": "post_action_probe",
+      "utc": "2026-11-28T06:39:47.331225+00:00",
+      "monotonic_s": 4024.885836009,
+      "elapsed_s": 0.14305440199996156,
+      "returncode": 0,
+      "stdout": "503",
+      "stderr": ""
+    },
+    {
+      "event": "post_action_probe",
+      "utc": "2026-11-28T06:39:48.449859+00:00",
+      "monotonic_s": 4026.004478233,
+      "elapsed_s": 0.11836889400001382,
+      "returncode": 0,
+      "stdout": "200",
+      "stderr": ""
+    },
+    {
+      "event": "post_action_probe",
+      "utc": "2026-11-28T06:39:49.547876+00:00",
+      "monotonic_s": 4027.102477411,
+      "elapsed_s": 0.09758876099976987,
+      "returncode": 0,
+      "stdout": "200",
+      "stderr": ""
+    },
+    {
+      "event": "post_action_probe",
+      "utc": "2026-11-28T06:39:50.648683+00:00",
+      "monotonic_s": 4028.203293831,
+      "elapsed_s": 0.1003980479999882,
+      "returncode": 0,
+      "stdout": "200",
+      "stderr": ""
+    },
+    {
+      "event": "completion",
+      "utc": "2026-11-28T06:39:51.648891+00:00",
+      "monotonic_s": 4029.203489809,
+      "healthy_streak": 3,
+      "recovered": true
+    }
+  ]
+}

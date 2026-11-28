@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 import os
 
-def generate_dataset(n_samples=1500, random_seed=42):
+def generate_dataset(n_samples=1500, random_seed=42, output_path=None):
     np.random.seed(random_seed)
     
     # Base timestamps (1-second intervals)
@@ -57,7 +57,8 @@ def generate_dataset(n_samples=1500, random_seed=42):
         "anomaly_type": anomaly_types
     })
     
-    output_path = os.path.join(os.path.dirname(__file__), "..", "data", "sample_telemetry.csv")
+    if output_path is None:
+        output_path = os.path.join(os.path.dirname(__file__), "..", "data", "sample_telemetry.csv")
     df.to_csv(output_path, index=False)
     print(f"[+] Successfully generated {len(df)} samples into {output_path}")
     print(f"    Total Anomaly Points: {df['is_anomaly'].sum()} ({(df['is_anomaly'].mean()*100):.2f}%)")
