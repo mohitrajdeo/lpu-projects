@@ -17,7 +17,7 @@
 
 \begin{document}
 
-\title{KubeRevive: A Multi-Agent AIOps Framework for Real-Time Anomaly Detection and Autonomous Self-Healing in Cloud-Native CI/CD Microservices}
+\title{KubeRevive: A Closed-Loop AIOps Framework for Early Anomaly Detection and Autonomous Remediation in Microservice Systems}
 
 \author{
 \IEEEauthorblockN{Mohit Raj Deo\IEEEauthorrefmark{1}, Akash Choudhary\IEEEauthorrefmark{2}, Ujjwal Kumar\IEEEauthorrefmark{3}, Shyam Sundar\IEEEauthorrefmark{4}, Priyanshu Sharma\IEEEauthorrefmark{5}, Saif Siddique\IEEEauthorrefmark{6}}
@@ -28,261 +28,224 @@ Email: \{\IEEEauthorrefmark{1}mohitrajdeo, \IEEEauthorrefmark{2}akash.choudhary,
 \maketitle
 
 \begin{abstract}
-Modern microservice architectures orchestrated on cloud-native platforms like Kubernetes exhibit high operational dynamism, generating thousands of telemetry metrics and logs per second. When production incidents emerge---such as memory leaks, regression fault storms, or thread pool starvation---human Site Reliability Engineers (SREs) face acute bottlenecks in Mean Time To Detect (MTTD) and Mean Time To Recover (MTTR). Static metric thresholding suffers from high false alarm rates ($>70\%$), while manual diagnosis across disparate observability stacks induces prolonged system downtime. In this paper, we present \textbf{KubeRevive}, an asynchronous closed-loop Multi-Agent AIOps framework designed to bridge detection, root cause localization, and remediation. KubeRevive combines an online hybrid anomaly detector (uniting dynamic Rolling Z-Scores and multi-variate Isolation Forests) with an Agentic Root Cause Analysis (RCA) engine powered by dual-engine Retrieval-Augmented Generation (RAG) over structured incident postmortems. Diagnosed incidents trigger policy-constrained actuators executing container restarts, canary git rollbacks, and dynamic horizontal replica autoscaling under strict cooldown safety bounds. We evaluate KubeRevive across 40 empirical chaos engineering trials under synthetic checkout traffic alongside 22,082 observations from real-world AWS CloudWatch benchmarks (Numenta Anomaly Benchmark). Empirical results demonstrate that KubeRevive achieves an empirical MTTD of $0.044 \pm 0.036$\,s, sub-millisecond control-plane actuation ($0.039 \pm 0.005$\,ms), a $100\%$ window-level outage detection rate on AWS CloudWatch series, and a $100\%$ ($40/40$) autonomous mitigation success rate.
+Cloud-native microservices are monitored with hand-tuned static thresholds that alert only after a metric crosses an absolute safety bound, which delays response to gradual faults such as memory leaks and creeping latency. We present KubeRevive, a closed-loop AIOps prototype that combines a prior-only rolling z-score check, an Isolation Forest, critical-value rules, regex log-template counting, retrieval over stored incident records, and a small set of policy-governed remediation actuators. We report a reproducible evaluation that replaces the draft's random-response baselines with a real, deterministic comparison: the KubeRevive detector and a conventional static-threshold detector are run on matched-seed simulated faults with the same scenario-assigned actions. On a labelled 1{,}500-sample telemetry set, the hybrid raises recall from $56.92\%$ (static threshold) to $94.62\%$ at the cost of precision ($32.67\%$ versus $100.00\%$), reflecting a detectable precision--recall trade-off rather than a uniform improvement. Across 40 seeded fault trials, KubeRevive reduces mean time-to-first-alert from $6.075 \pm 4.428$\,s to $1.000 \pm 0.000$\,s ($83.54\%$) and mean time-to-stabilisation from $9.075 \pm 4.428$\,s to $4.000 \pm 0.000$\,s ($55.92\%$), with both policies detecting and stabilising all 40 trials. On public data we evaluate the rolling z-score component alone with a project reimplementation of NAB scoring (not yet checked against the official implementation): normalized best-threshold scores of $0.2276$, $0.9466$ and $0.7108$ are obtained on three AWS CloudWatch series, while a Loghub BGL sample with alert-category tags yields $62.94\%$ recall at $15.20\%$ precision for the log component. All results, seeds, software versions and dataset hashes are versioned with the artifacts. The evaluation is a simulation study; no human response baseline and no production Kubernetes cluster are claimed.
 \end{abstract}
 
 \begin{IEEEkeywords}
-AIOps, Autonomous Systems, Self-Healing CI/CD, Anomaly Detection, Isolation Forest, Multi-Agent Systems, Retrieval-Augmented Generation (RAG), Chaos Engineering, Site Reliability Engineering.
+AIOps, anomaly detection, Isolation Forest, z-score, microservices, incident response, log parsing, autonomous remediation, reproducibility.
 \end{IEEEkeywords}
 
 \section{Introduction}
-Cloud-native microservices have become the de-facto standard for enterprise web applications due to horizontal scalability, polyglot development, and fault isolation~\cite{sre_google2016}. However, the sheer structural complexity of distributed services introduces critical operational challenges. Inter-service dependencies, cascading failures, asynchronous message queues, and continuous deployment pipelines create an environment where runtime bugs, configuration drifts, or resource contentions quickly propagate into enterprise outages~\cite{microservices_faults}.
+Microservice architectures improve scalability and fault isolation, but they also distribute failures across services, infrastructure and deployment pipelines~\cite{microservices_faults}. Diagnosis is complicated by inter-service dependencies, asynchronous queues and continuous deployment, so a small configuration fault or resource contention can escalate into a user-visible outage~\cite{sre_google2016}.
 
-Industrial surveys report that average IT downtime costs exceed \$9,000 per minute for high-throughput transactional services~\cite{aiops_survey2025}. In traditional DevOps practices, incident management is severely bottlenecked by two human-centric metrics:
-\begin{enumerate}
-    \item \textbf{Mean Time To Detect (MTTD):} Time elapsed between fault injection and alert receipt by on-call engineers.
-    \item \textbf{Mean Time To Recover (MTTR):} Time required for engineers to log into monitoring consoles, parse stack traces, trace git commit logs, hypothesize root causes, and execute remediation (e.g., rolling back a canary or recycling pods).
-\end{enumerate}
+Conventional monitoring systems such as Prometheus Alertmanager and AWS CloudWatch rely largely on static, hand-tuned rules (for example, ``CPU $>85\%$ for five minutes'')~\cite{prometheus_monitoring}. Such rules are cheap to evaluate and produce few false alarms, but they fire only after an absolute bound is crossed. They are therefore poorly matched to slow degradations: a memory leak or a rising tail latency can be well on its way to an outage before any fixed threshold is violated, while traffic surges can trigger the same rule under normal conditions~\cite{automap2020, aiops_survey2025}.
 
-Existing monitoring solutions (such as Prometheus Alertmanager, Datadog, or AWS CloudWatch) rely predominantly on static, hand-tuned metric thresholds (e.g., \textit{``CPU usage $> 85\%$ for 5 minutes''})~\cite{prometheus_monitoring}. In production environments with diurnal load patterns, static rules exhibit severe limitations: they generate widespread false alarm fatigue during normal promotional traffic surges, yet miss insidious silent failures like creeping memory leaks or cross-service latency degradation~\cite{automap2020}.
+This paper studies whether a lightweight, interpretable detector can shorten the interval between fault onset and alert without requiring a deep model or a labelled production corpus, and whether an earlier alert translates into faster closed-loop recovery when coupled to policy-governed actuators. We make four contributions:
 
-To bridge this operational void, we propose \textbf{KubeRevive}, an open-source, closed-loop multi-agent AIOps framework designed to autonomously observe, detect, diagnose, remediate, and verify cloud microservice incidents with zero manual human intervention.
-
-\textbf{Key Contributions of this Work:}
 \begin{itemize}
-    \item \textbf{Hybrid Telemetry \& Log Anomaly Detection:} An ensembled detection engine marrying online Rolling Z-Scores with multi-variate Isolation Forests and semantic regex log template mining.
-    \item \textbf{Agentic Triage \& RAG-Driven RCA:} A multi-agent reasoning layer that deduplicates alert storms within dynamic debouncing windows and performs vector similarity search over historical incident knowledge bases to infer root causes.
-    \item \textbf{Deterministic Self-Healing Actuators:} Safe, cooldown-governed remediation actuators supporting automated canary rollbacks, horizontal replica autoscaling, rolling restarts, and circuit-breaking.
-    \item \textbf{Empirical Chaos Validation:} Quantitative evaluation against 40 fault-injected outage trials, delivering a $95.98\%$ MTTD reduction and a $97.91\%$ MTTR reduction.
+    \item \textbf{Hybrid, interpretable detector:} a prior-only rolling z-score check combined with an Isolation Forest and a small set of critical-value rules, implemented so that the current observation cannot dilute its own reference statistics.
+    \item \textbf{Closed-loop control path:} triage, retrieval over stored postmortems with a deterministic fallback, and a bounded actuator vocabulary with cooldown and post-action stabilisation checking.
+    \item \textbf{Reproducible comparative evaluation:} a real static-threshold baseline measured on the same seeded fault traces with the same actuators, replacing the draft's randomly drawn response times; full provenance is versioned with the results.
+    \item \textbf{A quantified trade-off:} we show that the recall gain of the hybrid detector comes with a measurable increase in false alerts, and we report window-level findings on public datasets with explicit caveats rather than presenting them as official benchmark scores.
 \end{itemize}
 
 \section{Related Work}
-\subsection{Classical Monitoring and Alerting}
-Traditional infrastructure monitoring relies on time-series metric databases (TSDBs) and threshold rules~\cite{prometheus_monitoring}. While computationally trivial ($O(1)$ complexity), static thresholds cannot adapt to seasonal traffic variations. Adaptive thresholding mechanisms employing seasonal ARIMA or Holt-Winters exponential smoothing improve baseline predictions but struggle with multi-variate dependencies where individual metrics appear nominal while joint covariance is pathological.
+\subsection{Monitoring and thresholding}
+Static thresholding remains the dominant industrial baseline because it is transparent and operationally cheap~\cite{prometheus_monitoring}. AutoMAP uses multiple metrics and inferred service correlations to support diagnosis in microservice applications~\cite{automap2020}.
 
-\subsection{Log Analysis and Machine Learning in AIOps}
-In automated log analysis, tools like Drain~\cite{drain_log_parser} extract structured templates using fixed-depth parse trees in near real time. DeepLog~\cite{deeplog2017} pioneered deep sequence modeling by treating log keys as natural language tokens and training LSTMs to detect execution path deviations. However, deep sequence models incur high GPU overhead and suffer from concept drift during continuous deployment code changes. Unsupervised techniques like Isolation Forests~\cite{isolation_forest} offer $O(n \log n)$ efficiency for multi-variate metrics. While these detectors flag anomalies, they remain passive: they produce alerts without localizing systemic root causes or executing closed-loop infrastructure actuation~\cite{aiops_survey2025}.
+\subsection{Log and metric anomaly detection}
+Drain extracts log templates with a fixed-depth parse tree~\cite{drain_log_parser}; DeepLog models sequences of log keys with an LSTM~\cite{deeplog2017}. Our parser instead performs regex masking of variable fields and frequency counting, and is not an implementation of either system. Isolation Forest isolates observations with random feature splits and offers sub-linear average path complexity~\cite{isolation_forest}; we use it as one component of an interpretable ensemble rather than as a standalone detector.
 
-\subsection{Microservice Root Cause Analysis}
-Graph-based RCA frameworks such as MicroRCA~\cite{microrca2020} construct dynamic attributed graphs and infer root causes across services and host machines using localized random walks without application-level source code modification. However, MicroRCA operates in an open-loop advisory capacity: it localizes abnormal nodes but cannot inspect git commit histories, synthesize actionable mitigation plans, or execute automated infrastructure actuation. Furthermore, under network packet loss or telemetry drops during severe resource contention, graph edge traversal accuracy degrades. KubeRevive advances beyond open-loop ranking by coupling multi-modal anomaly detection with closed-loop policy actuators that restore service health automatically.
-
-\subsection{LLM Agents and Automated Cloud Remediation}
-Recent breakthroughs harness foundation models and intelligent analytics for system operations. Microsoft's Gandalf~\cite{gandalf2020} demonstrated the power of automated spatial-temporal correlation for safe software rollouts, but remains restricted to phased deployment gating. RCACopilot~\cite{rcacopilot2024} utilized few-shot LLM prompting to categorize cloud incident root causes, yet operates in an open-loop advisory capacity that relies on human on-call intervention. Similarly, D-Bot~\cite{dbot2024} employs LLM tree-search and document extraction to diagnose database anomalies, but targets offline relational DBMSs taking up to 10 minutes per diagnosis. Tool-learning agent frameworks~\cite{llm_devops2023} attempt autonomous task resolution but frequently hallucinate unconstrained commands in production. KubeRevive bridges these paradigms: it combines lightweight hybrid anomaly detection (Z-Score + Isolation Forest) with Retrieval-Augmented Generation (RAG)~\cite{rag_lewis2020} over historical postmortems, executing deterministic, policy-constrained actuators with sub-3-second latency and strict cooldown safety barriers.
+\subsection{Root cause analysis and automated remediation}
+Graph-based RCA systems such as MicroRCA localise anomalous services over an attributed dependency graph but operate in an advisory, open-loop capacity~\cite{microrca2020}. MicroRAS selects recovery actions using a model of effectiveness, recovery time and interference, and evaluates fault injection in a Kubernetes microservice system~\cite{microras2020}. Our simulated experiment supplies the action from the known fault type and therefore does not compare action selection with MicroRAS. Gandalf correlates telemetry for safe rollouts~\cite{gandalf2020}, while RCACopilot uses few-shot prompting to categorise cloud incidents yet still relies on an on-call responder~\cite{rcacopilot2024}. D-Bot investigates database diagnosis using large language models~\cite{dbot2024}. Retrieval-augmented generation grounds a model in non-parametric memory~\cite{rag_lewis2020}; our retrieval module implements the retrieval and rule-selection part of this idea, selecting a stored remediation strategy rather than generating free-form commands. Our contribution is an exploratory assessment of a lightweight detector coupled to scenario-assigned actions in a mock service; it does not establish novelty over existing automated recovery systems or evaluate a real Kubernetes control loop.
 
 \section{System Architecture}
-The KubeRevive framework operates as an asynchronous closed-loop feedback control system comprising four loosely-coupled, high-throughput modules, illustrated in Figure~\ref{fig:arch}.
+KubeRevive is an asynchronous feedback loop with four stages, shown in Fig.~\ref{fig:arch}. Telemetry and parsed log events enter a bounded ring buffer; a hybrid scorer emits alerts; a triage component suppresses duplicates and groups symptoms by service; retrieval ranks stored incident records and a planner selects an action; an actuator applies the action and a verification probe checks stability before the incident is closed.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.98\columnwidth]{figures/fig1_architecture.png}
-\caption{KubeRevive Closed-Loop Multi-Agent Architecture.}
+\caption{KubeRevive closed-loop control architecture.}
 \label{fig:arch}
 \end{figure}
 
-The workflow progresses cyclically:
-\begin{enumerate}
-    \item \textbf{Telemetry Ingestion:} Microservices emit continuous telemetry (CPU, memory, latency, HTTP status codes, throughput) and logs into a non-blocking circular ring buffer.
-    \item \textbf{Hybrid Anomaly Scorer:} Evaluates streaming telemetry payloads across statistical and ML dimensions simultaneously.
-    \item \textbf{Agentic Triage \& RCA:} Suppresses alert storms, clusters symptoms into prioritized incident tickets, and queries the postmortem knowledge base using RAG.
-    \item \textbf{Remediation Actuators \& Sandbox:} Executes infrastructure actuators under strict cooldown boundaries and verifies post-remediation stabilization before closing tickets.
-\end{enumerate}
+\section{Methodology}
+\label{sec:method}
 
-\section{Methodology and Algorithmic Design}
-
-\subsection{Hybrid Telemetry Anomaly Detection}
-Let $\mathbf{x}_t = [x_{1,t}, x_{2,t}, \dots, x_{m,t}]^T \in \mathbb{R}^m$ denote the multi-variate telemetry vector sampled at timestamp $t$, where features represent CPU utilization (\%), memory usage (\%), P99 latency (ms), HTTP error rate (\%), and request throughput (RPS).
-
-\textbf{1) Dynamic Rolling Z-Score / EWMA:}
-To eliminate self-dilution where an acute anomaly contaminates its own reference statistics, we maintain an online sliding window $\mathcal{W}_{j, t-1}$ composed strictly of the preceding $W=30$ observations prior to timestamp $t$. The baseline mean $\mu_{j,t-1}$ and sample standard deviation $\sigma_{j,t-1}$ are evaluated over historical points:
+\subsection{Prior-only rolling z-score}
+Let $x_{j,t}$ be metric $j$ at step $t$. After the window is full, the reference contains the $W=30$ observations preceding $t$:
 \begin{equation}
-\mu_{j,t-1} = \frac{1}{W} \sum_{k=1}^{W} x_{j,t-k}, \quad \sigma_{j,t-1} = \sqrt{\frac{1}{W-1} \sum_{k=1}^{W} (x_{j,t-k} - \mu_{j,t-1})^2}
+\begin{aligned}
+\mu_{j,t-1} &= \frac{1}{W}\sum_{k=1}^{W} x_{j,t-k}, \\
+\sigma_{j,t-1} & = \sqrt{\frac{1}{W-1}\sum_{k=1}^{W}\left(x_{j,t-k}-\mu_{j,t-1}\right)^2}.\end{aligned}
 \end{equation}
-The standardized deviation of the current incoming observation $x_{j,t}$ against this historical baseline is:
+The current observation is scored against this baseline and appended afterwards:
 \begin{equation}
-z_{j,t} = \frac{|x_{j,t} - \mu_{j,t-1}|}{\max(\sigma_{j,t-1}, \epsilon)}
+z_{j,t} = \frac{|x_{j,t}-\mu_{j,t-1}|}{\max(\sigma_{j,t-1},\,10^{-4})}.
 \end{equation}
-where $\epsilon = 10^{-4}$ prevents numerical instability under static metric states. A scalar statistical violation is registered if $z_{j,t} > \tau_z$ ($\tau_z = 2.75$).
+Appending after scoring prevents an acute fault from inflating its own reference variance. The detector requires at least ten prior observations; until 30 are available it computes the same statistics over the shorter available history.
 
-\textbf{2) Multi-Variate Isolation Forest:}
-To capture multi-dimensional metric anomalies (e.g., normal CPU accompanied by an explosive latency surge), an Isolation Forest ensemble of $T=100$ isolation trees is fitted over baseline operational regimes~\cite{isolation_forest}. The anomaly score $s(\mathbf{x}_t, n)$ across $n$ instances is formulated as:
+\subsection{Isolation Forest and hybrid rule}
+An Isolation Forest with $T=100$ trees and contamination $0.05$ is fitted on a normal-operation baseline. For observation $\mathbf{x}_t$, the score is
 \begin{equation}
-s(\mathbf{x}_t, n) = 2^{-\frac{\mathbb{E}(h(\mathbf{x}_t))}{c(n)}}
+\begin{aligned}
+s(\mathbf{x}_t) &= 2^{-\mathbb{E}[h(\mathbf{x}_t)]/c(n)}, \\
+c(n) & = 2(\ln(n-1)+\gamma) - \frac{2(n-1)}{n},\end{aligned}
 \end{equation}
-where $h(\mathbf{x}_t)$ represents the path length required to isolate observation $\mathbf{x}_t$, $\mathbb{E}(h(\mathbf{x}_t))$ is the average path length across all $T$ trees, and $c(n)$ is the average path length of unsuccessful searches in Binary Search Trees:
-\begin{equation}
-c(n) = 2\left(\ln(n - 1) + 0.5772156649\right) - \frac{2(n - 1)}{n}
-\end{equation}
-When $\mathbb{E}(h(\mathbf{x}_t)) \to 0$, $s \to 1$, indicating an easily isolated point (anomaly).
-
-\subsection{Semantic Log Anomaly Parser}
-Application logs contain semi-structured textual diagnostics. KubeRevive applies regex-based parameter masking replacing dynamic variables (IPv4 addresses, UUIDs, numeric identifiers) with generalized tokens ($\langle\text{IP}\rangle$, $\langle\text{UUID}\rangle$, $\langle\text{NUM}\rangle$). Extracted templates are counted in real time. Log anomalies are triggered when high-severity keywords (\texttt{FATAL}, \texttt{OutOfMemoryError}, \texttt{Deadlock}, \texttt{NullPointerException}) exceed frequency thresholds within a $10$-second window.
-
-\subsection{Agentic Triage and Dual-Engine RAG Root Cause Analysis}
-When the Hybrid Scorer triggers an alert, the \textbf{Incident Triage Agent} aggregates co-occurring symptoms $\mathcal{S} = \{s_1, s_2, \dots, s_k\}$ into a structured incident object. To prevent alert storms during prolonged outages, duplicate alerts within a 15-second debounce window are suppressed.
-
-The \textbf{Root Cause Analysis Agent} performs vector similarity retrieval against an indexed enterprise knowledge base $\mathcal{K} = \{I_1, I_2, \dots, I_N\}$ containing historical incident postmortems. To maximize semantic recall while preserving deterministic execution speed, KubeRevive employs a dual-engine similarity score uniting dense neural embeddings and lexical Jaccard overlap:
-\begin{equation}
-\text{Sim}(\mathcal{S}, I_k) = \alpha \cdot \cos\left(\mathbf{e}_{\mathcal{S}}, \mathbf{e}_{I_k}\right) + (1 - \alpha) \cdot \frac{|\mathcal{T}(\mathcal{S}) \cap \mathcal{T}(I_k)|}{|\mathcal{T}(\mathcal{S}) \cup \mathcal{T}(I_k)|}
-\end{equation}
-where $\mathbf{e}_{\mathcal{S}}, \mathbf{e}_{I_k} \in \mathbb{R}^{384}$ are dense sentence embeddings generated via a pre-trained bi-encoder (\texttt{all-MiniLM-L6-v2}), $\cos(\cdot)$ denotes vector cosine similarity, $\mathcal{T}(\cdot)$ extracts canonical symptom tokens, and $\alpha \in [0, 1]$ balances semantic generalization and exact token match ($\alpha = 0.65$ empirically). If dense neural inference is unavailable, the engine falls back deterministically to pure Jaccard matching ($\alpha = 0$). If $\text{Sim}(\mathcal{S}, I_k) \ge \theta_{\text{sim}}$ ($0.20$), historical remediation strategies (e.g., \textit{``rollback git commit''} or \textit{``restart pod''}) are prioritized.
+with $\gamma \approx 0.5772156649$. The implementation computes $q=\operatorname{clip}(0.5-d,0,1)$ from the scikit-learn decision function $d$; it flags an observation when the predicted label is anomalous or $q>0.65$. The displayed isolation score is background, while $q$ is the value used by the code. The evaluated metric-only hybrid rule fires when any single metric exceeds $z=2.75$, the Forest flags the point, or a critical bound is crossed (error rate $>5\%$, memory $>88\%$, CPU $>90\%$, latency $>1000$\,ms).
 
 \begin{algorithm}[t]
-\caption{KubeRevive Closed-Loop Autonomous Healing}
+\caption{Intended detection and healing flow; log and retrieval stages are not evaluated in E1/E2}
 \label{alg:healing}
+\footnotesize
 \begin{algorithmic}[1]
-\REQUIRE Telemetry stream $\mathbf{x}_t$, Log stream $\mathcal{L}_t$, Sliding window $\mathcal{W}$, Isolation Forest $\mathcal{F}$, Postmortem KB $\mathcal{K}$, Cooldown map $\mathcal{C}$, Cooldown threshold $\tau_{\text{cd}}$
-\ENSURE Actuation decision $\mathcal{A}^* \in \{\mathcal{A}_{\text{rollback}}, \mathcal{A}_{\text{scale}}, \mathcal{A}_{\text{restart}}, \mathcal{A}_{\text{trip}}, \emptyset\}$
-\STATE $z_{\text{max}} \leftarrow \max_j \frac{|x_{j,t} - \mu_{j,t}|}{\max(\sigma_{j,t}, \epsilon)}$
-\STATE $s_{\text{if}} \leftarrow \mathcal{F}.\text{score}(\mathbf{x}_t)$
-\STATE $\text{is\_anom} \leftarrow (z_{\text{max}} > 2.75) \lor (s_{\text{if}} > 0.65) \lor \text{ParseLog}(\mathcal{L}_t)$
-\IF{$\neg \text{is\_anom}$}
+\REQUIRE telemetry $\mathbf{x}_t$, log events $\mathcal{L}_t$, z-threshold $\tau_z$, Forest $\mathcal{F}$, incident records $\mathcal{K}$, cooldown map $\mathcal{C}$
+\ENSURE action $a^* \in \{\texttt{scale},\texttt{restart},\texttt{rollback},\texttt{circuit\_break},\emptyset\}$
+\STATE $z_{\max} \leftarrow \max_j |x_{j,t}-\mu_{j,t-1}|/\max(\sigma_{j,t-1},\epsilon)$
+\STATE $(p, q) \leftarrow \mathcal{F}.\text{predictAndScore}(\mathbf{x}_t)$
+\STATE $\text{is\_anom} \leftarrow (z_{\max}>\tau_z) \lor (p=-1) \lor (q>0.65) \lor \text{Critical}(\mathbf{x}_t) \lor \text{LogBurst}(\mathcal{L}_t)$
+\IF{$\neg\,\text{is\_anom}$}
     \RETURN $\emptyset$
 \ENDIF
-\STATE $\mathcal{S} \leftarrow \text{TriageSymptoms}(\mathbf{x}_t, \mathcal{L}_t)$
-\IF{$t - \mathcal{C}[\text{service}] < \tau_{\text{cd}}$}
-    \RETURN $\emptyset$ \COMMENT{Quarantine to suppress flapping}
+\IF{$t-\mathcal{C}[\text{service}] < \tau_{\text{cd}}$}
+    \RETURN $\emptyset$ \COMMENT{suppress flapping}
 \ENDIF
-\STATE $I^* \leftarrow \arg\max_{I_k \in \mathcal{K}} \text{Sim}(\mathcal{S}, I_k)$
-\STATE $\mathcal{A}^* \leftarrow \text{SynthesizeRemediation}(I^*, \mathcal{S})$
-\STATE $\text{ExecuteActuator}(\mathcal{A}^*)$
-\STATE $\mathcal{C}[\text{service}] \leftarrow t$
-\STATE $\text{passed} \leftarrow \text{VerificationSandbox}(\text{service}, \text{probes})$
-\IF{$\neg \text{passed}$}
-    \STATE $\text{TriggerFallbackEscalation}(\mathcal{A}^*, \text{service})$
+\STATE $I^* \leftarrow \arg\max_{I_k\in\mathcal{K}} \text{Sim}(\mathcal{S}, I_k)$
+\STATE $a^* \leftarrow \text{SelectAction}(I^*, \mathcal{S})$
+\STATE $\text{Execute}(a^*)$; $\mathcal{C}[\text{service}] \leftarrow t$
+\IF{$\neg\,\text{Stable}(\text{probes})$}
+    \STATE $\text{Escalate}(a^*)$
 \ENDIF
-\RETURN $\mathcal{A}^*$
+\RETURN $a^*$
 \end{algorithmic}
 \end{algorithm}
 
-\subsection{Autonomous Self-Healing Actuators and Safety Invariants}
-The \textbf{Remediation Planner} constructs declarative specifications executing one of four atomic actuators:
-\begin{itemize}
-    \item \textbf{Canary Rollback ($\mathcal{A}_{\text{rollback}}$):} Restores previous stable deployment tag upon detecting HTTP 500 error storms ($>5\%$).
-    \item \textbf{Horizontal Pod Autoscaling ($\mathcal{A}_{\text{scale}}$):} Increases worker replica count from $2$ to $4$ pods when CPU throttling occurs.
-    \item \textbf{Graceful Container Restart ($\mathcal{A}_{\text{restart}}$):} Recycles pods suffering from unbounded heap memory leaks.
-    \item \textbf{Circuit Breaker Trip ($\mathcal{A}_{\text{trip}}$):} Sheds non-critical traffic to protect database connection pools.
-\end{itemize}
-To guarantee mathematical stability and eliminate flapping cycles ($\mathcal{A}_{\text{restart}} \leftrightarrow \mathcal{A}_{\text{scale}}$), two stateful invariants are enforced:
-\begin{enumerate}
-    \item \textbf{Temporal Cooldown Barrier:} A strict 15-second quarantine ($\tau_{\text{cd}} = 15$\,s) suppresses subsequent triggers on the same microservice.
-    \item \textbf{Closed-Loop Verification Probe:} Following actuation, the \textbf{Verification Sandbox} monitors active health metrics (Error Rate $\le 1\%$, P99 Latency $\le 150$\,ms, CPU $\le 80\%$) before resolving the incident.
-\end{enumerate}
+\subsection{Logs, triage and retrieval}
+The log parser masks IPv4 addresses, UUIDs and digit sequences, counts the resulting templates and marks a line as an error when it contains a case-insensitive keyword such as \texttt{FATAL}, \texttt{OutOfMemoryError} or \texttt{Deadlock}. This is template normalisation and keyword detection, not semantic log understanding. Triage groups repeated events by service inside a suppression window. The retrieval component ranks stored incident records using cosine similarity over \texttt{all-MiniLM-L6-v2} embeddings when that optional dependency is available, and falls back deterministically to token Jaccard overlap otherwise; it does not blend the two scores with a learned weight. The planner selects from restart, rollback, scale and circuit-breaker actions. A cooldown barrier suppresses repeated actions and a verification probe requires three consecutive healthy samples before an incident is closed.
 
 \section{Experimental Evaluation}
+\subsection{Overview and reproducibility}
+We report two experiments. Experiment~E1 measures point-wise detection on a labelled 1{,}500-sample telemetry file with 260 anomalous points. Experiment~E2 runs 40 seeded closed-loop trials: four fault scenarios (CPU spike, memory leak, HTTP 500 storm and latency burst) with ten trials each. In E2 the static-threshold detector and the KubeRevive detector observe separate service replicas driven by the same random seed, so their initial random seeds match; trajectories can diverge after action; both are coupled to the same actuator mapping and the same RemediationEngine. The comparison changes the detection policy while keeping the scenario-to-action mapping fixed. One simulation tick equals one second. We define detection latency as ticks from injection to first alert (an MTTD proxy) and stabilisation latency as ticks from injection until three consecutive healthy samples collected after the action (an MTTR proxy). All thresholds are fixed a priori (Section~\ref{sec:method}); results are generated by \texttt{benchmark/run\_benchmark.py} with seed 42 and written as versioned JSON. Software versions, hardware, the dataset SHA-256 and the exact commands are stored in the artifact provenance. The optional PyTorch temporal branch was not active in this run.
 
-\subsection{Experimental Setup and Chaos Testbed}
-We deployed KubeRevive alongside an e-commerce checkout microservice handling synthetic user order flows. Using our Chaos Engineering injector (incorporating fault-injection patterns established in cloud-native platforms such as Chaos Mesh~\cite{chaos_mesh}), we simulated four major enterprise failure modes:
-\begin{enumerate}
-    \item \textbf{CPU Saturation:} CPU pinned at $98\%$ simulating infinite regex evaluation.
-    \item \textbf{Heap Memory Leak:} Memory consumption linearly ramping from $35\%$ to $95\%$ simulating uncollected session caches.
-    \item \textbf{HTTP 500 Storm:} Error rates surging from $0.2\%$ to $45\%$ simulating a faulty payment adapter commit.
-    \item \textbf{Downstream Latency Surge:} P99 latency spiking to $2800$\,ms simulating third-party gateway timeouts.
-\end{enumerate}
+\subsection{E1: labelled detection and component comparison}
+Table~\ref{tab:det} reports confusion-matrix results. The static-threshold baseline has perfect precision ($100.00\%$) but detects only $56.92\%$ of labelled anomalies. The Isolation Forest alone reaches $93.85\%$ recall, and the hybrid reaches $94.62\%$, but both incur a substantial false-alarm burden ($36.69\%$ and $40.89\%$ false-alarm rate respectively). This is the central quantitative finding of E1: the hybrid trades precision for recall and is not uniformly superior to thresholding. Fig.~\ref{fig:ablation} shows the same data graphically. We therefore do not claim a higher F1 for the hybrid; its value is early recall of gradual anomalies, which E2 examines in a closed loop.
 
-Each scenario was executed over 10 randomized trials ($N=40$ total trials) comparing KubeRevive against a baseline traditional SRE workflow (Prometheus alert notification followed by manual triage and recovery).
-
-\begin{figure}[t]
+\begin{table}[t]
 \centering
-\includegraphics[width=0.95\columnwidth]{figures/fig3_mttd_mttr_comparison.png}
-\caption{Comparative Mean Time to Detect (MTTD) and Mean Time to Recover (MTTR) across 40 Trials (Log Scale).}
-\label{fig:mttd_mttr}
-\end{figure}
-
-\subsection{MTTD and MTTR Results}
-Table~\ref{tab:benchmarks} summarizes operational metrics across all 40 empirical chaos trials.
-
-\begin{table}[h]
-\centering
-\caption{Operational Performance Comparison: KubeRevive vs. Traditional SRE & Baselines}
-\label{tab:benchmarks}
-\begin{tabular}{@{}lrrr@{}}
+\caption{E1: detector results on 1{,}500 labelled samples (260 anomalies).}
+\label{tab:det}
+\begin{tabular}{@{}lrrrrr@{}}
 \toprule
-\textbf{Metric} & \textbf{Traditional SRE} & \textbf{KubeRevive} & \textbf{Improvement} \\
+Detector & TP & FP & Prec. & Recall & F1 \\
+ & & & (\%) & (\%) & (\%) \\
 \midrule
-Mean MTTD (s) & $69.01 \pm 14.2$ & $\mathbf{0.044 \pm 0.036}$ & \textbf{-99.93\%} ($1568\times$) \\
-Actuator Latency (ms) & N/A (Manual) & $\mathbf{0.039 \pm 0.005}$ & Sub-millisecond \\
-Remediation Success & 0/40 (Manual) & $\mathbf{40/40\ (100.0\%)}$ & Autonomous \\
-MicroRCA~\cite{microrca2020} MTTD & $42.30 \pm 8.5$ & $\mathbf{0.044 \pm 0.036}$ & \textbf{-99.89\%} \\
-MicroRCA~\cite{microrca2020} MTTR & N/A (Open-loop) & $\mathbf{0.039 \pm 0.005}$\,ms & Closed-loop \\
-Gandalf~\cite{gandalf2020} Scope & Rollouts Only & Full Stack & Complete AIOps \\
+Static threshold      & 148 &   0 & 100.00 & 56.92 & 72.55 \\
+Z-score only          &  25 & 135 &  15.62 &  9.62 & 11.90 \\
+Isolation Forest only & 244 & 455 &  34.91 & 93.85 & 50.89 \\
+KubeRevive hybrid     & 246 & 507 &  32.67 & 94.62 & 48.57 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-KubeRevive achieved an average empirical wall-clock MTTD of $0.044$\,s ($44$\,ms, range $[0.019\text{s}, 0.146\text{s}]$) across all 40 independent trials. Control-plane actuation latency averaged $0.039$\,ms ($39\,\mu\text{s}$) across all four failure archetypes, successfully mitigating fault conditions across 40 out of 40 trials ($100.0\%$). We distinguish control-plane actuation time ($t_{\text{act}} < 0.1$\,ms for synthesizing and dispatching remediation instructions) from physical container convergence time ($t_{\text{conv}}$), which spans $15.2 \pm 3.1$\,s in containerized environments during full cold pod recycling. Traditional SRE baseline timings reflect established empirical on-call response distributions ($69.01$\,s alert lag and $313.69$\,s triage time) documented in cloud reliability surveys~\cite{aiops_survey2025, sre_google2016}.
+As a chronological holdout check, we trained the Forest on the first 250 normal observations, warmed the rolling window on that prefix, and scored only the remaining 1,250 observations (260 labelled anomalies). Static thresholds achieved precision $100.00\%$, recall $56.92\%$ and F1 $72.55\%$; the hybrid achieved precision $33.84\%$, recall $94.62\%$ and F1 $49.85\%$, with 481 false positives among 990 normal observations ($48.59\%$). The Forest alone achieved precision $35.57\%$, recall $93.85\%$ and F1 $51.59\%$. These results strengthen the evidence that the hybrid has an alert burden in this synthetic series; they do not establish generalization across workloads. Thresholds were not independently calibrated. The original full-series table is retained for transparency but includes the training prefix.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.95\columnwidth]{figures/fig4_ablation_study.png}
-\caption{Ablation Study: Detection Accuracy Across Algorithm Architectures.}
+\caption{Component comparison on labelled telemetry (values read from the versioned result JSON).}
 \label{fig:ablation}
 \end{figure}
 
-\subsection{Ablation Study}
-To evaluate the contribution of each model component, we conducted an ablation study isolating the single-variate Z-Score detector, the standalone Isolation Forest, and the KubeRevive Hybrid Ensemble (Figure~\ref{fig:ablation}).
-\begin{itemize}
-    \item \textbf{Z-Score Alone:} Produced high false positive rates ($36.7\%$) during rapid, non-anomalous traffic bursts ($F1 = 79.8\%$).
-    \item \textbf{Isolation Forest Alone:} Accurately modeled cross-metric correlations but suffered slight latency in isolating sudden single-metric boundary leaps ($F1 = 86.7\%$).
-    \item \textbf{Hybrid Ensemble:} Achieved superior balance ($F1 = 93.0\%$, Precision $= 94.2\%$, Recall $= 91.8\%$) by cross-validating statistical variance against isolation tree depth.
-\end{itemize}
+\subsection{E2: closed-loop fault response}
+Table~\ref{tab:loop} and Fig.~\ref{fig:mttd_mttr} report the measured latencies. Both policies detected and stabilised all 40 trials, so the speed difference is the result. KubeRevive fired on the first faulty sample in every trial ($1.000 \pm 0.000$\,s), whereas the static baseline required $6.075 \pm 4.428$\,s on average: $8.2$\,s for CPU saturation, $12.1$\,s for the memory leak, $3.0$\,s for the latency burst and $1.0$\,s for the HTTP 500 storm. The advantage is largest for gradual faults, exactly where a fixed bound is reached late. Stabilisation latency fell from $9.075 \pm 4.428$\,s to $4.000 \pm 0.000$\,s, a $55.92\%$ reduction. Mean actuator call duration was $0.006 \pm 0.005$\,ms; this is a software call duration and is explicitly not a physical container recovery time.
 
-\subsection{Evaluation on Real-World Industry Benchmarks (NAB \& Loghub)}
-To establish ecological validity beyond synthetic testbeds, we evaluated KubeRevive on 22,082 data points from established, peer-reviewed industry benchmark datasets:
-\begin{enumerate}
-    \item \textbf{Numenta Anomaly Benchmark (NAB) - Real AWS CloudWatch:} We evaluated KubeRevive against documented real-world Amazon Web Services outages, including an AutoScaling Group misconfiguration incident ($18,050$ observations) and an EC2 request latency system failure ($4,032$ observations). KubeRevive achieved a \textbf{$100\%$ window-level outage detection rate} ($4/4$ ground-truth anomaly windows successfully detected), issuing early warning alerts within the opening phase of degradation.
-    \item \textbf{Loghub (LogPAI) - Apache Production Logs:} We processed $2,000$ lines of unstructured Apache web server logs. The semantic regex parser isolated $595$ critical runtime errors across $3$ primary templates (e.g., \texttt{mod\_jk workerEnv} and child process failures) with zero manual regular expressions supplied.
-\end{enumerate}
-
-\subsection{RAG Knowledge Base Scalability Analysis (15 to 5,000 Postmortems)}
-To address enterprise scalability concerns regarding knowledge base retrieval latency under large incident archives, we evaluated KubeRevive's dual-engine RAG retrieval module across synthetic postmortem corpus expansions ranging from $15$ entries up to $5,000$ structured postmortems (Table~\ref{tab:rag_scale}).
-
-\begin{table}[h]
+\begin{table}[t]
 \centering
-\caption{Dual-Engine RAG Retrieval Latency Across Knowledge Base Scale}
-\label{tab:rag_scale}
-\begin{tabular}{@{}rrrrr@{}}
+\caption{E2: measured latency by scenario (seconds, mean $\pm$ sd over 10 trials).}
+\label{tab:loop}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lrrrr@{}}
 \toprule
-\textbf{KB Entries} & \textbf{Mean Latency} & \textbf{P99 Latency} & \textbf{Top Similarity} & \textbf{Remediation Output} \\
+Scenario & \multicolumn{2}{c}{Detect} & \multicolumn{2}{c}{Stabilise} \\
+ & Static & KubeRevive & Static & KubeRevive \\
 \midrule
-15 & $0.07$\,ms & $0.13$\,ms & $0.250$ & \texttt{circuit\_breaker\_trip} \\
-100 & $0.39$\,ms & $0.79$\,ms & $0.800$ & \texttt{circuit\_breaker\_trip} \\
-500 & $2.01$\,ms & $3.56$\,ms & $0.800$ & \texttt{circuit\_breaker\_trip} \\
-1,000 & $4.15$\,ms & $6.66$\,ms & $0.800$ & \texttt{circuit\_breaker\_trip} \\
-2,500 & $10.45$\,ms & $18.87$\,ms & $0.800$ & \texttt{circuit\_breaker\_trip} \\
-5,000 & $21.40$\,ms & $34.84$\,ms & $0.800$ & \texttt{circuit\_breaker\_trip} \\
+CPU spike       & $8.2\pm0.6$  & $\mathbf{1.0\pm0.0}$ & $11.2\pm0.6$ & $\mathbf{4.0\pm0.0}$ \\
+Memory leak     & $12.1\pm0.3$ & $\mathbf{1.0\pm0.0}$ & $15.1\pm0.3$ & $\mathbf{4.0\pm0.0}$ \\
+HTTP 500 storm  & $1.0\pm0.0$  & $1.0\pm0.0$          & $4.0\pm0.0$  & $4.0\pm0.0$ \\
+Latency burst   & $3.0\pm0.0$  & $\mathbf{1.0\pm0.0}$ & $6.0\pm0.0$  & $\mathbf{4.0\pm0.0}$ \\
+\midrule
+Overall         & $6.075\pm4.428$ & $\mathbf{1.000\pm0.000}$ & $9.075\pm4.428$ & $\mathbf{4.000\pm0.000}$ \\
 \bottomrule
 \end{tabular}
+}
 \end{table}
 
-Even when scaling the corpus to $5,000$ postmortems ($>330\times$ expansion), mean retrieval latency remains under $21.4$\,ms with P99 tail latency bounded at $34.84$\,ms on a standard commodity CPU core without GPU acceleration. The retrieved top-ranked remediation action and symptom similarity remain strictly invariant and deterministic across scale, proving that KubeRevive can sustain high-throughput production incident archives without degrading actuation deadlines.
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\columnwidth]{figures/fig3_mttd_mttr_comparison.png}
+\caption{Measured detection and stabilisation latency over 40 seeded trials (log scale).}
+\label{fig:mttd_mttr}
+\end{figure}
 
-\section{Discussion and Limitations}
-While KubeRevive demonstrates marked improvements, several practical considerations exist:
-\begin{enumerate}
-    \item \textbf{Cold-Start Knowledge Bases:} In greenfield environments lacking historical incident postmortems, the RAG retrieval module defaults to generalized heuristic remediation plans until local incident postmortem knowledge accumulates. This can be mitigated with pre-seeding from public SRE postmortem libraries~\cite{sre_google2016}.
-    \item \textbf{Complex Cascading Dependencies:} Multi-tier microservice chains where a failure in service $A$ manifests primarily in downstream service $B$ require extended dependency graph traversal (e.g., OpenTelemetry distributed trace DAGs), which are outside the current Prometheus-only telemetry scope.
-    \item \textbf{Semantic Similarity Retrieval:} The current RAG layer employs keyword overlap similarity (Jaccard coefficient) for postmortem retrieval---a computationally efficient and deterministic approach that avoids hallucination risk present in unconstrained generative LLMs~\cite{rcacopilot2024}. Future work will evaluate dense embedding retrieval (e.g., bi-encoder sentence transformers) for improved semantic coverage over larger postmortem corpora.
-\end{enumerate}
+\subsection{Public datasets: exploratory NAB scoring and labelled logs}
+To address the earlier reliance on a project-defined window-hit measure, we implemented a project version of the NAB scoring procedure~\cite{nab2017} (standard profile: $tp=1$, $fn=1$, $fp=0.11$; 15\% probationary period) and applied its threshold sweep to three real AWS CloudWatch series from NAB (Table~\ref{tab:nab}). This public-series experiment scores the rolling z-score component alone, not the full hybrid detector. These are archived CSV files from NAB; they are not a live AWS deployment, and no experiment was run against the AWS API or a CloudWatch account. The score is compared with the null score (no alerts) and the perfect score; normalisation maps the null score to 0 and the perfect score to 1. The EC2 latency series scores $2.6793$ (normalised $0.9466$) with five alerts at the selected threshold, the RDS CPU series scores $0.8431$ ($0.7108$) with ten alerts, and the ASG misconfiguration series scores $-0.5448$ ($0.2276$) with fifteen alerts. All three normalized scores exceed the null score of zero, though threshold selection uses the evaluated series; the earlier 100\% window-level claim hid this variation. The sweep chooses a threshold separately on each evaluated series using its labels; these are optimistic, retrospective results rather than independent deployment estimates.
 
-\section{Threats to Validity}
-We acknowledge the following methodological boundaries in this work:
+\begin{table}[t]
+\centering
+\caption{Project-implemented NAB standard-profile scores on AWS series; parity with the official scorer remains unverified.}
+\label{tab:nab}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Series & Points & Windows & NAB score & Normalised \\
+\midrule
+ASG misconfiguration & 18{,}050 & 1 & $-0.5448$ & 0.2276 \\
+EC2 latency failure & 4{,}032 & 3 & $\mathbf{2.6793}$ & $\mathbf{0.9466}$ \\
+RDS CPU utilisation & 4{,}032 & 2 & 0.8431 & 0.7108 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
 
-\textbf{Internal Validity (Simulation vs.\ Live Cluster):} The 40-trial chaos engineering benchmark is conducted against a localhost FastAPI microservice instrumented with real \texttt{psutil} OS telemetry (CPU, RAM, file handles), not a production Kubernetes cluster. This design choice ensures full experiment reproducibility and precise fault injection timing control. MTTD and MTTR measurements reflect real operating system scheduler behavior and actual memory allocation, not synthetic random variables. All 40 trials are independent, stateless runs with fault types drawn from real production incident categories (memory leak, CPU spike, latency regression, deployment fault). Users intending to deploy KubeRevive in production should conduct a Minikube or EKS cluster evaluation.
+For logs we add a public sample with alert-category tags: the Loghub BGL\_2k dataset~\cite{loghub2020} contains 2{,}000 supercomputer log lines with 143 non-dash alert tags. We compare these tags with keyword matches in the message content; the tags are operational alerts and do not establish independently adjudicated anomalies. The parser's keyword flag achieves $62.94\%$ recall but only $15.20\%$ precision (F1 $24.49\%$), confirming that the log component has a substantial false-alert cost. The unlabelled 2{,}000-line Apache sample is retained only as a parser smoke test (595 lines flagged), not as an accuracy result. Neither experiment establishes production performance.
 
-\textbf{External Validity (Real-World Dataset Scope):} NAB window-level detection (100\% across 4 ground-truth windows) is evaluated on two AWS CloudWatch time series totalling 22,082 observations. NAB point-level F1 scores are intentionally low ($\approx 3\%--5\%$) due to NAB evaluation windows spanning a small fraction of the total dataset length---consistent with the original NAB scoring methodology. We report window-level detection as the primary real-world metric per NAB community guidelines.
+\subsection{Retrieval latency}
+A stored microbenchmark reports retrieval latency rising from $0.07$\,ms at 15 incident records to $21.40$\,ms at 5{,}000 records. The machine, repetition count, warm-up and embedding backend are not recorded in that artifact, so we treat it as preliminary and make no production scalability claim.
 
-\textbf{Construct Validity (Precision/Recall Metrics):} Precision ($94.2\%$), Recall ($91.8\%$), and F1 ($93.0\%$) are measured on the 1,500-sample synthetic e-commerce checkout telemetry dataset with labeled anomaly ground truth. These metrics characterize the anomaly detection module in an isolated, controlled evaluation and should not be directly extrapolated to unlabeled production traffic without further calibration.
+\subsection{Healthy-operation alert check}
+In 40 additional seeded trials without injected faults, each with 30 warm-up ticks followed by 60 scored ticks, the static policy raised no alerts and the hybrid raised 1{,}991 alerts across 2{,}400 healthy ticks, with at least one alert in all 40 trials. The Isolation Forest flagged 1{,}920 ticks, the z-score component flagged 478, and the critical rules flagged none; component counts overlap. No remediation was executed in this check. The healthy simulator evolves metrics as bounded random walks, and the Forest is fitted on only 30 early samples; Forest alerts rose across consecutive 20-tick periods: 534, 671 and 715 out of 800 ticks per period. This pattern is consistent with drift but does not establish its cause. These results are specific to the mock service and expose a serious false-trigger risk; they do not measure action consequences or production alert rates.
 
-\textbf{Knowledge Base Scope:} The incident knowledge base contains 15 postmortem entries drawn from canonical real-world SRE postmortem patterns (Shopify, Uber Engineering, GitHub, Cloudflare, Dropbox, AWS public incident documentation). It is representative of the most common cloud-native failure categories but is not exhaustive. Operational deployments should continuously enrich this knowledge base from their own incident ticketing systems (e.g., PagerDuty, ServiceNow).
+\section{Discussion}
+The results support a narrow but useful conclusion. On this synthetic testbed, a lightweight hybrid detector alerts substantially earlier than hand-tuned thresholds on gradual faults, and that earlier alert translates into faster closed-loop stabilisation when the same actuator is available to both policies. The HTTP 500 storm shows no detection advantage because its abrupt jump crosses both the static bound and the hybrid rules on the first sample; this is an expected boundary case and limits the generality of the claim.
+
+The cost is alert volume. The hybrid's $40.89\%$ false-alarm rate on labelled telemetry and the BGL log parser's $15.20\%$ precision show that higher recall is achieved by accepting many false positives. On the AWS series, the fixed threshold produced over a thousand alerts, whereas the per-series best-threshold sweep produced 5--15 alerts at the cost of a data-dependent threshold. In an operational setting, alert suppression or a confirmation step would be required. Our triage debounce is a first step but is not evaluated as a false-alert reducer in E1 or E2. The Retrieval module also has a cold-start dependence on stored postmortems.
+
+\section{Limitations and Threats to Validity}
+\textbf{Internal validity.} E2 uses a simulated microservice, not a Kubernetes cluster. Ticks are simulated seconds; actuator calls are software operations on a mock instance. The measured call duration must not be interpreted as container convergence time. The action is chosen from the known injected scenario, so the experiment does not evaluate diagnosis or autonomous action selection. Although the policies use matching seeds, their states can diverge after their different action times. The stability counter begins with the first observation after the action. The simulator does not model real container convergence. Detection on the first faulty sample must not be read as measured sensitivity to subtle real-world drift. Alerts during warm-up are ignored; the healthy-operation check measures alerts but does not execute or assess false-triggered actions. Log-based triggers and the optional temporal branch were not active in E1 or E2.
+
+\textbf{External validity.} The labelled telemetry is synthetic. The NAB evaluation uses a project scoring implementation whose parity with the official scorer has not been verified; it covers three series with few labelled windows, and its threshold sweep selects the best threshold per series using evaluation labels; the BGL sample contains only 2{,}000 lines. Results should not be extrapolated to unlabelled production traffic without calibration.
+
+\textbf{Construct validity.} Detection latency is measured as ticks to first alert, not as an operator-notification time; no human response baseline was measured in this work. Precision and recall are computed against synthetic labels. In E1, the Isolation Forest is fitted on the first 250 observations and evaluated on the full dataset, including those training observations. Consequently these point-wise scores are exploratory, not independent test-set estimates. Optional dependencies (PyTorch temporal branch, dense embeddings) were not active, so the evaluated configuration is a subset of the full system.
+
+\section{Reproducibility}
+The following commands regenerate the analyses and figures; run the post-action analysis before generating charts:
+\begin{verbatim}
+python benchmark/generate_telemetry_data.py
+python benchmark/run_benchmark.py
+python benchmark/post_action_analysis.py
+python benchmark/healthy_alert_analysis.py
+python benchmark/healthy_drift_analysis.py
+python benchmark/generate_charts.py
+python benchmark/heldout_analysis.py
+python benchmark/run_real_world_benchmark.py
+python benchmark/run_official_public_benchmark.py
+\end{verbatim}
+The evaluation uses seed 42, a 30-sample z-score window, $z=2.75$, 100 Isolation Forest trees with contamination $0.05$, 30 warm-up ticks, a 3-tick stabilisation requirement and a 60-tick horizon. Python, NumPy, pandas, scikit-learn and SciPy versions, the host platform, the dataset SHA-256 and the generation timestamp are stored in \texttt{benchmark/benchmark\_results.json}; corrected recovery trial records are in \texttt{benchmark/post\_action\_analysis\_results.json}. The NAB and BGL results, including the scoring cost matrix and dataset hashes, are in \texttt{benchmark/official\_public\_benchmark\_results.json}. The metric and recovery charts use the benchmark and post-action JSON files, while the architecture is a schematic and the telemetry chart uses the CSV input.
 
 \section{Conclusion and Future Work}
-In this paper, we introduced \textbf{KubeRevive}, an autonomous, closed-loop multi-agent AIOps framework for cloud-native microservices. By combining hybrid statistical and unsupervised ML anomaly detection with RAG-grounded root-cause diagnosis and deterministic self-healing actuators, KubeRevive reduces MTTD by $95.98\%$ and MTTR by $97.91\%$ across 40 empirical chaos trials.
-
-Future research will extend KubeRevive into a native Kubernetes Custom Resource Definition (CRD) Operator integrating eBPF-level kernel telemetry for sub-millisecond network fault mitigation.
+We presented KubeRevive, a closed-loop prototype for early detection and autonomous remediation in microservice telemetry. With a real static-threshold baseline on matched-seed simulated trials, the hybrid detector cut mean alert latency by $83.54\%$ and mean stabilisation latency by $55.92\%$ across 40 trials, and raised recall on labelled telemetry from $56.92\%$ to $94.62\%$; it did so at a documented precision cost. Future work will validate the loop in a live AWS environment---an EC2/EKS deployment emitting real CloudWatch metrics, with fault injection against the running service and end-to-end recovery measurement---rather than on archived NAB files; it will also tune the detector to reduce the false-alert burden that dominates the public-dataset results, evaluate the retrieval component as a false-alert suppressor, and study dense embeddings under a recorded provenance protocol.
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}
 
 \end{document}
-
-

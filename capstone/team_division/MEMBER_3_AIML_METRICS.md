@@ -1,3 +1,5 @@
+> **HISTORICAL DRAFT - numbers below are superseded.** See [DATA_INTEGRITY.md](../DATA_INTEGRITY.md) for authoritative figures.
+
 # Member 3: AI/ML Engineer 1 (Time-Series Anomaly Detection & Isolation Forest Ensemble)
 
 **Full Name:** Ujjwal Kumar  

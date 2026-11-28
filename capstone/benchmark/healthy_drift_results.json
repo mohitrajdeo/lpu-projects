@@ -1,0 +1,333 @@
+{
+  "description": "Forest alerts in three consecutive 20-tick healthy periods; 40 matched seeds.",
+  "command": "python benchmark/healthy_drift_analysis.py",
+  "trials": [
+    {
+      "seed": 42,
+      "alerts_by_20_ticks": [
+        19,
+        20,
+        20
+      ]
+    },
+    {
+      "seed": 43,
+      "alerts_by_20_ticks": [
+        16,
+        20,
+        20
+      ]
+    },
+    {
+      "seed": 44,
+      "alerts_by_20_ticks": [
+        14,
+        11,
+        20
+      ]
+    },
+    {
+      "seed": 45,
+      "alerts_by_20_ticks": [
+        16,
+        19,
+        20
+      ]
+    },
+    {
+      "seed": 46,
+      "alerts_by_20_ticks": [
+        11,
+        20,
+        20
+      ]
+    },
+    {
+      "seed": 47,
+      "alerts_by_20_ticks": [
+        15,
+        15,
+        20
+      ]
+    },
+    {
+      "seed": 48,
+      "alerts_by_20_ticks": [
+        19,
+        20,
+        20
+      ]
+    },
+    {
+      "seed": 49,
+      "alerts_by_20_ticks": [
+        16,
+        20,
+        15
+      ]
+    },
+    {
+      "seed": 50,
+      "alerts_by_20_ticks": [
+        18,
+        18,
+        19
+      ]
+    },
+    {
+      "seed": 51,
+      "alerts_by_20_ticks": [
+        17,
+        8,
+        16
+      ]
+    },
+    {
+      "seed": 52,
+      "alerts_by_20_ticks": [
+        17,
+        16,
+        8
+      ]
+    },
+    {
+      "seed": 53,
+      "alerts_by_20_ticks": [
+        18,
+        20,
+        19
+      ]
+    },
+    {
+      "seed": 54,
+      "alerts_by_20_ticks": [
+        0,
+        11,
+        2
+      ]
+    },
+    {
+      "seed": 55,
+      "alerts_by_20_ticks": [
+        20,
+        20,
+        15
+      ]
+    },
+    {
+      "seed": 56,
+      "alerts_by_20_ticks": [
+        15,
+        11,
+        20
+      ]
+    },
+    {
+      "seed": 57,
+      "alerts_by_20_ticks": [
+        2,
+        20,
+        20
+      ]
+    },
+    {
+      "seed": 58,
+      "alerts_by_20_ticks": [
+        17,
+        20,
+        17
+      ]
+    },
+    {
+      "seed": 59,
+      "alerts_by_20_ticks": [
+        14,
+        9,
+        15
+      ]
+    },
+    {
+      "seed": 60,
+      "alerts_by_20_ticks": [
+        3,
+        16,
+        20
+      ]
+    },
+    {
+      "seed": 61,
+      "alerts_by_20_ticks": [
+        12,
+        20,
+        20
+      ]
+    },
+    {
+      "seed": 62,
+      "alerts_by_20_ticks": [
+        16,
+        10,
+        11
+      ]
+    },
+    {
+      "seed": 63,
+      "alerts_by_20_ticks": [
+        8,
+        20,
+        19
+      ]
+    },
+    {
+      "seed": 64,
+      "alerts_by_20_ticks": [
+        5,
+        20,
+        20
+      ]
+    },
+    {
+      "seed": 65,
+      "alerts_by_20_ticks": [
+        20,
+        20,
+        20
+      ]
+    },
+    {
+      "seed": 66,
+      "alerts_by_20_ticks": [
+        20,
+        20,
+        20
+      ]
+    },
+    {
+      "seed": 67,
+      "alerts_by_20_ticks": [
+        6,
+        8,
+        20
+      ]
+    },
+    {
+      "seed": 68,
+      "alerts_by_20_ticks": [
+        20,
+        20,
+        20
+      ]
+    },
+    {
+      "seed": 69,
+      "alerts_by_20_ticks": [
+        9,
+        12,
+        19
+      ]
+    },
+    {
+      "seed": 70,
+      "alerts_by_20_ticks": [
+        11,
+        20,
+        20
+      ]
+    },
+    {
+      "seed": 71,
+      "alerts_by_20_ticks": [
+        15,
+        20,
+        20
+      ]
+    },
+    {
+      "seed": 72,
+      "alerts_by_20_ticks": [
+        18,
+        20,
+        20
+      ]
+    },
+    {
+      "seed": 73,
+      "alerts_by_20_ticks": [
+        20,
+        20,
+        20
+      ]
+    },
+    {
+      "seed": 74,
+      "alerts_by_20_ticks": [
+        0,
+        9,
+        20
+      ]
+    },
+    {
+      "seed": 75,
+      "alerts_by_20_ticks": [
+        7,
+        3,
+        2
+      ]
+    },
+    {
+      "seed": 76,
+      "alerts_by_20_ticks": [
+        6,
+        20,
+        19
+      ]
+    },
+    {
+      "seed": 77,
+      "alerts_by_20_ticks": [
+        19,
+        20,
+        20
+      ]
+    },
+    {
+      "seed": 78,
+      "alerts_by_20_ticks": [
+        15,
+        20,
+        20
+      ]
+    },
+    {
+      "seed": 79,
+      "alerts_by_20_ticks": [
+        15,
+        19,
+        20
+      ]
+    },
+    {
+      "seed": 80,
+      "alerts_by_20_ticks": [
+        6,
+        17,
+        19
+      ]
+    },
+    {
+      "seed": 81,
+      "alerts_by_20_ticks": [
+        19,
+        19,
+        20
+      ]
+    }
+  ],
+  "alerts_by_period": [
+    534,
+    671,
+    715
+  ],
+  "ticks_per_period": 800,
+  "limitation": "Observational within the random-walk simulator; no intervention establishes causality."
+}

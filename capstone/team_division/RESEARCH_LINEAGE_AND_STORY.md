@@ -1,3 +1,5 @@
+> **HISTORICAL DRAFT - numbers below are superseded.** See [DATA_INTEGRITY.md](../DATA_INTEGRITY.md) for authoritative figures.
+
 # The Academic Lineage & Genesis Story of KubeRevive
 ## From Literature Survey (Day 0) to IEEE Conference Publication
 

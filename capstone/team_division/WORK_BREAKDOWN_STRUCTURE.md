@@ -1,3 +1,5 @@
+> **HISTORICAL DRAFT - numbers below are superseded.** See [DATA_INTEGRITY.md](../DATA_INTEGRITY.md) for authoritative figures.
+
 # KubeRevive: 6-Member Work Breakdown Structure (2 Full-Stack, 2 AI/ML, 2 DevOps)
 
 This document establishes the official academic and engineering work division for the 6-member team. To meet university and IEEE evaluation standards, the work is strictly partitioned into **3 specialized two-person tracks**:

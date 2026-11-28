@@ -1,0 +1,6 @@
+FROM python:3.11-slim
+WORKDIR /app
+COPY workload.py /app/workload.py
+USER 65532:65532
+EXPOSE 8080
+CMD ["python", "-u", "/app/workload.py"]

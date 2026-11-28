@@ -13,8 +13,8 @@ from sklearn.ensemble import IsolationForest
 
 try:
     from .temporal_detector import TemporalAnomalyEngine
-except ImportError:
-    from temporal_detector import TemporalAnomalyEngine
+except Exception:  # PyTorch is an optional dependency; degrade gracefully.
+    TemporalAnomalyEngine = None
 
 
 class RollingZScoreDetector:
@@ -22,28 +22,34 @@ class RollingZScoreDetector:
     Online single-variate anomaly detector utilizing rolling statistical moments
     (mean, standard deviation) and EWMA with adjustable z-score bounds.
     """
-    def __init__(self, window_size: int = 30, z_threshold: float = 2.75):
+    def __init__(self, window_size: int = 30, z_threshold: float = 2.75,
+                 min_history: int = 10):
         self.window_size = window_size
         self.z_threshold = z_threshold
+        self.min_history = min_history
         self.buffers: Dict[str, deque] = {}
 
     def update_and_check(self, metric_name: str, value: float) -> Tuple[bool, float, float]:
         """
-        Ingests a new metric value and checks if it violates the rolling z-score boundary.
+        Ingests a new metric value and checks it against a reference window made
+        ONLY of strictly preceding observations. The current point is appended
+        after the statistics are computed, so it cannot dilute its own baseline.
+
         Returns: (is_anomaly, z_score, deviation_pct)
         """
         if metric_name not in self.buffers:
             self.buffers[metric_name] = deque(maxlen=self.window_size)
 
         buf = self.buffers[metric_name]
+        prior = list(buf)  # reference statistics exclude the incoming point
         buf.append(value)
 
-        if len(buf) < 10:
+        if len(prior) < self.min_history:
             return False, 0.0, 0.0
 
-        arr = np.array(buf)
-        mean = np.mean(arr)
-        std = np.std(arr)
+        arr = np.array(prior, dtype=float)
+        mean = float(np.mean(arr))
+        std = float(np.std(arr, ddof=1))
 
         if std < 1e-4:
             std = 1e-4
@@ -115,7 +121,7 @@ class HybridAnomalyScorer:
     def __init__(self, window_size: int = 30, z_threshold: float = 2.75):
         self.stat_detector = RollingZScoreDetector(window_size=window_size, z_threshold=z_threshold)
         self.ml_detector = MetricAnomalyDetector()
-        self.temporal_engine = TemporalAnomalyEngine()
+        self.temporal_engine = TemporalAnomalyEngine() if TemporalAnomalyEngine is not None else None
 
     def evaluate_telemetry(self, telemetry_payload: Dict[str, float]) -> Dict[str, Any]:
         """
@@ -140,10 +146,13 @@ class HybridAnomalyScorer:
         # ML multi-variate score
         ml_anom, ml_score = self.ml_detector.score_sample(telemetry_payload)
 
-        # v2.0 PyTorch Temporal Autoencoder evaluation
-        temporal_eval = self.temporal_engine.score_temporal_window(telemetry_payload)
-        temp_anom = temporal_eval.get("is_anomaly", False)
-        temp_loss = temporal_eval.get("temporal_mse", 0.0)
+        # v2.0 PyTorch Temporal Autoencoder evaluation (optional branch)
+        if self.temporal_engine is not None:
+            temporal_eval = self.temporal_engine.score_temporal_window(telemetry_payload)
+            temp_anom = temporal_eval.get("is_anomaly", False)
+        else:
+            temporal_eval = {"model": None, "is_anomaly": False, "available": False}
+            temp_anom = False
 
         # Ensemble decision rule:
         # If ML score > 0.70 OR temporal autoencoder anomaly OR high-z violations

@@ -1,3 +1,5 @@
+> **HISTORICAL DRAFT - numbers below are superseded.** See [DATA_INTEGRITY.md](../DATA_INTEGRITY.md) for authoritative figures.
+
 # KubeRevive: Capstone Project Defense & Viva Voce Comprehensive Guide
 
 This comprehensive guide prepares all 6 team members for evaluation panels, university external examiners, and academic conference review committees.

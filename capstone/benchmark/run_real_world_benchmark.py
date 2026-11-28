@@ -168,11 +168,14 @@ def run_full_real_world_benchmark():
     # 3. Real Production Apache Web Server Logs from Loghub
     print("\n[TEST 3] Real Production Apache Web Server Logs (Loghub / LogPAI)...")
     res_log = evaluate_on_real_server_logs()
-    print(f"  • Total Production Logs Parsed: {res_log['total_lines_parsed']:,} lines")
-    print(f"  • Real Critical Errors Isolated: {res_log['real_errors_isolated']}")
-    print("  • Isolated Real Error Templates:")
-    for t in res_log['top_error_templates'][:3]:
-        print(f"    - [{t['count']} occurrences] {t['template'][:75]}...")
+    if "error" in res_log:
+        print(f"  • Log evaluation unavailable: {res_log['error']}")
+    else:
+        print(f"  • Total Production Logs Parsed: {res_log['total_lines_parsed']:,} lines")
+        print(f"  • Real Critical Errors Isolated: {res_log['real_errors_isolated']}")
+        print("  • Isolated Real Error Templates:")
+        for t in res_log['top_error_templates'][:3]:
+            print(f"    - [{t['count']} occurrences] {t['template'][:75]}...")
 
     # Compile Final Artifact
     final_report = {

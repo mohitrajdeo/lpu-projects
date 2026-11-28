@@ -1,0 +1,354 @@
+{
+  "description": "40 healthy mock-service trials, 60 scored ticks each; no remediation actions.",
+  "provenance": {
+    "generated_at_utc": "2026-11-28T06:18:17.064977+00:00",
+    "seed": 42,
+    "python": "3.13.1",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "sklearn": "1.9.1",
+      "scipy": "1.18.1"
+    },
+    "dataset_sha256": "fd42dd8df5f8531f4a673d08c557f0f927849ec8d212c186a5cea1441f33c89f",
+    "commands": [
+      "python benchmark/healthy_alert_analysis.py"
+    ],
+    "note": "Healthy mock-service trials only; no injected faults or remediation actions."
+  },
+  "trials": [
+    {
+      "seed": 42,
+      "static_alerts": 0,
+      "hybrid_alerts": 59,
+      "z_alerts": 12,
+      "forest_alerts": 59,
+      "critical_alerts": 0
+    },
+    {
+      "seed": 43,
+      "static_alerts": 0,
+      "hybrid_alerts": 56,
+      "z_alerts": 11,
+      "forest_alerts": 56,
+      "critical_alerts": 0
+    },
+    {
+      "seed": 44,
+      "static_alerts": 0,
+      "hybrid_alerts": 48,
+      "z_alerts": 18,
+      "forest_alerts": 45,
+      "critical_alerts": 0
+    },
+    {
+      "seed": 45,
+      "static_alerts": 0,
+      "hybrid_alerts": 57,
+      "z_alerts": 11,
+      "forest_alerts": 55,
+      "critical_alerts": 0
+    },
+    {
+      "seed": 46,
+      "static_alerts": 0,
+      "hybrid_alerts": 52,
+      "z_alerts": 13,
+      "forest_alerts": 51,
+      "critical_alerts": 0
+    },
+    {
+      "seed": 47,
+      "static_alerts": 0,
+      "hybrid_alerts": 54,
+      "z_alerts": 16,
+      "forest_alerts": 50,
+      "critical_alerts": 0
+    },
+    {
+      "seed": 48,
+      "static_alerts": 0,
+      "hybrid_alerts": 59,
+      "z_alerts": 11,
+      "forest_alerts": 59,
+      "critical_alerts": 0
+    },
+    {
+      "seed": 49,
+      "static_alerts": 0,
+      "hybrid_alerts": 55,
+      "z_alerts": 9,
+      "forest_alerts": 51,
+      "critical_alerts": 0
+    },
+    {
+      "seed": 50,
+      "static_alerts": 0,
+      "hybrid_alerts": 57,
+      "z_alerts": 20,
+      "forest_alerts": 55,
+      "critical_alerts": 0
+    },
+    {
+      "seed": 51,
+      "static_alerts": 0,
+      "hybrid_alerts": 44,
+      "z_alerts": 7,
+      "forest_alerts": 41,
+      "critical_alerts": 0
+    },
+    {
+      "seed": 52,
+      "static_alerts": 0,
+      "hybrid_alerts": 42,
+      "z_alerts": 9,
+      "forest_alerts": 41,
+      "critical_alerts": 0
+    },
+    {
+      "seed": 53,
+      "static_alerts": 0,
+      "hybrid_alerts": 57,
+      "z_alerts": 7,
+      "forest_alerts": 57,
+      "critical_alerts": 0
+    },
+    {
+      "seed": 54,
+      "static_alerts": 0,
+      "hybrid_alerts": 18,
+      "z_alerts": 6,
+      "forest_alerts": 13,
+      "critical_alerts": 0
+    },
+    {
+      "seed": 55,
+      "static_alerts": 0,
+      "hybrid_alerts": 59,
+      "z_alerts": 19,
+      "forest_alerts": 55,
+      "critical_alerts": 0
+    },
+    {
+      "seed": 56,
+      "static_alerts": 0,
+      "hybrid_alerts": 47,
+      "z_alerts": 12,
+      "forest_alerts": 46,
+      "critical_alerts": 0
+    },
+    {
+      "seed": 57,
+      "static_alerts": 0,
+      "hybrid_alerts": 44,
+      "z_alerts": 12,
+      "forest_alerts": 42,
+      "critical_alerts": 0
+    },
+    {
+      "seed": 58,
+      "static_alerts": 0,
+      "hybrid_alerts": 55,
+      "z_alerts": 9,
+      "forest_alerts": 54,
+      "critical_alerts": 0
+    },
+    {
+      "seed": 59,
+      "static_alerts": 0,
+      "hybrid_alerts": 41,
+      "z_alerts": 17,
+      "forest_alerts": 38,
+      "critical_alerts": 0
+    },
+    {
+      "seed": 60,
+      "static_alerts": 0,
+      "hybrid_alerts": 44,
+      "z_alerts": 7,
+      "forest_alerts": 39,
+      "critical_alerts": 0
+    },
+    {
+      "seed": 61,
+      "static_alerts": 0,
+      "hybrid_alerts": 52,
+      "z_alerts": 18,
+      "forest_alerts": 52,
+      "critical_alerts": 0
+    },
+    {
+      "seed": 62,
+      "static_alerts": 0,
+      "hybrid_alerts": 40,
+      "z_alerts": 12,
+      "forest_alerts": 37,
+      "critical_alerts": 0
+    },
+    {
+      "seed": 63,
+      "static_alerts": 0,
+      "hybrid_alerts": 47,
+      "z_alerts": 13,
+      "forest_alerts": 47,
+      "critical_alerts": 0
+    },
+    {
+      "seed": 64,
+      "static_alerts": 0,
+      "hybrid_alerts": 45,
+      "z_alerts": 5,
+      "forest_alerts": 45,
+      "critical_alerts": 0
+    },
+    {
+      "seed": 65,
+      "static_alerts": 0,
+      "hybrid_alerts": 60,
+      "z_alerts": 9,
+      "forest_alerts": 60,
+      "critical_alerts": 0
+    },
+    {
+      "seed": 66,
+      "static_alerts": 0,
+      "hybrid_alerts": 60,
+      "z_alerts": 6,
+      "forest_alerts": 60,
+      "critical_alerts": 0
+    },
+    {
+      "seed": 67,
+      "static_alerts": 0,
+      "hybrid_alerts": 36,
+      "z_alerts": 11,
+      "forest_alerts": 34,
+      "critical_alerts": 0
+    },
+    {
+      "seed": 68,
+      "static_alerts": 0,
+      "hybrid_alerts": 60,
+      "z_alerts": 13,
+      "forest_alerts": 60,
+      "critical_alerts": 0
+    },
+    {
+      "seed": 69,
+      "static_alerts": 0,
+      "hybrid_alerts": 45,
+      "z_alerts": 13,
+      "forest_alerts": 40,
+      "critical_alerts": 0
+    },
+    {
+      "seed": 70,
+      "static_alerts": 0,
+      "hybrid_alerts": 51,
+      "z_alerts": 14,
+      "forest_alerts": 51,
+      "critical_alerts": 0
+    },
+    {
+      "seed": 71,
+      "static_alerts": 0,
+      "hybrid_alerts": 58,
+      "z_alerts": 12,
+      "forest_alerts": 55,
+      "critical_alerts": 0
+    },
+    {
+      "seed": 72,
+      "static_alerts": 0,
+      "hybrid_alerts": 58,
+      "z_alerts": 11,
+      "forest_alerts": 58,
+      "critical_alerts": 0
+    },
+    {
+      "seed": 73,
+      "static_alerts": 0,
+      "hybrid_alerts": 60,
+      "z_alerts": 15,
+      "forest_alerts": 60,
+      "critical_alerts": 0
+    },
+    {
+      "seed": 74,
+      "static_alerts": 0,
+      "hybrid_alerts": 33,
+      "z_alerts": 12,
+      "forest_alerts": 29,
+      "critical_alerts": 0
+    },
+    {
+      "seed": 75,
+      "static_alerts": 0,
+      "hybrid_alerts": 18,
+      "z_alerts": 8,
+      "forest_alerts": 12,
+      "critical_alerts": 0
+    },
+    {
+      "seed": 76,
+      "static_alerts": 0,
+      "hybrid_alerts": 49,
+      "z_alerts": 21,
+      "forest_alerts": 45,
+      "critical_alerts": 0
+    },
+    {
+      "seed": 77,
+      "static_alerts": 0,
+      "hybrid_alerts": 59,
+      "z_alerts": 9,
+      "forest_alerts": 59,
+      "critical_alerts": 0
+    },
+    {
+      "seed": 78,
+      "static_alerts": 0,
+      "hybrid_alerts": 56,
+      "z_alerts": 14,
+      "forest_alerts": 55,
+      "critical_alerts": 0
+    },
+    {
+      "seed": 79,
+      "static_alerts": 0,
+      "hybrid_alerts": 55,
+      "z_alerts": 9,
+      "forest_alerts": 54,
+      "critical_alerts": 0
+    },
+    {
+      "seed": 80,
+      "static_alerts": 0,
+      "hybrid_alerts": 43,
+      "z_alerts": 10,
+      "forest_alerts": 42,
+      "critical_alerts": 0
+    },
+    {
+      "seed": 81,
+      "static_alerts": 0,
+      "hybrid_alerts": 58,
+      "z_alerts": 17,
+      "forest_alerts": 58,
+      "critical_alerts": 0
+    }
+  ],
+  "summary": {
+    "total_ticks": 2400,
+    "static_alerts": 0,
+    "hybrid_alerts": 1991,
+    "z_alerts": 478,
+    "forest_alerts": 1920,
+    "critical_alerts": 0,
+    "static_trials_with_alert": 0,
+    "hybrid_trials_with_alert": 40
+  }
+}

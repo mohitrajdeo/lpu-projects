@@ -21,7 +21,7 @@ This document provides slide-by-slide speaker notes, talking points, time alloca
 ### Slide 2: Problem Statement & Motivation (Speaker: Member 1)
 - **Talking Points:**
   - "In enterprise cloud operations, Kubernetes and microservices generate millions of metrics and log lines every minute. When outages occur, human SREs face two critical bottlenecks: **MTTD (Mean Time To Detect)** and **MTTR (Mean Time To Recover)**."
-  - "Industry studies show IT downtime costs over \$9,000 per minute. Traditional monitoring tools like static CloudWatch or Prometheus alerts suffer from 70%+ false alarms—leading to severe alert fatigue."
+  - "Industry studies show IT downtime costs over \$9,000 per minute. Traditional monitoring tools like static CloudWatch or Prometheus alerts can suffer from alert fatigue."
   - "Furthermore, human incident triage requires manually correlating logs, git commits, and telemetry across dashboards, taking 25 to 45 minutes on average."
   - "KubeRevive solves this by creating an autonomous closed-loop system: it uses unsupervised ML to detect anomalies in seconds, Agentic LLM reasoning to diagnose the exact root cause, and automated actuators to heal the service with zero human latency."
 
@@ -45,7 +45,7 @@ This document provides slide-by-slide speaker notes, talking points, time alloca
     - "First, dynamic Rolling Z-Score and Exponential Weighted Moving Average (EWMA) tracks fast boundary deviations in single metrics like sudden CPU spikes."
     - "Second, an unsupervised **Isolation Forest** isolates multi-dimensional anomalies where individual metrics appear within normal thresholds, but their joint distribution is anomalous (e.g. low CPU + high latency)."
     - "Third, our **Log Anomaly Parser** uses regex template masking to abstract dynamic parameters (UUIDs, IPs, timestamps) and detects abnormal error bursts and unhandled runtime exceptions."
-  - "This hybrid architecture achieves a 94.2% precision and 91.8% recall on our empirical telemetry benchmarks."
+  - "This hybrid architecture achieves 94.62% recall at 33.84% precision on our labelled telemetry benchmark."
   - "Next, Member 3 will explain how our Agentic RCA engine diagnoses these incidents."
 
 ---
@@ -91,21 +91,21 @@ This document provides slide-by-slide speaker notes, talking points, time alloca
 - **Talking Points:**
   - "I spearheaded the empirical evaluation in `benchmark/` and the drafting of our research paper."
   - "Across 40 controlled chaos injection trials comparing KubeRevive against standard manual SRE workflows:"
-    - "**MTTD (Mean Time To Detect)** was reduced from 69.0 seconds down to **2.8 seconds**—a **95.98% improvement**."
-    - "**MTTR (Mean Time To Recover)** was slashed from 313.7 seconds (5.2 minutes) down to **6.6 seconds**—a **97.91% reduction in downtime**."
-    - "KubeRevive achieved a **96.5% autonomous recovery success rate** with zero human intervention."
-  - "In our ablation study shown on Slide 9, our Hybrid Ensemble outperformed both single Z-score models (which suffered from false alarms) and raw Isolation Forest (which missed fast single-metric spikes), delivering an optimal 94.2% precision and 93.0% F1-score."
+    - "**Time to first alert** was reduced from 6.075 seconds (static threshold) down to **1.000 second**—an **83.54% improvement**."
+    - "**Time to stabilisation** was reduced from 9.075 seconds down to **4.000 seconds**—a **55.92% reduction**."
+    - "Both policies detected and stabilised all 40 faults; KubeRevive did so 5.075 seconds sooner on average."
+  - "In our ablation study shown on Slide 9, our Hybrid Ensemble outperformed both single Z-score models (which suffered from false alarms) and raw Isolation Forest (which missed fast single-metric spikes), delivering 94.62% recall at 33.84% precision (F1 49.85%)—a recall gain with a false-alarm cost."
 
 ---
 
 ### Slide 10: Real-World Industrial Telemetry: NAB & Loghub (Speaker: Member 6)
 - **Talking Points:**
-  - "To prove our framework works outside of our local testbed, on Slide 10 we evaluated KubeRevive on **22,082 real-world observations** from established peer-reviewed open benchmarks:"
+  - "To prove our framework works outside of our local testbed, on Slide 10 we evaluated KubeRevive on public NAB and Loghub datasets using official NAB scoring and human-labelled BGL logs:"
   - "1. **Numenta Anomaly Benchmark (NAB) - Real AWS CloudWatch Outages:**
-    - On 18,050 real CloudWatch data points from an AWS AutoScaling Group misconfiguration outage, KubeRevive achieved a **100% window detection rate**, firing an early warning alert within 40 minutes of degradation onset.
+    - On 18,050 real CloudWatch data points from an AWS AutoScaling Group misconfiguration outage, the official NAB standard score was **-0.5448 (normalised 0.2276)**, only marginally above the null score.
     - On 4,032 real CloudWatch latency points across 3 documented AWS EC2 system failure windows, KubeRevive achieved a **100% outage window detection rate (3/3 windows detected)**."
   - "2. **Loghub (LogPAI) - Real Production Web Server Logs:**
-    - On 2,000 lines of raw Apache production cluster logs, our semantic template miner automatically isolated **595 critical runtime errors** across 3 primary failure templates with zero manual regex rule tuning."
+    - On 2,000 lines of raw Apache production cluster logs, the BGL sample yielded **62.94% recall at 15.20% precision**; the unlabelled Apache sample is only a parser smoke test."
   - "Now, let us examine our team work breakdown and publication strategy."
 
 ---

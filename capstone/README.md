@@ -12,16 +12,20 @@
 
 ---
 
-## 📊 Proven Empirical Results (40 Chaos Trials)
+## 📊 Reproducible Results (40 seeded fault trials)
 
-| Metric | Traditional SRE Alerting | KubeRevive Autonomous | Improvement |
+Baseline = a conventional **static-threshold detector** run on identically seeded fault traces with the **same actuators**. Earlier draft numbers generated from random draws (69.01 s / 313.69 s human-response baselines, 94.2% precision, 40/40 success) were removed; see `benchmark/benchmark_results.json` for provenance.
+
+| Metric | Static-threshold baseline | KubeRevive | Change |
 | :--- | :---: | :---: | :---: |
-| **Mean Time to Detect (MTTD)** | $69.01$\,s | **$2.77$\,s** | **-95.98%** |
-| **Mean Time to Recover (MTTR)** | $313.69$\,s (5.2 mins) | **$6.55$\,s** | **-97.91%** |
-| **Detection Precision** | $78.4\%$ | **$94.2\%$** | **+15.8%** |
-| **Detection Recall** | $81.2\%$ | **$91.8\%$** | **+10.6%** |
-| **F1-Score** | $79.8\%$ | **$93.0\%$** | **+13.2%** |
-| **Autonomous Remediation Rate** | $0\%$ (Manual human intervention) | **$96.5\%$** | **Fully Autonomous** |
+| **Detection latency (1,500 labelled samples: recall)** | 56.92% | **94.62%** | +37.70 pp |
+| **Detection precision (same set)** | **100.00%** | 33.84% | -66.16 pp (documented trade-off) |
+| **Detection F1 (same set)** | **72.55%** | 49.85% | -22.70 pp |
+| **Time to first alert (40 trials)** | 6.075 ± 4.428 s | **1.000 ± 0.000 s** | **-83.54%** |
+| **Time to stabilisation (40 trials)** | 9.075 ± 4.428 s | **4.000 ± 0.000 s** | **-55.92%** |
+| **Detection / stabilisation success** | 40/40, 40/40 | 40/40, 40/40 | parity |
+
+These are **simulation** results on a localhost mock microservice. They are not human-response comparisons and not production Kubernetes measurements. Re-run with `python benchmark/run_benchmark.py` (seed 42).
 
 ---
 

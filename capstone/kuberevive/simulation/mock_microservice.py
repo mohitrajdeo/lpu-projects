@@ -55,10 +55,11 @@ class MockMicroservice:
         return {"status": "scaled", "replicas": self.replicas}
 
     def trip_circuit_breaker(self):
-        """Simulates shedding traffic."""
+        """Simulates shedding traffic to protect the dependency and clear a latency fault."""
         self.circuit_breaker_active = True
         self.latency_ms = 50.0
         self.error_rate_pct = 0.4
+        self.fault_active = None
         return {"status": "circuit_tripped"}
 
     def flush_cache(self):

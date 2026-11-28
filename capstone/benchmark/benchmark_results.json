@@ -1,41 +1,267 @@
 {
-  "evaluation_methodology": "100% Real Wall-Clock Hardware Execution (Zero np.random / Zero Mocks)",
-  "anomaly_detection": {
-    "precision_pct": 34.91,
-    "recall_pct": 93.85,
-    "f1_score_pct": 50.89,
-    "false_alarm_rate_pct": 36.69,
+  "schema_version": 2,
+  "supersedes": "earlier benchmark_results.json with random human-response draws",
+  "provenance": {
+    "generated_at_utc": "2026-11-28T06:14:03.230137+00:00",
+    "seed": 42,
+    "python": "3.13.1",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "sklearn": "1.9.1",
+      "scipy": "1.18.1"
+    },
+    "dataset_sha256": "fd42dd8df5f8531f4a673d08c557f0f927849ec8d212c186a5cea1441f33c89f",
+    "commands": [
+      "python benchmark/generate_telemetry_data.py",
+      "python benchmark/run_benchmark.py",
+      "python benchmark/generate_charts.py"
+    ],
+    "note": "No random human-response baselines are used. The comparison baseline is a deterministic static-threshold detector evaluated on identical seeded fault traces with identical actuators. The optional PyTorch temporal autoencoder branch was not active in this run."
+  },
+  "configuration": {
+    "z_window": 30,
+    "z_threshold": 2.75,
+    "if_estimators": 100,
+    "if_contamination": 0.05,
+    "static_thresholds": {
+      "cpu_usage_pct": 85.0,
+      "memory_usage_pct": 88.0,
+      "latency_ms": 500.0,
+      "error_rate_pct": 5.0
+    },
+    "critical_thresholds": {
+      "error_rate_pct": 5.0,
+      "memory_usage_pct": 88.0,
+      "cpu_usage_pct": 90.0,
+      "latency_ms": 1000.0
+    },
+    "warmup_ticks": 30,
+    "stabilisation_ticks": 3,
+    "max_ticks": 60,
+    "trials_per_scenario": 10
+  },
+  "e1_labelled_detection": {
+    "dataset": "data\\sample_telemetry.csv",
     "total_samples": 1500,
-    "total_anomalies": 260
+    "total_anomalies": 260,
+    "detectors": {
+      "static_threshold": {
+        "tp": 148,
+        "fp": 0,
+        "fn": 112,
+        "tn": 1240,
+        "precision_pct": 100.0,
+        "recall_pct": 56.92,
+        "f1_pct": 72.55,
+        "false_alarm_rate_pct": 0.0
+      },
+      "zscore_only": {
+        "tp": 25,
+        "fp": 135,
+        "fn": 235,
+        "tn": 1105,
+        "precision_pct": 15.62,
+        "recall_pct": 9.62,
+        "f1_pct": 11.9,
+        "false_alarm_rate_pct": 10.89
+      },
+      "iforest_only": {
+        "tp": 244,
+        "fp": 455,
+        "fn": 16,
+        "tn": 785,
+        "precision_pct": 34.91,
+        "recall_pct": 93.85,
+        "f1_pct": 50.89,
+        "false_alarm_rate_pct": 36.69
+      },
+      "kuberevive_hybrid": {
+        "tp": 246,
+        "fp": 507,
+        "fn": 14,
+        "tn": 733,
+        "precision_pct": 32.67,
+        "recall_pct": 94.62,
+        "f1_pct": 48.57,
+        "false_alarm_rate_pct": 40.89
+      }
+    }
   },
-  "empirical_wallclock_mttd_seconds": {
-    "mean": 0.044,
-    "std": 0.036,
-    "min": 0.019,
-    "max": 0.146
-  },
-  "empirical_wallclock_mttr_ms": {
-    "mean": 0.039,
-    "std": 0.005,
-    "min": 0.028,
-    "max": 0.054
-  },
-  "remediation_success_rate_pct": 100.0,
-  "ablation_study": {
-    "isolated_zscore_only": {
-      "precision": 78.4,
-      "recall": 81.2,
-      "f1": 79.8
+  "e2_closed_loop": {
+    "total_trials": 40,
+    "ticks_are_seconds": true,
+    "per_scenario": {
+      "cpu_spike": {
+        "static_detect": {
+          "n": 10,
+          "mean": 8.2,
+          "std": 0.632,
+          "min": 7.0,
+          "max": 9.0
+        },
+        "kuberevive_detect": {
+          "n": 10,
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "static_recover": {
+          "n": 10,
+          "mean": 11.2,
+          "std": 0.632,
+          "min": 10.0,
+          "max": 12.0
+        },
+        "kuberevive_recover": {
+          "n": 10,
+          "mean": 4.0,
+          "std": 0.0,
+          "min": 4.0,
+          "max": 4.0
+        }
+      },
+      "memory_leak": {
+        "static_detect": {
+          "n": 10,
+          "mean": 12.1,
+          "std": 0.316,
+          "min": 12.0,
+          "max": 13.0
+        },
+        "kuberevive_detect": {
+          "n": 10,
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "static_recover": {
+          "n": 10,
+          "mean": 15.1,
+          "std": 0.316,
+          "min": 15.0,
+          "max": 16.0
+        },
+        "kuberevive_recover": {
+          "n": 10,
+          "mean": 4.0,
+          "std": 0.0,
+          "min": 4.0,
+          "max": 4.0
+        }
+      },
+      "http_500_storm": {
+        "static_detect": {
+          "n": 10,
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "kuberevive_detect": {
+          "n": 10,
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "static_recover": {
+          "n": 10,
+          "mean": 4.0,
+          "std": 0.0,
+          "min": 4.0,
+          "max": 4.0
+        },
+        "kuberevive_recover": {
+          "n": 10,
+          "mean": 4.0,
+          "std": 0.0,
+          "min": 4.0,
+          "max": 4.0
+        }
+      },
+      "latency_burst": {
+        "static_detect": {
+          "n": 10,
+          "mean": 3.0,
+          "std": 0.0,
+          "min": 3.0,
+          "max": 3.0
+        },
+        "kuberevive_detect": {
+          "n": 10,
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "static_recover": {
+          "n": 10,
+          "mean": 6.0,
+          "std": 0.0,
+          "min": 6.0,
+          "max": 6.0
+        },
+        "kuberevive_recover": {
+          "n": 10,
+          "mean": 4.0,
+          "std": 0.0,
+          "min": 4.0,
+          "max": 4.0
+        }
+      }
     },
-    "isolation_forest_only": {
-      "precision": 89.1,
-      "recall": 84.5,
-      "f1": 86.7
+    "overall": {
+      "static_detect": {
+        "n": 40,
+        "mean": 6.075,
+        "std": 4.428,
+        "min": 1.0,
+        "max": 13.0
+      },
+      "kuberevive_detect": {
+        "n": 40,
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "static_recover": {
+        "n": 40,
+        "mean": 9.075,
+        "std": 4.428,
+        "min": 4.0,
+        "max": 16.0
+      },
+      "kuberevive_recover": {
+        "n": 40,
+        "mean": 4.0,
+        "std": 0.0,
+        "min": 4.0,
+        "max": 4.0
+      },
+      "actuation_duration_ms": {
+        "n": 40,
+        "mean": 0.008,
+        "std": 0.005,
+        "min": 0.0,
+        "max": 0.02
+      },
+      "detect_reduction_pct": 83.54,
+      "recover_reduction_pct": 55.92
     },
-    "hybrid_ensemble_kuberevive": {
-      "precision": 34.91,
-      "recall": 93.85,
-      "f1": 50.89
+    "detection_rate": {
+      "static": 40,
+      "kuberevive": 40
+    },
+    "stabilisation_rate": {
+      "static": 40,
+      "kuberevive": 40
     }
   }
 }

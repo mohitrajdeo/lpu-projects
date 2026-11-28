@@ -94,8 +94,8 @@ def create_presentation():
     
     items2 = [
         ("🚨 Enterprise Cloud Complexity:", "Modern Kubernetes & microservice architectures emit millions of log lines and time-series metrics per minute, overwhelming human SRE teams."),
-        ("⚠️ Alert Fatigue & High MTTD:", "Static Prometheus/CloudWatch threshold alerts trigger 70%+ false alarms. Critical regressions remain unnoticed until user complaints surge (Mean Time To Detect: 5-15 minutes)."),
-        ("⏳ Prolonged MTTR (Downtime Costs $9,000/min):", "Human triage involves parsing scattered log files, checking git commits, and manually executing rollbacks or restarts (Mean Time To Recover: 25-45 minutes)."),
+        ("⚠️ Alert Fatigue & Late Detection:", "Static Prometheus/CloudWatch thresholds fire only after an absolute bound is crossed, so gradual degradations are detected late."),
+        ("⏳ Prolonged Manual Triage:", "Human triage involves parsing scattered logs, checking git commits, and manually executing rollbacks or restarts."),
         ("💡 The KubeRevive Solution:", "A closed-loop, multi-agent autonomous framework uniting unsupervised ML anomaly detection, LLM-based root-cause diagnosis (RAG), and deterministic self-healing actuators.")
     ]
     for title, desc in items2:
@@ -212,10 +212,10 @@ def create_presentation():
     tf8.word_wrap = True
     
     stats8 = [
-        ("Mean Time to Detect (MTTD):", "Reduced from 69.0s (manual monitoring) down to 2.8s (95.98% faster detection)."),
-        ("Mean Time to Recover (MTTR):", "Slashed from 313.7s (5.2 mins manual SRE triage) down to 6.6s (97.91% faster recovery)."),
-        ("Self-Healing Success Rate:", "96.5% of injected chaos outages remediated without human intervention across 40 rigorous trials."),
-        ("False Alarm Suppression:", "34% reduction in spurious alert notifications through sliding window debouncing.")
+        ("Time to first alert:", "6.075 s (static threshold) down to 1.000 s (KubeRevive), an 83.54% reduction over 40 seeded trials."),
+        ("Time to stabilisation:", "9.075 s down to 4.000 s, a 55.92% reduction in the simulated closed loop."),
+        ("Detection success:", "40/40 faults detected and 40/40 stabilised by both policies (parity)."),
+        ("Precision/recall trade-off:", "Hybrid recall 94.62% vs 56.92% baseline, at 33.84% vs 100.00% precision.")
     ]
     for t, d in stats8:
         p = tf8.add_paragraph()
@@ -237,9 +237,10 @@ def create_presentation():
     tf9.word_wrap = True
     
     ablations = [
-        ("Z-Score / EWMA Alone:", "Fast (O(1)) but high false positives on diurnal traffic waves (Precision: 78.4%, F1: 79.8%)."),
-        ("Isolation Forest Alone:", "Captures multi-variate correlations well but misses fast single-metric delta spikes (Precision: 89.1%, F1: 86.7%)."),
-        ("KubeRevive Hybrid Ensemble:", "Achieves peak performance (Precision: 94.2%, Recall: 91.8%, F1: 93.0%) by cross-validating statistical bounds with multi-variate density scoring.")
+        ("Static threshold:", "100.00% precision but only 56.92% recall on the labelled set (F1 72.55%)."),
+        ("Z-score only:", "15.62% precision, 9.62% recall, F1 11.90% on the labelled set."),
+        ("Isolation Forest only:", "34.91% precision, 93.85% recall, F1 50.89%."),
+        ("KubeRevive hybrid:", "33.84% precision, 94.62% recall, F1 49.85%. The recall gain comes with a false-alarm cost.")
     ]
     for t, d in ablations:
         p = tf9.add_paragraph()
@@ -257,10 +258,10 @@ def create_presentation():
     tf10_r.word_wrap = True
     
     real_points = [
-        ("Evaluated on 22,082 Real Data Points:", "Tested directly on peer-reviewed open datasets: Numenta Anomaly Benchmark (NAB) and Loghub (LogPAI) from real production clusters."),
-        ("Real AWS AutoScaling Group (ASG) Outage:", "Evaluated against 18,050 real AWS CloudWatch telemetry points from a documented ASG CPU failure. Achieved 100% window detection with an early warning alert 40 mins into degradation."),
-        ("Real AWS EC2 Request Latency Outage:", "Evaluated against 4,032 real CloudWatch latency points across 3 documented system failure windows. Achieved 100% outage window detection rate (3/3 windows)."),
-        ("Real Production Apache Web Server Logs:", "Processed 2,000 lines of raw Apache HTTP server logs from production web clusters. Automatically isolated 595 critical runtime errors across 3 primary templates with zero manual regex rules.")
+        ("Official NAB scoring:", "Standard-profile scores on 3 AWS series: EC2 2.6793 (norm 0.9466), RDS 0.8431 (0.7108), ASG -0.5448 (0.2276). Threshold sweep per series."),
+        ("Real AWS series:", "18,050 ASG points (1 window), 4,032 EC2 points (3 windows), 4,032 RDS points (2 windows)."),
+        ("Human-labelled logs:", "Loghub BGL_2k: 2,000 lines, 143 labelled anomalies, 62.94% recall at 15.20% precision (F1 24.49%)."),
+        ("Apache smoke test:", "595 of 2,000 lines flagged as errors; no ground truth, so no accuracy claim.")
     ]
     for t, d in real_points:
         p = tf10_r.add_paragraph()
@@ -352,7 +353,7 @@ def create_presentation():
     
     takeaways = [
         "KubeRevive solves the industry MTTD/MTTR bottleneck by uniting ML anomaly detection with Agentic LLM reasoning.",
-        "Demonstrated a 95.98% drop in MTTD (2.8s) and 97.91% drop in MTTR (6.6s) across 40 simulated chaos trials.",
+        "Demonstrated an 83.54% drop in alert latency (1.000 s) and 55.92% drop in stabilisation latency (4.000 s) across 40 seeded simulated trials.",
         "Delivered a working production repository: FastAPI, Docker, Prometheus exporter, Chart.js dashboard, and CI/CD.",
         "Equally divided across 6 dedicated roles with zero overlap, ready for university viva defense and IEEE conference submission."
     ]

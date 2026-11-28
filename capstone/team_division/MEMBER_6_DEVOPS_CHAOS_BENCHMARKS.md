@@ -1,3 +1,5 @@
+> **HISTORICAL DRAFT - numbers below are superseded.** See [DATA_INTEGRITY.md](../DATA_INTEGRITY.md) for authoritative figures.
+
 # Member 6: DevOps Engineer 2 (Chaos Engineering, Real Hardware Benchmarking & Research Lead)
 
 **Full Name:** Shyam Sundar  

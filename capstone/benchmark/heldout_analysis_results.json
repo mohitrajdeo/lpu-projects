@@ -1,0 +1,48 @@
+{
+  "training_rows": 250,
+  "test_rows": 1250,
+  "test_anomalies": 260,
+  "caveat": "One synthetic time series; thresholds not independently calibrated.",
+  "detectors": {
+    "static": {
+      "tp": 148,
+      "fp": 0,
+      "fn": 112,
+      "tn": 990,
+      "precision_pct": 100.0,
+      "recall_pct": 56.92,
+      "f1_pct": 72.55,
+      "false_alarm_rate_pct": 0.0
+    },
+    "zscore": {
+      "tp": 25,
+      "fp": 113,
+      "fn": 235,
+      "tn": 877,
+      "precision_pct": 18.12,
+      "recall_pct": 9.62,
+      "f1_pct": 12.56,
+      "false_alarm_rate_pct": 11.41
+    },
+    "forest": {
+      "tp": 244,
+      "fp": 442,
+      "fn": 16,
+      "tn": 548,
+      "precision_pct": 35.57,
+      "recall_pct": 93.85,
+      "f1_pct": 51.59,
+      "false_alarm_rate_pct": 44.65
+    },
+    "hybrid": {
+      "tp": 246,
+      "fp": 481,
+      "fn": 14,
+      "tn": 509,
+      "precision_pct": 33.84,
+      "recall_pct": 94.62,
+      "f1_pct": 49.85,
+      "false_alarm_rate_pct": 48.59
+    }
+  }
+}

@@ -1,3 +1,5 @@
+> **HISTORICAL DRAFT - numbers below are superseded.** See [DATA_INTEGRITY.md](../DATA_INTEGRITY.md) for authoritative figures.
+
 # Deep Research & Comparative State-of-the-Art Analysis
 ## Positioning KubeRevive Against Global & Indian Industry Leaders
 

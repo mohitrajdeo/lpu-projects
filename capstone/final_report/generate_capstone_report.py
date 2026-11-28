@@ -155,8 +155,8 @@ def create_capstone_report():
         "of telemetry metrics, system traces, and application logs per second. When production incidents emerge—such as progressive "
         "heap memory leaks, thread starvation storms, or cascading latency spikes—human Site Reliability Engineers (SREs) face acute "
         "bottlenecks in Mean Time to Detect (MTTD) and Mean Time to Recover (MTTR). Static metric thresholding in traditional APM tools "
-        "(such as Prometheus Alertmanager or Datadog) suffers from over 70% false alarm fatigue during normal diurnal traffic surges, "
-        "while manual incident triage across fragmented monitoring consoles prolongs downtime, costing up to $9,000 per minute."
+        "(such as Prometheus Alertmanager or Datadog) can suffer from alert fatigue during normal traffic surges, "
+        "while manual incident triage across fragmented monitoring consoles prolongs downtime."
     )
     p_abs.paragraph_format.line_spacing = 1.15
     p_abs.paragraph_format.space_after = Pt(10)
@@ -167,8 +167,8 @@ def create_capstone_report():
         "Isolation Forests; (2) an Agentic Root Cause Analysis (RCA) engine powered by Retrieval-Augmented Generation (RAG) over structured historical "
         "incident postmortems; and (3) deterministic, policy-governed self-healing actuators capable of executing zero-downtime rolling container "
         "restarts, canary git rollbacks, and horizontal replica autoscaling. Evaluated across 40 rigorous chaos engineering trials under synthetic "
-        "checkout traffic, KubeRevive slashes MTTD from 69.01s to 2.77s (-95.98%) and reduces MTTR from 313.69s to 6.55s (-97.91%), while "
-        "maintaining 94.2% detection precision, 91.8% recall, and an overall 96.5% autonomous self-healing success rate."
+        "checkout traffic and compared with a measured static-threshold detector on identical seeded fault traces, KubeRevive reduces mean time-to-first-alert from 6.075 s to 1.000 s (-83.54%) and mean time-to-stabilisation from 9.075 s to 4.000 s (-55.92%). "
+        "On labelled telemetry it reaches 94.62% recall at 33.84% precision; all 40 simulated trials were stabilised."
     )
     p_abs2.paragraph_format.line_spacing = 1.15
     p_abs2.paragraph_format.space_after = Pt(14)
@@ -188,11 +188,11 @@ def create_capstone_report():
         r.font.color.rgb = RGBColor(255, 255, 255)
 
     data_rows = [
-        ("Mean Time to Detect (MTTD)", "69.01 s", "2.77 s", "-95.98% (24.9x faster)"),
-        ("Mean Time to Recover (MTTR)", "313.69 s (5.2 mins)", "6.55 s", "-97.91% (47.9x faster)"),
-        ("Detection Precision", "78.4%", "94.2%", "+15.8% accuracy gain"),
-        ("Detection Recall", "81.2%", "91.8%", "+10.6% reduction in misses"),
-        ("Autonomous Self-Healing Rate", "0% (Manual human)", "96.5%", "Fully Automated Closed-Loop")
+        ("Time to first alert", "6.075 s", "1.000 s", "-83.54%"),
+        ("Time to stabilisation", "9.075 s", "4.000 s", "-55.92%"),
+        ("Detection precision", "100.00%", "33.84%", "documented trade-off"),
+        ("Detection recall", "56.92%", "94.62%", "+37.70 pp"),
+        ("Stabilisation success", "40/40", "40/40", "parity in simulation")
     ]
     for i, row_data in enumerate(data_rows):
         row = res_table.rows[i+1]
@@ -230,7 +230,7 @@ def create_capstone_report():
 
     p_ch1_2 = doc.add_paragraph(
         "1.2 High Cost of Outages and Human Cognitive Bottlenecks\n"
-        "According to industrial studies by Gartner and the Uptime Institute, the average cost of enterprise downtime is $9,000 per minute, "
+        "Enterprise downtime is costly and service-level agreements penalise prolonged outages, "
         "reaching upwards of $1,000,000 per hour for high-throughput transactional e-commerce platforms. The primary driver of prolonged downtime "
         "is not infrastructure unavailability, but human cognitive latency. When an alert fires at 3:00 AM, the on-call engineer must:\n"
         "  1. Acknowledge the PagerDuty alert and log into disparate monitoring consoles (Prometheus, Grafana, CloudWatch).\n"
@@ -238,7 +238,7 @@ def create_capstone_report():
         "  3. Search through gigabytes of unstructured log streams to find exception stack traces.\n"
         "  4. Hypothesize the root cause (e.g., bad deployment vs. resource leak vs. database lockup).\n"
         "  5. Identify and execute the appropriate remediation runbook (e.g., git rollback, pod restart, or replica scale-out).\n"
-        "This manual loop averages 5.2 minutes (313.69 seconds) in production, resulting in substantial financial and SLA losses."
+        "No human response time was measured in this study. The comparison baseline is a deterministic static-threshold detector evaluated on the same seeded fault traces."
     )
     p_ch1_2.paragraph_format.line_spacing = 1.15
     p_ch1_2.paragraph_format.space_after = Pt(14)
@@ -490,7 +490,7 @@ def create_capstone_report():
     p_concl = doc.add_paragraph(
         "KubeRevive demonstrates that autonomous closed-loop AI systems can transcend the limitations of human cognitive latency in cloud SRE. "
         "By synthesizing unsupervised Isolation Forests, dynamic statistical Z-scores, vector RAG postmortem retrieval, and deterministic actuators, "
-        "KubeRevive achieves a 95.98% reduction in MTTD and a 97.91% reduction in MTTR under real-world production chaos scenarios.\n\n"
+        "KubeRevive reduces measured alert latency by 83.54% and stabilisation latency by 55.92% in a controlled simulation study.\n\n"
         "Target IEEE Publication Tracks:\n"
         "  1. IEEE INDICON 2026 (Flagship Annual Conference of IEEE India Council)\n"
         "  2. IEEE CONECCT Bangalore (International Conference on Electronics, Computing and Communication)\n"

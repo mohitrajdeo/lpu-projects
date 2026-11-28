@@ -1,0 +1,59 @@
+# Data integrity and corrected figures
+
+This file records the corrections made after auditing the paper, its artifacts and the project's presentation/report generators. **Use the figures in this file only.** Documents marked *historical* below were written before the artifacts were reproducible and still contain unsupported numbers.
+
+## Authoritative artifacts
+
+| Artifact | Contents |
+|---|---|
+| `benchmark/benchmark_results.json` | E1 labelled detection + E2 closed-loop trial summary, with seed/versions/hashes |
+| `benchmark/empirical_wallclock_trials.json` | 40 per-trial records (ticks to detect / stabilise) |
+| `benchmark/official_public_benchmark_results.json` | Official NAB scores + labelled BGL log results |
+| `benchmark/heldout_analysis_results.json` | Chronological holdout: train on first 250, test on remaining 1,250 |
+| `benchmark/post_action_analysis_results.json` | Stabilisation measured only from post-action observations |
+| `paper/IEEE_Research_Paper_KubeRevive.tex` | Current paper, generated from the above |
+| `paper/figures/*.png` | Generated only from the JSON artifacts |
+
+Reproduce with:
+```
+python benchmark/generate_telemetry_data.py
+python benchmark/run_benchmark.py
+python benchmark/generate_charts.py
+python benchmark/run_official_public_benchmark.py
+python benchmark/heldout_analysis.py
+python benchmark/post_action_analysis.py
+```
+
+## Corrections
+
+| Old claim | Status | Correct figure / action |
+|---|---|---|
+| Traditional SRE baseline 69.01 s / 313.69 s | Fabricated with `np.random.normal` | Removed. Baseline is a measured static-threshold detector: 6.075 s detect, 9.075 s stabilise |
+| 95.98% MTTD / 97.91% MTTR reduction | Computed against invented baseline | 83.54% alert-latency / 55.92% stabilisation-latency reduction |
+| 94.2% precision, 93.0% F1 | Contradicted by stored artifact | Hybrid: 33.84% precision, 94.62% recall, 49.85% F1 |
+| 40/40 success with 0.039 ms "MTTR" | Micsecond software call mislabelled as recovery | 40/40 detected and stabilised; actuator call 0.006 ms; not physical recovery |
+| "100% window detection on NAB" | Non-standard project metric | Official NAB standard scores: EC2 2.6793 (norm 0.9466), RDS 0.8431 (0.7108), ASG -0.5448 (0.2276) |
+| "Apache log file missing; 595 errors unlabelled" | File is present; no labels exist | File is checked in; 595 lines flagged is a smoke test only. Labelled BGL: 62.94% recall, 15.20% precision, F1 24.49% |
+| Rolling z-score "prior-only window" | Code appended point before computing stats | Fixed in `kuberevive/anomaly_detection/metrics_detector.py` |
+| Optional PyTorch branch broke import | Hard import failed without torch | Made genuinely optional with fallback |
+| Circuit breaker did not clear injected fault | Actuator name mismatch + mock bug | Fixed in benchmark mapping and `mock_microservice.py` |
+| Hardcoded figure values | `generate_charts.py` had literal result numbers | All figures now read from JSON |
+| 70%+ false alarms / $9,000 per minute | Uncited specific claims | Removed or softened |
+| 22,082 real data points | Omitted RDS series | 18,050 + 4,032 + 4,032 = 26,114 points across three series |
+| E1 evaluated on full 1,500 rows (including 250 training rows) | Optimistic train/test overlap | Chronological holdout on 1,250 rows: hybrid precision 33.84%, recall 94.62%, F1 49.85% |
+| Stabilisation counted a pre-action sample | Off-by-one in recovery measurement | Three post-action observations: KubeRevive 4.000 s, reduction 55.92% |
+
+## Historical documents (do not quote numbers from these)
+
+The following contain pre-correction claims and are retained only as records of earlier drafts:
+
+- `paper/IEEE_Research_Paper_KubeRevive.md` (superseded draft)
+- `paper/submission/KubeRevive_Submission.tex` (conservative early draft)
+- `team_division/VIVA_DEFENSE_GUIDE.md`
+- `team_division/MEMBER_3_AIML_METRICS.md`
+- `team_division/MEMBER_6_DEVOPS_CHAOS_BENCHMARKS.md`
+- `team_division/RESEARCH_LINEAGE_AND_STORY.md`
+- `team_division/DEEP_RESEARCH_COMPARISON.md`
+- `team_division/WORK_BREAKDOWN_STRUCTURE.md`
+
+The following were corrected and are current: `README.md`, `final_report/generate_capstone_report.py`, `presentation/generate_presentation.py`, `presentation/Slide_Deck_Script_and_Notes.md`, and the IEEE paper `.tex`.

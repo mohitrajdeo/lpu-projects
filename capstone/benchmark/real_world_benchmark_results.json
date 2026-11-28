@@ -11,12 +11,12 @@
     "ground_truth_outage_windows": 1,
     "successfully_detected_windows": 1,
     "nab_window_detection_rate_pct": 100.0,
-    "total_alerts_fired": 854,
+    "total_alerts_fired": 1159,
     "first_detection_lead_time": "40.0 mins from window onset",
     "point_level_metrics": {
-      "precision_pct": 3.63,
-      "recall_pct": 2.07,
-      "f1_score_pct": 2.64
+      "precision_pct": 4.66,
+      "recall_pct": 3.6,
+      "f1_score_pct": 4.06
     }
   },
   "aws_ec2_latency_outage": {
@@ -26,12 +26,12 @@
     "ground_truth_outage_windows": 3,
     "successfully_detected_windows": 3,
     "nab_window_detection_rate_pct": 100.0,
-    "total_alerts_fired": 58,
+    "total_alerts_fired": 102,
     "first_detection_lead_time": "165.0 mins from window onset",
     "point_level_metrics": {
-      "precision_pct": 18.97,
-      "recall_pct": 3.18,
-      "f1_score_pct": 5.45
+      "precision_pct": 13.73,
+      "recall_pct": 4.05,
+      "f1_score_pct": 6.25
     }
   },
   "loghub_apache_logs": {
