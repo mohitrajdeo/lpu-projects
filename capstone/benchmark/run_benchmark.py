@@ -13,13 +13,12 @@ E1  Point-wise anomaly detection on the labelled 1,500-sample telemetry file.
     threshold baseline, rolling z-score alone, Isolation Forest alone, and the
     KubeRevive hybrid rule (z-score OR Isolation Forest OR critical values).
 
-E2  Deterministic closed-loop fault-response trials. For each of four fault
-    scenarios we run 10 seeded trials on the project's MockMicroservice. The
-    static-threshold detector and the KubeRevive detector observe the SAME
-    telemetry stream; both are coupled to the SAME RemediationEngine and the
-    SAME scenario-to-action mapping. The only variable is the detection policy.
-    We measure ticks-to-first-alert (MTTD proxy) and ticks-to-stabilisation
-    (MTTR proxy) for both policies, plus actuator call duration.
+E2  Deterministic simulated fault-response trials. For each of four scenarios
+    we run 10 trials per policy on separate MockMicroservice instances that
+    start from the same seed. Both policies use the same RemediationEngine and
+    scenario-to-action mapping. We measure alert ticks and a post-action
+    three-healthy-sample criterion. Mock actions clear the fault synchronously,
+    so the latter is not an independent service-recovery measurement.
 
 All results, including seeds, software versions and dataset hashes, are written
 to benchmark/benchmark_results.json and benchmark/empirical_wallclock_trials.json.
@@ -213,7 +212,8 @@ def evaluate_labelled_telemetry():
 def _run_one_policy(scenario, trial_seed, policy):
     """
     Execute a single policy on a fresh service replica. Both policies receive
-    the same seed, so their fault trajectories (including noise) are identical.
+    the same seed, so their initial conditions and random-number streams match;
+    their states can diverge after the action.
     """
     random.seed(trial_seed)
     np.random.seed(trial_seed)

@@ -70,7 +70,7 @@ def generate_mttd_mttr_chart(results):
     kube_recover = ov["kuberevive_recover"]["mean"]
 
     fig, ax = plt.subplots(figsize=(7, 3.8), dpi=300)
-    categories = ['Detection latency (MTTD proxy)', 'Stabilisation latency (MTTR proxy)']
+    categories = ['Time to first alert', 'Post-action 3-sample check']
     baseline = [static_detect, static_recover]
     kube = [kube_detect, kube_recover]
 
@@ -79,11 +79,11 @@ def generate_mttd_mttr_chart(results):
     rects1 = ax.bar([i - width / 2 for i in x], baseline, width,
                     label='Static-threshold baseline', color='#7f7f7f', edgecolor='#333333')
     rects2 = ax.bar([i + width / 2 for i in x], kube, width,
-                    label='KubeRevive closed loop', color='#2ca02c', edgecolor='#333333')
+                    label='Hybrid detector policy', color='#2ca02c', edgecolor='#333333')
 
     ax.set_ylabel('Simulated seconds (log scale)', fontsize=10, fontweight='bold')
     ax.set_yscale('log')
-    ax.set_title('Measured Detection and Stabilisation Latency (40 seeded trials)',
+    ax.set_title('Simulator Alert and Post-Action Check Timing (40 seeded trials)',
                  fontsize=11, fontweight='bold', pad=12)
     ax.set_xticks(list(x))
     ax.set_xticklabels(categories, fontsize=9, fontweight='bold')

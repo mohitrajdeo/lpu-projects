@@ -15,6 +15,11 @@ B.~Beyer, C.~Jones, J.~Petoff, and N.~R. Murphy, {\em Site Reliability
 J.~Volz and B.~Rabenstein, ``Prometheus: A next-generation monitoring system.''
   SREcon15 Europe, talk, 2015.
 
+\bibitem{cloudwatch_anomaly}
+{Amazon Web Services}, ``Using amazon cloudwatch anomaly detection.'' AWS
+  CloudWatch User Guide.
+\newblock Accessed: 2026-11-28.
+
 \bibitem{automap2020}
 M.~Ma, J.~Xu, Y.~Wang, P.~Chen, Z.~Zhang, and P.~Wang, ``Automap: Diagnose your
   microservice-based web applications automatically,'' in {\em Proceedings of
@@ -78,9 +83,15 @@ S.~Ahmad, A.~Lavin, S.~Purdy, and Z.~Agha, ``Unsupervised real-time anomaly
   detection for streaming data,'' {\em Neurocomputing}, vol.~262, pp.~134--147,
   2017.
 
-\bibitem{loghub2020}
+\bibitem{oliner_stearley2007}
+A.~J. Oliner and J.~Stearley, ``What supercomputers say: A study of five system
+  logs,'' in {\em 37th Annual IEEE/IFIP International Conference on Dependable
+  Systems and Networks (DSN)}, pp.~575--584, IEEE, 2007.
+
+\bibitem{loghub2023}
 J.~Zhu, S.~He, P.~He, J.~Liu, and M.~R. Lyu, ``Loghub: A large collection of
   system log datasets for ai-driven log analytics,'' in {\em 2023 IEEE 34th
-  International Symposium on Software Reliability Engineering}, 2023.
+  International Symposium on Software Reliability Engineering}, pp.~355--366,
+  IEEE, 2023.
 
 \end{thebibliography}
