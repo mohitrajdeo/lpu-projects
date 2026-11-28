@@ -1,5 +1,6 @@
 {
-  "generated_at_utc": "2026-11-28T06:14:13.814572+00:00",
+  "generated_at_utc": "2026-11-28T08:35:18.953733+00:00",
+  "analysis_sha256": "8432dfa741b726666b2297760cff1d860c8bd883e7d4da3117017ec1bb963cb3",
   "nab_profile": "standard",
   "nab_cost_matrix": {
     "tpWeight": 1.0,
@@ -72,6 +73,7 @@
     "dataset": "Loghub BGL_2k (human-labelled)",
     "total_lines": 2000,
     "labelled_anomalies": 143,
+    "distinct_alert_categories": 12,
     "tp": 90,
     "fp": 502,
     "fn": 53,

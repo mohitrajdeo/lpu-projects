@@ -16,6 +16,7 @@ Assumptions and limitations:
     reported alongside the false-alert reduction.
 """
 
+import hashlib
 import json
 import random
 from datetime import datetime, timezone
@@ -166,6 +167,9 @@ def summarise(name, fn, healthy, holdout_seq, holdout_labels):
 def main():
     prov = provenance()
     prov["commands"] = ["python benchmark/alert_suppression_analysis.py"]
+    prov["generator_sha256"] = hashlib.sha256(
+        Path(__file__).with_name("generate_telemetry_data.py").read_bytes()).hexdigest()
+    prov["analysis_sha256"] = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
     prov["note"] = "Sensitivity sweep of post-detection burst suppression; not a tuned or calibrated result."
     healthy = healthy_streams()
     seq, labels = holdout_stream()

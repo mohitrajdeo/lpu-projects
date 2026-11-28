@@ -1,7 +1,7 @@
 {
-  "generated_at_utc": "2026-11-28T07:43:49.304921+00:00",
+  "generated_at_utc": "2026-11-28T08:09:43.592360+00:00",
   "provenance": {
-    "generated_at_utc": "2026-11-28T07:41:39.021431+00:00",
+    "generated_at_utc": "2026-11-28T08:08:03.543904+00:00",
     "seed": 42,
     "python": "3.13.1",
     "platform": "Windows-11-10.0.26300-SP0",
@@ -17,7 +17,9 @@
     "commands": [
       "python benchmark/alert_suppression_analysis.py"
     ],
-    "note": "Sensitivity sweep of post-detection burst suppression; not a tuned or calibrated result."
+    "note": "Sensitivity sweep of post-detection burst suppression; not a tuned or calibrated result.",
+    "generator_sha256": "bc3d44729f7349c01712fcce1ee434341d7c0b12acba8468121ca79ddc610802",
+    "analysis_sha256": "647d0e428930ef203825562ac3fd0bd8fe2f5565f2cf916d3c31676a4277a260"
   },
   "description": "Burst-confirmation suppression applied to raw hybrid alerts; threshold settings unchanged.",
   "healthy_trials": 40,

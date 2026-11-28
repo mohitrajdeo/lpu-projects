@@ -216,6 +216,7 @@ def evaluate_labeled_logs():
         "dataset": "Loghub BGL_2k (human-labelled)",
         "total_lines": len(df),
         "labelled_anomalies": int(np.sum(y_true)),
+        "distinct_alert_categories": int(df.loc[df["Label"].astype(str) != "-", "Label"].nunique()),
         "tp": tp, "fp": fp, "fn": fn, "tn": tn,
         "precision_pct": round(precision * 100, 2),
         "recall_pct": round(recall * 100, 2),
@@ -230,6 +231,7 @@ def main():
 
     results = {
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+        "analysis_sha256": hashlib.sha256(open(__file__, "rb").read()).hexdigest(),
         "nab_profile": "standard",
         "nab_cost_matrix": COST_MATRIX,
         "nab_probationary_percent": PROBATIONARY_PERCENT,
