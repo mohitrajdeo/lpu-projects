@@ -1,0 +1,99 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+
+\begin{document}
+\title{Recall--False-Alarm Trade-offs in Calibrating a Hybrid Detector for Simulated Microservice Telemetry}
+
+\author{\IEEEauthorblockN{Mohit Raj Deo, Akash Choudhary, Ujjwal Kumar, Shyam Sundar, Priyanshu Sharma, Saif Siddique}
+\IEEEauthorblockA{School of Computer Science and Engineering, Lovely Professional University, Punjab, India\\
+\{mohitrajdeo, akash.choudhary, ujjwal.kumar, shyam.sundar, priyanshu.sharma, saif.siddique\}@lpu.in}}
+
+\maketitle
+
+\begin{abstract}
+Anomaly detectors for service telemetry face an operating-point trade-off: high recall can produce an alert burden that makes the detector difficult to use. We report a controlled calibration study of a hybrid rule combining prior-only rolling z-scores, Isolation Forest, and fixed critical-value rules on simulated microservice telemetry. A predeclared selection procedure searched 33 configurations on 20 validation seeds, required mean recall of at least 90\%, and minimized false-positive ticks. The selected configuration was evaluated once on 20 held-out seeds from the same generator. It achieved 93.21\% mean recall and 40.87\% precision, with a 36.04\% false-positive rate and 356.80 false-positive ticks per 1,250-row holdout. Relative to the uncalibrated hybrid, false-positive ticks fell by 32.24\% while recall fell by 1.85 percentage points. A static-threshold baseline had zero false positives but 57.06\% recall; its F1 was higher than the calibrated hybrid's. Thus, calibration improved one operating point under a recall constraint but did not yield a generally superior detector. All traces share one synthetic generator and fixed fault shapes, so the results characterize noise variation within this simulation and do not establish workload generalization or production performance.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Anomaly detection, microservice telemetry, threshold calibration, false alarms, reproducibility.
+\end{IEEEkeywords}
+
+\section{Introduction}
+Operational monitoring must balance missed anomalies against excessive alerts. Static thresholds are transparent and can have a low alert burden, but may miss faults whose values remain below fixed bounds. Learned or adaptive detectors can raise recall while generating many false positives. This tension is relevant to microservice operations, where telemetry is noisy and service behavior changes over time~\cite{microservices_faults,cloudwatch_anomaly}.
+
+This paper studies one bounded question: under a fixed recall requirement, how much can validation-only threshold selection reduce false-positive burden on fresh traces from the same telemetry generator? We examine an existing hybrid detector that combines rolling z-scores, Isolation Forest~\cite{isolation_forest}, and fixed critical-value rules. We do not propose a new detector, evaluate root-cause analysis, or measure service recovery.
+
+The study contributes (1) a predeclared validation/frozen-seed selection procedure, (2) a per-seed comparison of static, uncalibrated, and selected hybrid policies, and (3) an explicit account of the residual false-alarm burden and the limits of the synthetic evaluation. This is an exploratory empirical calibration study; the results are descriptive and specific to one generator.
+
+\section{Study Design}
+\subsection{Telemetry and data split}
+Each trace contains 1,500 one-second samples of request rate, CPU, memory, latency, and error rate. The generator adds three fixed labelled fault regions: CPU throttling (samples 300--379), a memory leak (720--799 labelled anomalous, with the ramp starting earlier), and an error/latency storm (1050--1149). The traces differ by random noise seed; fault shapes, fault locations, and labels are shared. The first 250 rows are normal and are used to fit the forest and warm the rolling detector. Metrics are scored only on the remaining 1,250 rows.
+
+Seeds 42--61 form the calibration set. The predeclared protocol reserves seeds 102--121 for one frozen evaluation. Seeds 82--101 had been used in a preliminary run and are excluded from the primary analysis. The protocol specifies a 90\% mean-recall floor on the calibration seeds, then chooses the qualifying candidate with the fewest mean false-positive ticks. Only the selected policy and two unchanged baselines are scored on the frozen seeds.
+
+The plan, candidate grid, selection rule, timestamps, and SHA-256 digests are stored with the results. The record is local to the project and was not deposited in an external preregistration registry; we therefore describe it as a predeclared, hash-recorded protocol rather than independently timestamped preregistration.
+
+\subsection{Policies}
+The static baseline applies fixed per-metric bounds. The uncalibrated hybrid raises an alert when any component fires: a rolling z-score above 2.75, an Isolation Forest anomaly under contamination 0.05 (including the configured score threshold), or a fixed critical-value rule. The selected hybrid retains the same OR structure and critical rules, sets the z-score threshold to 4.0, and uses Isolation Forest contamination 0.01. Other detector settings are unchanged.
+
+The calibration grid contains 33 predeclared candidates spanning z-score thresholds, Isolation Forest settings, fusion rules, persistence filters, and a small number of combinations. No selection decision uses frozen-seed outcomes. The static and uncalibrated policies are retained as baselines, not tuned against the frozen data.
+
+\subsection{Metrics}
+For each seed we compute precision, recall, F1, and false-positive rate from the confusion matrix. We also report false-positive ticks: individual normal samples at which an alert was raised. This is not a count of distinct operator notifications. Summary values are means and sample standard deviations across the 20 frozen seeds. Detection delay and response time are not primary outcomes in this paper because the study targets classification operating points, not recovery.
+
+\section{Results}
+Table~\ref{tab:results} reports the frozen-seed results. The calibrated hybrid met the predeclared mean-recall target (93.21\%) and reduced false-positive ticks from 526.55 to 356.80 per seed, a 32.24\% reduction. Recall decreased by 1.85 percentage points; the false-positive rate decreased by 17.15 percentage points, from 53.19\% to 36.04\%.
+
+The remaining alert burden is substantial. The calibrated policy produces about 357 false-positive ticks in each 1,250-row holdout on average, and its mean precision is 40.87\%. It is not uniformly better than static thresholding: the static baseline has no false-positive ticks in this test, lower recall (57.06\%), and higher F1 (72.66\% versus 56.68\%). The result supports a constrained operating-point trade-off, not overall detector superiority.
+
+\begin{table}[t]
+\centering
+\caption{Frozen evaluation on seeds 102--121; mean $\pm$ sample SD across 20 seeds.}
+\label{tab:results}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Policy & Recall (\%) & FPR (\%) & FP ticks & F1 (\%) \\
+\midrule
+Static & $57.06\pm0.64$ & $0.00\pm0.00$ & $0.00\pm0.00$ & $72.66\pm0.52$ \\
+Hybrid & $95.06\pm0.89$ & $53.19\pm2.63$ & $526.55\pm26.06$ & $47.85\pm1.22$ \\
+Calibrated & $93.21\pm1.06$ & $36.04\pm6.08$ & $356.80\pm60.22$ & $56.68\pm3.98$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Figure~\ref{fig:tradeoff} displays the recall--FPR operating points. The horizontal and vertical bars show between-seed sample standard deviations; they are descriptive and not confidence intervals. The calibrated point moves toward a lower false-positive rate while retaining a high mean recall, but substantial variability and high residual FPR remain.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\columnwidth]{figures/recall_fpr_tradeoff.png}
+\caption{Recall versus false-positive rate on the frozen seeds. Points are per-policy means; bars show sample SD across 20 seeds.}
+\label{fig:tradeoff}
+\end{figure}
+
+\section{Discussion}
+The selected setting demonstrates that a recall-constrained search can reduce the false-positive burden of this hybrid rule on held-out noise realizations. However, the search does not make the detector production-ready: the false-positive rate remains 36.04\%, and the static baseline achieves a higher F1 by favoring precision. A practical deployment would need workload-specific alert budgets, independent fault patterns, and evaluation of alert episodes and operational costs.
+
+This study intentionally excludes simulated response-time results, mock actuator behavior, Kubernetes pod replacement, log parsing, retrieval, and action selection. Those components answer different questions and were not evaluated by this calibration experiment. Removing them narrows the claims to the evidence available here.
+
+\section{Threats to Validity}
+\textbf{Construct validity:} Fault labels are generated by the same code that creates fixed fault shapes. Anomaly regions are not independently labelled from real operational traces. False-positive ticks are sample-level counts and do not directly measure pages, triage effort, or user impact.
+
+\textbf{Internal validity:} Calibration examines 33 candidates on 20 validation seeds, which can overfit that generator despite the separate frozen seeds. The selection rule was fixed before frozen evaluation, and the frozen artifact records seed-level metrics and dataset hashes. No significance tests were predeclared or performed; all comparisons are descriptive.
+
+\textbf{External validity:} All 40 primary traces share one generator, three fault regions, fixed fault locations, and fixed labels. Only random noise varies. The findings do not establish performance on other services, fault shapes, public datasets, Kubernetes clusters, or production telemetry.
+
+\section{Reproducibility and Availability}
+The frozen results, local predeclared protocol, and source scripts are included in the accompanying reproduction bundle. From the bundle root, run \url{python reproduction/validation_only_calibration.py} to rerun the analysis. The result artifact records software versions, platform, dataset hashes, source hashes, split, selected configuration, and per-seed metrics. The local timestamp/hash record does not provide third-party timestamp verification.
+
+\section{Conclusion}
+On 20 frozen traces from one synthetic generator, validation-only calibration reduced hybrid false-positive ticks by 32.24\% while mean recall declined by 1.85 percentage points. The calibrated detector still had a 36.04\% false-positive rate and lower F1 than the static baseline. These results characterize one simulated operating-point trade-off; they do not establish a generally superior detector or support claims about autonomous recovery. Independent workloads and stronger detector baselines are necessary before broader conclusions.
+
+\bibliographystyle{ieeetr}
+\bibliography{references}
+\end{document}

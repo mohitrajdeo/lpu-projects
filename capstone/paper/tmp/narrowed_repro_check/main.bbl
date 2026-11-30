@@ -1,0 +1,19 @@
+\begin{thebibliography}{1}
+
+\bibitem{microservices_faults}
+X.~Zhou, X.~Peng, T.~Xie, J.~Sun, C.~Ji, W.~Li, and D.~Ding, ``Fault analysis
+  and debugging of microservice systems: Industrial survey, benchmark system,
+  and empirical study,'' {\em IEEE Transactions on Software Engineering},
+  vol.~47, no.~2, pp.~243--260, 2021.
+
+\bibitem{cloudwatch_anomaly}
+{Amazon Web Services}, ``Using {Amazon CloudWatch} anomaly detection.'' AWS
+  CloudWatch User Guide.
+\newblock Accessed November 2026.
+
+\bibitem{isolation_forest}
+F.~T. Liu, K.~M. Ting, and Z.-H. Zhou, ``Isolation forest,'' in {\em
+  Proceedings of the Eighth IEEE International Conference on Data Mining},
+  pp.~413--422, IEEE, 2008.
+
+\end{thebibliography}
