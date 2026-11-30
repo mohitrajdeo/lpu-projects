@@ -1,0 +1,2759 @@
+{
+  "experiment": "exploratory_standalone_iforest_extension",
+  "status": "complete",
+  "scope": "Standalone Isolation Forest is calibrated on seeds 42--61 and evaluated on new seeds 142--161 from the same generator.",
+  "protocol_sha256": "54bc55e16e3491959e9904a71a13f889481b9bb2fd5704a67fa948de076bb6f9",
+  "protocol_sha256_at_evaluation": "54bc55e16e3491959e9904a71a13f889481b9bb2fd5704a67fa948de076bb6f9",
+  "protocol_unchanged_at_evaluation": true,
+  "split": {
+    "validation_seeds": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61
+    ],
+    "evaluation_seeds": [
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      160,
+      161
+    ],
+    "recall_floor_pct": 90.0,
+    "holdout_rows_per_seed": 1250
+  },
+  "standalone_iforest": {
+    "contamination_grid": [
+      0.01,
+      0.05,
+      0.1
+    ],
+    "score_threshold_grid": [
+      0.55,
+      0.65,
+      0.75,
+      0.85
+    ],
+    "score_definition": "Isolation Forest predict==-1 OR clip(0.5 - decision_function, 0, 1) > threshold",
+    "selected": {
+      "contamination": 0.01,
+      "score_threshold": 0.55,
+      "validation_mean_recall_pct": 91.059,
+      "validation_mean_false_alert_count": 307.2,
+      "validation_mean_f1_pct": 59.225,
+      "selection_rule": "recall >= 90%; minimize mean FP ticks; tie-break higher recall, higher F1, lower contamination, lower score threshold"
+    }
+  },
+  "comparators": {
+    "calibrated_hybrid": {
+      "id": "c_z4.0_c0.01",
+      "family": "combined",
+      "description": "z=4.0, IF contamination 0.01 (OR critical), pre-declared combination",
+      "z_threshold": 4.0,
+      "if_contamination": 0.01,
+      "if_score_threshold": 0.65,
+      "combine": "z_or_f_or_c",
+      "fusion_threshold": null,
+      "persistence": null
+    },
+    "ewma_threshold": 5.0,
+    "cusum_threshold": 20.0,
+    "other_hybrid_and_static_settings": "unchanged from their existing result artifacts"
+  },
+  "validation_started_at_utc": "2026-11-30T07:39:29.844694+00:00",
+  "evaluation_started_at_utc": "2026-11-30T07:41:17.527962+00:00",
+  "completed_at_utc": "2026-11-30T07:41:58.995432+00:00",
+  "summary": {
+    "static": {
+      "precision_pct": {
+        "mean": 100.0,
+        "sample_sd": 0.0,
+        "min": 100.0,
+        "max": 100.0
+      },
+      "recall_pct": {
+        "mean": 56.595,
+        "sample_sd": 1.3231,
+        "min": 53.85,
+        "max": 59.62
+      },
+      "f1_pct": {
+        "mean": 72.2755,
+        "sample_sd": 1.0755,
+        "min": 70.0,
+        "max": 74.7
+      },
+      "false_alarm_rate_pct": {
+        "mean": 0.0,
+        "sample_sd": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "false_alert_count": {
+        "mean": 0.0,
+        "sample_sd": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "false_alert_episodes": {
+        "mean": 0.0,
+        "sample_sd": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    "uncalibrated_hybrid": {
+      "precision_pct": {
+        "mean": 32.835,
+        "sample_sd": 0.811,
+        "min": 31.38,
+        "max": 34.21
+      },
+      "recall_pct": {
+        "mean": 94.9435,
+        "sample_sd": 0.7605,
+        "min": 93.85,
+        "max": 96.54
+      },
+      "f1_pct": {
+        "mean": 48.789,
+        "sample_sd": 0.916,
+        "min": 47.13,
+        "max": 50.36
+      },
+      "false_alarm_rate_pct": {
+        "mean": 51.0455,
+        "sample_sd": 1.8691,
+        "min": 47.98,
+        "max": 54.34
+      },
+      "false_alert_count": {
+        "mean": 505.35,
+        "sample_sd": 18.4969,
+        "min": 475.0,
+        "max": 538.0
+      },
+      "false_alert_episodes": {
+        "mean": 105.4,
+        "sample_sd": 6.4433,
+        "min": 93.0,
+        "max": 115.0
+      }
+    },
+    "calibrated_hybrid": {
+      "precision_pct": {
+        "mean": 41.757,
+        "sample_sd": 2.3328,
+        "min": 38.09,
+        "max": 45.11
+      },
+      "recall_pct": {
+        "mean": 91.175,
+        "sample_sd": 3.9236,
+        "min": 81.54,
+        "max": 94.62
+      },
+      "f1_pct": {
+        "mean": 57.2045,
+        "sample_sd": 2.15,
+        "min": 53.01,
+        "max": 60.41
+      },
+      "false_alarm_rate_pct": {
+        "mean": 33.602,
+        "sample_sd": 3.7872,
+        "min": 26.06,
+        "max": 39.9
+      },
+      "false_alert_count": {
+        "mean": 332.65,
+        "sample_sd": 37.49,
+        "min": 258.0,
+        "max": 395.0
+      },
+      "false_alert_episodes": {
+        "mean": 91.9,
+        "sample_sd": 9.5361,
+        "min": 70.0,
+        "max": 106.0
+      }
+    },
+    "ewma": {
+      "precision_pct": {
+        "mean": 73.763,
+        "sample_sd": 0.3112,
+        "min": 73.01,
+        "max": 74.28
+      },
+      "recall_pct": {
+        "mean": 98.828,
+        "sample_sd": 0.2924,
+        "min": 98.46,
+        "max": 99.23
+      },
+      "f1_pct": {
+        "mean": 84.475,
+        "sample_sd": 0.2283,
+        "min": 83.99,
+        "max": 84.82
+      },
+      "false_alarm_rate_pct": {
+        "mean": 9.2305,
+        "sample_sd": 0.1514,
+        "min": 8.99,
+        "max": 9.6
+      },
+      "false_alert_count": {
+        "mean": 91.4,
+        "sample_sd": 1.5009,
+        "min": 89.0,
+        "max": 95.0
+      },
+      "false_alert_episodes": {
+        "mean": 4.0,
+        "sample_sd": 0.0,
+        "min": 4.0,
+        "max": 4.0
+      }
+    },
+    "cusum": {
+      "precision_pct": {
+        "mean": 78.467,
+        "sample_sd": 1.2077,
+        "min": 76.49,
+        "max": 80.6
+      },
+      "recall_pct": {
+        "mean": 93.462,
+        "sample_sd": 0.6839,
+        "min": 92.31,
+        "max": 94.62
+      },
+      "f1_pct": {
+        "mean": 85.304,
+        "sample_sd": 0.763,
+        "min": 84.03,
+        "max": 86.23
+      },
+      "false_alarm_rate_pct": {
+        "mean": 6.743,
+        "sample_sd": 0.4823,
+        "min": 5.86,
+        "max": 7.58
+      },
+      "false_alert_count": {
+        "mean": 66.75,
+        "sample_sd": 4.778,
+        "min": 58.0,
+        "max": 75.0
+      },
+      "false_alert_episodes": {
+        "mean": 49.7,
+        "sample_sd": 3.2783,
+        "min": 45.0,
+        "max": 57.0
+      }
+    },
+    "standalone_iforest": {
+      "precision_pct": {
+        "mean": 42.1205,
+        "sample_sd": 2.3599,
+        "min": 38.22,
+        "max": 45.51
+      },
+      "recall_pct": {
+        "mean": 89.269,
+        "sample_sd": 5.7892,
+        "min": 73.85,
+        "max": 93.85
+      },
+      "f1_pct": {
+        "mean": 57.136,
+        "sample_sd": 2.436,
+        "min": 51.97,
+        "max": 60.61
+      },
+      "false_alarm_rate_pct": {
+        "mean": 32.3985,
+        "sample_sd": 3.8871,
+        "min": 24.24,
+        "max": 38.89
+      },
+      "false_alert_count": {
+        "mean": 320.75,
+        "sample_sd": 38.4815,
+        "min": 240.0,
+        "max": 385.0
+      },
+      "false_alert_episodes": {
+        "mean": 82.55,
+        "sample_sd": 10.349,
+        "min": 57.0,
+        "max": 99.0
+      }
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 142,
+      "metrics": {
+        "static": {
+          "tp": 147,
+          "fp": 0,
+          "fn": 113,
+          "tn": 990,
+          "precision_pct": 100.0,
+          "recall_pct": 56.54,
+          "f1_pct": 72.24,
+          "false_alarm_rate_pct": 0.0,
+          "false_alert_count": 0,
+          "false_alert_episodes": 0,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 31.67,
+            "max_delay_ticks": 62
+          }
+        },
+        "uncalibrated_hybrid": {
+          "tp": 244,
+          "fp": 504,
+          "fn": 16,
+          "tn": 486,
+          "precision_pct": 32.62,
+          "recall_pct": 93.85,
+          "f1_pct": 48.41,
+          "false_alarm_rate_pct": 50.91,
+          "false_alert_count": 504,
+          "false_alert_episodes": 105,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          }
+        },
+        "calibrated_hybrid": {
+          "tp": 241,
+          "fp": 336,
+          "fn": 19,
+          "tn": 654,
+          "precision_pct": 41.77,
+          "recall_pct": 92.69,
+          "f1_pct": 57.59,
+          "false_alarm_rate_pct": 33.94,
+          "false_alert_count": 336,
+          "false_alert_episodes": 106,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          }
+        },
+        "ewma": {
+          "tp": 257,
+          "fp": 90,
+          "fn": 3,
+          "tn": 900,
+          "precision_pct": 74.06,
+          "recall_pct": 98.85,
+          "f1_pct": 84.68,
+          "false_alarm_rate_pct": 9.09,
+          "false_alert_count": 90,
+          "false_alert_episodes": 4,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 1.0,
+            "max_delay_ticks": 3
+          }
+        },
+        "cusum": {
+          "tp": 246,
+          "fp": 67,
+          "fn": 14,
+          "tn": 923,
+          "precision_pct": 78.59,
+          "recall_pct": 94.62,
+          "f1_pct": 85.86,
+          "false_alarm_rate_pct": 6.77,
+          "false_alert_count": 67,
+          "false_alert_episodes": 50,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.67,
+            "max_delay_ticks": 2
+          }
+        },
+        "standalone_iforest": {
+          "tp": 239,
+          "fp": 328,
+          "fn": 21,
+          "tn": 662,
+          "precision_pct": 42.15,
+          "recall_pct": 91.92,
+          "f1_pct": 57.8,
+          "false_alarm_rate_pct": 33.13,
+          "false_alert_count": 328,
+          "false_alert_episodes": 99,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 6.67,
+            "max_delay_ticks": 20
+          }
+        }
+      }
+    },
+    {
+      "seed": 143,
+      "metrics": {
+        "static": {
+          "tp": 152,
+          "fp": 0,
+          "fn": 108,
+          "tn": 990,
+          "precision_pct": 100.0,
+          "recall_pct": 58.46,
+          "f1_pct": 73.79,
+          "false_alarm_rate_pct": 0.0,
+          "false_alert_count": 0,
+          "false_alert_episodes": 0,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 27.33,
+            "max_delay_ticks": 62
+          }
+        },
+        "uncalibrated_hybrid": {
+          "tp": 247,
+          "fp": 510,
+          "fn": 13,
+          "tn": 480,
+          "precision_pct": 32.63,
+          "recall_pct": 95.0,
+          "f1_pct": 48.57,
+          "false_alarm_rate_pct": 51.52,
+          "false_alert_count": 510,
+          "false_alert_episodes": 102,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          }
+        },
+        "calibrated_hybrid": {
+          "tp": 244,
+          "fp": 375,
+          "fn": 16,
+          "tn": 615,
+          "precision_pct": 39.42,
+          "recall_pct": 93.85,
+          "f1_pct": 55.52,
+          "false_alarm_rate_pct": 37.88,
+          "false_alert_count": 375,
+          "false_alert_episodes": 86,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          }
+        },
+        "ewma": {
+          "tp": 258,
+          "fp": 92,
+          "fn": 2,
+          "tn": 898,
+          "precision_pct": 73.71,
+          "recall_pct": 99.23,
+          "f1_pct": 84.59,
+          "false_alarm_rate_pct": 9.29,
+          "false_alert_count": 92,
+          "false_alert_episodes": 4,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.67,
+            "max_delay_ticks": 2
+          }
+        },
+        "cusum": {
+          "tp": 241,
+          "fp": 71,
+          "fn": 19,
+          "tn": 919,
+          "precision_pct": 77.24,
+          "recall_pct": 92.69,
+          "f1_pct": 84.27,
+          "false_alarm_rate_pct": 7.17,
+          "false_alert_count": 71,
+          "false_alert_episodes": 54,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          }
+        },
+        "standalone_iforest": {
+          "tp": 242,
+          "fp": 357,
+          "fn": 18,
+          "tn": 633,
+          "precision_pct": 40.4,
+          "recall_pct": 93.08,
+          "f1_pct": 56.34,
+          "false_alarm_rate_pct": 36.06,
+          "false_alert_count": 357,
+          "false_alert_episodes": 75,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 3.0,
+            "max_delay_ticks": 9
+          }
+        }
+      }
+    },
+    {
+      "seed": 144,
+      "metrics": {
+        "static": {
+          "tp": 144,
+          "fp": 0,
+          "fn": 116,
+          "tn": 990,
+          "precision_pct": 100.0,
+          "recall_pct": 55.38,
+          "f1_pct": 71.29,
+          "false_alarm_rate_pct": 0.0,
+          "false_alert_count": 0,
+          "false_alert_episodes": 0,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 27.33,
+            "max_delay_ticks": 60
+          }
+        },
+        "uncalibrated_hybrid": {
+          "tp": 246,
+          "fp": 538,
+          "fn": 14,
+          "tn": 452,
+          "precision_pct": 31.38,
+          "recall_pct": 94.62,
+          "f1_pct": 47.13,
+          "false_alarm_rate_pct": 54.34,
+          "false_alert_count": 538,
+          "false_alert_episodes": 112,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          }
+        },
+        "calibrated_hybrid": {
+          "tp": 215,
+          "fp": 285,
+          "fn": 45,
+          "tn": 705,
+          "precision_pct": 43.0,
+          "recall_pct": 82.69,
+          "f1_pct": 56.58,
+          "false_alarm_rate_pct": 28.79,
+          "false_alert_count": 285,
+          "false_alert_episodes": 102,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          }
+        },
+        "ewma": {
+          "tp": 257,
+          "fp": 91,
+          "fn": 3,
+          "tn": 899,
+          "precision_pct": 73.85,
+          "recall_pct": 98.85,
+          "f1_pct": 84.54,
+          "false_alarm_rate_pct": 9.19,
+          "false_alert_count": 91,
+          "false_alert_episodes": 4,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 1.0,
+            "max_delay_ticks": 3
+          }
+        },
+        "cusum": {
+          "tp": 241,
+          "fp": 59,
+          "fn": 19,
+          "tn": 931,
+          "precision_pct": 80.33,
+          "recall_pct": 92.69,
+          "f1_pct": 86.07,
+          "false_alarm_rate_pct": 5.96,
+          "false_alert_count": 59,
+          "false_alert_episodes": 46,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          }
+        },
+        "standalone_iforest": {
+          "tp": 200,
+          "fp": 273,
+          "fn": 60,
+          "tn": 717,
+          "precision_pct": 42.28,
+          "recall_pct": 76.92,
+          "f1_pct": 54.57,
+          "false_alarm_rate_pct": 27.58,
+          "false_alert_count": 273,
+          "false_alert_episodes": 93,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 5.0,
+            "max_delay_ticks": 15
+          }
+        }
+      }
+    },
+    {
+      "seed": 145,
+      "metrics": {
+        "static": {
+          "tp": 146,
+          "fp": 0,
+          "fn": 114,
+          "tn": 990,
+          "precision_pct": 100.0,
+          "recall_pct": 56.15,
+          "f1_pct": 71.92,
+          "false_alarm_rate_pct": 0.0,
+          "false_alert_count": 0,
+          "false_alert_episodes": 0,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 30.67,
+            "max_delay_ticks": 63
+          }
+        },
+        "uncalibrated_hybrid": {
+          "tp": 246,
+          "fp": 533,
+          "fn": 14,
+          "tn": 457,
+          "precision_pct": 31.58,
+          "recall_pct": 94.62,
+          "f1_pct": 47.35,
+          "false_alarm_rate_pct": 53.84,
+          "false_alert_count": 533,
+          "false_alert_episodes": 96,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          }
+        },
+        "calibrated_hybrid": {
+          "tp": 231,
+          "fp": 366,
+          "fn": 29,
+          "tn": 624,
+          "precision_pct": 38.69,
+          "recall_pct": 88.85,
+          "f1_pct": 53.91,
+          "false_alarm_rate_pct": 36.97,
+          "false_alert_count": 366,
+          "false_alert_episodes": 97,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          }
+        },
+        "ewma": {
+          "tp": 257,
+          "fp": 91,
+          "fn": 3,
+          "tn": 899,
+          "precision_pct": 73.85,
+          "recall_pct": 98.85,
+          "f1_pct": 84.54,
+          "false_alarm_rate_pct": 9.19,
+          "false_alert_count": 91,
+          "false_alert_episodes": 4,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 1.0,
+            "max_delay_ticks": 3
+          }
+        },
+        "cusum": {
+          "tp": 240,
+          "fp": 71,
+          "fn": 20,
+          "tn": 919,
+          "precision_pct": 77.17,
+          "recall_pct": 92.31,
+          "f1_pct": 84.06,
+          "false_alarm_rate_pct": 7.17,
+          "false_alert_count": 71,
+          "false_alert_episodes": 50,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.33,
+            "max_delay_ticks": 1
+          }
+        },
+        "standalone_iforest": {
+          "tp": 222,
+          "fp": 353,
+          "fn": 38,
+          "tn": 637,
+          "precision_pct": 38.61,
+          "recall_pct": 85.38,
+          "f1_pct": 53.17,
+          "false_alarm_rate_pct": 35.66,
+          "false_alert_count": 353,
+          "false_alert_episodes": 87,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 3.33,
+            "max_delay_ticks": 10
+          }
+        }
+      }
+    },
+    {
+      "seed": 146,
+      "metrics": {
+        "static": {
+          "tp": 147,
+          "fp": 0,
+          "fn": 113,
+          "tn": 990,
+          "precision_pct": 100.0,
+          "recall_pct": 56.54,
+          "f1_pct": 72.24,
+          "false_alarm_rate_pct": 0.0,
+          "false_alert_count": 0,
+          "false_alert_episodes": 0,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 33.0,
+            "max_delay_ticks": 65
+          }
+        },
+        "uncalibrated_hybrid": {
+          "tp": 248,
+          "fp": 495,
+          "fn": 12,
+          "tn": 495,
+          "precision_pct": 33.38,
+          "recall_pct": 95.38,
+          "f1_pct": 49.45,
+          "false_alarm_rate_pct": 50.0,
+          "false_alert_count": 495,
+          "false_alert_episodes": 100,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          }
+        },
+        "calibrated_hybrid": {
+          "tp": 212,
+          "fp": 258,
+          "fn": 48,
+          "tn": 732,
+          "precision_pct": 45.11,
+          "recall_pct": 81.54,
+          "f1_pct": 58.08,
+          "false_alarm_rate_pct": 26.06,
+          "false_alert_count": 258,
+          "false_alert_episodes": 86,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          }
+        },
+        "ewma": {
+          "tp": 256,
+          "fp": 91,
+          "fn": 4,
+          "tn": 899,
+          "precision_pct": 73.78,
+          "recall_pct": 98.46,
+          "f1_pct": 84.35,
+          "false_alarm_rate_pct": 9.19,
+          "false_alert_count": 91,
+          "false_alert_episodes": 4,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 1.33,
+            "max_delay_ticks": 4
+          }
+        },
+        "cusum": {
+          "tp": 243,
+          "fp": 61,
+          "fn": 17,
+          "tn": 929,
+          "precision_pct": 79.93,
+          "recall_pct": 93.46,
+          "f1_pct": 86.17,
+          "false_alarm_rate_pct": 6.16,
+          "false_alert_count": 61,
+          "false_alert_episodes": 45,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.33,
+            "max_delay_ticks": 1
+          }
+        },
+        "standalone_iforest": {
+          "tp": 192,
+          "fp": 240,
+          "fn": 68,
+          "tn": 750,
+          "precision_pct": 44.44,
+          "recall_pct": 73.85,
+          "f1_pct": 55.49,
+          "false_alarm_rate_pct": 24.24,
+          "false_alert_count": 240,
+          "false_alert_episodes": 71,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 6.33,
+            "max_delay_ticks": 19
+          }
+        }
+      }
+    },
+    {
+      "seed": 147,
+      "metrics": {
+        "static": {
+          "tp": 148,
+          "fp": 0,
+          "fn": 112,
+          "tn": 990,
+          "precision_pct": 100.0,
+          "recall_pct": 56.92,
+          "f1_pct": 72.55,
+          "false_alarm_rate_pct": 0.0,
+          "false_alert_count": 0,
+          "false_alert_episodes": 0,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 33.67,
+            "max_delay_ticks": 65
+          }
+        },
+        "uncalibrated_hybrid": {
+          "tp": 249,
+          "fp": 530,
+          "fn": 11,
+          "tn": 460,
+          "precision_pct": 31.96,
+          "recall_pct": 95.77,
+          "f1_pct": 47.93,
+          "false_alarm_rate_pct": 53.54,
+          "false_alert_count": 530,
+          "false_alert_episodes": 110,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          }
+        },
+        "calibrated_hybrid": {
+          "tp": 244,
+          "fp": 333,
+          "fn": 16,
+          "tn": 657,
+          "precision_pct": 42.29,
+          "recall_pct": 93.85,
+          "f1_pct": 58.3,
+          "false_alarm_rate_pct": 33.64,
+          "false_alert_count": 333,
+          "false_alert_episodes": 98,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          }
+        },
+        "ewma": {
+          "tp": 257,
+          "fp": 90,
+          "fn": 3,
+          "tn": 900,
+          "precision_pct": 74.06,
+          "recall_pct": 98.85,
+          "f1_pct": 84.68,
+          "false_alarm_rate_pct": 9.09,
+          "false_alert_count": 90,
+          "false_alert_episodes": 4,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 1.0,
+            "max_delay_ticks": 3
+          }
+        },
+        "cusum": {
+          "tp": 244,
+          "fp": 65,
+          "fn": 16,
+          "tn": 925,
+          "precision_pct": 78.96,
+          "recall_pct": 93.85,
+          "f1_pct": 85.76,
+          "false_alarm_rate_pct": 6.57,
+          "false_alert_count": 65,
+          "false_alert_episodes": 49,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.33,
+            "max_delay_ticks": 1
+          }
+        },
+        "standalone_iforest": {
+          "tp": 240,
+          "fp": 321,
+          "fn": 20,
+          "tn": 669,
+          "precision_pct": 42.78,
+          "recall_pct": 92.31,
+          "f1_pct": 58.47,
+          "false_alarm_rate_pct": 32.42,
+          "false_alert_count": 321,
+          "false_alert_episodes": 89,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 3.67,
+            "max_delay_ticks": 11
+          }
+        }
+      }
+    },
+    {
+      "seed": 148,
+      "metrics": {
+        "static": {
+          "tp": 152,
+          "fp": 0,
+          "fn": 108,
+          "tn": 990,
+          "precision_pct": 100.0,
+          "recall_pct": 58.46,
+          "f1_pct": 73.79,
+          "false_alarm_rate_pct": 0.0,
+          "false_alert_count": 0,
+          "false_alert_episodes": 0,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 31.33,
+            "max_delay_ticks": 61
+          }
+        },
+        "uncalibrated_hybrid": {
+          "tp": 248,
+          "fp": 510,
+          "fn": 12,
+          "tn": 480,
+          "precision_pct": 32.72,
+          "recall_pct": 95.38,
+          "f1_pct": 48.72,
+          "false_alarm_rate_pct": 51.52,
+          "false_alert_count": 510,
+          "false_alert_episodes": 108,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          }
+        },
+        "calibrated_hybrid": {
+          "tp": 244,
+          "fp": 393,
+          "fn": 16,
+          "tn": 597,
+          "precision_pct": 38.3,
+          "recall_pct": 93.85,
+          "f1_pct": 54.4,
+          "false_alarm_rate_pct": 39.7,
+          "false_alert_count": 393,
+          "false_alert_episodes": 94,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          }
+        },
+        "ewma": {
+          "tp": 257,
+          "fp": 95,
+          "fn": 3,
+          "tn": 895,
+          "precision_pct": 73.01,
+          "recall_pct": 98.85,
+          "f1_pct": 83.99,
+          "false_alarm_rate_pct": 9.6,
+          "false_alert_count": 95,
+          "false_alert_episodes": 4,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 1.0,
+            "max_delay_ticks": 3
+          }
+        },
+        "cusum": {
+          "tp": 242,
+          "fp": 67,
+          "fn": 18,
+          "tn": 923,
+          "precision_pct": 78.32,
+          "recall_pct": 93.08,
+          "f1_pct": 85.06,
+          "false_alarm_rate_pct": 6.77,
+          "false_alert_count": 67,
+          "false_alert_episodes": 49,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          }
+        },
+        "standalone_iforest": {
+          "tp": 243,
+          "fp": 385,
+          "fn": 17,
+          "tn": 605,
+          "precision_pct": 38.69,
+          "recall_pct": 93.46,
+          "f1_pct": 54.73,
+          "false_alarm_rate_pct": 38.89,
+          "false_alert_count": 385,
+          "false_alert_episodes": 89,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.33,
+            "max_delay_ticks": 1
+          }
+        }
+      }
+    },
+    {
+      "seed": 149,
+      "metrics": {
+        "static": {
+          "tp": 146,
+          "fp": 0,
+          "fn": 114,
+          "tn": 990,
+          "precision_pct": 100.0,
+          "recall_pct": 56.15,
+          "f1_pct": 71.92,
+          "false_alarm_rate_pct": 0.0,
+          "false_alert_count": 0,
+          "false_alert_episodes": 0,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 30.0,
+            "max_delay_ticks": 63
+          }
+        },
+        "uncalibrated_hybrid": {
+          "tp": 249,
+          "fp": 504,
+          "fn": 11,
+          "tn": 486,
+          "precision_pct": 33.07,
+          "recall_pct": 95.77,
+          "f1_pct": 49.16,
+          "false_alarm_rate_pct": 50.91,
+          "false_alert_count": 504,
+          "false_alert_episodes": 93,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          }
+        },
+        "calibrated_hybrid": {
+          "tp": 242,
+          "fp": 340,
+          "fn": 18,
+          "tn": 650,
+          "precision_pct": 41.58,
+          "recall_pct": 93.08,
+          "f1_pct": 57.48,
+          "false_alarm_rate_pct": 34.34,
+          "false_alert_count": 340,
+          "false_alert_episodes": 87,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          }
+        },
+        "ewma": {
+          "tp": 257,
+          "fp": 93,
+          "fn": 3,
+          "tn": 897,
+          "precision_pct": 73.43,
+          "recall_pct": 98.85,
+          "f1_pct": 84.26,
+          "false_alarm_rate_pct": 9.39,
+          "false_alert_count": 93,
+          "false_alert_episodes": 4,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 1.0,
+            "max_delay_ticks": 3
+          }
+        },
+        "cusum": {
+          "tp": 245,
+          "fp": 71,
+          "fn": 15,
+          "tn": 919,
+          "precision_pct": 77.53,
+          "recall_pct": 94.23,
+          "f1_pct": 85.07,
+          "false_alarm_rate_pct": 7.17,
+          "false_alert_count": 71,
+          "false_alert_episodes": 53,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.33,
+            "max_delay_ticks": 1
+          }
+        },
+        "standalone_iforest": {
+          "tp": 240,
+          "fp": 332,
+          "fn": 20,
+          "tn": 658,
+          "precision_pct": 41.96,
+          "recall_pct": 92.31,
+          "f1_pct": 57.69,
+          "false_alarm_rate_pct": 33.54,
+          "false_alert_count": 332,
+          "false_alert_episodes": 81,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 6.67,
+            "max_delay_ticks": 20
+          }
+        }
+      }
+    },
+    {
+      "seed": 150,
+      "metrics": {
+        "static": {
+          "tp": 155,
+          "fp": 0,
+          "fn": 105,
+          "tn": 990,
+          "precision_pct": 100.0,
+          "recall_pct": 59.62,
+          "f1_pct": 74.7,
+          "false_alarm_rate_pct": 0.0,
+          "false_alert_count": 0,
+          "false_alert_episodes": 0,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 26.67,
+            "max_delay_ticks": 61
+          }
+        },
+        "uncalibrated_hybrid": {
+          "tp": 251,
+          "fp": 490,
+          "fn": 9,
+          "tn": 500,
+          "precision_pct": 33.87,
+          "recall_pct": 96.54,
+          "f1_pct": 50.15,
+          "false_alarm_rate_pct": 49.49,
+          "false_alert_count": 490,
+          "false_alert_episodes": 104,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          }
+        },
+        "calibrated_hybrid": {
+          "tp": 246,
+          "fp": 337,
+          "fn": 14,
+          "tn": 653,
+          "precision_pct": 42.2,
+          "recall_pct": 94.62,
+          "f1_pct": 58.36,
+          "false_alarm_rate_pct": 34.04,
+          "false_alert_count": 337,
+          "false_alert_episodes": 102,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          }
+        },
+        "ewma": {
+          "tp": 258,
+          "fp": 93,
+          "fn": 2,
+          "tn": 897,
+          "precision_pct": 73.5,
+          "recall_pct": 99.23,
+          "f1_pct": 84.45,
+          "false_alarm_rate_pct": 9.39,
+          "false_alert_count": 93,
+          "false_alert_episodes": 4,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.67,
+            "max_delay_ticks": 2
+          }
+        },
+        "cusum": {
+          "tp": 240,
+          "fp": 70,
+          "fn": 20,
+          "tn": 920,
+          "precision_pct": 77.42,
+          "recall_pct": 92.31,
+          "f1_pct": 84.21,
+          "false_alarm_rate_pct": 7.07,
+          "false_alert_count": 70,
+          "false_alert_episodes": 50,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          }
+        },
+        "standalone_iforest": {
+          "tp": 244,
+          "fp": 328,
+          "fn": 16,
+          "tn": 662,
+          "precision_pct": 42.66,
+          "recall_pct": 93.85,
+          "f1_pct": 58.65,
+          "false_alarm_rate_pct": 33.13,
+          "false_alert_count": 328,
+          "false_alert_episodes": 94,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 1.67,
+            "max_delay_ticks": 5
+          }
+        }
+      }
+    },
+    {
+      "seed": 151,
+      "metrics": {
+        "static": {
+          "tp": 147,
+          "fp": 0,
+          "fn": 113,
+          "tn": 990,
+          "precision_pct": 100.0,
+          "recall_pct": 56.54,
+          "f1_pct": 72.24,
+          "false_alarm_rate_pct": 0.0,
+          "false_alert_count": 0,
+          "false_alert_episodes": 0,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 35.0,
+            "max_delay_ticks": 64
+          }
+        },
+        "uncalibrated_hybrid": {
+          "tp": 245,
+          "fp": 530,
+          "fn": 15,
+          "tn": 460,
+          "precision_pct": 31.61,
+          "recall_pct": 94.23,
+          "f1_pct": 47.34,
+          "false_alarm_rate_pct": 53.54,
+          "false_alert_count": 530,
+          "false_alert_episodes": 93,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          }
+        },
+        "calibrated_hybrid": {
+          "tp": 243,
+          "fp": 395,
+          "fn": 17,
+          "tn": 595,
+          "precision_pct": 38.09,
+          "recall_pct": 93.46,
+          "f1_pct": 54.12,
+          "false_alarm_rate_pct": 39.9,
+          "false_alert_count": 395,
+          "false_alert_episodes": 70,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          }
+        },
+        "ewma": {
+          "tp": 258,
+          "fp": 91,
+          "fn": 2,
+          "tn": 899,
+          "precision_pct": 73.93,
+          "recall_pct": 99.23,
+          "f1_pct": 84.73,
+          "false_alarm_rate_pct": 9.19,
+          "false_alert_count": 91,
+          "false_alert_episodes": 4,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.67,
+            "max_delay_ticks": 2
+          }
+        },
+        "cusum": {
+          "tp": 242,
+          "fp": 74,
+          "fn": 18,
+          "tn": 916,
+          "precision_pct": 76.58,
+          "recall_pct": 93.08,
+          "f1_pct": 84.03,
+          "false_alarm_rate_pct": 7.47,
+          "false_alert_count": 74,
+          "false_alert_episodes": 56,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.33,
+            "max_delay_ticks": 1
+          }
+        },
+        "standalone_iforest": {
+          "tp": 241,
+          "fp": 381,
+          "fn": 19,
+          "tn": 609,
+          "precision_pct": 38.75,
+          "recall_pct": 92.69,
+          "f1_pct": 54.65,
+          "false_alarm_rate_pct": 38.48,
+          "false_alert_count": 381,
+          "false_alert_episodes": 57,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 1.67,
+            "max_delay_ticks": 5
+          }
+        }
+      }
+    },
+    {
+      "seed": 152,
+      "metrics": {
+        "static": {
+          "tp": 146,
+          "fp": 0,
+          "fn": 114,
+          "tn": 990,
+          "precision_pct": 100.0,
+          "recall_pct": 56.15,
+          "f1_pct": 71.92,
+          "false_alarm_rate_pct": 0.0,
+          "false_alert_count": 0,
+          "false_alert_episodes": 0,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 29.33,
+            "max_delay_ticks": 61
+          }
+        },
+        "uncalibrated_hybrid": {
+          "tp": 244,
+          "fp": 475,
+          "fn": 16,
+          "tn": 515,
+          "precision_pct": 33.94,
+          "recall_pct": 93.85,
+          "f1_pct": 49.85,
+          "false_alarm_rate_pct": 47.98,
+          "false_alert_count": 475,
+          "false_alert_episodes": 110,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          }
+        },
+        "calibrated_hybrid": {
+          "tp": 244,
+          "fp": 352,
+          "fn": 16,
+          "tn": 638,
+          "precision_pct": 40.94,
+          "recall_pct": 93.85,
+          "f1_pct": 57.01,
+          "false_alarm_rate_pct": 35.56,
+          "false_alert_count": 352,
+          "false_alert_episodes": 93,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          }
+        },
+        "ewma": {
+          "tp": 258,
+          "fp": 92,
+          "fn": 2,
+          "tn": 898,
+          "precision_pct": 73.71,
+          "recall_pct": 99.23,
+          "f1_pct": 84.59,
+          "false_alarm_rate_pct": 9.29,
+          "false_alert_count": 92,
+          "false_alert_episodes": 4,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.67,
+            "max_delay_ticks": 2
+          }
+        },
+        "cusum": {
+          "tp": 244,
+          "fp": 75,
+          "fn": 16,
+          "tn": 915,
+          "precision_pct": 76.49,
+          "recall_pct": 93.85,
+          "f1_pct": 84.28,
+          "false_alarm_rate_pct": 7.58,
+          "false_alert_count": 75,
+          "false_alert_episodes": 57,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.67,
+            "max_delay_ticks": 2
+          }
+        },
+        "standalone_iforest": {
+          "tp": 241,
+          "fp": 337,
+          "fn": 19,
+          "tn": 653,
+          "precision_pct": 41.7,
+          "recall_pct": 92.69,
+          "f1_pct": 57.52,
+          "false_alarm_rate_pct": 34.04,
+          "false_alert_count": 337,
+          "false_alert_episodes": 79,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 2.0,
+            "max_delay_ticks": 6
+          }
+        }
+      }
+    },
+    {
+      "seed": 153,
+      "metrics": {
+        "static": {
+          "tp": 146,
+          "fp": 0,
+          "fn": 114,
+          "tn": 990,
+          "precision_pct": 100.0,
+          "recall_pct": 56.15,
+          "f1_pct": 71.92,
+          "false_alarm_rate_pct": 0.0,
+          "false_alert_count": 0,
+          "false_alert_episodes": 0,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 31.33,
+            "max_delay_ticks": 62
+          }
+        },
+        "uncalibrated_hybrid": {
+          "tp": 247,
+          "fp": 484,
+          "fn": 13,
+          "tn": 506,
+          "precision_pct": 33.79,
+          "recall_pct": 95.0,
+          "f1_pct": 49.85,
+          "false_alarm_rate_pct": 48.89,
+          "false_alert_count": 484,
+          "false_alert_episodes": 108,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          }
+        },
+        "calibrated_hybrid": {
+          "tp": 232,
+          "fp": 285,
+          "fn": 28,
+          "tn": 705,
+          "precision_pct": 44.87,
+          "recall_pct": 89.23,
+          "f1_pct": 59.72,
+          "false_alarm_rate_pct": 28.79,
+          "false_alert_count": 285,
+          "false_alert_episodes": 94,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          }
+        },
+        "ewma": {
+          "tp": 257,
+          "fp": 89,
+          "fn": 3,
+          "tn": 901,
+          "precision_pct": 74.28,
+          "recall_pct": 98.85,
+          "f1_pct": 84.82,
+          "false_alarm_rate_pct": 8.99,
+          "false_alert_count": 89,
+          "false_alert_episodes": 4,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 1.0,
+            "max_delay_ticks": 3
+          }
+        },
+        "cusum": {
+          "tp": 241,
+          "fp": 58,
+          "fn": 19,
+          "tn": 932,
+          "precision_pct": 80.6,
+          "recall_pct": 92.69,
+          "f1_pct": 86.23,
+          "false_alarm_rate_pct": 5.86,
+          "false_alert_count": 58,
+          "false_alert_episodes": 48,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.33,
+            "max_delay_ticks": 1
+          }
+        },
+        "standalone_iforest": {
+          "tp": 224,
+          "fp": 274,
+          "fn": 36,
+          "tn": 716,
+          "precision_pct": 44.98,
+          "recall_pct": 86.15,
+          "f1_pct": 59.1,
+          "false_alarm_rate_pct": 27.68,
+          "false_alert_count": 274,
+          "false_alert_episodes": 87,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 4.67,
+            "max_delay_ticks": 14
+          }
+        }
+      }
+    },
+    {
+      "seed": 154,
+      "metrics": {
+        "static": {
+          "tp": 144,
+          "fp": 0,
+          "fn": 116,
+          "tn": 990,
+          "precision_pct": 100.0,
+          "recall_pct": 55.38,
+          "f1_pct": 71.29,
+          "false_alarm_rate_pct": 0.0,
+          "false_alert_count": 0,
+          "false_alert_episodes": 0,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 33.67,
+            "max_delay_ticks": 64
+          }
+        },
+        "uncalibrated_hybrid": {
+          "tp": 246,
+          "fp": 496,
+          "fn": 14,
+          "tn": 494,
+          "precision_pct": 33.15,
+          "recall_pct": 94.62,
+          "f1_pct": 49.1,
+          "false_alarm_rate_pct": 50.1,
+          "false_alert_count": 496,
+          "false_alert_episodes": 100,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          }
+        },
+        "calibrated_hybrid": {
+          "tp": 233,
+          "fp": 296,
+          "fn": 27,
+          "tn": 694,
+          "precision_pct": 44.05,
+          "recall_pct": 89.62,
+          "f1_pct": 59.06,
+          "false_alarm_rate_pct": 29.9,
+          "false_alert_count": 296,
+          "false_alert_episodes": 98,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          }
+        },
+        "ewma": {
+          "tp": 256,
+          "fp": 90,
+          "fn": 4,
+          "tn": 900,
+          "precision_pct": 73.99,
+          "recall_pct": 98.46,
+          "f1_pct": 84.49,
+          "false_alarm_rate_pct": 9.09,
+          "false_alert_count": 90,
+          "false_alert_episodes": 4,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 1.33,
+            "max_delay_ticks": 4
+          }
+        },
+        "cusum": {
+          "tp": 245,
+          "fp": 67,
+          "fn": 15,
+          "tn": 923,
+          "precision_pct": 78.53,
+          "recall_pct": 94.23,
+          "f1_pct": 85.66,
+          "false_alarm_rate_pct": 6.77,
+          "false_alert_count": 67,
+          "false_alert_episodes": 46,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          }
+        },
+        "standalone_iforest": {
+          "tp": 228,
+          "fp": 282,
+          "fn": 32,
+          "tn": 708,
+          "precision_pct": 44.71,
+          "recall_pct": 87.69,
+          "f1_pct": 59.22,
+          "false_alarm_rate_pct": 28.48,
+          "false_alert_count": 282,
+          "false_alert_episodes": 85,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 6.67,
+            "max_delay_ticks": 20
+          }
+        }
+      }
+    },
+    {
+      "seed": 155,
+      "metrics": {
+        "static": {
+          "tp": 147,
+          "fp": 0,
+          "fn": 113,
+          "tn": 990,
+          "precision_pct": 100.0,
+          "recall_pct": 56.54,
+          "f1_pct": 72.24,
+          "false_alarm_rate_pct": 0.0,
+          "false_alert_count": 0,
+          "false_alert_episodes": 0,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 31.67,
+            "max_delay_ticks": 59
+          }
+        },
+        "uncalibrated_hybrid": {
+          "tp": 246,
+          "fp": 508,
+          "fn": 14,
+          "tn": 482,
+          "precision_pct": 32.63,
+          "recall_pct": 94.62,
+          "f1_pct": 48.52,
+          "false_alarm_rate_pct": 51.31,
+          "false_alert_count": 508,
+          "false_alert_episodes": 115,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          }
+        },
+        "calibrated_hybrid": {
+          "tp": 238,
+          "fp": 290,
+          "fn": 22,
+          "tn": 700,
+          "precision_pct": 45.08,
+          "recall_pct": 91.54,
+          "f1_pct": 60.41,
+          "false_alarm_rate_pct": 29.29,
+          "false_alert_count": 290,
+          "false_alert_episodes": 77,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          }
+        },
+        "ewma": {
+          "tp": 256,
+          "fp": 92,
+          "fn": 4,
+          "tn": 898,
+          "precision_pct": 73.56,
+          "recall_pct": 98.46,
+          "f1_pct": 84.21,
+          "false_alarm_rate_pct": 9.29,
+          "false_alert_count": 92,
+          "false_alert_episodes": 4,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 1.33,
+            "max_delay_ticks": 4
+          }
+        },
+        "cusum": {
+          "tp": 243,
+          "fp": 62,
+          "fn": 17,
+          "tn": 928,
+          "precision_pct": 79.67,
+          "recall_pct": 93.46,
+          "f1_pct": 86.02,
+          "false_alarm_rate_pct": 6.26,
+          "false_alert_count": 62,
+          "false_alert_episodes": 47,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          }
+        },
+        "standalone_iforest": {
+          "tp": 233,
+          "fp": 279,
+          "fn": 27,
+          "tn": 711,
+          "precision_pct": 45.51,
+          "recall_pct": 89.62,
+          "f1_pct": 60.36,
+          "false_alarm_rate_pct": 28.18,
+          "false_alert_count": 279,
+          "false_alert_episodes": 67,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 6.67,
+            "max_delay_ticks": 20
+          }
+        }
+      }
+    },
+    {
+      "seed": 156,
+      "metrics": {
+        "static": {
+          "tp": 140,
+          "fp": 0,
+          "fn": 120,
+          "tn": 990,
+          "precision_pct": 100.0,
+          "recall_pct": 53.85,
+          "f1_pct": 70.0,
+          "false_alarm_rate_pct": 0.0,
+          "false_alert_count": 0,
+          "false_alert_episodes": 0,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 33.67,
+            "max_delay_ticks": 65
+          }
+        },
+        "uncalibrated_hybrid": {
+          "tp": 249,
+          "fp": 518,
+          "fn": 11,
+          "tn": 472,
+          "precision_pct": 32.46,
+          "recall_pct": 95.77,
+          "f1_pct": 48.49,
+          "false_alarm_rate_pct": 52.32,
+          "false_alert_count": 518,
+          "false_alert_episodes": 102,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          }
+        },
+        "calibrated_hybrid": {
+          "tp": 220,
+          "fp": 350,
+          "fn": 40,
+          "tn": 640,
+          "precision_pct": 38.6,
+          "recall_pct": 84.62,
+          "f1_pct": 53.01,
+          "false_alarm_rate_pct": 35.35,
+          "false_alert_count": 350,
+          "false_alert_episodes": 85,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          }
+        },
+        "ewma": {
+          "tp": 257,
+          "fp": 91,
+          "fn": 3,
+          "tn": 899,
+          "precision_pct": 73.85,
+          "recall_pct": 98.85,
+          "f1_pct": 84.54,
+          "false_alarm_rate_pct": 9.19,
+          "false_alert_count": 91,
+          "false_alert_episodes": 4,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 1.0,
+            "max_delay_ticks": 3
+          }
+        },
+        "cusum": {
+          "tp": 243,
+          "fp": 61,
+          "fn": 17,
+          "tn": 929,
+          "precision_pct": 79.93,
+          "recall_pct": 93.46,
+          "f1_pct": 86.17,
+          "false_alarm_rate_pct": 6.16,
+          "false_alert_count": 61,
+          "false_alert_episodes": 47,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.33,
+            "max_delay_ticks": 1
+          }
+        },
+        "standalone_iforest": {
+          "tp": 211,
+          "fp": 341,
+          "fn": 49,
+          "tn": 649,
+          "precision_pct": 38.22,
+          "recall_pct": 81.15,
+          "f1_pct": 51.97,
+          "false_alarm_rate_pct": 34.44,
+          "false_alert_count": 341,
+          "false_alert_episodes": 78,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 7.0,
+            "max_delay_ticks": 21
+          }
+        }
+      }
+    },
+    {
+      "seed": 157,
+      "metrics": {
+        "static": {
+          "tp": 145,
+          "fp": 0,
+          "fn": 115,
+          "tn": 990,
+          "precision_pct": 100.0,
+          "recall_pct": 55.77,
+          "f1_pct": 71.6,
+          "false_alarm_rate_pct": 0.0,
+          "false_alert_count": 0,
+          "false_alert_episodes": 0,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 30.67,
+            "max_delay_ticks": 64
+          }
+        },
+        "uncalibrated_hybrid": {
+          "tp": 248,
+          "fp": 477,
+          "fn": 12,
+          "tn": 513,
+          "precision_pct": 34.21,
+          "recall_pct": 95.38,
+          "f1_pct": 50.36,
+          "false_alarm_rate_pct": 48.18,
+          "false_alert_count": 477,
+          "false_alert_episodes": 110,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          }
+        },
+        "calibrated_hybrid": {
+          "tp": 243,
+          "fp": 344,
+          "fn": 17,
+          "tn": 646,
+          "precision_pct": 41.4,
+          "recall_pct": 93.46,
+          "f1_pct": 57.38,
+          "false_alarm_rate_pct": 34.75,
+          "false_alert_count": 344,
+          "false_alert_episodes": 99,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          }
+        },
+        "ewma": {
+          "tp": 256,
+          "fp": 89,
+          "fn": 4,
+          "tn": 901,
+          "precision_pct": 74.2,
+          "recall_pct": 98.46,
+          "f1_pct": 84.63,
+          "false_alarm_rate_pct": 8.99,
+          "false_alert_count": 89,
+          "false_alert_episodes": 4,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 1.33,
+            "max_delay_ticks": 4
+          }
+        },
+        "cusum": {
+          "tp": 243,
+          "fp": 65,
+          "fn": 17,
+          "tn": 925,
+          "precision_pct": 78.9,
+          "recall_pct": 93.46,
+          "f1_pct": 85.56,
+          "false_alarm_rate_pct": 6.57,
+          "false_alert_count": 65,
+          "false_alert_episodes": 48,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          }
+        },
+        "standalone_iforest": {
+          "tp": 241,
+          "fp": 333,
+          "fn": 19,
+          "tn": 657,
+          "precision_pct": 41.99,
+          "recall_pct": 92.69,
+          "f1_pct": 57.79,
+          "false_alarm_rate_pct": 33.64,
+          "false_alert_count": 333,
+          "false_alert_episodes": 90,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 5.0,
+            "max_delay_ticks": 15
+          }
+        }
+      }
+    },
+    {
+      "seed": 158,
+      "metrics": {
+        "static": {
+          "tp": 144,
+          "fp": 0,
+          "fn": 116,
+          "tn": 990,
+          "precision_pct": 100.0,
+          "recall_pct": 55.38,
+          "f1_pct": 71.29,
+          "false_alarm_rate_pct": 0.0,
+          "false_alert_count": 0,
+          "false_alert_episodes": 0,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 33.33,
+            "max_delay_ticks": 59
+          }
+        },
+        "uncalibrated_hybrid": {
+          "tp": 249,
+          "fp": 516,
+          "fn": 11,
+          "tn": 474,
+          "precision_pct": 32.55,
+          "recall_pct": 95.77,
+          "f1_pct": 48.59,
+          "false_alarm_rate_pct": 52.12,
+          "false_alert_count": 516,
+          "false_alert_episodes": 109,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          }
+        },
+        "calibrated_hybrid": {
+          "tp": 242,
+          "fp": 314,
+          "fn": 18,
+          "tn": 676,
+          "precision_pct": 43.53,
+          "recall_pct": 93.08,
+          "f1_pct": 59.31,
+          "false_alarm_rate_pct": 31.72,
+          "false_alert_count": 314,
+          "false_alert_episodes": 93,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          }
+        },
+        "ewma": {
+          "tp": 258,
+          "fp": 91,
+          "fn": 2,
+          "tn": 899,
+          "precision_pct": 73.93,
+          "recall_pct": 99.23,
+          "f1_pct": 84.73,
+          "false_alarm_rate_pct": 9.19,
+          "false_alert_count": 91,
+          "false_alert_episodes": 4,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.67,
+            "max_delay_ticks": 2
+          }
+        },
+        "cusum": {
+          "tp": 244,
+          "fp": 65,
+          "fn": 16,
+          "tn": 925,
+          "precision_pct": 78.96,
+          "recall_pct": 93.85,
+          "f1_pct": 85.76,
+          "false_alarm_rate_pct": 6.57,
+          "false_alert_count": 65,
+          "false_alert_episodes": 47,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          }
+        },
+        "standalone_iforest": {
+          "tp": 240,
+          "fp": 298,
+          "fn": 20,
+          "tn": 692,
+          "precision_pct": 44.61,
+          "recall_pct": 92.31,
+          "f1_pct": 60.15,
+          "false_alarm_rate_pct": 30.1,
+          "false_alert_count": 298,
+          "false_alert_episodes": 80,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 6.67,
+            "max_delay_ticks": 20
+          }
+        }
+      }
+    },
+    {
+      "seed": 159,
+      "metrics": {
+        "static": {
+          "tp": 151,
+          "fp": 0,
+          "fn": 109,
+          "tn": 990,
+          "precision_pct": 100.0,
+          "recall_pct": 58.08,
+          "f1_pct": 73.48,
+          "false_alarm_rate_pct": 0.0,
+          "false_alert_count": 0,
+          "false_alert_episodes": 0,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 29.0,
+            "max_delay_ticks": 62
+          }
+        },
+        "uncalibrated_hybrid": {
+          "tp": 245,
+          "fp": 509,
+          "fn": 15,
+          "tn": 481,
+          "precision_pct": 32.49,
+          "recall_pct": 94.23,
+          "f1_pct": 48.32,
+          "false_alarm_rate_pct": 51.41,
+          "false_alert_count": 509,
+          "false_alert_episodes": 113,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          }
+        },
+        "calibrated_hybrid": {
+          "tp": 242,
+          "fp": 333,
+          "fn": 18,
+          "tn": 657,
+          "precision_pct": 42.09,
+          "recall_pct": 93.08,
+          "f1_pct": 57.96,
+          "false_alarm_rate_pct": 33.64,
+          "false_alert_count": 333,
+          "false_alert_episodes": 99,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          }
+        },
+        "ewma": {
+          "tp": 256,
+          "fp": 93,
+          "fn": 4,
+          "tn": 897,
+          "precision_pct": 73.35,
+          "recall_pct": 98.46,
+          "f1_pct": 84.07,
+          "false_alarm_rate_pct": 9.39,
+          "false_alert_count": 93,
+          "false_alert_episodes": 4,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 1.33,
+            "max_delay_ticks": 4
+          }
+        },
+        "cusum": {
+          "tp": 245,
+          "fp": 70,
+          "fn": 15,
+          "tn": 920,
+          "precision_pct": 77.78,
+          "recall_pct": 94.23,
+          "f1_pct": 85.22,
+          "false_alarm_rate_pct": 7.07,
+          "false_alert_count": 70,
+          "false_alert_episodes": 51,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.33,
+            "max_delay_ticks": 1
+          }
+        },
+        "standalone_iforest": {
+          "tp": 241,
+          "fp": 323,
+          "fn": 19,
+          "tn": 667,
+          "precision_pct": 42.73,
+          "recall_pct": 92.69,
+          "f1_pct": 58.5,
+          "false_alarm_rate_pct": 32.63,
+          "false_alert_count": 323,
+          "false_alert_episodes": 92,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          }
+        }
+      }
+    },
+    {
+      "seed": 160,
+      "metrics": {
+        "static": {
+          "tp": 150,
+          "fp": 0,
+          "fn": 110,
+          "tn": 990,
+          "precision_pct": 100.0,
+          "recall_pct": 57.69,
+          "f1_pct": 73.17,
+          "false_alarm_rate_pct": 0.0,
+          "false_alert_count": 0,
+          "false_alert_episodes": 0,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 32.33,
+            "max_delay_ticks": 65
+          }
+        },
+        "uncalibrated_hybrid": {
+          "tp": 246,
+          "fp": 494,
+          "fn": 14,
+          "tn": 496,
+          "precision_pct": 33.24,
+          "recall_pct": 94.62,
+          "f1_pct": 49.2,
+          "false_alarm_rate_pct": 49.9,
+          "false_alert_count": 494,
+          "false_alert_episodes": 109,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          }
+        },
+        "calibrated_hybrid": {
+          "tp": 243,
+          "fp": 306,
+          "fn": 17,
+          "tn": 684,
+          "precision_pct": 44.26,
+          "recall_pct": 93.46,
+          "f1_pct": 60.07,
+          "false_alarm_rate_pct": 30.91,
+          "false_alert_count": 306,
+          "false_alert_episodes": 96,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          }
+        },
+        "ewma": {
+          "tp": 257,
+          "fp": 93,
+          "fn": 3,
+          "tn": 897,
+          "precision_pct": 73.43,
+          "recall_pct": 98.85,
+          "f1_pct": 84.26,
+          "false_alarm_rate_pct": 9.39,
+          "false_alert_count": 93,
+          "false_alert_episodes": 4,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 1.0,
+            "max_delay_ticks": 3
+          }
+        },
+        "cusum": {
+          "tp": 245,
+          "fp": 68,
+          "fn": 15,
+          "tn": 922,
+          "precision_pct": 78.27,
+          "recall_pct": 94.23,
+          "f1_pct": 85.51,
+          "false_alarm_rate_pct": 6.87,
+          "false_alert_count": 68,
+          "false_alert_episodes": 51,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.33,
+            "max_delay_ticks": 1
+          }
+        },
+        "standalone_iforest": {
+          "tp": 240,
+          "fp": 292,
+          "fn": 20,
+          "tn": 698,
+          "precision_pct": 45.11,
+          "recall_pct": 92.31,
+          "f1_pct": 60.61,
+          "false_alarm_rate_pct": 29.49,
+          "false_alert_count": 292,
+          "false_alert_episodes": 86,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 6.67,
+            "max_delay_ticks": 20
+          }
+        }
+      }
+    },
+    {
+      "seed": 161,
+      "metrics": {
+        "static": {
+          "tp": 146,
+          "fp": 0,
+          "fn": 114,
+          "tn": 990,
+          "precision_pct": 100.0,
+          "recall_pct": 56.15,
+          "f1_pct": 71.92,
+          "false_alarm_rate_pct": 0.0,
+          "false_alert_count": 0,
+          "false_alert_episodes": 0,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 25.67,
+            "max_delay_ticks": 61
+          }
+        },
+        "uncalibrated_hybrid": {
+          "tp": 244,
+          "fp": 486,
+          "fn": 16,
+          "tn": 504,
+          "precision_pct": 33.42,
+          "recall_pct": 93.85,
+          "f1_pct": 49.29,
+          "false_alarm_rate_pct": 49.09,
+          "false_alert_count": 486,
+          "false_alert_episodes": 109,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          }
+        },
+        "calibrated_hybrid": {
+          "tp": 242,
+          "fp": 365,
+          "fn": 18,
+          "tn": 625,
+          "precision_pct": 39.87,
+          "recall_pct": 93.08,
+          "f1_pct": 55.82,
+          "false_alarm_rate_pct": 36.87,
+          "false_alert_count": 365,
+          "false_alert_episodes": 76,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          }
+        },
+        "ewma": {
+          "tp": 256,
+          "fp": 91,
+          "fn": 4,
+          "tn": 899,
+          "precision_pct": 73.78,
+          "recall_pct": 98.46,
+          "f1_pct": 84.35,
+          "false_alarm_rate_pct": 9.19,
+          "false_alert_count": 91,
+          "false_alert_episodes": 4,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 1.33,
+            "max_delay_ticks": 4
+          }
+        },
+        "cusum": {
+          "tp": 243,
+          "fp": 68,
+          "fn": 17,
+          "tn": 922,
+          "precision_pct": 78.14,
+          "recall_pct": 93.46,
+          "f1_pct": 85.11,
+          "false_alarm_rate_pct": 6.87,
+          "false_alert_count": 68,
+          "false_alert_episodes": 50,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          }
+        },
+        "standalone_iforest": {
+          "tp": 240,
+          "fp": 358,
+          "fn": 20,
+          "tn": 632,
+          "precision_pct": 40.13,
+          "recall_pct": 92.31,
+          "f1_pct": 55.94,
+          "false_alarm_rate_pct": 36.16,
+          "false_alert_count": 358,
+          "false_alert_episodes": 72,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 6.67,
+            "max_delay_ticks": 20
+          }
+        }
+      }
+    }
+  ],
+  "paired_test": {
+    "comparison": "calibrated hybrid versus standalone Isolation Forest",
+    "primary_metric": "per-seed false-positive tick count",
+    "n_paired_seeds": 20,
+    "difference_definition": "calibrated hybrid FP ticks minus standalone Isolation Forest FP ticks; positive favors Isolation Forest",
+    "mean_difference_fp_ticks": 11.9,
+    "median_difference_fp_ticks": 11.5,
+    "wilcoxon_statistic": 0.0,
+    "p_value_two_sided": 8.670731863656777e-05,
+    "scope": "paired inference applies only to noise seeds from this one generator"
+  },
+  "provenance": {
+    "python": "3.13.1",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "scikit_learn": "1.9.1",
+      "scipy": "1.18.1"
+    },
+    "script_sha256": "6b81d4824ce0f3e3ff7fd5de8407c1362405d944c0a283d16e8d30040f354a44",
+    "generator_sha256": "bc3d44729f7349c01712fcce1ee434341d7c0b12acba8468121ca79ddc610802",
+    "benchmark_sha256": "838fe24471e6ccc12c45d239798900302262fa41435fee2d0ac5cac80fab6c8a",
+    "calibration_result_sha256": "d5847ed9c32639c4162be0dbe3a75d193b21f4b28a11510212a1039bc3aa4a0a",
+    "control_extension_result_sha256": "259792763419a849cc037e67c5af7215db401dfd0967c880976191081fdd2462",
+    "dataset_sha256_by_seed": {
+      "142": "49007db7bea9c0708ee9f40e35490440a7b73ae8cb66404d014610cff7efd2e1",
+      "143": "f401dc0986f6bcba0be686a82aac986b92fe2f22070d8d683458d955ee13f00c",
+      "144": "1b3203c4dfbe4506ddd9b9738a4c08cd1d0401f32e34848854fcd70a11ec7da7",
+      "145": "2664cee21f6a2761efbfdf56a214693cf9d8dd3ee313b91b8088a5d7acd6a52c",
+      "146": "b6c65973fe6da4d8148f07511770ad946ba624a1163c34a6d6b01b9f0dbc00e5",
+      "147": "cf131b3fb755527e6c37058d580997b2d87bc843de507e7207a41ff3416831a5",
+      "148": "274e68997f777d13a05ec730644309ca56acd7b1fe89a7244efddd5c0ff28599",
+      "149": "be53e922e16891b2c86eb072bb528190e597714847d979a75e9eed737a6871fd",
+      "150": "70ddb1dbfa0efaf426b44f2227d670763c02caa40af51b6a88def997a5748960",
+      "151": "88c1537cb21c9773356fd2ba2c9c62a15b9819e1a22337df6e459a61fe4afc1c",
+      "152": "4e599c29d278b9c0553dca783de775f589fcd7f23513fe6fddc9d7affa796bfb",
+      "153": "1d4694e8dcb672824b4d8af70ebea3a86e60bb2cf1442e80325635553e1846cc",
+      "154": "9f8ad9480fa6c9826800294fe2332199c810c34f01dca8c3a61da6eaa067b923",
+      "155": "0a14ab5881356db41f56983a28351fda7cbdc7ac6f7541163d254e6a94d87a8b",
+      "156": "62dc6a1610a426317e3b8e7cf169b02f8f6057b492dee9eea2f8ebf6bd36b0d3",
+      "157": "d43b33996cbcf7f442977fc60fa02a38cace569bf875843f96d1e4a30eef96b3",
+      "158": "ba2e6db15bb39aea219e34ffbe6461d36b477c5cf69ec50d1ab6ba74f73d47f5",
+      "159": "e30cdc64653165a6dcb48120f92d6ecdc5a4e0ebdd093986f73179888afdfc3b",
+      "160": "905aa33223e63887f99161cb8c4995b80a4f8b0f0dabe930e28d1c1ffbe47404",
+      "161": "e5b6fc4827bd06618350f754aabff3b87e543ee96d2a2be9d13275ef6cbe85e2"
+    },
+    "reproduction_command": "python reproduction/iforest_baseline_extension.py"
+  }
+}

@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.aux
+*.bbl
+*.blg
+*.log
+/main.pdf
+/*.png
+/*-draft.pdf
+/Calibration_Tradeoff_Study_Draft.pdf
+/current-extract.txt
+/FINAL_INDEPENDENT_REVIEW.txt
+/REVIEW_PACKET.txt
