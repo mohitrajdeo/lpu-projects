@@ -18,3 +18,7 @@ Thumbs.db
 .idea/
 *.log
 
+# Browser automation profile data
+**/.chrome-temp/
+/Brain20/
+**/terraform.tfvars

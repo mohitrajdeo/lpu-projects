@@ -1,17 +1,19 @@
 services:
-  # 1. AIOps Cloud Intelligence React + FastAPI Neural Telemetry Platform
-  aiops-platform:
-    image: python:3.12-slim
-    container_name: mohit_aiops_platform
+  # 1. Developer Web Portal (Node.js Express + Interactive Playground)
+  web-portal:
+    image: node:20-alpine
+    container_name: int333_web_portal
     ports:
-      - "5001:5001"
+      - "3000:3000"
     working_dir: /app
     volumes:
-      - ../../../dl/1_Mohit_AIOps_Cloud_Intelligence:/app
+      - ../app/portal:/app
     environment:
-      - PORT=5001
-      - APP_ENV=production
-    command: sh -c "pip install --no-cache-dir fastapi uvicorn scikit-learn numpy joblib pydantic && python src/service.py"
+      - PORT=3000
+      - RUNNER_HOST=code-runner
+      - RUNNER_PORT=9010
+      - NODE_ENV=production
+    command: node server.js
     restart: unless-stopped
     networks:
       - devops_net
@@ -20,6 +22,8 @@ services:
   code-runner:
     image: python:3.12-slim
     container_name: int333_code_runner
+    ports:
+      - "9010:9010"
     working_dir: /app
     volumes:
       - ../app/code-runner:/app
@@ -37,7 +41,7 @@ services:
     volumes:
       - ./nginx.conf:/etc/nginx/nginx.conf:ro
     depends_on:
-      - aiops-platform
+      - web-portal
       - code-runner
     restart: unless-stopped
     networks:
@@ -64,4 +68,3 @@ services:
 networks:
   devops_net:
     driver: bridge
-

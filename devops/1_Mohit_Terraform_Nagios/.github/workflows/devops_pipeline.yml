@@ -1,0 +1,73 @@
+name: INT333 DevOps Continuous Integration Pipeline
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  validate-terraform:
+    name: Terraform Lint & Validate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Setup HashiCorp Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.9.0
+
+      - name: Terraform Format Check
+        run: terraform fmt -check
+        working-directory: ./terraform
+        continue-on-error: true
+
+      - name: Terraform Init (No Backend)
+        run: terraform init -backend=false
+        working-directory: ./terraform
+
+      - name: Terraform Validate
+        run: terraform validate
+        working-directory: ./terraform
+
+  test-application:
+    name: Application & Code Runner Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run Code Runner Daemon Unit Tests
+        run: python test_runner.py
+        working-directory: ./app/code-runner
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run Web Portal Automated Unit Tests
+        run: node test_portal.js
+        working-directory: ./app/portal
+
+  validate-simulation:
+    name: Docker Simulation Manifest Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Validate Docker Compose Configuration
+        run: docker compose config
+        working-directory: ./local-simulation
+
+      - name: Run Cross-Platform Chaos Test Suite
+        run: python test_chaos.py
+        working-directory: ./local-simulation
