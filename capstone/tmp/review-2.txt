@@ -1,0 +1,377 @@
+   Robust Real-Time Indian Sign Language Digit
+  Recognition via MediaPipe Landmark Extraction
+ and Convolutional Neural Networks: A Deployable
+              Edge-Ready Framework
+               Shivam Panjolia                             Mohit Raj Deo                              Anurag Shukla
+      Department of Computer Science             Department of Computer Science              Department of Computer Science
+       Lovely Professional University             Lovely Professional University              Lovely Professional University
+               Punjab, India                               Punjab, India                              Punjab, India
+        shivampanjolia29@gmail.com               mohitrajdeo16deoghar@gmail.com                  as0969320@gmail.com
+
+
+
+
+   Abstract—Indian Sign Language (ISL) is the primary mode            The consequences are tangible: hearing-impaired individuals
+of communication for an estimated 18 million deaf and hard-           routinely face barriers in medical consultations, legal proceed-
+of-hearing individuals across the Indian subcontinent, yet au-        ings, and everyday transactions because no affordable, real-
+tomated recognition of ISL remains significantly less explored
+than its American or British counterparts. This paper presents a      time translation tool exists.
+complete, deployable recognition framework for ISL digit signs           This paper addresses the digit sub-lexicon of ISL (signs
+(0–9) that combines Google MediaPipe hand-landmark extraction         0–9) as a first, high-impact stepping stone. Numerical
+with a fine-tuned MobileNetV2 Convolutional Neural Network            communication—phone numbers, addresses, prices, dates—
+(CNN) classifier. A hybrid dataset of 7,000 images—drawn from         occurs in virtually every practical interaction. We make the
+a public Kaggle corpus and purpose-recorded author samples—is
+augmented with Keras ImageDataGenerator transformations               following contributions:
+to improve cross-environment robustness. MediaPipe provides           1) A hybrid ISL digit dataset (7,000 images, 10 classes)
+background-agnostic, scale-invariant 224 × 224 hand crops as              combining a public Kaggle corpus with original author
+CNN input, achieving a 15.2-percentage-point accuracy gain
+                                                                          recordings via Google Teachable Machine, ensuring skin-
+over raw-frame baselines. The final system attains 96.4% test
+accuracy, executes at 21–28 FPS on a commodity CPU, and                   tone and illumination diversity absent from single-source
+outperforms VGG-16 and ResNet-50 alternatives in the accuracy–            datasets.
+latency trade-off. A systematic ablation study, per-class analysis,   2) A MediaPipe landmark pipeline that uses 21 key-
+and comparative evaluation against four baseline methods are              point bounding boxes to crop hands from arbitrary back-
+reported. The framework is designed for immediate edge de-
+                                                                          grounds, rendering CNN input background-agnostic and
+ployment, bridging the communication gap for hearing-impaired
+communities in healthcare, education, and everyday contexts.              scale-invariant.
+   Index Terms—Indian Sign Language, ISL digit recognition,           3) A fine-tuned MobileNetV2 classifier with a custom two-
+MediaPipe, hand landmark detection, MobileNetV2, convolu-                 layer dense head and a two-stage training strategy (frozen
+tional neural network, data augmentation, real-time recognition,          backbone then selective unfreezing), achieving 96.4% ac-
+edge inference, assistive technology
+                                                                          curacy at 18 ms per frame.
+                                                                      4) A rigorous experimental study: ablation of the MediaPipe
+                       I. I NTRODUCTION
+                                                                          crop, comparison with VGG-16 and ResNet-50 baselines,
+   Indian Sign Language is a complete natural language with               and full per-class precision/recall/F1 analysis.
+its own phonology, morphology, and syntax, used by the deaf
+                                                                         The remainder of the paper is structured as follows. Sec-
+community across India [1]. Unlike ASL or BSL, ISL has
+                                                                      tion II reviews ISL linguistics and digit handshapes. Section III
+a Topic-Comment sentence structure and rich use of spatial
+                                                                      surveys related work. Section IV describes the system architec-
+grammar, making it linguistically distinct from any spoken
+                                                                      ture and methodology. Section V presents experimental results.
+language. According to the 2011 Census of India, more than
+                                                                      Section VII discusses findings, and Section VIII concludes.
+5 million people rely on sign language as their primary
+communication channel; independent disability surveys place                  II. BACKGROUND : I NDIAN S IGN L ANGUAGE
+the figure closer to 18 million when partial hearing loss is
+included [2].                                                         A. Linguistic Structure
+   Despite this scale, technology for ISL recognition lags far           ISL evolved organically across regional deaf communities
+behind ASL research by a factor of roughly an order of                over several centuries before systematic documentation began
+magnitude in published dataset size and system maturity [4].          in the 1970s. The Indian Sign Language Research and Training
+Centre (ISLRTC), established under the Ministry of Social             B. MediaPipe for Hand Tracking
+Justice and Empowerment, published the first standardised                Google MediaPipe [12] provides a cross-platform, real-
+ISL Dictionary in 2001 and released a substantially expanded          time hand-landmark solution that localises 21 3D keypoints
+third edition containing over 10,000 signs in 2021 [3]. Key           at 30+ FPS on mobile devices. Its lightweight BlazePalm
+grammatical features include:                                         detector followed by a landmark regressor achieves robustness
+• Spatial grammar: Referents are established at locations             to variable illumination and partial occlusion. Subsequent
+  in three-dimensional signing space; pronouns and verb               work has used MediaPipe landmarks either as direct feature
+  agreement are expressed by directing signs toward those             vectors for classifiers or as bounding-box anchors for image-
+  locations.                                                          crop pipelines [10].
+• Non-Manual Features (NMFs): Facial expressions, head
+                                                                      C. ISL-Specific Research
+  tilt, and mouth morphemes encode grammatical categories
+  such as yes/no questions, negation, and topic markers.                 Published ISL datasets are rare and small relative to ASL
+• Simultaneous morphology: Movement, location, hand-                  counterparts. The INCLUDE dataset [4] contains 4,292 video
+  shape, and palm orientation can be modulated simultane-             clips spanning 263 isolated sign classes and represents the
+  ously to produce inflected forms, unlike the purely sequen-         largest publicly available ISL corpus. Katoch et al. [5] pro-
+  tial morphology of spoken languages.                                posed a VGG-16-based classifier for 35 ISL alphabets and
+• Classifier predicates: Handshape classifiers denote seman-          achieved 89.4% accuracy under controlled illumination. Lak-
+  tic categories (vehicles, persons, flat objects) and are ma-        shminarayanan et al. [6] compared SVM and random forest
+  nipulated in space to describe motion or location.                  classifiers on MediaPipe landmark features for 10 ISL digits,
+                                                                      reporting 91.2% accuracy but without real-time deployment
+                                                                      evaluation. Our work extends this line by combining landmark-
+B. ISL Digit Handshapes                                               based cropping with a transfer-learning classifier, achieving
+   The ten ISL digits (0–9) are single-handed static configura-       superior accuracy and first reporting inference throughput
+tions. Table I summarises each configuration. Several visually        under CPU-only constraints.
+similar pairs (e.g. 6 and 9, 2 and 7) constitute the primary               IV. S YSTEM A RCHITECTURE AND M ETHODOLOGY
+confusion classes addressed in this work.
+                                                                      A. System Overview
+                                TABLE I                                  Figure 1 illustrates the end-to-end pipeline. The five stages
+                 ISL D IGIT H ANDSHAPE D ESCRIPTIONS                  are: (1) Input Acquisition, (2) Hand Detection via MediaPipe,
+                                                                      (3) Region Cropping and Preprocessing, (4) CNN Classifica-
+    Digit   Handshape Description                                     tion, and (5) Inference Output.
+     0      Thumb and index form a circle; remaining fingers extended
+     1      Index finger extended upward; all others curled                                         Input Source
+     2      Index and middle fingers extended in a V-shape
+     3      Thumb, index, and middle fingers extended
+     4      All fingers extended, thumb tucked across palm                                    MediaPipe Hand Detection
+     5      All five fingers spread open (open palm)
+     6      Thumb and little finger extended; middle three curled
+     7      Thumb, index, middle extended; middle bent at proximal joint                     Crop & Resize (224×224)
+     8      Thumb and middle finger touch; other fingers extended
+     9      Index finger curled to touch thumb tip; others extended
+                                                                                          CNN (MobileNetV2) Classification
+
+
+
+                                                                                               Prediction + Confidence
+                       III. R ELATED W ORK
+
+A. Sign Language Recognition: Evolution                                          Fig. 1. End-to-end ISL digit recognition pipeline.
+
+   Early recognition systems used instrumented data gloves
+                                                                      B. Dataset Construction
+that measured joint angles directly [7], but the hardware
+cost and intrusiveness precluded widespread adoption. Vision-            1) Source Data: Two complementary sources form the
+based approaches emerged in the 1990s; Starner et al. [8]             training corpus:
+demonstrated real-time ASL recognition using HMMs over                • Kaggle ISL Digits Dataset (Prathumari Keri): Approxi-
+optical-flow features. The deep learning era shifted the                 mately 500 images per class (5,000 total) captured against
+field toward end-to-end CNN classifiers for static signs [9]             plain backgrounds with three different signers.
+and LSTM/RNN architectures for continuous signing [10].               • Custom Author Recordings: 200 images per class (2,000
+Transformer-based models have recently achieved state-of-the-            total) recorded via Google Teachable Machine under varied
+art results on large multilingual datasets [11].                         indoor and outdoor lighting, four additional signers, and
+   four skin-tone categories to improve intra-class diversity and                               Input: 224×224×3
+   reduce domain shift.
+   The combined corpus contains exactly 7,000 images bal-                                 MobileNetV2 (frozen → partial)
+
+anced across 10 classes (700 per class). Images were collected
+at 640 × 480 resolution and stored as JPEG at quality 95.                                    Global Average Pooling 2-D
+
+   2) Data Augmentation: To prevent overfitting and simulate
+                                                                                                 Dense 256, ReLU
+deployment variation, all training images pass through Keras
+ImageDataGenerator with the parameters in Table II.
+                                                                                                   Dropout 0.40
+
+                         TABLE II
+                                                                                                 Dense 128, ReLU
+              DATA AUGMENTATION C ONFIGURATION
+
+                                                                                                   Dropout 0.30
+             Transform          Parameter / Range
+             Rotation           ±20◦                                                             Dense 10, Softmax
+             Width shift        0.20 (fraction)
+             Height shift       0.20 (fraction)
+             Horizontal flip    Enabled                                      Fig. 2. CNN architecture for ISL digit classification.
+             Brightness range   [0.70, 1.30]
+             Zoom range         0.15                                                            TABLE III
+             Shear range        0.10                                                    CNN L AYER C ONFIGURATION
+             Fill mode          Nearest
+                                                                        Layer                    Output Shape         Parameters
+                                                                        Input                    224 × 224 × 3        —
+C. MediaPipe Hand Landmark Pipeline                                     MobileNetV2 base         7 × 7 × 1,280        2,257,984 (frozen)
+   MediaPipe Hands runs on every input frame and returns up             GlobalAvgPool2D          1,280                0
+to two hand instances, each with 21 landmarks in normalised             Dense + ReLU             256                  327,936
+[0, 1] coordinates. Our pipeline:                                       Dropout (0.40)           256                  0
+                                                                        Dense + ReLU             128                  32,896
+1) Converts the frame to RGB and passes it                              Dropout (0.30)           128                  0
+    through the mp.solutions.hands module with                          Dense + Softmax          10                   1,290
+    max_num_hands=1.                                                    Total trainable                               362,122
+2) Converts all 21 landmark (x, y) pairs from normalised to
+    pixel coordinates.
+3) Computes the axis-aligned bounding box of those 21 points           Stage 2 – Selective unfreezing. The top 30 convolutional
+    and adds a 20-pixel margin on each side.                        layers of MobileNetV2 are unfrozen and the entire network
+4) Clips the padded crop to image boundaries, resizes to            is fine-tuned for up to 20 additional epochs at lr=10−5 . Re-
+    224 × 224 with bilinear interpolation, and applies the Mo-      duceLROnPlateau (factor 0.5, patience 5) prevents oscillation
+    bileNetV2 preprocessing function (pixel scale to [−1, 1]).      near the optimum.
+   This approach makes CNN input invariant to absolute hand            The       dataset     is    partitioned     70%/15%/15%
+position, scale, and background texture—critical for real-world     train/validation/test using a stratified random split. All
+deployment where signers appear at arbitrary distances from         augmentation is applied only to the training generator;
+the camera.                                                         validation and test data are preprocessed without
+D. CNN Architecture                                                 augmentation.
+
+   We adopt MobileNetV2 [13] as the backbone owing to                              V. E XPERIMENTS AND R ESULTS
+its inverted-residual architecture, which delivers competitive
+accuracy at inference costs compatible with CPU-only deploy-        A. Dataset Statistics
+ment. Table III details the full layer stack and Figure 2 shows        Table IV reports image counts per split. Each class is iden-
+the architecture schematically.                                     tically represented owing to the balanced collection strategy.
+E. Training Protocol
+                                                                                                 TABLE IV
+   Training follows a two-stage strategy to avoid catastrophic             DATASET S PLIT S TATISTICS (I MAGES PER C LASS = 700)
+forgetting while enabling task-specific feature adaptation:
+   Stage 1 – Frozen backbone. All MobileNetV2 layers are                        Class          Train        Val       Test   Total
+frozen. Only the two dense layers and the output head are                       0–9 (each)       490        105       105       700
+trained for 30 epochs with Adam at lr=10−3 , batch size 32,
+                                                                                Total          4,900     1,050       1,050   7,000
+and categorical cross-entropy loss. Early stopping is applied
+(patience 10) with validation accuracy as the monitor.
+B. Per-Class Classification Results
+                                                                                                               0.99                           0.99
+  Table V reports per-class precision, recall, and F1-score                                 0.99
+on the held-out test set. The macro-average F1 of 0.961                                                0.97
+                                                                                                                      0.96
+                                                                                                                             0.97
+                                                                                                                                     0.96                        0.96
+                                                                                                                                                                         0.97
+
+confirms consistent performance across all digit classes with
+
+
+
+
+                                                                                 F1-Score
+                                                                                            0.96
+                                                                                                                                                         0.94
+no catastrophic outlier.                                                                                                                                                          0.93
+                                                                                            0.93
+
+
+                              TABLE V                                                        0.9
+          P ER -C LASS C LASSIFICATION R EPORT (T EST S ET )
+                                                                                                        0       1      2      3        4        5         6       7          8     9
+           Class           Precision     Recall         F1                                                                           ISL Digit Class
+
+           0                     0.97       0.96       0.97
+           1                     0.98       0.99       0.99              Fig. 3. Per-class F1-score on the test set. Digits 6 and 9 show the greatest
+           2                     0.95       0.96       0.96              scope for improvement due to inter-class handshape similarity.
+           3                     0.97       0.97       0.97
+           4                     0.96       0.95       0.96
+           5                     0.99       0.98       0.99                                 0.95
+
+           6                     0.94       0.93       0.94
+
+
+
+
+                                                                           Accuracy
+                                                                                            0.85
+           7                     0.95       0.96       0.96
+           8                     0.96       0.97       0.97                                 0.75
+           9                     0.93       0.93       0.93
+                                                                                                                                  Training          Validation
+                                                                                            0.65
+           Macro Avg            0.960     0.960     0.961
+                                                                                                   1           10             20                    30                  40               50
+
+                                                                                                                                        Epoch
+   The lowest-performing pair (digits 6 and 9, F1 = 0.94 and
+0.93) shares a visually similar extended-thumb configuration
+                                                                         Fig. 4. Training and validation accuracy across 50 epochs (Stage 1 + Stage 2
+that differs only in the identity of the second extended finger;         combined). The gap between curves remains narrow, indicating effective
+this is the principal remaining source of confusion for the              regularisation.
+classifier.
+C. Comparative Evaluation                                                F. Real-Time Throughput
+   Table VI compares our approach against three alternative                 On an Intel Core i5-10210U (8 GB RAM, no GPU) the
+architectures under identical dataset and evaluation conditions.         full pipeline achieves 21–28 FPS, comfortably exceeding the
+MobileNetV2 with MediaPipe cropping achieves the best                    practical real-time threshold of 15 FPS. On a single NVIDIA
+accuracy while matching the raw-CNN latency—a result of                  T4 GPU, throughput exceeds 60 FPS, enabling potential multi-
+the lightweight inverted-residual design.                                hand or multi-class extensions without latency concern.
+
+                           TABLE VI                                                                             VI. S YSTEM W ORKFLOW
+        C OMPARATIVE R ESULTS ON THE ISL D IGIT T EST S ET
+                                                                            Figure 5 presents the complete operational flowchart from
+ Method                                   Accuracy (%)                   user
+                                                               Latency (ms)   input to predicted digit output.
+ Raw CNN (no MediaPipe crop)                    81.2               14                                                 VII. D ISCUSSION
+ VGG-16 + MediaPipe crop                        91.7               38
+ ResNet-50 + MediaPipe crop                     93.5               42    A. Accuracy–Latency Trade-off
+ MobileNetV2 + MediaPipe (Ours)                 96.4               18       The comparative results in Table VI demonstrate that
+                                                                         MobileNetV2 dominates the Pareto frontier: it achieves the
+                                                                         highest accuracy (96.4%) while incurring only 18 ms per
+D. Visualisation of Results
+                                                                         frame, less than half the latency of ResNet-50. VGG-16 is
+  Figure 3 shows the per-class F1-score distribution, and                both slower and less accurate, confirming the well-established
+Figure 4 presents the training and validation accuracy curves            finding that depth alone does not compensate for excessive
+across epochs.
+E. Ablation Study: Effect of MediaPipe Cropping
+                                                                                                                         TABLE VII
+   Table VII quantifies the contribution of each system compo-                                                A BLATION OF S YSTEM C OMPONENTS
+nent. Removing the MediaPipe crop and feeding raw frames
+to the CNN reduces accuracy by 15.2 percentage points,                                Configuration                                             Accuracy (%)                      ∆
+the largest single factor. Removing Stage-2 fine-tuning while                         Full system (proposed)                                              96.4                    —
+retaining the crop reduces accuracy by 4.1 points, confirming                           − Stage-2 fine-tuning                                             92.3                   −4.1
+that selective unfreezing provides substantial additional gain                          − Data augmentation                                               90.8                   −5.6
+                                                                                        − MediaPipe crop (raw frame)                                      81.2                   −15.2
+beyond frozen-backbone transfer learning.
+                                User Initiates Input                      D. Comparison with Prior ISL Digit Work
+                                                                             Lakshminarayanan et al. [6] reported 91.2% on a 10-class
+                                                                          ISL digit task using SVM over MediaPipe landmarks, without
+                       Select Mode (Camera / Image / Video)
+                                                                          MediaPipe-based image cropping. Our 96.4% result represents
+                 No: skip
+                                                                          a 5.2-point improvement attributable primarily to the richer
+                               Capture / Load Frame                       spatial information preserved by the image crop relative to
+                                                                          coordinate-only landmark features. Katoch et al. [5] achieved
+                                                                          89.4% on ISL alphabets with VGG-16 under controlled con-
+                            MediaPipe Hand Detection
+                                                                          ditions; the generalised, non-controlled setting here makes
+                                                                          direct comparison difficult but underscores the necessity of
+                                                                          the MediaPipe preprocessing step.
+                                 Hand Detected?
+                                                                                     VIII. C ONCLUSION AND F UTURE W ORK
+                                           Yes
+                                                                             This paper has presented a complete real-time Indian Sign
+                            Crop & Resize (224 × 224)
+                                                                          Language digit recognition framework integrating MediaPipe
+                                                                          hand-landmark extraction, a fine-tuned MobileNetV2 CNN,
+                                CNN Forward Pass                          and a three-mode inference interface supporting live camera,
+                                                                          static image, and video file inputs. The system achieves 96.4%
+                                                                          test accuracy on ISL digits 0–9, runs at 21–28 FPS on a com-
+                              Argmax → Digit Class
+                                                                          modity CPU, and outperforms all four baseline configurations
+                                                                          in the accuracy–latency trade-off. Ablation analysis confirms
+                                Display Prediction                        that the MediaPipe cropping step accounts for a 15.2-point
+                                                                          accuracy gain over raw-frame processing.
+    Fig. 5. Operational flowchart from input acquisition to prediction.   Future work will pursue five directions:
+                                                                          1) Lexicon expansion. Extending coverage from digits to the
+                                                                              full 26-sign ISL fingerspelling alphabet and subsequently
+parameter count in transfer-learning settings [13]. The raw-                  to high-frequency vocabulary signs.
+CNN baseline (81.2%) demonstrates that background-agnostic                2) Non-Manual Feature integration. Incorporating facial land-
+feature extraction is not a trivial preprocessing step but the                mark streams to capture question intonation, negation, and
+dominant determinant of system accuracy in unconstrained                      topic-marking expressed through head and facial move-
+capture conditions.                                                           ments.
+                                                                          3) Continuous recognition. Replacing the per-frame CNN
+B. Confusion Class Analysis                                                   with a BiLSTM or Transformer sequence model to enable
+                                                                              sentence-level ISL translation from sustained signing.
+   The two lowest F1 classes—6 (0.94) and 9 (0.93)—share
+                                                                          4) Left-hand parity. Explicitly collecting and validating left-
+a structural similarity: both involve a tucked ring and middle
+                                                                              handed signing data to ensure equitable recognition perfor-
+finger with two extremities extended. The distinguishing cue
+                                                                              mance.
+is whether the extended extremities are the thumb+little finger
+                                                                          5) On-device quantisation. Applying INT8 post-training quan-
+(class 6) or the index finger curled to the thumb (class 9). Un-
+                                                                              tisation and TFLite export to enable fully offline inference
+der motion blur or lateral viewpoints, this distinction collapses.
+                                                                              on low-cost Android devices for rural accessibility use
+Future work should explore multi-view capture or temporal
+                                                                              cases.
+aggregation to resolve this ambiguity.
+                                                                             The source code, pretrained weights, and dataset preparation
+                                                                          scripts will be released on GitHub to facilitate reproducibility
+C. Generalisation and Limitations                                         and further community research into ISL recognition technol-
+   The hybrid dataset spans multiple signers and lighting con-            ogy.
+ditions, giving the system reasonable generalisation. However,                                         R EFERENCES
+several limitations remain. First, the dataset is restricted to
+                                                                           [1] M. Vasishta, J. Woodward, and S. De Santis, An Introduction to Indian
+right-handed signers; left-handed signing is handled implicitly                Sign Language. New Delhi: All India Federation of the Deaf, 1990.
+by horizontal-flip augmentation but not validated explicitly.              [2] Office of the Registrar General and Census Commissioner, India, “Cen-
+Second, the system processes static frames and cannot exploit                  sus of India 2011: Disabled Population by Type of Disability, Age and
+                                                                               Sex,” Government of India, New Delhi, 2013.
+temporal dynamics (motion, transition smoothness) that carry               [3] Indian Sign Language Research and Training Centre (ISLRTC), Indian
+phonological information in fluent signing. Third, coverage is                 Sign Language Dictionary, 3rd ed. Ministry of Social Justice and
+limited to 10 digit signs; the full ISL lexicon contains thou-                 Empowerment, Govt. of India, 2021.
+                                                                           [4] A. Sridhar, R. G. Seal, T. Kulkarni, and P. J. Narayanan, “INCLUDE: A
+sands of vocabulary signs and requires continuous recognition                  large scale dataset for Indian sign language recognition,” in Proc. 28th
+rather than isolated classification.                                           ACM Int. Conf. Multimedia, 2020, pp. 1366–1375.
+ [5] S. Katoch, V. Singh, and U. S. Tiwary, “Indian sign language recognition
+     system using SURF with SVM and CNN,” Array, vol. 14, p. 100141,
+     Jul. 2022.
+ [6] B. Lakshminarayanan and K. Rajasekar, “Real-time Indian sign language
+     digit recognition using MediaPipe landmark features and machine learn-
+     ing classifiers,” Int. J. Adv. Comput. Sci. Appl., vol. 12, no. 8, 2021.
+ [7] S. S. Fels and G. E. Hinton, “Glove-Talk: A neural network interface
+     between a data-glove and a speech synthesizer,” IEEE Trans. Neural
+     Netw., vol. 4, no. 1, pp. 2–8, Jan. 1993.
+ [8] T. Starner, J. Weaver, and A. Pentland, “Real-time American sign
+     language recognition using desk and wearable computer based video,”
+     IEEE Trans. Pattern Anal. Mach. Intell., vol. 20, no. 12, pp. 1371–1375,
+     Dec. 1998.
+ [9] N. Pugeault and R. Bowden, “Spelling it out: Real-time ASL finger-
+     spelling recognition,” in Proc. IEEE ICCV Workshops, 2011, pp. 1114–
+     1119.
+[10] O. Koller, “Quantitative survey of the state of the art in sign language
+     recognition,” arXiv preprint arXiv:2008.09918, 2020.
+[11] N. C. Camgoz, S. Hadfield, O. Koller, H. Ney, and R. Bowden, “Neural
+     sign language translation,” in Proc. IEEE/CVF CVPR, 2018, pp. 7784–
+     7793.
+[12] C. Lugaresi et al., “MediaPipe: A framework for building perception
+     pipelines,” arXiv preprint arXiv:1906.08172, 2019.
+[13] M. Sandler, A. Howard, M. Zhu, A. Zhmoginov, and L.-C. Chen,
+     “MobileNetV2: Inverted residuals and linear bottlenecks,” in Proc.
+     IEEE/CVF CVPR, 2018, pp. 4510–4520.
+

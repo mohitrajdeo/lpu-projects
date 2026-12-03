@@ -1,0 +1,2 @@
+capstone/paper/narrowed_detector_study/reproduction/datasets/rcaeval_re1/archives/RE1-TT.zip filter=lfs diff=lfs merge=lfs -text
+capstone/paper/narrowed_detector_study/reproduction/kaggle_omnianomaly_bundle/SMD_exact_snapshot.zip filter=lfs diff=lfs merge=lfs -text

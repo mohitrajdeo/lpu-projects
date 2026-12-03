@@ -1,0 +1,229 @@
+{
+  "experiment": "posthoc_paired_seed_bootstrap_interval_audit",
+  "status": "complete",
+  "scope": "Descriptive uncertainty within each existing synthetic seed cohort; no workload-generalization inference.",
+  "protocol_status": "post-hoc; the source outcomes had been inspected before this interval analysis",
+  "method": {
+    "unit": "paired synthetic generator seed",
+    "resampling": "20,000 paired-seed bootstrap resamples with replacement; percentile 95% interval for the mean difference",
+    "rng_seed": 20261203,
+    "bootstrap_replicates": 20000,
+    "tick_level_resampling": false
+  },
+  "cohorts": {
+    "primary": {
+      "seeds": [
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121
+      ],
+      "contrasts": {
+        "calibrated_minus_uncalibrated_false_positive_ticks": {
+          "n_paired_seeds": 20,
+          "mean_difference": -169.75,
+          "sample_sd_of_seed_differences": 44.53133137111679,
+          "bootstrap_95pct_percentile_interval": [
+            -189.7,
+            -151.45
+          ],
+          "seed_level_differences": [
+            -144.0,
+            -221.0,
+            -162.0,
+            -98.0,
+            -184.0,
+            -155.0,
+            -150.0,
+            -154.0,
+            -222.0,
+            -232.0,
+            -132.0,
+            -207.0,
+            -279.0,
+            -120.0,
+            -146.0,
+            -123.0,
+            -169.0,
+            -158.0,
+            -196.0,
+            -143.0
+          ]
+        },
+        "calibrated_minus_uncalibrated_recall_percentage_points": {
+          "n_paired_seeds": 20,
+          "mean_difference": -1.843500000000003,
+          "sample_sd_of_seed_differences": 1.0693887826328887,
+          "bootstrap_95pct_percentile_interval": [
+            -2.3240125000000043,
+            -1.4205000000000019
+          ],
+          "seed_level_differences": [
+            -1.5300000000000011,
+            -4.609999999999999,
+            -1.9200000000000017,
+            -2.3100000000000023,
+            -3.0799999999999983,
+            -2.3000000000000114,
+            -1.9200000000000017,
+            -1.539999999999992,
+            -1.9200000000000017,
+            -1.1500000000000057,
+            -2.3000000000000114,
+            -3.8400000000000034,
+            -0.7700000000000102,
+            -0.7700000000000102,
+            -0.37999999999999545,
+            -1.1500000000000057,
+            -1.9200000000000017,
+            -1.5400000000000063,
+            -0.39000000000000057,
+            -1.5300000000000011
+          ]
+        },
+        "calibrated_minus_uncalibrated_fpr_percentage_points": {
+          "n_paired_seeds": 20,
+          "mean_difference": -17.146499999999996,
+          "sample_sd_of_seed_differences": 4.497606702751095,
+          "bootstrap_95pct_percentile_interval": [
+            -19.121012500000003,
+            -15.324487499999998
+          ],
+          "seed_level_differences": [
+            -14.549999999999997,
+            -22.319999999999997,
+            -16.36,
+            -9.899999999999999,
+            -18.59,
+            -15.649999999999999,
+            -15.149999999999999,
+            -15.549999999999997,
+            -22.43,
+            -23.429999999999996,
+            -13.329999999999998,
+            -20.910000000000004,
+            -28.18,
+            -12.119999999999997,
+            -14.75,
+            -12.43,
+            -17.07,
+            -15.96,
+            -19.799999999999997,
+            -14.449999999999996
+          ]
+        }
+      }
+    },
+    "fresh_exploratory": {
+      "seeds": [
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201
+      ],
+      "contrasts": {
+        "calibrated_minus_ewma_false_positive_ticks": {
+          "n_paired_seeds": 20,
+          "mean_difference": 265.25,
+          "sample_sd_of_seed_differences": 46.392915747762046,
+          "bootstrap_95pct_percentile_interval": [
+            244.95,
+            284.75
+          ],
+          "seed_level_differences": [
+            178.0,
+            202.0,
+            298.0,
+            232.0,
+            293.0,
+            351.0,
+            286.0,
+            261.0,
+            206.0,
+            272.0,
+            309.0,
+            189.0,
+            298.0,
+            249.0,
+            306.0,
+            299.0,
+            313.0,
+            247.0,
+            272.0,
+            244.0
+          ]
+        },
+        "calibrated_minus_cusum_false_positive_ticks": {
+          "n_paired_seeds": 20,
+          "mean_difference": 280.85,
+          "sample_sd_of_seed_differences": 47.65586615462328,
+          "bootstrap_95pct_percentile_interval": [
+            260.05,
+            300.7012499999999
+          ],
+          "seed_level_differences": [
+            192.0,
+            218.0,
+            314.0,
+            251.0,
+            309.0,
+            365.0,
+            305.0,
+            279.0,
+            225.0,
+            287.0,
+            322.0,
+            191.0,
+            312.0,
+            263.0,
+            325.0,
+            318.0,
+            331.0,
+            264.0,
+            287.0,
+            259.0
+          ]
+        }
+      }
+    }
+  },
+  "provenance": {
+    "completed_at_utc": "2026-12-03T09:28:44.510577+00:00",
+    "analysis_sha256": "96a28f9d41ee520c6a316caf8e4e2e1b56e3936588b5f425faec107ed1f74058",
+    "protocol_sha256": "8c1a3b6316b7009ac18334e827fb5741c52cba7d29af92a5d9889e241addfd66",
+    "primary_input_sha256": "d5847ed9c32639c4162be0dbe3a75d193b21f4b28a11510212a1039bc3aa4a0a",
+    "fresh_input_sha256": "b6b2bd5c0a337859a7100627bc7bd533e8f8eff3a2a9912b40e9e972a6945a8a"
+  }
+}

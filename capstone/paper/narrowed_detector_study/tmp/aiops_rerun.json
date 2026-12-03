@@ -1,0 +1,2690 @@
+{
+  "experiment": "aiops2020_known_target_kpi_event_detection",
+  "status": "complete",
+  "scope": "Fixed univariate detector component evaluation on documented injected microservice faults; not full-pipeline or natural-production evaluation.",
+  "selection_status": "all detector settings frozen from the existing Microsoft component evaluator; no AIOps labels used to fit or tune",
+  "protocol_revision": 2,
+  "prior_protocol_sha256": "FFA71A09BE72DA711B5B2F895225E0CFFCA5B5A1280E330600D23864D5460876",
+  "protocol_revision_note": "Eligibility-count audit corrected before final result recording; the first run stopped at its denominator assertion, wrote no result JSON, and no detector outcome values were inspected.",
+  "protocol_sha256": "1304937BC9A2A50135554F21EAD98A5229807FF5105E32624E618E8E7E0F8F15",
+  "protocol_unchanged": true,
+  "dataset": {
+    "repository": "https://github.com/NetManAIOps/AIOps-Challenge-2020-Data",
+    "repository_revision": "5dcea9688794f3787a9b7e4a8931c6e70fa0ec78",
+    "published_archive_md5": "fac7fe1b4e048c81ef88874334b73534",
+    "actual_archive_md5": "fac7fe1b4e048c81ef88874334b73534",
+    "actual_archive_sha256": "0B50D8A68101AF534EE5E3BE1730ABAEF6F04B059F0E9E0904B10FEE95162DCE",
+    "selected_days": [
+      "2020_05_22",
+      "2020_05_23",
+      "2020_05_24",
+      "2020_05_25",
+      "2020_05_26",
+      "2020_05_27",
+      "2020_05_28",
+      "2020_05_29",
+      "2020_05_30",
+      "2020_05_31"
+    ],
+    "timezone_for_event_table": "Asia/Shanghai (UTC+08:00)",
+    "daily_archive_sha256": {
+      "2020_05_22.zip": "f0889e287eee44f7eeeb88eca85b3540d49c563f4c96d827611b7bb47a6716f0",
+      "2020_05_23.zip": "c60ddb8ebb1994a6fc5a184c5775f3e5981c1a73369f5e1870f12182689833d1",
+      "2020_05_24.zip": "9e2689297e8191aee693f14a6f9cb0546373dc6fbebd5fc2e512a453d48a23e5",
+      "2020_05_25.zip": "cf353e240cb1d990a4580e5453ef59216ecf484fe5891059bf8e9e44b159413a",
+      "2020_05_26.zip": "bbac3c9b6c05c45b8ddd7b5850ec903987b1bde93942defccd4215e9c386ce86",
+      "2020_05_27.zip": "506b4e8bf274f223defcf280f36ee5a97fac3ecfdcb580b99bc44267fd1413ba",
+      "2020_05_28.zip": "01a1b54088cd2ecb36288707abd0adbb6fac459c47a39e617623e84acac9c430",
+      "2020_05_29.zip": "a386e0c4bce7c2584e812c59d854bdb16d0690eb79e327e744645e2092c39e67",
+      "2020_05_30.zip": "a8c1bd8e6ffc06adf0dbe774c2c285904b461f8490cc4a4d1fba4e88aaffd6cb",
+      "2020_05_31.zip": "241c2d592dd328522e60df39f31ff14199819e96319d2a4f1538fcec29e9f302"
+    },
+    "event_table_ids": [
+      100,
+      169
+    ],
+    "event_table_rows": 70,
+    "event_workbook_rows": 70,
+    "exact_event_time_joins": 70,
+    "event_duration_seconds": [
+      300
+    ],
+    "event_type_counts_all_ids_100_169": {
+      "db  close": 4,
+      "CPU fault": 15,
+      "network delay": 28,
+      "db connection limit": 6,
+      "network loss": 17
+    },
+    "events_with_explicit_kpi": 45,
+    "events_without_explicit_kpi": 25,
+    "annotated_unique_target_series": 29,
+    "available_target_series": 29
+  },
+  "split": {
+    "type": "first 20% of finite chronological observations per component-KPI series, then remaining suffix",
+    "rows_sorted_by_timestamp_stably": true,
+    "duplicate_timestamps_preserved": true,
+    "labels_used_for_fit_or_predictions": false,
+    "candidate_events_after_split_and_with_observed_target_samples": 33,
+    "training_prefix_target_fault_points": 48
+  },
+  "frozen_settings": {
+    "static_3sigma": {
+      "threshold": 3.0,
+      "sides": "two-sided",
+      "fit": "training-prefix mean and sample SD"
+    },
+    "prior_rolling_z4": {
+      "window_samples": 30,
+      "minimum_history": 10,
+      "threshold": 4.0,
+      "update": "append each finite observation after scoring"
+    },
+    "two_sided_ewma_a0.20_h5": {
+      "alpha": 0.2,
+      "threshold": 5.0,
+      "initial_state": 0.0
+    },
+    "two_sided_cusum_k0.5_h20": {
+      "allowance_k": 0.5,
+      "threshold_h": 20.0,
+      "reset": "both states reset after crossing"
+    },
+    "isolation_forest_c0.01": {
+      "n_estimators": 100,
+      "contamination": 0.01,
+      "random_state": 42
+    },
+    "rolling_z4_or_iforest": "prior_rolling_z4 OR isolation_forest_c0.01"
+  },
+  "summary": {
+    "static_3sigma": {
+      "n_events": 33,
+      "events_with_new_onset": 14,
+      "event_recall_pct": 42.4242,
+      "preactive_events": 2,
+      "median_delay_seconds_among_new_onset_hits": 176.5,
+      "delay_q1_seconds": 147.5,
+      "delay_q3_seconds": 213.25,
+      "scored_stream_alert_point_fraction_pct": 3.23204,
+      "alert_points": 1706,
+      "scored_stream_new_transitions": 144,
+      "scored_stream_transitions_per_100_series_hours": 2.8724,
+      "alert_burden_note": "Descriptive; not FPR or operator notifications."
+    },
+    "prior_rolling_z4": {
+      "n_events": 33,
+      "events_with_new_onset": 26,
+      "event_recall_pct": 78.7879,
+      "preactive_events": 2,
+      "median_delay_seconds_among_new_onset_hits": 183.0,
+      "delay_q1_seconds": 127.25,
+      "delay_q3_seconds": 230.5,
+      "scored_stream_alert_point_fraction_pct": 1.559185,
+      "alert_points": 823,
+      "scored_stream_new_transitions": 617,
+      "scored_stream_transitions_per_100_series_hours": 12.3075,
+      "alert_burden_note": "Descriptive; not FPR or operator notifications."
+    },
+    "two_sided_ewma_a0.20_h5": {
+      "n_events": 33,
+      "events_with_new_onset": 2,
+      "event_recall_pct": 6.0606,
+      "preactive_events": 3,
+      "median_delay_seconds_among_new_onset_hits": 167.5,
+      "delay_q1_seconds": 155.75,
+      "delay_q3_seconds": 179.25,
+      "scored_stream_alert_point_fraction_pct": 3.010382,
+      "alert_points": 1589,
+      "scored_stream_new_transitions": 16,
+      "scored_stream_transitions_per_100_series_hours": 0.3192,
+      "alert_burden_note": "Descriptive; not FPR or operator notifications."
+    },
+    "two_sided_cusum_k0.5_h20": {
+      "n_events": 33,
+      "events_with_new_onset": 6,
+      "event_recall_pct": 18.1818,
+      "preactive_events": 1,
+      "median_delay_seconds_among_new_onset_hits": 171.5,
+      "delay_q1_seconds": 136.25,
+      "delay_q3_seconds": 206.75,
+      "scored_stream_alert_point_fraction_pct": 2.362458,
+      "alert_points": 1247,
+      "scored_stream_new_transitions": 1027,
+      "scored_stream_transitions_per_100_series_hours": 20.4859,
+      "alert_burden_note": "Descriptive; not FPR or operator notifications."
+    },
+    "isolation_forest_c0.01": {
+      "n_events": 33,
+      "events_with_new_onset": 12,
+      "event_recall_pct": 36.3636,
+      "preactive_events": 2,
+      "median_delay_seconds_among_new_onset_hits": 208.5,
+      "delay_q1_seconds": 157.25,
+      "delay_q3_seconds": 236.0,
+      "scored_stream_alert_point_fraction_pct": 2.546226,
+      "alert_points": 1344,
+      "scored_stream_new_transitions": 518,
+      "scored_stream_transitions_per_100_series_hours": 10.3327,
+      "alert_burden_note": "Descriptive; not FPR or operator notifications."
+    },
+    "rolling_z4_or_iforest": {
+      "n_events": 33,
+      "events_with_new_onset": 25,
+      "event_recall_pct": 75.7576,
+      "preactive_events": 4,
+      "median_delay_seconds_among_new_onset_hits": 184.0,
+      "delay_q1_seconds": 122.0,
+      "delay_q3_seconds": 233.0,
+      "scored_stream_alert_point_fraction_pct": 3.89512,
+      "alert_points": 2056,
+      "scored_stream_new_transitions": 1030,
+      "scored_stream_transitions_per_100_series_hours": 20.5457,
+      "alert_burden_note": "Descriptive; not FPR or operator notifications."
+    }
+  },
+  "summary_by_fault_type": {
+    "CPU fault": {
+      "n_events": 10,
+      "methods": {
+        "static_3sigma": {
+          "events_with_new_onset": 3,
+          "event_recall_pct": 30.0
+        },
+        "prior_rolling_z4": {
+          "events_with_new_onset": 7,
+          "event_recall_pct": 70.0
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "events_with_new_onset": 0,
+          "event_recall_pct": 0.0
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "events_with_new_onset": 0,
+          "event_recall_pct": 0.0
+        },
+        "isolation_forest_c0.01": {
+          "events_with_new_onset": 5,
+          "event_recall_pct": 50.0
+        },
+        "rolling_z4_or_iforest": {
+          "events_with_new_onset": 7,
+          "event_recall_pct": 70.0
+        }
+      }
+    },
+    "db  close": {
+      "n_events": 3,
+      "methods": {
+        "static_3sigma": {
+          "events_with_new_onset": 1,
+          "event_recall_pct": 33.3333
+        },
+        "prior_rolling_z4": {
+          "events_with_new_onset": 3,
+          "event_recall_pct": 100.0
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "events_with_new_onset": 0,
+          "event_recall_pct": 0.0
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "events_with_new_onset": 0,
+          "event_recall_pct": 0.0
+        },
+        "isolation_forest_c0.01": {
+          "events_with_new_onset": 1,
+          "event_recall_pct": 33.3333
+        },
+        "rolling_z4_or_iforest": {
+          "events_with_new_onset": 3,
+          "event_recall_pct": 100.0
+        }
+      }
+    },
+    "db connection limit": {
+      "n_events": 5,
+      "methods": {
+        "static_3sigma": {
+          "events_with_new_onset": 3,
+          "event_recall_pct": 60.0
+        },
+        "prior_rolling_z4": {
+          "events_with_new_onset": 5,
+          "event_recall_pct": 100.0
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "events_with_new_onset": 1,
+          "event_recall_pct": 20.0
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "events_with_new_onset": 3,
+          "event_recall_pct": 60.0
+        },
+        "isolation_forest_c0.01": {
+          "events_with_new_onset": 1,
+          "event_recall_pct": 20.0
+        },
+        "rolling_z4_or_iforest": {
+          "events_with_new_onset": 5,
+          "event_recall_pct": 100.0
+        }
+      }
+    },
+    "network delay": {
+      "n_events": 10,
+      "methods": {
+        "static_3sigma": {
+          "events_with_new_onset": 4,
+          "event_recall_pct": 40.0
+        },
+        "prior_rolling_z4": {
+          "events_with_new_onset": 9,
+          "event_recall_pct": 90.0
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "events_with_new_onset": 0,
+          "event_recall_pct": 0.0
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "events_with_new_onset": 1,
+          "event_recall_pct": 10.0
+        },
+        "isolation_forest_c0.01": {
+          "events_with_new_onset": 5,
+          "event_recall_pct": 50.0
+        },
+        "rolling_z4_or_iforest": {
+          "events_with_new_onset": 8,
+          "event_recall_pct": 80.0
+        }
+      }
+    },
+    "network loss": {
+      "n_events": 5,
+      "methods": {
+        "static_3sigma": {
+          "events_with_new_onset": 3,
+          "event_recall_pct": 60.0
+        },
+        "prior_rolling_z4": {
+          "events_with_new_onset": 2,
+          "event_recall_pct": 40.0
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "events_with_new_onset": 1,
+          "event_recall_pct": 20.0
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "events_with_new_onset": 2,
+          "event_recall_pct": 40.0
+        },
+        "isolation_forest_c0.01": {
+          "events_with_new_onset": 0,
+          "event_recall_pct": 0.0
+        },
+        "rolling_z4_or_iforest": {
+          "events_with_new_onset": 2,
+          "event_recall_pct": 40.0
+        }
+      }
+    }
+  },
+  "per_event": [
+    {
+      "event_id": 117,
+      "fault_type": "db  close",
+      "component_id": "db_007",
+      "annotated_kpis": [
+        "On_Off_State",
+        "tnsping_result_time"
+      ],
+      "scored_kpis": [
+        "On_Off_State",
+        "tnsping_result_time"
+      ],
+      "unavailable_kpis": [],
+      "unavailable_kpi_reasons": {},
+      "start_time_asia_shanghai": "2020-05-24T01:47:00+08:00",
+      "duration_seconds": 300,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 27.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 27.0,
+          "any_alert_sample_in_event_window": true
+        }
+      }
+    },
+    {
+      "event_id": 119,
+      "fault_type": "CPU fault",
+      "component_id": "docker_003",
+      "annotated_kpis": [
+        "container_cpu_used"
+      ],
+      "scored_kpis": [
+        "container_cpu_used"
+      ],
+      "unavailable_kpis": [],
+      "unavailable_kpi_reasons": {},
+      "start_time_asia_shanghai": "2020-05-24T03:17:00+08:00",
+      "duration_seconds": 300,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 184.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 184.0,
+          "any_alert_sample_in_event_window": true
+        }
+      }
+    },
+    {
+      "event_id": 120,
+      "fault_type": "CPU fault",
+      "component_id": "docker_006",
+      "annotated_kpis": [
+        "container_cpu_used"
+      ],
+      "scored_kpis": [
+        "container_cpu_used"
+      ],
+      "unavailable_kpis": [],
+      "unavailable_kpi_reasons": {},
+      "start_time_asia_shanghai": "2020-05-24T04:17:00+08:00",
+      "duration_seconds": 300,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 161.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 161.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 161.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 161.0,
+          "any_alert_sample_in_event_window": true
+        }
+      }
+    },
+    {
+      "event_id": 122,
+      "fault_type": "network delay",
+      "component_id": "os_020",
+      "annotated_kpis": [
+        "Sent_queue",
+        "Received_queue"
+      ],
+      "scored_kpis": [
+        "Sent_queue",
+        "Received_queue"
+      ],
+      "unavailable_kpis": [],
+      "unavailable_kpi_reasons": {},
+      "start_time_asia_shanghai": "2020-05-25T01:47:00+08:00",
+      "duration_seconds": 300,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 182.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 182.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 182.0,
+          "any_alert_sample_in_event_window": true
+        }
+      }
+    },
+    {
+      "event_id": 123,
+      "fault_type": "network loss",
+      "component_id": "os_017",
+      "annotated_kpis": [
+        "Sent_queue",
+        "Received_queue"
+      ],
+      "scored_kpis": [
+        "Sent_queue",
+        "Received_queue"
+      ],
+      "unavailable_kpis": [],
+      "unavailable_kpi_reasons": {},
+      "start_time_asia_shanghai": "2020-05-25T03:47:00+08:00",
+      "duration_seconds": 300,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 191.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 191.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 191.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 191.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 191.0,
+          "any_alert_sample_in_event_window": true
+        }
+      }
+    },
+    {
+      "event_id": 124,
+      "fault_type": "db  close",
+      "component_id": "db_003",
+      "annotated_kpis": [
+        "On_Off_State",
+        "tnsping_result_time"
+      ],
+      "scored_kpis": [
+        "On_Off_State",
+        "tnsping_result_time"
+      ],
+      "unavailable_kpis": [],
+      "unavailable_kpi_reasons": {},
+      "start_time_asia_shanghai": "2020-05-25T04:47:00+08:00",
+      "duration_seconds": 300,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 146.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 146.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 146.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 146.0,
+          "any_alert_sample_in_event_window": true
+        }
+      }
+    },
+    {
+      "event_id": 126,
+      "fault_type": "db connection limit",
+      "component_id": "db_007",
+      "annotated_kpis": [
+        "Proc_User_Used_Pct",
+        "Proc_Used_Pct",
+        "Sess_Connect"
+      ],
+      "scored_kpis": [
+        "Proc_User_Used_Pct",
+        "Proc_Used_Pct",
+        "Sess_Connect"
+      ],
+      "unavailable_kpis": [],
+      "unavailable_kpi_reasons": {},
+      "start_time_asia_shanghai": "2020-05-26T02:09:00+08:00",
+      "duration_seconds": 300,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 152.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 91.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 152.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 91.0,
+          "any_alert_sample_in_event_window": true
+        }
+      }
+    },
+    {
+      "event_id": 128,
+      "fault_type": "network delay",
+      "component_id": "os_021",
+      "annotated_kpis": [
+        "Sent_queue",
+        "Received_queue"
+      ],
+      "scored_kpis": [
+        "Sent_queue",
+        "Received_queue"
+      ],
+      "unavailable_kpis": [],
+      "unavailable_kpi_reasons": {},
+      "start_time_asia_shanghai": "2020-05-26T03:09:00+08:00",
+      "duration_seconds": 300,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 243.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 242.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 242.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 242.0,
+          "any_alert_sample_in_event_window": true
+        }
+      }
+    },
+    {
+      "event_id": 129,
+      "fault_type": "network loss",
+      "component_id": "os_018",
+      "annotated_kpis": [
+        "Sent_queue",
+        "Received_queue"
+      ],
+      "scored_kpis": [
+        "Sent_queue",
+        "Received_queue"
+      ],
+      "unavailable_kpis": [],
+      "unavailable_kpi_reasons": {},
+      "start_time_asia_shanghai": "2020-05-26T03:39:00+08:00",
+      "duration_seconds": 300,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 162.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": true,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": true,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": true
+        }
+      }
+    },
+    {
+      "event_id": 131,
+      "fault_type": "network delay",
+      "component_id": "os_001",
+      "annotated_kpis": [
+        "Sent_queue",
+        "Received_queue"
+      ],
+      "scored_kpis": [
+        "Sent_queue",
+        "Received_queue"
+      ],
+      "unavailable_kpis": [],
+      "unavailable_kpi_reasons": {},
+      "start_time_asia_shanghai": "2020-05-26T04:45:00+08:00",
+      "duration_seconds": 300,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 218.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 218.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 218.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 218.0,
+          "any_alert_sample_in_event_window": true
+        }
+      }
+    },
+    {
+      "event_id": 132,
+      "fault_type": "CPU fault",
+      "component_id": "docker_002",
+      "annotated_kpis": [
+        "container_cpu_used"
+      ],
+      "scored_kpis": [
+        "container_cpu_used"
+      ],
+      "unavailable_kpis": [],
+      "unavailable_kpi_reasons": {},
+      "start_time_asia_shanghai": "2020-05-26T05:15:00+08:00",
+      "duration_seconds": 300,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 233.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 233.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 233.0,
+          "any_alert_sample_in_event_window": true
+        }
+      }
+    },
+    {
+      "event_id": 133,
+      "fault_type": "network delay",
+      "component_id": "os_018",
+      "annotated_kpis": [
+        "Sent_queue",
+        "Received_queue"
+      ],
+      "scored_kpis": [
+        "Sent_queue",
+        "Received_queue"
+      ],
+      "unavailable_kpis": [],
+      "unavailable_kpi_reasons": {},
+      "start_time_asia_shanghai": "2020-05-27T00:23:00+08:00",
+      "duration_seconds": 300,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 223.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 223.0,
+          "any_alert_sample_in_event_window": true
+        }
+      }
+    },
+    {
+      "event_id": 134,
+      "fault_type": "network delay",
+      "component_id": "os_017",
+      "annotated_kpis": [
+        "Sent_queue",
+        "Received_queue"
+      ],
+      "scored_kpis": [
+        "Sent_queue",
+        "Received_queue"
+      ],
+      "unavailable_kpis": [],
+      "unavailable_kpi_reasons": {},
+      "start_time_asia_shanghai": "2020-05-27T00:53:00+08:00",
+      "duration_seconds": 300,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 131.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": true,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 131.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        }
+      }
+    },
+    {
+      "event_id": 135,
+      "fault_type": "CPU fault",
+      "component_id": "docker_006",
+      "annotated_kpis": [
+        "container_cpu_used"
+      ],
+      "scored_kpis": [
+        "container_cpu_used"
+      ],
+      "unavailable_kpis": [],
+      "unavailable_kpi_reasons": {},
+      "start_time_asia_shanghai": "2020-05-27T01:23:00+08:00",
+      "duration_seconds": 300,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 235.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 235.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 235.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 235.0,
+          "any_alert_sample_in_event_window": true
+        }
+      }
+    },
+    {
+      "event_id": 136,
+      "fault_type": "db connection limit",
+      "component_id": "db_003",
+      "annotated_kpis": [
+        "Proc_User_Used_Pct",
+        "Proc_Used_Pct",
+        "Sess_Connect"
+      ],
+      "scored_kpis": [
+        "Proc_User_Used_Pct",
+        "Proc_Used_Pct",
+        "Sess_Connect"
+      ],
+      "unavailable_kpis": [],
+      "unavailable_kpi_reasons": {},
+      "start_time_asia_shanghai": "2020-05-27T01:53:00+08:00",
+      "duration_seconds": 300,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 158.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 158.0,
+          "any_alert_sample_in_event_window": true
+        }
+      }
+    },
+    {
+      "event_id": 137,
+      "fault_type": "db  close",
+      "component_id": "db_007",
+      "annotated_kpis": [
+        "On_Off_State",
+        "tnsping_result_time"
+      ],
+      "scored_kpis": [
+        "On_Off_State",
+        "tnsping_result_time"
+      ],
+      "unavailable_kpis": [],
+      "unavailable_kpi_reasons": {},
+      "start_time_asia_shanghai": "2020-05-27T02:23:00+08:00",
+      "duration_seconds": 300,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 98.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 98.0,
+          "any_alert_sample_in_event_window": true
+        }
+      }
+    },
+    {
+      "event_id": 138,
+      "fault_type": "db connection limit",
+      "component_id": "db_007",
+      "annotated_kpis": [
+        "Proc_User_Used_Pct",
+        "Proc_Used_Pct",
+        "Sess_Connect"
+      ],
+      "scored_kpis": [
+        "Proc_User_Used_Pct",
+        "Proc_Used_Pct",
+        "Sess_Connect"
+      ],
+      "unavailable_kpis": [],
+      "unavailable_kpi_reasons": {},
+      "start_time_asia_shanghai": "2020-05-27T02:53:00+08:00",
+      "duration_seconds": 300,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 98.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 97.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 97.0,
+          "any_alert_sample_in_event_window": true
+        }
+      }
+    },
+    {
+      "event_id": 141,
+      "fault_type": "CPU fault",
+      "component_id": "docker_001",
+      "annotated_kpis": [
+        "container_cpu_used"
+      ],
+      "scored_kpis": [
+        "container_cpu_used"
+      ],
+      "unavailable_kpis": [],
+      "unavailable_kpi_reasons": {},
+      "start_time_asia_shanghai": "2020-05-27T05:09:00+08:00",
+      "duration_seconds": 300,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        }
+      }
+    },
+    {
+      "event_id": 142,
+      "fault_type": "network delay",
+      "component_id": "os_021",
+      "annotated_kpis": [
+        "Sent_queue",
+        "Received_queue"
+      ],
+      "scored_kpis": [
+        "Sent_queue",
+        "Received_queue"
+      ],
+      "unavailable_kpis": [],
+      "unavailable_kpi_reasons": {},
+      "start_time_asia_shanghai": "2020-05-27T05:39:00+08:00",
+      "duration_seconds": 300,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 239.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": true,
+          "delay_seconds_to_first_new_onset": 239.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": true,
+          "delay_seconds_to_first_new_onset": 239.0,
+          "any_alert_sample_in_event_window": true
+        }
+      }
+    },
+    {
+      "event_id": 143,
+      "fault_type": "CPU fault",
+      "component_id": "docker_001",
+      "annotated_kpis": [
+        "container_cpu_used"
+      ],
+      "scored_kpis": [
+        "container_cpu_used"
+      ],
+      "unavailable_kpis": [],
+      "unavailable_kpi_reasons": {},
+      "start_time_asia_shanghai": "2020-05-28T00:47:00+08:00",
+      "duration_seconds": 300,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        }
+      }
+    },
+    {
+      "event_id": 146,
+      "fault_type": "network loss",
+      "component_id": "os_018",
+      "annotated_kpis": [
+        "Sent_queue",
+        "Received_queue"
+      ],
+      "scored_kpis": [
+        "Sent_queue",
+        "Received_queue"
+      ],
+      "unavailable_kpis": [],
+      "unavailable_kpi_reasons": {},
+      "start_time_asia_shanghai": "2020-05-28T03:47:00+08:00",
+      "duration_seconds": 300,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 284.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 284.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 284.0,
+          "any_alert_sample_in_event_window": true
+        }
+      }
+    },
+    {
+      "event_id": 148,
+      "fault_type": "db connection limit",
+      "component_id": "db_003",
+      "annotated_kpis": [
+        "Proc_User_Used_Pct",
+        "Proc_Used_Pct",
+        "Sess_Connect"
+      ],
+      "scored_kpis": [
+        "Proc_User_Used_Pct",
+        "Proc_Used_Pct",
+        "Sess_Connect"
+      ],
+      "unavailable_kpis": [],
+      "unavailable_kpi_reasons": {},
+      "start_time_asia_shanghai": "2020-05-29T02:11:00+08:00",
+      "duration_seconds": 300,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 154.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 212.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 154.0,
+          "any_alert_sample_in_event_window": true
+        }
+      }
+    },
+    {
+      "event_id": 149,
+      "fault_type": "CPU fault",
+      "component_id": "docker_008",
+      "annotated_kpis": [
+        "container_cpu_used"
+      ],
+      "scored_kpis": [
+        "container_cpu_used"
+      ],
+      "unavailable_kpis": [],
+      "unavailable_kpi_reasons": {},
+      "start_time_asia_shanghai": "2020-05-29T02:41:00+08:00",
+      "duration_seconds": 300,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 199.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 199.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 199.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 199.0,
+          "any_alert_sample_in_event_window": true
+        }
+      }
+    },
+    {
+      "event_id": 150,
+      "fault_type": "CPU fault",
+      "component_id": "docker_001",
+      "annotated_kpis": [
+        "container_cpu_used"
+      ],
+      "scored_kpis": [
+        "container_cpu_used"
+      ],
+      "unavailable_kpis": [],
+      "unavailable_kpi_reasons": {},
+      "start_time_asia_shanghai": "2020-05-29T03:41:00+08:00",
+      "duration_seconds": 300,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 261.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 261.0,
+          "any_alert_sample_in_event_window": true
+        }
+      }
+    },
+    {
+      "event_id": 152,
+      "fault_type": "network loss",
+      "component_id": "os_021",
+      "annotated_kpis": [
+        "Sent_queue",
+        "Received_queue"
+      ],
+      "scored_kpis": [
+        "Sent_queue"
+      ],
+      "unavailable_kpis": [
+        "Received_queue"
+      ],
+      "unavailable_kpi_reasons": {
+        "Received_queue": "no_target_sample_in_fault_window"
+      },
+      "start_time_asia_shanghai": "2020-05-30T00:13:00+08:00",
+      "duration_seconds": 300,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        }
+      }
+    },
+    {
+      "event_id": 155,
+      "fault_type": "network delay",
+      "component_id": "os_009",
+      "annotated_kpis": [
+        "Sent_queue",
+        "Received_queue"
+      ],
+      "scored_kpis": [
+        "Sent_queue",
+        "Received_queue"
+      ],
+      "unavailable_kpis": [],
+      "unavailable_kpi_reasons": {},
+      "start_time_asia_shanghai": "2020-05-30T02:43:00+08:00",
+      "duration_seconds": 300,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": true,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": true
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 143.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": true,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": true,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": true
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": true,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": true
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": true,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": true
+        }
+      }
+    },
+    {
+      "event_id": 156,
+      "fault_type": "network delay",
+      "component_id": "os_020",
+      "annotated_kpis": [
+        "Sent_queue",
+        "Received_queue"
+      ],
+      "scored_kpis": [
+        "Sent_queue",
+        "Received_queue"
+      ],
+      "unavailable_kpis": [],
+      "unavailable_kpi_reasons": {},
+      "start_time_asia_shanghai": "2020-05-30T03:43:00+08:00",
+      "duration_seconds": 300,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 122.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 122.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 122.0,
+          "any_alert_sample_in_event_window": true
+        }
+      }
+    },
+    {
+      "event_id": 157,
+      "fault_type": "CPU fault",
+      "component_id": "docker_002",
+      "annotated_kpis": [
+        "container_cpu_used"
+      ],
+      "scored_kpis": [
+        "container_cpu_used"
+      ],
+      "unavailable_kpis": [],
+      "unavailable_kpi_reasons": {},
+      "start_time_asia_shanghai": "2020-05-30T04:13:00+08:00",
+      "duration_seconds": 300,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 259.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 259.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 259.0,
+          "any_alert_sample_in_event_window": true
+        }
+      }
+    },
+    {
+      "event_id": 158,
+      "fault_type": "network loss",
+      "component_id": "os_018",
+      "annotated_kpis": [
+        "Sent_queue",
+        "Received_queue"
+      ],
+      "scored_kpis": [
+        "Sent_queue",
+        "Received_queue"
+      ],
+      "unavailable_kpis": [],
+      "unavailable_kpi_reasons": {},
+      "start_time_asia_shanghai": "2020-05-30T05:13:00+08:00",
+      "duration_seconds": 300,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": true,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": true
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": true,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": true,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 223.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": true,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": true
+        }
+      }
+    },
+    {
+      "event_id": 164,
+      "fault_type": "network delay",
+      "component_id": "os_021",
+      "annotated_kpis": [
+        "Sent_queue",
+        "Received_queue"
+      ],
+      "scored_kpis": [
+        "Sent_queue",
+        "Received_queue"
+      ],
+      "unavailable_kpis": [],
+      "unavailable_kpi_reasons": {},
+      "start_time_asia_shanghai": "2020-05-31T02:47:00+08:00",
+      "duration_seconds": 300,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 62.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 62.0,
+          "any_alert_sample_in_event_window": true
+        }
+      }
+    },
+    {
+      "event_id": 165,
+      "fault_type": "network delay",
+      "component_id": "os_017",
+      "annotated_kpis": [
+        "Sent_queue",
+        "Received_queue"
+      ],
+      "scored_kpis": [
+        "Sent_queue",
+        "Received_queue"
+      ],
+      "unavailable_kpis": [],
+      "unavailable_kpi_reasons": {},
+      "start_time_asia_shanghai": "2020-05-31T03:17:00+08:00",
+      "duration_seconds": 300,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 194.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 194.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 194.0,
+          "any_alert_sample_in_event_window": true
+        }
+      }
+    },
+    {
+      "event_id": 166,
+      "fault_type": "db connection limit",
+      "component_id": "db_003",
+      "annotated_kpis": [
+        "Proc_User_Used_Pct",
+        "Proc_Used_Pct",
+        "Sess_Connect"
+      ],
+      "scored_kpis": [
+        "Proc_User_Used_Pct",
+        "Proc_Used_Pct",
+        "Sess_Connect"
+      ],
+      "unavailable_kpis": [],
+      "unavailable_kpi_reasons": {},
+      "start_time_asia_shanghai": "2020-05-31T03:47:00+08:00",
+      "duration_seconds": 300,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 84.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 84.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 144.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 84.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 84.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 84.0,
+          "any_alert_sample_in_event_window": true
+        }
+      }
+    },
+    {
+      "event_id": 167,
+      "fault_type": "CPU fault",
+      "component_id": "docker_004",
+      "annotated_kpis": [
+        "container_cpu_used"
+      ],
+      "scored_kpis": [
+        "container_cpu_used"
+      ],
+      "unavailable_kpis": [],
+      "unavailable_kpi_reasons": {},
+      "start_time_asia_shanghai": "2020-05-31T04:17:00+08:00",
+      "duration_seconds": 300,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        }
+      }
+    }
+  ],
+  "excluded_events": [
+    {
+      "event_id": 100,
+      "reason": "event_in_training_prefix",
+      "unavailable_kpis": [
+        "On_Off_State",
+        "tnsping_result_time"
+      ],
+      "unavailable_kpi_reasons": {
+        "On_Off_State": "event_in_training_prefix",
+        "tnsping_result_time": "event_in_training_prefix"
+      }
+    },
+    {
+      "event_id": 101,
+      "reason": "event_in_training_prefix",
+      "unavailable_kpis": [
+        "container_cpu_used"
+      ],
+      "unavailable_kpi_reasons": {
+        "container_cpu_used": "event_in_training_prefix"
+      }
+    },
+    {
+      "event_id": 102,
+      "reason": "no_explicit_kpi_annotation"
+    },
+    {
+      "event_id": 103,
+      "reason": "event_in_training_prefix",
+      "unavailable_kpis": [
+        "Sent_queue",
+        "Received_queue"
+      ],
+      "unavailable_kpi_reasons": {
+        "Sent_queue": "event_in_training_prefix",
+        "Received_queue": "event_in_training_prefix"
+      }
+    },
+    {
+      "event_id": 104,
+      "reason": "event_in_training_prefix",
+      "unavailable_kpis": [
+        "container_cpu_used"
+      ],
+      "unavailable_kpi_reasons": {
+        "container_cpu_used": "event_in_training_prefix"
+      }
+    },
+    {
+      "event_id": 105,
+      "reason": "no_explicit_kpi_annotation"
+    },
+    {
+      "event_id": 106,
+      "reason": "no_explicit_kpi_annotation"
+    },
+    {
+      "event_id": 107,
+      "reason": "event_in_training_prefix",
+      "unavailable_kpis": [
+        "container_cpu_used"
+      ],
+      "unavailable_kpi_reasons": {
+        "container_cpu_used": "event_in_training_prefix"
+      }
+    },
+    {
+      "event_id": 108,
+      "reason": "event_in_training_prefix",
+      "unavailable_kpis": [
+        "Proc_User_Used_Pct",
+        "Proc_Used_Pct",
+        "Sess_Connect"
+      ],
+      "unavailable_kpi_reasons": {
+        "Proc_User_Used_Pct": "event_in_training_prefix",
+        "Proc_Used_Pct": "event_in_training_prefix",
+        "Sess_Connect": "event_in_training_prefix"
+      }
+    },
+    {
+      "event_id": 109,
+      "reason": "event_in_training_prefix",
+      "unavailable_kpis": [
+        "Sent_queue",
+        "Received_queue"
+      ],
+      "unavailable_kpi_reasons": {
+        "Sent_queue": "event_in_training_prefix",
+        "Received_queue": "event_in_training_prefix"
+      }
+    },
+    {
+      "event_id": 110,
+      "reason": "event_in_training_prefix",
+      "unavailable_kpis": [
+        "Sent_queue",
+        "Received_queue"
+      ],
+      "unavailable_kpi_reasons": {
+        "Sent_queue": "event_in_training_prefix",
+        "Received_queue": "event_in_training_prefix"
+      }
+    },
+    {
+      "event_id": 111,
+      "reason": "no_explicit_kpi_annotation"
+    },
+    {
+      "event_id": 112,
+      "reason": "event_in_training_prefix",
+      "unavailable_kpis": [
+        "Sent_queue",
+        "Received_queue"
+      ],
+      "unavailable_kpi_reasons": {
+        "Sent_queue": "event_in_training_prefix",
+        "Received_queue": "event_in_training_prefix"
+      }
+    },
+    {
+      "event_id": 113,
+      "reason": "event_in_training_prefix",
+      "unavailable_kpis": [
+        "container_cpu_used"
+      ],
+      "unavailable_kpi_reasons": {
+        "container_cpu_used": "event_in_training_prefix"
+      }
+    },
+    {
+      "event_id": 114,
+      "reason": "no_explicit_kpi_annotation"
+    },
+    {
+      "event_id": 115,
+      "reason": "no_explicit_kpi_annotation"
+    },
+    {
+      "event_id": 116,
+      "reason": "no_explicit_kpi_annotation"
+    },
+    {
+      "event_id": 118,
+      "reason": "no_explicit_kpi_annotation"
+    },
+    {
+      "event_id": 121,
+      "reason": "no_explicit_kpi_annotation"
+    },
+    {
+      "event_id": 125,
+      "reason": "no_explicit_kpi_annotation"
+    },
+    {
+      "event_id": 127,
+      "reason": "no_target_kpi_samples_in_held_out_fault_window",
+      "unavailable_kpis": [
+        "container_cpu_used"
+      ],
+      "unavailable_kpi_reasons": {
+        "container_cpu_used": "no_target_sample_in_fault_window"
+      }
+    },
+    {
+      "event_id": 130,
+      "reason": "no_target_kpi_samples_in_held_out_fault_window",
+      "unavailable_kpis": [
+        "Sent_queue",
+        "Received_queue"
+      ],
+      "unavailable_kpi_reasons": {
+        "Sent_queue": "no_target_sample_in_fault_window",
+        "Received_queue": "no_target_sample_in_fault_window"
+      }
+    },
+    {
+      "event_id": 139,
+      "reason": "no_explicit_kpi_annotation"
+    },
+    {
+      "event_id": 140,
+      "reason": "no_explicit_kpi_annotation"
+    },
+    {
+      "event_id": 144,
+      "reason": "no_explicit_kpi_annotation"
+    },
+    {
+      "event_id": 145,
+      "reason": "no_explicit_kpi_annotation"
+    },
+    {
+      "event_id": 147,
+      "reason": "no_explicit_kpi_annotation"
+    },
+    {
+      "event_id": 151,
+      "reason": "no_explicit_kpi_annotation"
+    },
+    {
+      "event_id": 153,
+      "reason": "no_explicit_kpi_annotation"
+    },
+    {
+      "event_id": 154,
+      "reason": "no_explicit_kpi_annotation"
+    },
+    {
+      "event_id": 159,
+      "reason": "no_explicit_kpi_annotation"
+    },
+    {
+      "event_id": 160,
+      "reason": "no_explicit_kpi_annotation"
+    },
+    {
+      "event_id": 161,
+      "reason": "no_explicit_kpi_annotation"
+    },
+    {
+      "event_id": 162,
+      "reason": "no_explicit_kpi_annotation"
+    },
+    {
+      "event_id": 163,
+      "reason": "no_explicit_kpi_annotation"
+    },
+    {
+      "event_id": 168,
+      "reason": "no_explicit_kpi_annotation"
+    },
+    {
+      "event_id": 169,
+      "reason": "no_explicit_kpi_annotation"
+    }
+  ],
+  "series_audit": {
+    "db_003::On_Off_State": {
+      "finite_rows": 3549,
+      "training_rows": 709,
+      "test_rows": 2840,
+      "training_fraction": 0.199774584389969,
+      "train_last_timestamp_ms": 1590250408000,
+      "test_first_timestamp_ms": 1590250468000,
+      "documented_target_fault_points_in_training_prefix": 5,
+      "eligible": true
+    },
+    "db_003::Proc_Used_Pct": {
+      "finite_rows": 3546,
+      "training_rows": 709,
+      "test_rows": 2837,
+      "training_fraction": 0.1999435984207558,
+      "train_last_timestamp_ms": 1590250466000,
+      "test_first_timestamp_ms": 1590250526000,
+      "documented_target_fault_points_in_training_prefix": 5,
+      "eligible": true
+    },
+    "db_003::Proc_User_Used_Pct": {
+      "finite_rows": 3546,
+      "training_rows": 709,
+      "test_rows": 2837,
+      "training_fraction": 0.1999435984207558,
+      "train_last_timestamp_ms": 1590250466000,
+      "test_first_timestamp_ms": 1590250526000,
+      "documented_target_fault_points_in_training_prefix": 5,
+      "eligible": true
+    },
+    "db_003::Sess_Connect": {
+      "finite_rows": 3547,
+      "training_rows": 709,
+      "test_rows": 2838,
+      "training_fraction": 0.19988722864392444,
+      "train_last_timestamp_ms": 1590250468000,
+      "test_first_timestamp_ms": 1590250528000,
+      "documented_target_fault_points_in_training_prefix": 5,
+      "eligible": true
+    },
+    "db_003::tnsping_result_time": {
+      "finite_rows": 3549,
+      "training_rows": 709,
+      "test_rows": 2840,
+      "training_fraction": 0.199774584389969,
+      "train_last_timestamp_ms": 1590250497000,
+      "test_first_timestamp_ms": 1590250557000,
+      "documented_target_fault_points_in_training_prefix": 4,
+      "eligible": true
+    },
+    "db_007::On_Off_State": {
+      "finite_rows": 3549,
+      "training_rows": 709,
+      "test_rows": 2840,
+      "training_fraction": 0.199774584389969,
+      "train_last_timestamp_ms": 1590250407000,
+      "test_first_timestamp_ms": 1590250467000,
+      "documented_target_fault_points_in_training_prefix": 0,
+      "eligible": true
+    },
+    "db_007::Proc_Used_Pct": {
+      "finite_rows": 3545,
+      "training_rows": 709,
+      "test_rows": 2836,
+      "training_fraction": 0.2,
+      "train_last_timestamp_ms": 1590250346000,
+      "test_first_timestamp_ms": 1590250406000,
+      "documented_target_fault_points_in_training_prefix": 0,
+      "eligible": true
+    },
+    "db_007::Proc_User_Used_Pct": {
+      "finite_rows": 3543,
+      "training_rows": 708,
+      "test_rows": 2835,
+      "training_fraction": 0.19983065198983913,
+      "train_last_timestamp_ms": 1590250286000,
+      "test_first_timestamp_ms": 1590250346000,
+      "documented_target_fault_points_in_training_prefix": 0,
+      "eligible": true
+    },
+    "db_007::Sess_Connect": {
+      "finite_rows": 3547,
+      "training_rows": 709,
+      "test_rows": 2838,
+      "training_fraction": 0.19988722864392444,
+      "train_last_timestamp_ms": 1590250407000,
+      "test_first_timestamp_ms": 1590250467000,
+      "documented_target_fault_points_in_training_prefix": 0,
+      "eligible": true
+    },
+    "db_007::tnsping_result_time": {
+      "finite_rows": 3549,
+      "training_rows": 709,
+      "test_rows": 2840,
+      "training_fraction": 0.199774584389969,
+      "train_last_timestamp_ms": 1590250452000,
+      "test_first_timestamp_ms": 1590250512000,
+      "documented_target_fault_points_in_training_prefix": 0,
+      "eligible": true
+    },
+    "docker_001::container_cpu_used": {
+      "finite_rows": 3292,
+      "training_rows": 658,
+      "test_rows": 2634,
+      "training_fraction": 0.19987849331713245,
+      "train_last_timestamp_ms": 1590253260000,
+      "test_first_timestamp_ms": 1590253325000,
+      "documented_target_fault_points_in_training_prefix": 4,
+      "eligible": true
+    },
+    "docker_002::container_cpu_used": {
+      "finite_rows": 3300,
+      "training_rows": 660,
+      "test_rows": 2640,
+      "training_fraction": 0.2,
+      "train_last_timestamp_ms": 1590253350000,
+      "test_first_timestamp_ms": 1590253433000,
+      "documented_target_fault_points_in_training_prefix": 0,
+      "eligible": true
+    },
+    "docker_003::container_cpu_used": {
+      "finite_rows": 3304,
+      "training_rows": 660,
+      "test_rows": 2644,
+      "training_fraction": 0.19975786924939468,
+      "train_last_timestamp_ms": 1590253172000,
+      "test_first_timestamp_ms": 1590253230000,
+      "documented_target_fault_points_in_training_prefix": 0,
+      "eligible": true
+    },
+    "docker_004::container_cpu_used": {
+      "finite_rows": 3319,
+      "training_rows": 663,
+      "test_rows": 2656,
+      "training_fraction": 0.1997589635432359,
+      "train_last_timestamp_ms": 1590253232000,
+      "test_first_timestamp_ms": 1590253317000,
+      "documented_target_fault_points_in_training_prefix": 4,
+      "eligible": true
+    },
+    "docker_005::container_cpu_used": {
+      "finite_rows": 2980,
+      "training_rows": 596,
+      "test_rows": 2384,
+      "training_fraction": 0.2,
+      "train_last_timestamp_ms": 1590249697000,
+      "test_first_timestamp_ms": 1590249757000,
+      "documented_target_fault_points_in_training_prefix": 4,
+      "eligible": true
+    },
+    "docker_006::container_cpu_used": {
+      "finite_rows": 3288,
+      "training_rows": 657,
+      "test_rows": 2631,
+      "training_fraction": 0.19981751824817517,
+      "train_last_timestamp_ms": 1590253350000,
+      "test_first_timestamp_ms": 1590253378000,
+      "documented_target_fault_points_in_training_prefix": 4,
+      "eligible": true
+    },
+    "docker_008::container_cpu_used": {
+      "finite_rows": 3293,
+      "training_rows": 658,
+      "test_rows": 2635,
+      "training_fraction": 0.1998177953234133,
+      "train_last_timestamp_ms": 1590253170000,
+      "test_first_timestamp_ms": 1590253232000,
+      "documented_target_fault_points_in_training_prefix": 0,
+      "eligible": true
+    },
+    "os_001::Received_queue": {
+      "finite_rows": 575,
+      "training_rows": 115,
+      "test_rows": 460,
+      "training_fraction": 0.2,
+      "train_last_timestamp_ms": 1590262415000,
+      "test_first_timestamp_ms": 1590262715000,
+      "documented_target_fault_points_in_training_prefix": 0,
+      "eligible": true
+    },
+    "os_001::Sent_queue": {
+      "finite_rows": 575,
+      "training_rows": 115,
+      "test_rows": 460,
+      "training_fraction": 0.2,
+      "train_last_timestamp_ms": 1590262414000,
+      "test_first_timestamp_ms": 1590262714000,
+      "documented_target_fault_points_in_training_prefix": 0,
+      "eligible": true
+    },
+    "os_009::Received_queue": {
+      "finite_rows": 578,
+      "training_rows": 115,
+      "test_rows": 463,
+      "training_fraction": 0.19896193771626297,
+      "train_last_timestamp_ms": 1590262219000,
+      "test_first_timestamp_ms": 1590262519000,
+      "documented_target_fault_points_in_training_prefix": 1,
+      "eligible": true
+    },
+    "os_009::Sent_queue": {
+      "finite_rows": 578,
+      "training_rows": 115,
+      "test_rows": 463,
+      "training_fraction": 0.19896193771626297,
+      "train_last_timestamp_ms": 1590262218000,
+      "test_first_timestamp_ms": 1590262518000,
+      "documented_target_fault_points_in_training_prefix": 1,
+      "eligible": true
+    },
+    "os_017::Received_queue": {
+      "finite_rows": 577,
+      "training_rows": 115,
+      "test_rows": 462,
+      "training_fraction": 0.19930675909878684,
+      "train_last_timestamp_ms": 1590262211000,
+      "test_first_timestamp_ms": 1590262511000,
+      "documented_target_fault_points_in_training_prefix": 0,
+      "eligible": true
+    },
+    "os_017::Sent_queue": {
+      "finite_rows": 577,
+      "training_rows": 115,
+      "test_rows": 462,
+      "training_fraction": 0.19930675909878684,
+      "train_last_timestamp_ms": 1590262210000,
+      "test_first_timestamp_ms": 1590262510000,
+      "documented_target_fault_points_in_training_prefix": 0,
+      "eligible": true
+    },
+    "os_018::Received_queue": {
+      "finite_rows": 710,
+      "training_rows": 142,
+      "test_rows": 568,
+      "training_fraction": 0.2,
+      "train_last_timestamp_ms": 1590250303000,
+      "test_first_timestamp_ms": 1590250603000,
+      "documented_target_fault_points_in_training_prefix": 1,
+      "eligible": true
+    },
+    "os_018::Sent_queue": {
+      "finite_rows": 710,
+      "training_rows": 142,
+      "test_rows": 568,
+      "training_fraction": 0.2,
+      "train_last_timestamp_ms": 1590250302000,
+      "test_first_timestamp_ms": 1590250602000,
+      "documented_target_fault_points_in_training_prefix": 1,
+      "eligible": true
+    },
+    "os_020::Received_queue": {
+      "finite_rows": 709,
+      "training_rows": 141,
+      "test_rows": 568,
+      "training_fraction": 0.19887165021156558,
+      "train_last_timestamp_ms": 1590250199000,
+      "test_first_timestamp_ms": 1590250500000,
+      "documented_target_fault_points_in_training_prefix": 0,
+      "eligible": true
+    },
+    "os_020::Sent_queue": {
+      "finite_rows": 711,
+      "training_rows": 142,
+      "test_rows": 569,
+      "training_fraction": 0.19971870604781997,
+      "train_last_timestamp_ms": 1590250498000,
+      "test_first_timestamp_ms": 1590250798000,
+      "documented_target_fault_points_in_training_prefix": 0,
+      "eligible": true
+    },
+    "os_021::Received_queue": {
+      "finite_rows": 710,
+      "training_rows": 142,
+      "test_rows": 568,
+      "training_fraction": 0.2,
+      "train_last_timestamp_ms": 1590250379000,
+      "test_first_timestamp_ms": 1590250679000,
+      "documented_target_fault_points_in_training_prefix": 2,
+      "eligible": true
+    },
+    "os_021::Sent_queue": {
+      "finite_rows": 710,
+      "training_rows": 142,
+      "test_rows": 568,
+      "training_fraction": 0.2,
+      "train_last_timestamp_ms": 1590250378000,
+      "test_first_timestamp_ms": 1590250678000,
+      "documented_target_fault_points_in_training_prefix": 2,
+      "eligible": true
+    }
+  },
+  "provenance": {
+    "event_csv_sha256": "c5523994cdd3f53142b311206a4564c7db88b9cf9f9ef4f394a59db643bdefac",
+    "fault_workbook_sha256": "01894c712e2f30222b62571cb3a26a5b90093d1a1c5bdfa7d43999d89ee99db8",
+    "source_evaluator_sha256": "638b5d209211d8070c27d314dc6a66175ece2d2d7530b9ce21f79e8428afba33",
+    "analysis_script_sha256": "37df990227199da4e03561fdb29d7a3f43481b7f66460f7d80d6212cc0833606",
+    "protocol_sha256": "1304937BC9A2A50135554F21EAD98A5229807FF5105E32624E618E8E7E0F8F15",
+    "protocol_sha256_at_evaluation_end": "1304937BC9A2A50135554F21EAD98A5229807FF5105E32624E618E8E7E0F8F15",
+    "runtime": {
+      "python": "3.13.1",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "numpy": "2.5.5",
+      "scikit_learn": "1.9.1",
+      "openpyxl": "3.1.5"
+    },
+    "command": "python reproduction/aiops2020_event_eval.py --data-root <stage1_extracted> --output reproduction/aiops2020_event_eval_results.json"
+  }
+}

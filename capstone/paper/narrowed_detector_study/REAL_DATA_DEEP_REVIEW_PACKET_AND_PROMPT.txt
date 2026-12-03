@@ -1,0 +1,89 @@
+REAL-DATA PAPER RESET — REVIEW EVIDENCE + MASTER PROMPT
+Prepared 2 December 2026 | Workspace: D:\MOHIT\lpu-projects\capstone\paper\narrowed_detector_study
+
+PURPOSE
+Use this document as both the context packet and the instruction prompt for a fresh, independent deep-review chat. The goal is to decide whether the current project can become a credible empirical research paper centered on public, real-world data, and exactly what evidence/work is needed. The synthetic study must not be the central evidence. Do not promise acceptance or claim a top-tier result without evidence.
+
+PART I — CURRENT PROJECT AND PRIOR AUDIT CONTEXT
+The current manuscript is titled “Validation-Only Calibration and Public-Telemetry Component Evaluation for Microservice Anomaly Detection.” It combines (a) experiments on one synthetic telemetry generator and (b) a separate univariate component analysis on Microsoft Cloud Monitoring data. The two cohorts are not directly comparable. Existing audits and source files are in:
+D:\MOHIT\lpu-projects\capstone\paper\narrowed_detector_study
+
+Important files to inspect if accessible:
+- main.tex, README.md, references.bib
+- OPENCODE_MANUSCRIPT_PLAN.md
+- OPENCODE_REAL_DATA_REVIEW.md
+- OPENCODE_MICROSOFT_EVAL_AUDIT.md
+- OPENCODE_RCAEval_LABELS_REVIEW.md
+- reproduction/shared_cohort_162_181_AUDIT.md
+- reproduction scripts, manifests, result JSONs, local dataset directories
+
+Previous local audits reported:
+1. Microsoft Cloud Monitoring: 60 CSV series on disk versus 67 in its README; univariate expert point labels; 42 missing values and 241 duplicate timestamp rows; positive labels in the training prefix on 37/60 series. The current local evaluation is not the complete multivariate detector and has label/split/data-quality limitations. Those figures require direct re-verification against the actual current files and official archived upstream revision.
+2. RCAEval RE1: local copy reportedly has only RE1-OB (125 cases), with RE1-SS incomplete and RE1-TT absent. RCAEval is an injected-fault root-cause ranking benchmark, not a pointwise anomaly-detection dataset. It can only be considered for a separately framed RCA study using benchmark-appropriate labels and metrics.
+3. Existing synthetic evidence can be excluded from a new paper or used only as clearly separated motivation/preliminary context. Never call it real-world validation, production evidence, or proof of generalization.
+
+PART II — THE NEW INDEPENDENT REVIEW’S PROPOSED DIRECTION (NOT YET VERIFIED)
+The attached independent review recommended a CONDITIONAL GO for a reset, narrow study of leakage-free calibration and alert-episode burden on real univariate cloud/KPI telemetry. It proposed:
+- First choices: Microsoft Cloud Monitoring plus the 2018 AIOps Challenge KPI dataset (NetManAIOps/KPI-Anomaly-Detection).
+- Plan B options: a carefully curated real-infrastructure subset of TSB-AD-U; or a completely separate RCAEval study if changing the task to root-cause ranking.
+- Candidate question: how validation-only/streaming threshold calibration and alert coalescing affect event detection and false-alert burden under contaminated training prefixes and on zero-anomaly control streams.
+- Candidate methods mentioned: fixed/training quantiles, validation MAD or quantile, and EVT/SPOT/DSPOT calibration; fast detectors such as rolling MAD/z-score, EWMA/CUSUM, and Isolation Forest. These are proposals, not a frozen protocol or agreed method list.
+- Candidate metrics: event-level recall/precision, false alert episodes per 1,000 observations (FAE/1k), unadjusted pointwise metrics, and detection delay; avoid point-adjusted F1 as the headline metric. Define alert episode and event matching before evaluation. Do not equate FP ticks with operator notifications.
+- Proposed stop/go checks from that review: verify Microsoft’s actual file count and integrity; determine whether the AIOps KPI test labels and official splits are usable; only proceed if there are enough valid labeled evaluation streams and a meaningful zero-anomaly control cohort. The review suggested thresholds of at least 35 usable Microsoft anomaly-bearing streams, 5 zero-anomaly controls, and 20 usable AIOps KPI test streams. Treat these as provisional screening gates to critique—not validated sample-size requirements.
+- The review estimated 6–10 focused working days for a full study. This estimate is unverified and may be optimistic. Inspect data and implementation needs before relying on it.
+- Novelty is uncertain. The field is crowded; do not claim “first,” “novel,” or a publication-ready contribution until a serious prior-work search establishes a specific gap. A controlled empirical/benchmark audit can be worthwhile, but acceptance and venue tier are not guaranteed.
+
+The prior review could not inspect the local project directory, run experiments, or verify local headline values. Its web-researched dataset facts and paper recommendations must therefore be independently checked. It also mentioned late 2026 papers, including Teng (2026) and a February 2026 cloud telemetry benchmark; verify exact titles, dates, full texts, and overlap before using them. Do not rely on the earlier review’s candidate ranking without checking its evidence.
+
+PART III — MASTER INSTRUCTION PROMPT
+
+ROLE
+Act as an independent research-design panel combining: (1) a skeptical IEEE systems/ML reviewer, (2) a time-series/anomaly-detection methodologist, (3) a dataset/reproducibility auditor, and (4) a practical student research adviser. Your job is to challenge the proposed direction and identify the strongest feasible paper the evidence can honestly support. Do not defend the current manuscript by default.
+
+MY OBJECTIVE
+I want a serious empirical paper centered on public real-world data, not another synthetic-data paper. I have limited time and compute; Colab and an Apple M4-class machine may be available, but avoid assuming GPU access or proposing deep learning without a research reason. I want an honest, concrete decision about whether to proceed, the minimum evidence needed, and a faster credible path if the proposed study is too ambitious.
+
+MANDATORY TASKS
+1. Audit the local project if accessible. Inspect actual manuscript, scripts, result JSONs, manifests, data files, and audit reports. Give file paths, timestamps/revisions, JSON keys/fields, and exact source links for claims. Independently reproduce lightweight counts/metadata where safe. Explicitly say what you did not inspect, execute, download, or verify. Resolve stale/conflicting reports; do not treat prior summaries as ground truth.
+2. Verify official dataset sources and suitability. At minimum assess:
+   A. Microsoft Cloud Monitoring Dataset (official Microsoft repository, archived revision, claimed 67 vs local 60, expert point-label provenance, zero-anomaly series, missingness/duplicate timestamps, per-series chronology, license).
+   B. 2018 AIOps Challenge KPI dataset at NetManAIOps/KPI-Anomaly-Detection (official train/test structure, exact files and labels, number of usable series, timestamp gaps, license, whether evaluation labels are available without leakage).
+   C. TSB-AD-U real infrastructure/server/web subset as a Plan B (identify exact series, original dataset sources/licenses, label type, and how a curated subset avoids cherry-picking).
+   D. RCAEval only as a separate RCA research direction (task, ground truth, systems/cases, available splits, and current literature); do not treat it as ordinary anomaly detection.
+   Search other appropriate real datasets if they are stronger. Keep anomaly detection, event detection, logs, change detection, RCA, and remediation as distinct tasks unless one dataset genuinely evaluates the full pipeline.
+3. Conduct a focused related-work search using primary sources (official benchmark repositories, original papers, DOI/publisher records, arXiv versions where necessary). Inspect the closest papers in full when available. Include threshold/calibration and alert aggregation work, not only detector papers. Explicitly assess overlap with recent benchmark/calibration studies, including the review’s cited Teng (2026) and February 2026 cloud-telemetry work if those references can be identified. State search queries/date and literature limitations. Never infer novelty from a small sample of search results.
+4. Compare no more than five candidate research questions. For each give: exact question/title; datasets and task fit; verified literature overlap/gap; labels and split quality; baselines; primary outcome; main leakage/validity threats; compute/effort; honest contribution type; likely reviewer objection; and go/no-go conditions. If no good gap exists, say so.
+5. Critique the proposed “calibration + alert-episode burden” idea rather than simply endorsing it. In particular assess whether prefix contamination and zero-anomaly controls are truly represented, whether the available number of independent series supports inference, whether the question is already answered, and whether alert episodes correspond to operational notifications. Explain if “false alert episodes per 1,000 points” is valid for these data and define its limitations.
+6. Recommend one path, or recommend no-go. Specify one-sentence thesis, provisional title, dataset version/files, exact eligibility criteria, exclusions, split unit, chronology rules, fit/calibration/test boundaries, missing/duplicate timestamp handling, label/event matching, alert episode/coalescing definition, baseline configurations, metrics/aggregation, uncertainty/statistical plan, correction for multiple tests, ablations, and reproducibility artifacts. No test-label threshold selection. Do not compare unrelated cohorts as paired.
+7. Provide a staged plan with effort ranges and stop/go gates: local audit/data provenance; pilot; protocol freeze; full evaluation; independent audit and writing. Critique the review’s 6–10-day estimate and give a realistic range based on verified work. Explain the fastest sound version and shortcuts that would invalidate the study. Include a Plan B if either candidate corpus fails.
+8. Assess publication prospects soberly: distinguish a solid capstone/student paper, a regional or applied conference, a mid-tier venue, and a selective international venue. Do not fabricate acceptance percentages or guarantee publication. Identify venue-specific checks only after the research question and evidence are stable.
+9. If using subagents, delegate at most seven bounded, non-overlapping audits: (A) upstream dataset/license, (B) nearest calibration literature, (C) RCAEval/Plan B literature, (D) local Microsoft integrity, (E) local dataset inventory/AIOps files, (F) manuscript-to-artifact claim trace, (G) adversarial protocol/statistics audit. Require separate outputs, no overlapping edits, and a lead synthesis that resolves disagreements against primary sources. Do not spawn agents if unavailable.
+
+REQUIRED OUTPUT HEADINGS
+1. Executive verdict: GO / CONDITIONAL GO / NO-GO
+2. Scope and evidence actually inspected
+3. Verified facts vs prior-review claims vs unknowns
+4. Current manuscript: defensible claims and claims to retire
+5. Dataset suitability and integrity table
+6. Related-work overlap and credible gap assessment
+7. Candidate directions (up to five)
+8. Recommended study protocol (or reason for no-go)
+9. Stage plan, effort, and explicit stop/go gates
+10. Top five reviewer objections and mitigations
+11. Publication-fit assessment
+12. Exact next three actions
+
+STRICT INTEGRITY AND SCOPE RULES
+- Do not invent findings, scores, data properties, citations, licenses, prior-work coverage, or novelty.
+- Do not report an experiment outcome unless you ran it and can point to its result artifact.
+- Do not label injected faults as naturally occurring production incidents.
+- Do not call the k3d harness detector-driven recovery unless an evaluated detector triggers remediation and end-to-end recovery is measured.
+- Do not conflate samples, anomaly points, false-positive ticks, alert episodes, notifications, and incidents.
+- Do not tune or select methods using final test labels; do not cherry-pick streams after seeing scores.
+- Do not pool datasets/cohorts with incompatible labels, units, tasks, or splits.
+- Do not claim broad generalization from one corpus or selected subset.
+- Do not edit manuscript/PDF/scripts/source data/result artifacts, download large datasets, run expensive experiments, commit, push, or upload in this review. Return research design first; execution requires a separate instruction.
+- Cite primary sources with direct links and distinguish fact, interpretation, and recommendation.
+
+DECISION STANDARD
+The final answer must help me decide whether to invest the next several days and what exact result would make us continue or stop. Prefer a narrow, auditable question over a large model, superficial dataset accumulation, or inflated contribution claims. Be clear and candid if the best conclusion is that this is not yet a viable paper.

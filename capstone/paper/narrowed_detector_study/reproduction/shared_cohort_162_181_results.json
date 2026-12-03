@@ -1,0 +1,2801 @@
+{
+  "experiment": "exploratory_shared_cohort_detector_comparison",
+  "status": "complete",
+  "scope": "All six frozen policies evaluated on the same fresh seeds from one synthetic generator; not independent workloads.",
+  "protocol_sha256": "7e9ab3bf1badb46cbe83035463524961c0043b97b0f45dd6e3fd56162f62342e",
+  "protocol_sha256_at_evaluation_end": "7e9ab3bf1badb46cbe83035463524961c0043b97b0f45dd6e3fd56162f62342e",
+  "protocol_unchanged": true,
+  "split": {
+    "selection_validation_seeds": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61
+    ],
+    "evaluation_seeds": [
+      162,
+      163,
+      164,
+      165,
+      166,
+      167,
+      168,
+      169,
+      170,
+      171,
+      172,
+      173,
+      174,
+      175,
+      176,
+      177,
+      178,
+      179,
+      180,
+      181
+    ],
+    "train_rows_per_seed": 250,
+    "holdout_rows_per_seed": 1250
+  },
+  "frozen_configs": {
+    "static": {
+      "policy": "existing static thresholds"
+    },
+    "uncalibrated_hybrid": {
+      "id": "uncalibrated_hybrid",
+      "z_threshold": 2.75,
+      "if_contamination": 0.05,
+      "if_score_threshold": 0.65,
+      "combine": "z_or_f_or_c",
+      "persistence": null
+    },
+    "calibrated_hybrid": {
+      "id": "calibrated_hybrid",
+      "family": "combined",
+      "description": "z=4.0, IF contamination 0.01 (OR critical), pre-declared combination",
+      "z_threshold": 4.0,
+      "if_contamination": 0.01,
+      "if_score_threshold": 0.65,
+      "combine": "z_or_f_or_c",
+      "fusion_threshold": null,
+      "persistence": null
+    },
+    "ewma": {
+      "alpha": 0.2,
+      "threshold": 5.0
+    },
+    "cusum": {
+      "allowance_k": 0.5,
+      "threshold": 20.0,
+      "state_reset": "reset feature state after that feature crosses threshold"
+    },
+    "standalone_iforest": {
+      "contamination": 0.01,
+      "score_threshold": 0.55,
+      "rule": "predict == -1 OR normalized_score > threshold; score branch redundant for threshold > 0.5"
+    }
+  },
+  "summary": {
+    "static": {
+      "precision_pct": {
+        "mean": 100.0,
+        "sample_sd": 0.0,
+        "min": 100.0,
+        "max": 100.0
+      },
+      "recall_pct": {
+        "mean": 57.269,
+        "sample_sd": 1.0362,
+        "min": 55.38,
+        "max": 59.23
+      },
+      "f1_pct": {
+        "mean": 72.8255,
+        "sample_sd": 0.8369,
+        "min": 71.29,
+        "max": 74.4
+      },
+      "false_alarm_rate_pct": {
+        "mean": 0.0,
+        "sample_sd": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "false_positive_ticks": {
+        "mean": 0.0,
+        "sample_sd": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "false_positive_label_runs": {
+        "mean": 0.0,
+        "sample_sd": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    "uncalibrated_hybrid": {
+      "precision_pct": {
+        "mean": 32.2515,
+        "sample_sd": 1.7978,
+        "min": 30.42,
+        "max": 37.61
+      },
+      "recall_pct": {
+        "mean": 95.6345,
+        "sample_sd": 1.2487,
+        "min": 92.69,
+        "max": 97.69
+      },
+      "f1_pct": {
+        "mean": 48.206,
+        "sample_sd": 1.9634,
+        "min": 46.08,
+        "max": 53.83
+      },
+      "false_alarm_rate_pct": {
+        "mean": 52.9755,
+        "sample_sd": 4.0652,
+        "min": 41.21,
+        "max": 57.68
+      },
+      "false_positive_ticks": {
+        "mean": 524.45,
+        "sample_sd": 40.2328,
+        "min": 408.0,
+        "max": 571.0
+      },
+      "false_positive_label_runs": {
+        "mean": 105.2,
+        "sample_sd": 9.4791,
+        "min": 87.0,
+        "max": 121.0
+      }
+    },
+    "calibrated_hybrid": {
+      "precision_pct": {
+        "mean": 42.111,
+        "sample_sd": 4.6242,
+        "min": 33.09,
+        "max": 52.04
+      },
+      "recall_pct": {
+        "mean": 90.7505,
+        "sample_sd": 4.7523,
+        "min": 78.85,
+        "max": 94.23
+      },
+      "f1_pct": {
+        "mean": 57.332,
+        "sample_sd": 4.2659,
+        "min": 47.93,
+        "max": 66.76
+      },
+      "false_alarm_rate_pct": {
+        "mean": 33.445,
+        "sample_sd": 6.5888,
+        "min": 21.11,
+        "max": 46.16
+      },
+      "false_positive_ticks": {
+        "mean": 331.1,
+        "sample_sd": 65.2283,
+        "min": 209.0,
+        "max": 457.0
+      },
+      "false_positive_label_runs": {
+        "mean": 90.75,
+        "sample_sd": 8.6138,
+        "min": 78.0,
+        "max": 109.0
+      }
+    },
+    "ewma": {
+      "precision_pct": {
+        "mean": 73.749,
+        "sample_sd": 0.3955,
+        "min": 72.68,
+        "max": 74.28
+      },
+      "recall_pct": {
+        "mean": 98.9055,
+        "sample_sd": 0.2576,
+        "min": 98.46,
+        "max": 99.23
+      },
+      "f1_pct": {
+        "mean": 84.492,
+        "sample_sd": 0.2665,
+        "min": 83.9,
+        "max": 84.87
+      },
+      "false_alarm_rate_pct": {
+        "mean": 9.2455,
+        "sample_sd": 0.1947,
+        "min": 8.99,
+        "max": 9.8
+      },
+      "false_positive_ticks": {
+        "mean": 91.55,
+        "sample_sd": 1.9324,
+        "min": 89.0,
+        "max": 97.0
+      },
+      "false_positive_label_runs": {
+        "mean": 4.0,
+        "sample_sd": 0.0,
+        "min": 4.0,
+        "max": 4.0
+      }
+    },
+    "cusum": {
+      "precision_pct": {
+        "mean": 78.318,
+        "sample_sd": 1.1293,
+        "min": 76.43,
+        "max": 80.33
+      },
+      "recall_pct": {
+        "mean": 93.5015,
+        "sample_sd": 0.8639,
+        "min": 91.54,
+        "max": 95.0
+      },
+      "f1_pct": {
+        "mean": 85.235,
+        "sample_sd": 0.8551,
+        "min": 83.62,
+        "max": 86.73
+      },
+      "false_alarm_rate_pct": {
+        "mean": 6.8025,
+        "sample_sd": 0.4331,
+        "min": 6.06,
+        "max": 7.47
+      },
+      "false_positive_ticks": {
+        "mean": 67.35,
+        "sample_sd": 4.2953,
+        "min": 60.0,
+        "max": 74.0
+      },
+      "false_positive_label_runs": {
+        "mean": 49.8,
+        "sample_sd": 3.2053,
+        "min": 44.0,
+        "max": 56.0
+      }
+    },
+    "standalone_iforest": {
+      "precision_pct": {
+        "mean": 42.577,
+        "sample_sd": 5.0111,
+        "min": 32.12,
+        "max": 53.69
+      },
+      "recall_pct": {
+        "mean": 88.6165,
+        "sample_sd": 6.7402,
+        "min": 71.54,
+        "max": 93.46
+      },
+      "f1_pct": {
+        "mean": 57.275,
+        "sample_sd": 4.7964,
+        "min": 46.09,
+        "max": 67.89
+      },
+      "false_alarm_rate_pct": {
+        "mean": 32.1065,
+        "sample_sd": 6.8292,
+        "min": 19.49,
+        "max": 45.25
+      },
+      "false_positive_ticks": {
+        "mean": 317.85,
+        "sample_sd": 67.6059,
+        "min": 193.0,
+        "max": 448.0
+      },
+      "false_positive_label_runs": {
+        "mean": 80.35,
+        "sample_sd": 8.3179,
+        "min": 67.0,
+        "max": 98.0
+      }
+    }
+  },
+  "paired_tests": {
+    "primary_metric": "false-positive sample ticks per trace",
+    "reference_policy": "calibrated_hybrid",
+    "method": "paired two-sided Wilcoxon signed-rank tests; Holm correction across five contrasts",
+    "scope": "noise seeds from one fixed synthetic generator only",
+    "comparisons": {
+      "static": {
+        "n_paired_seeds": 20,
+        "difference_definition": "calibrated hybrid FP ticks minus comparator FP ticks; positive favors comparator",
+        "mean_difference_fp_ticks": 331.1,
+        "median_difference_fp_ticks": 329.5,
+        "wilcoxon_statistic": 0.0,
+        "p_value_two_sided": 1.9073486328125e-06,
+        "p_value_holm_adjusted": 9.5367431640625e-06
+      },
+      "uncalibrated_hybrid": {
+        "n_paired_seeds": 20,
+        "difference_definition": "calibrated hybrid FP ticks minus comparator FP ticks; positive favors comparator",
+        "mean_difference_fp_ticks": -193.35,
+        "median_difference_fp_ticks": -180.0,
+        "wilcoxon_statistic": 0.0,
+        "p_value_two_sided": 8.844915021211901e-05,
+        "p_value_holm_adjusted": 0.00026049258764118113
+      },
+      "ewma": {
+        "n_paired_seeds": 20,
+        "difference_definition": "calibrated hybrid FP ticks minus comparator FP ticks; positive favors comparator",
+        "mean_difference_fp_ticks": 239.55,
+        "median_difference_fp_ticks": 237.5,
+        "wilcoxon_statistic": 0.0,
+        "p_value_two_sided": 1.9073486328125e-06,
+        "p_value_holm_adjusted": 9.5367431640625e-06
+      },
+      "cusum": {
+        "n_paired_seeds": 20,
+        "difference_definition": "calibrated hybrid FP ticks minus comparator FP ticks; positive favors comparator",
+        "mean_difference_fp_ticks": 263.75,
+        "median_difference_fp_ticks": 266.0,
+        "wilcoxon_statistic": 0.0,
+        "p_value_two_sided": 8.844915021211901e-05,
+        "p_value_holm_adjusted": 0.00026049258764118113
+      },
+      "standalone_iforest": {
+        "n_paired_seeds": 20,
+        "difference_definition": "calibrated hybrid FP ticks minus comparator FP ticks; positive favors comparator",
+        "mean_difference_fp_ticks": 13.25,
+        "median_difference_fp_ticks": 12.0,
+        "wilcoxon_statistic": 0.0,
+        "p_value_two_sided": 8.683086254706037e-05,
+        "p_value_holm_adjusted": 0.00026049258764118113
+      }
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 162,
+      "metrics": {
+        "static": {
+          "tp": 152,
+          "fp": 0,
+          "fn": 108,
+          "tn": 990,
+          "precision_pct": 100.0,
+          "recall_pct": 58.46,
+          "f1_pct": 73.79,
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 31.0,
+            "max_delay_ticks": 60
+          },
+          "false_positive_label_runs": 0,
+          "false_positive_ticks": 0
+        },
+        "uncalibrated_hybrid": {
+          "tp": 249,
+          "fp": 533,
+          "fn": 11,
+          "tn": 457,
+          "precision_pct": 31.84,
+          "recall_pct": 95.77,
+          "f1_pct": 47.79,
+          "false_alarm_rate_pct": 53.84,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          },
+          "false_positive_label_runs": 106,
+          "false_positive_ticks": 533
+        },
+        "calibrated_hybrid": {
+          "tp": 235,
+          "fp": 354,
+          "fn": 25,
+          "tn": 636,
+          "precision_pct": 39.9,
+          "recall_pct": 90.38,
+          "f1_pct": 55.36,
+          "false_alarm_rate_pct": 35.76,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          },
+          "false_positive_label_runs": 84,
+          "false_positive_ticks": 354
+        },
+        "ewma": {
+          "tp": 258,
+          "fp": 92,
+          "fn": 2,
+          "tn": 898,
+          "precision_pct": 73.71,
+          "recall_pct": 99.23,
+          "f1_pct": 84.59,
+          "false_alarm_rate_pct": 9.29,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.67,
+            "max_delay_ticks": 2
+          },
+          "false_positive_label_runs": 4,
+          "false_positive_ticks": 92
+        },
+        "cusum": {
+          "tp": 243,
+          "fp": 62,
+          "fn": 17,
+          "tn": 928,
+          "precision_pct": 79.67,
+          "recall_pct": 93.46,
+          "f1_pct": 86.02,
+          "false_alarm_rate_pct": 6.26,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.67,
+            "max_delay_ticks": 2
+          },
+          "false_positive_label_runs": 45,
+          "false_positive_ticks": 62
+        },
+        "standalone_iforest": {
+          "tp": 225,
+          "fp": 344,
+          "fn": 35,
+          "tn": 646,
+          "precision_pct": 39.54,
+          "recall_pct": 86.54,
+          "f1_pct": 54.28,
+          "false_alarm_rate_pct": 34.75,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 6.67,
+            "max_delay_ticks": 20
+          },
+          "false_positive_label_runs": 77,
+          "false_positive_ticks": 344
+        }
+      }
+    },
+    {
+      "seed": 163,
+      "metrics": {
+        "static": {
+          "tp": 147,
+          "fp": 0,
+          "fn": 113,
+          "tn": 990,
+          "precision_pct": 100.0,
+          "recall_pct": 56.54,
+          "f1_pct": 72.24,
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 26.0,
+            "max_delay_ticks": 62
+          },
+          "false_positive_label_runs": 0,
+          "false_positive_ticks": 0
+        },
+        "uncalibrated_hybrid": {
+          "tp": 246,
+          "fp": 497,
+          "fn": 14,
+          "tn": 493,
+          "precision_pct": 33.11,
+          "recall_pct": 94.62,
+          "f1_pct": 49.05,
+          "false_alarm_rate_pct": 50.2,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          },
+          "false_positive_label_runs": 93,
+          "false_positive_ticks": 497
+        },
+        "calibrated_hybrid": {
+          "tp": 243,
+          "fp": 317,
+          "fn": 17,
+          "tn": 673,
+          "precision_pct": 43.39,
+          "recall_pct": 93.46,
+          "f1_pct": 59.27,
+          "false_alarm_rate_pct": 32.02,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          },
+          "false_positive_label_runs": 102,
+          "false_positive_ticks": 317
+        },
+        "ewma": {
+          "tp": 257,
+          "fp": 90,
+          "fn": 3,
+          "tn": 900,
+          "precision_pct": 74.06,
+          "recall_pct": 98.85,
+          "f1_pct": 84.68,
+          "false_alarm_rate_pct": 9.09,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 1.0,
+            "max_delay_ticks": 3
+          },
+          "false_positive_label_runs": 4,
+          "false_positive_ticks": 90
+        },
+        "cusum": {
+          "tp": 243,
+          "fp": 60,
+          "fn": 17,
+          "tn": 930,
+          "precision_pct": 80.2,
+          "recall_pct": 93.46,
+          "f1_pct": 86.32,
+          "false_alarm_rate_pct": 6.06,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.33,
+            "max_delay_ticks": 1
+          },
+          "false_positive_label_runs": 46,
+          "false_positive_ticks": 60
+        },
+        "standalone_iforest": {
+          "tp": 240,
+          "fp": 305,
+          "fn": 20,
+          "tn": 685,
+          "precision_pct": 44.04,
+          "recall_pct": 92.31,
+          "f1_pct": 59.63,
+          "false_alarm_rate_pct": 30.81,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 6.67,
+            "max_delay_ticks": 20
+          },
+          "false_positive_label_runs": 93,
+          "false_positive_ticks": 305
+        }
+      }
+    },
+    {
+      "seed": 164,
+      "metrics": {
+        "static": {
+          "tp": 151,
+          "fp": 0,
+          "fn": 109,
+          "tn": 990,
+          "precision_pct": 100.0,
+          "recall_pct": 58.08,
+          "f1_pct": 73.48,
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 33.33,
+            "max_delay_ticks": 63
+          },
+          "false_positive_label_runs": 0,
+          "false_positive_ticks": 0
+        },
+        "uncalibrated_hybrid": {
+          "tp": 254,
+          "fp": 516,
+          "fn": 6,
+          "tn": 474,
+          "precision_pct": 32.99,
+          "recall_pct": 97.69,
+          "f1_pct": 49.32,
+          "false_alarm_rate_pct": 52.12,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          },
+          "false_positive_label_runs": 114,
+          "false_positive_ticks": 516
+        },
+        "calibrated_hybrid": {
+          "tp": 244,
+          "fp": 304,
+          "fn": 16,
+          "tn": 686,
+          "precision_pct": 44.53,
+          "recall_pct": 93.85,
+          "f1_pct": 60.4,
+          "false_alarm_rate_pct": 30.71,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          },
+          "false_positive_label_runs": 109,
+          "false_positive_ticks": 304
+        },
+        "ewma": {
+          "tp": 257,
+          "fp": 89,
+          "fn": 3,
+          "tn": 901,
+          "precision_pct": 74.28,
+          "recall_pct": 98.85,
+          "f1_pct": 84.82,
+          "false_alarm_rate_pct": 8.99,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 1.0,
+            "max_delay_ticks": 3
+          },
+          "false_positive_label_runs": 4,
+          "false_positive_ticks": 89
+        },
+        "cusum": {
+          "tp": 240,
+          "fp": 65,
+          "fn": 20,
+          "tn": 925,
+          "precision_pct": 78.69,
+          "recall_pct": 92.31,
+          "f1_pct": 84.96,
+          "false_alarm_rate_pct": 6.57,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.67,
+            "max_delay_ticks": 2
+          },
+          "false_positive_label_runs": 47,
+          "false_positive_ticks": 65
+        },
+        "standalone_iforest": {
+          "tp": 242,
+          "fp": 286,
+          "fn": 18,
+          "tn": 704,
+          "precision_pct": 45.83,
+          "recall_pct": 93.08,
+          "f1_pct": 61.42,
+          "false_alarm_rate_pct": 28.89,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 2.0,
+            "max_delay_ticks": 6
+          },
+          "false_positive_label_runs": 98,
+          "false_positive_ticks": 286
+        }
+      }
+    },
+    {
+      "seed": 165,
+      "metrics": {
+        "static": {
+          "tp": 149,
+          "fp": 0,
+          "fn": 111,
+          "tn": 990,
+          "precision_pct": 100.0,
+          "recall_pct": 57.31,
+          "f1_pct": 72.86,
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 23.67,
+            "max_delay_ticks": 62
+          },
+          "false_positive_label_runs": 0,
+          "false_positive_ticks": 0
+        },
+        "uncalibrated_hybrid": {
+          "tp": 250,
+          "fp": 551,
+          "fn": 10,
+          "tn": 439,
+          "precision_pct": 31.21,
+          "recall_pct": 96.15,
+          "f1_pct": 47.13,
+          "false_alarm_rate_pct": 55.66,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          },
+          "false_positive_label_runs": 116,
+          "false_positive_ticks": 551
+        },
+        "calibrated_hybrid": {
+          "tp": 241,
+          "fp": 259,
+          "fn": 19,
+          "tn": 731,
+          "precision_pct": 48.2,
+          "recall_pct": 92.69,
+          "f1_pct": 63.42,
+          "false_alarm_rate_pct": 26.16,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          },
+          "false_positive_label_runs": 96,
+          "false_positive_ticks": 259
+        },
+        "ewma": {
+          "tp": 257,
+          "fp": 89,
+          "fn": 3,
+          "tn": 901,
+          "precision_pct": 74.28,
+          "recall_pct": 98.85,
+          "f1_pct": 84.82,
+          "false_alarm_rate_pct": 8.99,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 1.0,
+            "max_delay_ticks": 3
+          },
+          "false_positive_label_runs": 4,
+          "false_positive_ticks": 89
+        },
+        "cusum": {
+          "tp": 245,
+          "fp": 60,
+          "fn": 15,
+          "tn": 930,
+          "precision_pct": 80.33,
+          "recall_pct": 94.23,
+          "f1_pct": 86.73,
+          "false_alarm_rate_pct": 6.06,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          },
+          "false_positive_label_runs": 50,
+          "false_positive_ticks": 60
+        },
+        "standalone_iforest": {
+          "tp": 238,
+          "fp": 247,
+          "fn": 22,
+          "tn": 743,
+          "precision_pct": 49.07,
+          "recall_pct": 91.54,
+          "f1_pct": 63.89,
+          "false_alarm_rate_pct": 24.95,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 6.67,
+            "max_delay_ticks": 20
+          },
+          "false_positive_label_runs": 86,
+          "false_positive_ticks": 247
+        }
+      }
+    },
+    {
+      "seed": 166,
+      "metrics": {
+        "static": {
+          "tp": 149,
+          "fp": 0,
+          "fn": 111,
+          "tn": 990,
+          "precision_pct": 100.0,
+          "recall_pct": 57.31,
+          "f1_pct": 72.86,
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 32.0,
+            "max_delay_ticks": 58
+          },
+          "false_positive_label_runs": 0,
+          "false_positive_ticks": 0
+        },
+        "uncalibrated_hybrid": {
+          "tp": 253,
+          "fp": 552,
+          "fn": 7,
+          "tn": 438,
+          "precision_pct": 31.43,
+          "recall_pct": 97.31,
+          "f1_pct": 47.51,
+          "false_alarm_rate_pct": 55.76,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          },
+          "false_positive_label_runs": 98,
+          "false_positive_ticks": 552
+        },
+        "calibrated_hybrid": {
+          "tp": 242,
+          "fp": 392,
+          "fn": 18,
+          "tn": 598,
+          "precision_pct": 38.17,
+          "recall_pct": 93.08,
+          "f1_pct": 54.14,
+          "false_alarm_rate_pct": 39.6,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          },
+          "false_positive_label_runs": 80,
+          "false_positive_ticks": 392
+        },
+        "ewma": {
+          "tp": 258,
+          "fp": 91,
+          "fn": 2,
+          "tn": 899,
+          "precision_pct": 73.93,
+          "recall_pct": 99.23,
+          "f1_pct": 84.73,
+          "false_alarm_rate_pct": 9.19,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.67,
+            "max_delay_ticks": 2
+          },
+          "false_positive_label_runs": 4,
+          "false_positive_ticks": 91
+        },
+        "cusum": {
+          "tp": 245,
+          "fp": 69,
+          "fn": 15,
+          "tn": 921,
+          "precision_pct": 78.03,
+          "recall_pct": 94.23,
+          "f1_pct": 85.37,
+          "false_alarm_rate_pct": 6.97,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.33,
+            "max_delay_ticks": 1
+          },
+          "false_positive_label_runs": 50,
+          "false_positive_ticks": 69
+        },
+        "standalone_iforest": {
+          "tp": 240,
+          "fp": 382,
+          "fn": 20,
+          "tn": 608,
+          "precision_pct": 38.59,
+          "recall_pct": 92.31,
+          "f1_pct": 54.42,
+          "false_alarm_rate_pct": 38.59,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 6.67,
+            "max_delay_ticks": 20
+          },
+          "false_positive_label_runs": 72,
+          "false_positive_ticks": 382
+        }
+      }
+    },
+    {
+      "seed": 167,
+      "metrics": {
+        "static": {
+          "tp": 150,
+          "fp": 0,
+          "fn": 110,
+          "tn": 990,
+          "precision_pct": 100.0,
+          "recall_pct": 57.69,
+          "f1_pct": 73.17,
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 32.33,
+            "max_delay_ticks": 63
+          },
+          "false_positive_label_runs": 0,
+          "false_positive_ticks": 0
+        },
+        "uncalibrated_hybrid": {
+          "tp": 247,
+          "fp": 540,
+          "fn": 13,
+          "tn": 450,
+          "precision_pct": 31.39,
+          "recall_pct": 95.0,
+          "f1_pct": 47.18,
+          "false_alarm_rate_pct": 54.55,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          },
+          "false_positive_label_runs": 112,
+          "false_positive_ticks": 540
+        },
+        "calibrated_hybrid": {
+          "tp": 208,
+          "fp": 263,
+          "fn": 52,
+          "tn": 727,
+          "precision_pct": 44.16,
+          "recall_pct": 80.0,
+          "f1_pct": 56.91,
+          "false_alarm_rate_pct": 26.57,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          },
+          "false_positive_label_runs": 83,
+          "false_positive_ticks": 263
+        },
+        "ewma": {
+          "tp": 256,
+          "fp": 91,
+          "fn": 4,
+          "tn": 899,
+          "precision_pct": 73.78,
+          "recall_pct": 98.46,
+          "f1_pct": 84.35,
+          "false_alarm_rate_pct": 9.19,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 1.33,
+            "max_delay_ticks": 4
+          },
+          "false_positive_label_runs": 4,
+          "false_positive_ticks": 91
+        },
+        "cusum": {
+          "tp": 240,
+          "fp": 74,
+          "fn": 20,
+          "tn": 916,
+          "precision_pct": 76.43,
+          "recall_pct": 92.31,
+          "f1_pct": 83.62,
+          "false_alarm_rate_pct": 7.47,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.67,
+            "max_delay_ticks": 2
+          },
+          "false_positive_label_runs": 56,
+          "false_positive_ticks": 74
+        },
+        "standalone_iforest": {
+          "tp": 195,
+          "fp": 243,
+          "fn": 65,
+          "tn": 747,
+          "precision_pct": 44.52,
+          "recall_pct": 75.0,
+          "f1_pct": 55.87,
+          "false_alarm_rate_pct": 24.55,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 6.67,
+            "max_delay_ticks": 20
+          },
+          "false_positive_label_runs": 67,
+          "false_positive_ticks": 243
+        }
+      }
+    },
+    {
+      "seed": 168,
+      "metrics": {
+        "static": {
+          "tp": 149,
+          "fp": 0,
+          "fn": 111,
+          "tn": 990,
+          "precision_pct": 100.0,
+          "recall_pct": 57.31,
+          "f1_pct": 72.86,
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 33.67,
+            "max_delay_ticks": 63
+          },
+          "false_positive_label_runs": 0,
+          "false_positive_ticks": 0
+        },
+        "uncalibrated_hybrid": {
+          "tp": 254,
+          "fp": 550,
+          "fn": 6,
+          "tn": 440,
+          "precision_pct": 31.59,
+          "recall_pct": 97.69,
+          "f1_pct": 47.74,
+          "false_alarm_rate_pct": 55.56,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          },
+          "false_positive_label_runs": 104,
+          "false_positive_ticks": 550
+        },
+        "calibrated_hybrid": {
+          "tp": 244,
+          "fp": 396,
+          "fn": 16,
+          "tn": 594,
+          "precision_pct": 38.12,
+          "recall_pct": 93.85,
+          "f1_pct": 54.22,
+          "false_alarm_rate_pct": 40.0,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          },
+          "false_positive_label_runs": 97,
+          "false_positive_ticks": 396
+        },
+        "ewma": {
+          "tp": 256,
+          "fp": 91,
+          "fn": 4,
+          "tn": 899,
+          "precision_pct": 73.78,
+          "recall_pct": 98.46,
+          "f1_pct": 84.35,
+          "false_alarm_rate_pct": 9.19,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 1.33,
+            "max_delay_ticks": 4
+          },
+          "false_positive_label_runs": 4,
+          "false_positive_ticks": 91
+        },
+        "cusum": {
+          "tp": 244,
+          "fp": 73,
+          "fn": 16,
+          "tn": 917,
+          "precision_pct": 76.97,
+          "recall_pct": 93.85,
+          "f1_pct": 84.58,
+          "false_alarm_rate_pct": 7.37,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.33,
+            "max_delay_ticks": 1
+          },
+          "false_positive_label_runs": 54,
+          "false_positive_ticks": 73
+        },
+        "standalone_iforest": {
+          "tp": 242,
+          "fp": 384,
+          "fn": 18,
+          "tn": 606,
+          "precision_pct": 38.66,
+          "recall_pct": 93.08,
+          "f1_pct": 54.63,
+          "false_alarm_rate_pct": 38.79,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 1.33,
+            "max_delay_ticks": 4
+          },
+          "false_positive_label_runs": 88,
+          "false_positive_ticks": 384
+        }
+      }
+    },
+    {
+      "seed": 169,
+      "metrics": {
+        "static": {
+          "tp": 152,
+          "fp": 0,
+          "fn": 108,
+          "tn": 990,
+          "precision_pct": 100.0,
+          "recall_pct": 58.46,
+          "f1_pct": 73.79,
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 30.67,
+            "max_delay_ticks": 63
+          },
+          "false_positive_label_runs": 0,
+          "false_positive_ticks": 0
+        },
+        "uncalibrated_hybrid": {
+          "tp": 246,
+          "fp": 517,
+          "fn": 14,
+          "tn": 473,
+          "precision_pct": 32.24,
+          "recall_pct": 94.62,
+          "f1_pct": 48.09,
+          "false_alarm_rate_pct": 52.22,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          },
+          "false_positive_label_runs": 96,
+          "false_positive_ticks": 517
+        },
+        "calibrated_hybrid": {
+          "tp": 242,
+          "fp": 353,
+          "fn": 18,
+          "tn": 637,
+          "precision_pct": 40.67,
+          "recall_pct": 93.08,
+          "f1_pct": 56.61,
+          "false_alarm_rate_pct": 35.66,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          },
+          "false_positive_label_runs": 92,
+          "false_positive_ticks": 353
+        },
+        "ewma": {
+          "tp": 257,
+          "fp": 93,
+          "fn": 3,
+          "tn": 897,
+          "precision_pct": 73.43,
+          "recall_pct": 98.85,
+          "f1_pct": 84.26,
+          "false_alarm_rate_pct": 9.39,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 1.0,
+            "max_delay_ticks": 3
+          },
+          "false_positive_label_runs": 4,
+          "false_positive_ticks": 93
+        },
+        "cusum": {
+          "tp": 244,
+          "fp": 67,
+          "fn": 16,
+          "tn": 923,
+          "precision_pct": 78.46,
+          "recall_pct": 93.85,
+          "f1_pct": 85.46,
+          "false_alarm_rate_pct": 6.77,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.33,
+            "max_delay_ticks": 1
+          },
+          "false_positive_label_runs": 49,
+          "false_positive_ticks": 67
+        },
+        "standalone_iforest": {
+          "tp": 237,
+          "fp": 341,
+          "fn": 23,
+          "tn": 649,
+          "precision_pct": 41.0,
+          "recall_pct": 91.15,
+          "f1_pct": 56.56,
+          "false_alarm_rate_pct": 34.44,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 3.33,
+            "max_delay_ticks": 10
+          },
+          "false_positive_label_runs": 82,
+          "false_positive_ticks": 341
+        }
+      }
+    },
+    {
+      "seed": 170,
+      "metrics": {
+        "static": {
+          "tp": 144,
+          "fp": 0,
+          "fn": 116,
+          "tn": 990,
+          "precision_pct": 100.0,
+          "recall_pct": 55.38,
+          "f1_pct": 71.29,
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 32.0,
+            "max_delay_ticks": 64
+          },
+          "false_positive_label_runs": 0,
+          "false_positive_ticks": 0
+        },
+        "uncalibrated_hybrid": {
+          "tp": 251,
+          "fp": 550,
+          "fn": 9,
+          "tn": 440,
+          "precision_pct": 31.34,
+          "recall_pct": 96.54,
+          "f1_pct": 47.31,
+          "false_alarm_rate_pct": 55.56,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          },
+          "false_positive_label_runs": 87,
+          "false_positive_ticks": 550
+        },
+        "calibrated_hybrid": {
+          "tp": 243,
+          "fp": 321,
+          "fn": 17,
+          "tn": 669,
+          "precision_pct": 43.09,
+          "recall_pct": 93.46,
+          "f1_pct": 58.98,
+          "false_alarm_rate_pct": 32.42,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          },
+          "false_positive_label_runs": 91,
+          "false_positive_ticks": 321
+        },
+        "ewma": {
+          "tp": 258,
+          "fp": 90,
+          "fn": 2,
+          "tn": 900,
+          "precision_pct": 74.14,
+          "recall_pct": 99.23,
+          "f1_pct": 84.87,
+          "false_alarm_rate_pct": 9.09,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.67,
+            "max_delay_ticks": 2
+          },
+          "false_positive_label_runs": 4,
+          "false_positive_ticks": 90
+        },
+        "cusum": {
+          "tp": 238,
+          "fp": 71,
+          "fn": 22,
+          "tn": 919,
+          "precision_pct": 77.02,
+          "recall_pct": 91.54,
+          "f1_pct": 83.66,
+          "false_alarm_rate_pct": 7.17,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          },
+          "false_positive_label_runs": 51,
+          "false_positive_ticks": 71
+        },
+        "standalone_iforest": {
+          "tp": 240,
+          "fp": 306,
+          "fn": 20,
+          "tn": 684,
+          "precision_pct": 43.96,
+          "recall_pct": 92.31,
+          "f1_pct": 59.55,
+          "false_alarm_rate_pct": 30.91,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 6.67,
+            "max_delay_ticks": 20
+          },
+          "false_positive_label_runs": 83,
+          "false_positive_ticks": 306
+        }
+      }
+    },
+    {
+      "seed": 171,
+      "metrics": {
+        "static": {
+          "tp": 146,
+          "fp": 0,
+          "fn": 114,
+          "tn": 990,
+          "precision_pct": 100.0,
+          "recall_pct": 56.15,
+          "f1_pct": 71.92,
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 28.0,
+            "max_delay_ticks": 66
+          },
+          "false_positive_label_runs": 0,
+          "false_positive_ticks": 0
+        },
+        "uncalibrated_hybrid": {
+          "tp": 241,
+          "fp": 538,
+          "fn": 19,
+          "tn": 452,
+          "precision_pct": 30.94,
+          "recall_pct": 92.69,
+          "f1_pct": 46.39,
+          "false_alarm_rate_pct": 54.34,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          },
+          "false_positive_label_runs": 92,
+          "false_positive_ticks": 538
+        },
+        "calibrated_hybrid": {
+          "tp": 226,
+          "fp": 457,
+          "fn": 34,
+          "tn": 533,
+          "precision_pct": 33.09,
+          "recall_pct": 86.92,
+          "f1_pct": 47.93,
+          "false_alarm_rate_pct": 46.16,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          },
+          "false_positive_label_runs": 80,
+          "false_positive_ticks": 457
+        },
+        "ewma": {
+          "tp": 258,
+          "fp": 97,
+          "fn": 2,
+          "tn": 893,
+          "precision_pct": 72.68,
+          "recall_pct": 99.23,
+          "f1_pct": 83.9,
+          "false_alarm_rate_pct": 9.8,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.67,
+            "max_delay_ticks": 2
+          },
+          "false_positive_label_runs": 4,
+          "false_positive_ticks": 97
+        },
+        "cusum": {
+          "tp": 245,
+          "fp": 71,
+          "fn": 15,
+          "tn": 919,
+          "precision_pct": 77.53,
+          "recall_pct": 94.23,
+          "f1_pct": 85.07,
+          "false_alarm_rate_pct": 7.17,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.33,
+            "max_delay_ticks": 1
+          },
+          "false_positive_label_runs": 52,
+          "false_positive_ticks": 71
+        },
+        "standalone_iforest": {
+          "tp": 212,
+          "fp": 448,
+          "fn": 48,
+          "tn": 542,
+          "precision_pct": 32.12,
+          "recall_pct": 81.54,
+          "f1_pct": 46.09,
+          "false_alarm_rate_pct": 45.25,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 3.33,
+            "max_delay_ticks": 10
+          },
+          "false_positive_label_runs": 73,
+          "false_positive_ticks": 448
+        }
+      }
+    },
+    {
+      "seed": 172,
+      "metrics": {
+        "static": {
+          "tp": 145,
+          "fp": 0,
+          "fn": 115,
+          "tn": 990,
+          "precision_pct": 100.0,
+          "recall_pct": 55.77,
+          "f1_pct": 71.6,
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 31.67,
+            "max_delay_ticks": 59
+          },
+          "false_positive_label_runs": 0,
+          "false_positive_ticks": 0
+        },
+        "uncalibrated_hybrid": {
+          "tp": 251,
+          "fp": 491,
+          "fn": 9,
+          "tn": 499,
+          "precision_pct": 33.83,
+          "recall_pct": 96.54,
+          "f1_pct": 50.1,
+          "false_alarm_rate_pct": 49.6,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          },
+          "false_positive_label_runs": 103,
+          "false_positive_ticks": 491
+        },
+        "calibrated_hybrid": {
+          "tp": 242,
+          "fp": 311,
+          "fn": 18,
+          "tn": 679,
+          "precision_pct": 43.76,
+          "recall_pct": 93.08,
+          "f1_pct": 59.53,
+          "false_alarm_rate_pct": 31.41,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          },
+          "false_positive_label_runs": 97,
+          "false_positive_ticks": 311
+        },
+        "ewma": {
+          "tp": 256,
+          "fp": 91,
+          "fn": 4,
+          "tn": 899,
+          "precision_pct": 73.78,
+          "recall_pct": 98.46,
+          "f1_pct": 84.35,
+          "false_alarm_rate_pct": 9.19,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 1.33,
+            "max_delay_ticks": 4
+          },
+          "false_positive_label_runs": 4,
+          "false_positive_ticks": 91
+        },
+        "cusum": {
+          "tp": 244,
+          "fp": 67,
+          "fn": 16,
+          "tn": 923,
+          "precision_pct": 78.46,
+          "recall_pct": 93.85,
+          "f1_pct": 85.46,
+          "false_alarm_rate_pct": 6.77,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.33,
+            "max_delay_ticks": 1
+          },
+          "false_positive_label_runs": 48,
+          "false_positive_ticks": 67
+        },
+        "standalone_iforest": {
+          "tp": 240,
+          "fp": 304,
+          "fn": 20,
+          "tn": 686,
+          "precision_pct": 44.12,
+          "recall_pct": 92.31,
+          "f1_pct": 59.7,
+          "false_alarm_rate_pct": 30.71,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 6.67,
+            "max_delay_ticks": 20
+          },
+          "false_positive_label_runs": 91,
+          "false_positive_ticks": 304
+        }
+      }
+    },
+    {
+      "seed": 173,
+      "metrics": {
+        "static": {
+          "tp": 148,
+          "fp": 0,
+          "fn": 112,
+          "tn": 990,
+          "precision_pct": 100.0,
+          "recall_pct": 56.92,
+          "f1_pct": 72.55,
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 32.0,
+            "max_delay_ticks": 64
+          },
+          "false_positive_label_runs": 0,
+          "false_positive_ticks": 0
+        },
+        "uncalibrated_hybrid": {
+          "tp": 245,
+          "fp": 550,
+          "fn": 15,
+          "tn": 440,
+          "precision_pct": 30.82,
+          "recall_pct": 94.23,
+          "f1_pct": 46.45,
+          "false_alarm_rate_pct": 55.56,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          },
+          "false_positive_label_runs": 101,
+          "false_positive_ticks": 550
+        },
+        "calibrated_hybrid": {
+          "tp": 242,
+          "fp": 423,
+          "fn": 18,
+          "tn": 567,
+          "precision_pct": 36.39,
+          "recall_pct": 93.08,
+          "f1_pct": 52.32,
+          "false_alarm_rate_pct": 42.73,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          },
+          "false_positive_label_runs": 78,
+          "false_positive_ticks": 423
+        },
+        "ewma": {
+          "tp": 257,
+          "fp": 91,
+          "fn": 3,
+          "tn": 899,
+          "precision_pct": 73.85,
+          "recall_pct": 98.85,
+          "f1_pct": 84.54,
+          "false_alarm_rate_pct": 9.19,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 1.0,
+            "max_delay_ticks": 3
+          },
+          "false_positive_label_runs": 4,
+          "false_positive_ticks": 91
+        },
+        "cusum": {
+          "tp": 246,
+          "fp": 70,
+          "fn": 14,
+          "tn": 920,
+          "precision_pct": 77.85,
+          "recall_pct": 94.62,
+          "f1_pct": 85.42,
+          "false_alarm_rate_pct": 7.07,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.67,
+            "max_delay_ticks": 2
+          },
+          "false_positive_label_runs": 49,
+          "false_positive_ticks": 70
+        },
+        "standalone_iforest": {
+          "tp": 240,
+          "fp": 415,
+          "fn": 20,
+          "tn": 575,
+          "precision_pct": 36.64,
+          "recall_pct": 92.31,
+          "f1_pct": 52.46,
+          "false_alarm_rate_pct": 41.92,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 6.67,
+            "max_delay_ticks": 20
+          },
+          "false_positive_label_runs": 71,
+          "false_positive_ticks": 415
+        }
+      }
+    },
+    {
+      "seed": 174,
+      "metrics": {
+        "static": {
+          "tp": 149,
+          "fp": 0,
+          "fn": 111,
+          "tn": 990,
+          "precision_pct": 100.0,
+          "recall_pct": 57.31,
+          "f1_pct": 72.86,
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 33.0,
+            "max_delay_ticks": 63
+          },
+          "false_positive_label_runs": 0,
+          "false_positive_ticks": 0
+        },
+        "uncalibrated_hybrid": {
+          "tp": 246,
+          "fp": 408,
+          "fn": 14,
+          "tn": 582,
+          "precision_pct": 37.61,
+          "recall_pct": 94.62,
+          "f1_pct": 53.83,
+          "false_alarm_rate_pct": 41.21,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          },
+          "false_positive_label_runs": 112,
+          "false_positive_ticks": 408
+        },
+        "calibrated_hybrid": {
+          "tp": 242,
+          "fp": 223,
+          "fn": 18,
+          "tn": 767,
+          "precision_pct": 52.04,
+          "recall_pct": 93.08,
+          "f1_pct": 66.76,
+          "false_alarm_rate_pct": 22.53,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          },
+          "false_positive_label_runs": 90,
+          "false_positive_ticks": 223
+        },
+        "ewma": {
+          "tp": 257,
+          "fp": 91,
+          "fn": 3,
+          "tn": 899,
+          "precision_pct": 73.85,
+          "recall_pct": 98.85,
+          "f1_pct": 84.54,
+          "false_alarm_rate_pct": 9.19,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 1.0,
+            "max_delay_ticks": 3
+          },
+          "false_positive_label_runs": 4,
+          "false_positive_ticks": 91
+        },
+        "cusum": {
+          "tp": 241,
+          "fp": 66,
+          "fn": 19,
+          "tn": 924,
+          "precision_pct": 78.5,
+          "recall_pct": 92.69,
+          "f1_pct": 85.01,
+          "false_alarm_rate_pct": 6.67,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.67,
+            "max_delay_ticks": 2
+          },
+          "false_positive_label_runs": 53,
+          "false_positive_ticks": 66
+        },
+        "standalone_iforest": {
+          "tp": 240,
+          "fp": 207,
+          "fn": 20,
+          "tn": 783,
+          "precision_pct": 53.69,
+          "recall_pct": 92.31,
+          "f1_pct": 67.89,
+          "false_alarm_rate_pct": 20.91,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 6.67,
+            "max_delay_ticks": 20
+          },
+          "false_positive_label_runs": 77,
+          "false_positive_ticks": 207
+        }
+      }
+    },
+    {
+      "seed": 175,
+      "metrics": {
+        "static": {
+          "tp": 154,
+          "fp": 0,
+          "fn": 106,
+          "tn": 990,
+          "precision_pct": 100.0,
+          "recall_pct": 59.23,
+          "f1_pct": 74.4,
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 25.67,
+            "max_delay_ticks": 61
+          },
+          "false_positive_label_runs": 0,
+          "false_positive_ticks": 0
+        },
+        "uncalibrated_hybrid": {
+          "tp": 250,
+          "fp": 538,
+          "fn": 10,
+          "tn": 452,
+          "precision_pct": 31.73,
+          "recall_pct": 96.15,
+          "f1_pct": 47.71,
+          "false_alarm_rate_pct": 54.34,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          },
+          "false_positive_label_runs": 118,
+          "false_positive_ticks": 538
+        },
+        "calibrated_hybrid": {
+          "tp": 241,
+          "fp": 338,
+          "fn": 19,
+          "tn": 652,
+          "precision_pct": 41.62,
+          "recall_pct": 92.69,
+          "f1_pct": 57.45,
+          "false_alarm_rate_pct": 34.14,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          },
+          "false_positive_label_runs": 101,
+          "false_positive_ticks": 338
+        },
+        "ewma": {
+          "tp": 258,
+          "fp": 94,
+          "fn": 2,
+          "tn": 896,
+          "precision_pct": 73.3,
+          "recall_pct": 99.23,
+          "f1_pct": 84.31,
+          "false_alarm_rate_pct": 9.49,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.67,
+            "max_delay_ticks": 2
+          },
+          "false_positive_label_runs": 4,
+          "false_positive_ticks": 94
+        },
+        "cusum": {
+          "tp": 244,
+          "fp": 63,
+          "fn": 16,
+          "tn": 927,
+          "precision_pct": 79.48,
+          "recall_pct": 93.85,
+          "f1_pct": 86.07,
+          "false_alarm_rate_pct": 6.36,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          },
+          "false_positive_label_runs": 44,
+          "false_positive_ticks": 63
+        },
+        "standalone_iforest": {
+          "tp": 240,
+          "fp": 318,
+          "fn": 20,
+          "tn": 672,
+          "precision_pct": 43.01,
+          "recall_pct": 92.31,
+          "f1_pct": 58.68,
+          "false_alarm_rate_pct": 32.12,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 6.67,
+            "max_delay_ticks": 20
+          },
+          "false_positive_label_runs": 84,
+          "false_positive_ticks": 318
+        }
+      }
+    },
+    {
+      "seed": 176,
+      "metrics": {
+        "static": {
+          "tp": 147,
+          "fp": 0,
+          "fn": 113,
+          "tn": 990,
+          "precision_pct": 100.0,
+          "recall_pct": 56.54,
+          "f1_pct": 72.24,
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 32.67,
+            "max_delay_ticks": 63
+          },
+          "false_positive_label_runs": 0,
+          "false_positive_ticks": 0
+        },
+        "uncalibrated_hybrid": {
+          "tp": 248,
+          "fp": 540,
+          "fn": 12,
+          "tn": 450,
+          "precision_pct": 31.47,
+          "recall_pct": 95.38,
+          "f1_pct": 47.33,
+          "false_alarm_rate_pct": 54.55,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          },
+          "false_positive_label_runs": 112,
+          "false_positive_ticks": 540
+        },
+        "calibrated_hybrid": {
+          "tp": 228,
+          "fp": 349,
+          "fn": 32,
+          "tn": 641,
+          "precision_pct": 39.51,
+          "recall_pct": 87.69,
+          "f1_pct": 54.48,
+          "false_alarm_rate_pct": 35.25,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          },
+          "false_positive_label_runs": 85,
+          "false_positive_ticks": 349
+        },
+        "ewma": {
+          "tp": 258,
+          "fp": 90,
+          "fn": 2,
+          "tn": 900,
+          "precision_pct": 74.14,
+          "recall_pct": 99.23,
+          "f1_pct": 84.87,
+          "false_alarm_rate_pct": 9.09,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.67,
+            "max_delay_ticks": 2
+          },
+          "false_positive_label_runs": 4,
+          "false_positive_ticks": 90
+        },
+        "cusum": {
+          "tp": 247,
+          "fp": 66,
+          "fn": 13,
+          "tn": 924,
+          "precision_pct": 78.91,
+          "recall_pct": 95.0,
+          "f1_pct": 86.21,
+          "false_alarm_rate_pct": 6.67,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          },
+          "false_positive_label_runs": 48,
+          "false_positive_ticks": 66
+        },
+        "standalone_iforest": {
+          "tp": 222,
+          "fp": 338,
+          "fn": 38,
+          "tn": 652,
+          "precision_pct": 39.64,
+          "recall_pct": 85.38,
+          "f1_pct": 54.15,
+          "false_alarm_rate_pct": 34.14,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 1.67,
+            "max_delay_ticks": 5
+          },
+          "false_positive_label_runs": 76,
+          "false_positive_ticks": 338
+        }
+      }
+    },
+    {
+      "seed": 177,
+      "metrics": {
+        "static": {
+          "tp": 148,
+          "fp": 0,
+          "fn": 112,
+          "tn": 990,
+          "precision_pct": 100.0,
+          "recall_pct": 56.92,
+          "f1_pct": 72.55,
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 34.0,
+            "max_delay_ticks": 61
+          },
+          "false_positive_label_runs": 0,
+          "false_positive_ticks": 0
+        },
+        "uncalibrated_hybrid": {
+          "tp": 246,
+          "fp": 498,
+          "fn": 14,
+          "tn": 492,
+          "precision_pct": 33.06,
+          "recall_pct": 94.62,
+          "f1_pct": 49.0,
+          "false_alarm_rate_pct": 50.3,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          },
+          "false_positive_label_runs": 101,
+          "false_positive_ticks": 498
+        },
+        "calibrated_hybrid": {
+          "tp": 243,
+          "fp": 342,
+          "fn": 17,
+          "tn": 648,
+          "precision_pct": 41.54,
+          "recall_pct": 93.46,
+          "f1_pct": 57.51,
+          "false_alarm_rate_pct": 34.55,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          },
+          "false_positive_label_runs": 80,
+          "false_positive_ticks": 342
+        },
+        "ewma": {
+          "tp": 257,
+          "fp": 90,
+          "fn": 3,
+          "tn": 900,
+          "precision_pct": 74.06,
+          "recall_pct": 98.85,
+          "f1_pct": 84.68,
+          "false_alarm_rate_pct": 9.09,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 1.0,
+            "max_delay_ticks": 3
+          },
+          "false_positive_label_runs": 4,
+          "false_positive_ticks": 90
+        },
+        "cusum": {
+          "tp": 244,
+          "fp": 63,
+          "fn": 16,
+          "tn": 927,
+          "precision_pct": 79.48,
+          "recall_pct": 93.85,
+          "f1_pct": 86.07,
+          "false_alarm_rate_pct": 6.36,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          },
+          "false_positive_label_runs": 48,
+          "false_positive_ticks": 63
+        },
+        "standalone_iforest": {
+          "tp": 241,
+          "fp": 329,
+          "fn": 19,
+          "tn": 661,
+          "precision_pct": 42.28,
+          "recall_pct": 92.69,
+          "f1_pct": 58.07,
+          "false_alarm_rate_pct": 33.23,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 6.0,
+            "max_delay_ticks": 18
+          },
+          "false_positive_label_runs": 68,
+          "false_positive_ticks": 329
+        }
+      }
+    },
+    {
+      "seed": 178,
+      "metrics": {
+        "static": {
+          "tp": 149,
+          "fp": 0,
+          "fn": 111,
+          "tn": 990,
+          "precision_pct": 100.0,
+          "recall_pct": 57.31,
+          "f1_pct": 72.86,
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 32.33,
+            "max_delay_ticks": 66
+          },
+          "false_positive_label_runs": 0,
+          "false_positive_ticks": 0
+        },
+        "uncalibrated_hybrid": {
+          "tp": 247,
+          "fp": 565,
+          "fn": 13,
+          "tn": 425,
+          "precision_pct": 30.42,
+          "recall_pct": 95.0,
+          "f1_pct": 46.08,
+          "false_alarm_rate_pct": 57.07,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          },
+          "false_positive_label_runs": 97,
+          "false_positive_ticks": 565
+        },
+        "calibrated_hybrid": {
+          "tp": 205,
+          "fp": 209,
+          "fn": 55,
+          "tn": 781,
+          "precision_pct": 49.52,
+          "recall_pct": 78.85,
+          "f1_pct": 60.83,
+          "false_alarm_rate_pct": 21.11,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          },
+          "false_positive_label_runs": 96,
+          "false_positive_ticks": 209
+        },
+        "ewma": {
+          "tp": 257,
+          "fp": 92,
+          "fn": 3,
+          "tn": 898,
+          "precision_pct": 73.64,
+          "recall_pct": 98.85,
+          "f1_pct": 84.4,
+          "false_alarm_rate_pct": 9.29,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 1.0,
+            "max_delay_ticks": 3
+          },
+          "false_positive_label_runs": 4,
+          "false_positive_ticks": 92
+        },
+        "cusum": {
+          "tp": 242,
+          "fp": 66,
+          "fn": 18,
+          "tn": 924,
+          "precision_pct": 78.57,
+          "recall_pct": 93.08,
+          "f1_pct": 85.21,
+          "false_alarm_rate_pct": 6.67,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.33,
+            "max_delay_ticks": 1
+          },
+          "false_positive_label_runs": 50,
+          "false_positive_ticks": 66
+        },
+        "standalone_iforest": {
+          "tp": 186,
+          "fp": 193,
+          "fn": 74,
+          "tn": 797,
+          "precision_pct": 49.08,
+          "recall_pct": 71.54,
+          "f1_pct": 58.22,
+          "false_alarm_rate_pct": 19.49,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 10.0,
+            "max_delay_ticks": 30
+          },
+          "false_positive_label_runs": 82,
+          "false_positive_ticks": 193
+        }
+      }
+    },
+    {
+      "seed": 179,
+      "metrics": {
+        "static": {
+          "tp": 147,
+          "fp": 0,
+          "fn": 113,
+          "tn": 990,
+          "precision_pct": 100.0,
+          "recall_pct": 56.54,
+          "f1_pct": 72.24,
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 30.67,
+            "max_delay_ticks": 64
+          },
+          "false_positive_label_runs": 0,
+          "false_positive_ticks": 0
+        },
+        "uncalibrated_hybrid": {
+          "tp": 250,
+          "fp": 571,
+          "fn": 10,
+          "tn": 419,
+          "precision_pct": 30.45,
+          "recall_pct": 96.15,
+          "f1_pct": 46.25,
+          "false_alarm_rate_pct": 57.68,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          },
+          "false_positive_label_runs": 109,
+          "false_positive_ticks": 571
+        },
+        "calibrated_hybrid": {
+          "tp": 245,
+          "fp": 414,
+          "fn": 15,
+          "tn": 576,
+          "precision_pct": 37.18,
+          "recall_pct": 94.23,
+          "f1_pct": 53.32,
+          "false_alarm_rate_pct": 41.82,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          },
+          "false_positive_label_runs": 86,
+          "false_positive_ticks": 414
+        },
+        "ewma": {
+          "tp": 257,
+          "fp": 93,
+          "fn": 3,
+          "tn": 897,
+          "precision_pct": 73.43,
+          "recall_pct": 98.85,
+          "f1_pct": 84.26,
+          "false_alarm_rate_pct": 9.39,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 1.0,
+            "max_delay_ticks": 3
+          },
+          "false_positive_label_runs": 4,
+          "false_positive_ticks": 93
+        },
+        "cusum": {
+          "tp": 244,
+          "fp": 73,
+          "fn": 16,
+          "tn": 917,
+          "precision_pct": 76.97,
+          "recall_pct": 93.85,
+          "f1_pct": 84.58,
+          "false_alarm_rate_pct": 7.37,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.67,
+            "max_delay_ticks": 2
+          },
+          "false_positive_label_runs": 55,
+          "false_positive_ticks": 73
+        },
+        "standalone_iforest": {
+          "tp": 243,
+          "fp": 403,
+          "fn": 17,
+          "tn": 587,
+          "precision_pct": 37.62,
+          "recall_pct": 93.46,
+          "f1_pct": 53.64,
+          "false_alarm_rate_pct": 40.71,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.67,
+            "max_delay_ticks": 2
+          },
+          "false_positive_label_runs": 77,
+          "false_positive_ticks": 403
+        }
+      }
+    },
+    {
+      "seed": 180,
+      "metrics": {
+        "static": {
+          "tp": 148,
+          "fp": 0,
+          "fn": 112,
+          "tn": 990,
+          "precision_pct": 100.0,
+          "recall_pct": 56.92,
+          "f1_pct": 72.55,
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 29.33,
+            "max_delay_ticks": 64
+          },
+          "false_positive_label_runs": 0,
+          "false_positive_ticks": 0
+        },
+        "uncalibrated_hybrid": {
+          "tp": 249,
+          "fp": 446,
+          "fn": 11,
+          "tn": 544,
+          "precision_pct": 35.83,
+          "recall_pct": 95.77,
+          "f1_pct": 52.15,
+          "false_alarm_rate_pct": 45.05,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          },
+          "false_positive_label_runs": 121,
+          "false_positive_ticks": 446
+        },
+        "calibrated_hybrid": {
+          "tp": 245,
+          "fp": 287,
+          "fn": 15,
+          "tn": 703,
+          "precision_pct": 46.05,
+          "recall_pct": 94.23,
+          "f1_pct": 61.87,
+          "false_alarm_rate_pct": 28.99,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          },
+          "false_positive_label_runs": 97,
+          "false_positive_ticks": 287
+        },
+        "ewma": {
+          "tp": 257,
+          "fp": 92,
+          "fn": 3,
+          "tn": 898,
+          "precision_pct": 73.64,
+          "recall_pct": 98.85,
+          "f1_pct": 84.4,
+          "false_alarm_rate_pct": 9.29,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 1.0,
+            "max_delay_ticks": 3
+          },
+          "false_positive_label_runs": 4,
+          "false_positive_ticks": 92
+        },
+        "cusum": {
+          "tp": 242,
+          "fp": 71,
+          "fn": 18,
+          "tn": 919,
+          "precision_pct": 77.32,
+          "recall_pct": 93.08,
+          "f1_pct": 84.47,
+          "false_alarm_rate_pct": 7.17,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          },
+          "false_positive_label_runs": 52,
+          "false_positive_ticks": 71
+        },
+        "standalone_iforest": {
+          "tp": 242,
+          "fp": 268,
+          "fn": 18,
+          "tn": 722,
+          "precision_pct": 47.45,
+          "recall_pct": 93.08,
+          "f1_pct": 62.86,
+          "false_alarm_rate_pct": 27.07,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 4.0,
+            "max_delay_ticks": 12
+          },
+          "false_positive_label_runs": 84,
+          "false_positive_ticks": 268
+        }
+      }
+    },
+    {
+      "seed": 181,
+      "metrics": {
+        "static": {
+          "tp": 154,
+          "fp": 0,
+          "fn": 106,
+          "tn": 990,
+          "precision_pct": 100.0,
+          "recall_pct": 59.23,
+          "f1_pct": 74.4,
+          "false_alarm_rate_pct": 0.0,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 28.67,
+            "max_delay_ticks": 61
+          },
+          "false_positive_label_runs": 0,
+          "false_positive_ticks": 0
+        },
+        "uncalibrated_hybrid": {
+          "tp": 250,
+          "fp": 538,
+          "fn": 10,
+          "tn": 452,
+          "precision_pct": 31.73,
+          "recall_pct": 96.15,
+          "f1_pct": 47.71,
+          "false_alarm_rate_pct": 54.34,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          },
+          "false_positive_label_runs": 112,
+          "false_positive_ticks": 538
+        },
+        "calibrated_hybrid": {
+          "tp": 218,
+          "fp": 310,
+          "fn": 42,
+          "tn": 680,
+          "precision_pct": 41.29,
+          "recall_pct": 83.85,
+          "f1_pct": 55.33,
+          "false_alarm_rate_pct": 31.31,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.0,
+            "max_delay_ticks": 0
+          },
+          "false_positive_label_runs": 91,
+          "false_positive_ticks": 310
+        },
+        "ewma": {
+          "tp": 257,
+          "fp": 94,
+          "fn": 3,
+          "tn": 896,
+          "precision_pct": 73.22,
+          "recall_pct": 98.85,
+          "f1_pct": 84.12,
+          "false_alarm_rate_pct": 9.49,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 1.0,
+            "max_delay_ticks": 3
+          },
+          "false_positive_label_runs": 4,
+          "false_positive_ticks": 94
+        },
+        "cusum": {
+          "tp": 241,
+          "fp": 70,
+          "fn": 19,
+          "tn": 920,
+          "precision_pct": 77.49,
+          "recall_pct": 92.69,
+          "f1_pct": 84.41,
+          "false_alarm_rate_pct": 7.07,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 0.67,
+            "max_delay_ticks": 2
+          },
+          "false_positive_label_runs": 49,
+          "false_positive_ticks": 70
+        },
+        "standalone_iforest": {
+          "tp": 203,
+          "fp": 296,
+          "fn": 57,
+          "tn": 694,
+          "precision_pct": 40.68,
+          "recall_pct": 78.08,
+          "f1_pct": 53.49,
+          "false_alarm_rate_pct": 29.9,
+          "detection_delay": {
+            "regions": 3,
+            "covered_regions": 3,
+            "uncovered_regions": 0,
+            "mean_delay_ticks": 7.0,
+            "max_delay_ticks": 21
+          },
+          "false_positive_label_runs": 78,
+          "false_positive_ticks": 296
+        }
+      }
+    }
+  ],
+  "provenance": {
+    "generated_at_utc": "2026-12-02T17:16:10.059276+00:00",
+    "python": "3.13.1",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "scikit_learn": "1.9.1",
+      "scipy": "1.18.1"
+    },
+    "analysis_sha256": "d0ef70884f6eb06c173da986865667272594190051bf45597a3f0a33f1e40ee5",
+    "generator_sha256": "bc3d44729f7349c01712fcce1ee434341d7c0b12acba8468121ca79ddc610802",
+    "benchmark_sha256": "838fe24471e6ccc12c45d239798900302262fa41435fee2d0ac5cac80fab6c8a",
+    "ewma_cusum_script_sha256": "dd750644468f02050a628b363b2d58857284c5fe4cd36e408a7c7efce68f3f3b",
+    "iforest_script_sha256": "6b81d4824ce0f3e3ff7fd5de8407c1362405d944c0a283d16e8d30040f354a44",
+    "calibration_result_sha256": "d5847ed9c32639c4162be0dbe3a75d193b21f4b28a11510212a1039bc3aa4a0a",
+    "ewma_cusum_result_sha256": "259792763419a849cc037e67c5af7215db401dfd0967c880976191081fdd2462",
+    "iforest_result_sha256": "c3e7212638bbcffa85d9db45e03ffc81e250e2280411a849b2038ff0319862af",
+    "dataset_sha256_by_seed": {
+      "162": "bc6757ba7faec465494b0ed056ead9e75de775b42a917612f6a9215a5e266bfc",
+      "163": "acce9f0f0d5b14ee88b854ed8b87f175c3f68b4c17f36bc2e89dbd7f76693d2b",
+      "164": "456965420257917c85c49dd3b15156efc05a300c13b64678546ea2f68eedd42b",
+      "165": "4cc7100be95ef20ed96ba63965723e71357dcd2751b1484a1381150cfaf77594",
+      "166": "576c3b52b1d7ff33cc07c62959ac0a09f8c4be9d1e9e976e4bb8052ab563905e",
+      "167": "0a82aae7bba20fa9c1d870eae35b66c24522fd18d609eb44da8b74d7ec7ce1e2",
+      "168": "3a1c783a339de2311b3b0c291601581f6596d3b639678c9990769c0a1384f483",
+      "169": "bdde46035f04f9383824097543ded97b73697ce75412ea5e59a0f3099bb0406b",
+      "170": "58907addc08cfaf565fb4f20a6c04d72f753de8f2836ca8a83149ec5baf84092",
+      "171": "69ff77c57dd2ac255f982e1a9505428fbca519c5dd8ee362079f98cd3c0f12db",
+      "172": "abe5caefc071db7a3e5e9320abd8da153cd9601124a66dae8838a480b6f5c411",
+      "173": "692c4cf528e9afc1c2d84b22d416d87cb2ed24d8b18f1e788d081e2bbd8e58f4",
+      "174": "00b18244dc20cb83b1f1abdeb3b1d3c4e8715a39fdc7884189d9934f5f94398d",
+      "175": "6d29544f00f7a4e8511d3fe4d222a6981ae04b24b373c0424ed155def2bcae2e",
+      "176": "3cf57f5618fe87cb2de5a1e741df9e2983831c1610010eb24ae8d1590c895e18",
+      "177": "5c534817a148caf25d76bec150d0244b48605693d9019290f71c2b4d22728452",
+      "178": "311c55cf449ca00274cd5ececa34dc25fde32f7111c4d23959c1773fe4491b77",
+      "179": "e62d2120b6165b9368e5c5b9cdd9e3541eac31ca9cd3178576f6e74772fbbce8",
+      "180": "650f53e013e24787bcb6a0846abad2ffb63ecca1beb5c0311f04b6f1a8e7cdb0",
+      "181": "b5447a8827aba9b68802952cb715010cbdf134c393f69dd907fcfa9054ffaa9b"
+    },
+    "reproduction_command": "python reproduction/shared_cohort_162_181.py"
+  }
+}

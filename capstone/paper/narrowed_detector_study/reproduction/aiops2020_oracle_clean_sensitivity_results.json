@@ -1,0 +1,1676 @@
+{
+  "experiment": "aiops2020_oracle_clean_prefix_sensitivity",
+  "status": "complete",
+  "scope": "Post-hoc label-informed refit sensitivity; not deployable, not primary, and not used for selection.",
+  "protocol": {
+    "evaluation_suffix_unchanged": true,
+    "eligible_event_ids_unchanged": [
+      117,
+      119,
+      120,
+      122,
+      123,
+      124,
+      126,
+      128,
+      129,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      141,
+      142,
+      143,
+      146,
+      148,
+      149,
+      150,
+      152,
+      155,
+      156,
+      157,
+      158,
+      164,
+      165,
+      166,
+      167
+    ],
+    "training_rule": "Remove from each original 20% prefix only samples within documented target-KPI fault windows; retain all remaining prefix rows.",
+    "settings": "Frozen unchanged from the primary AIOps/Microsoft component protocol.",
+    "label_use": "Documented event windows are used only for this explicitly oracle-clean sensitivity refit."
+  },
+  "removed_documented_fault_rows": 48,
+  "primary_event_counts": {
+    "static_3sigma": 14,
+    "prior_rolling_z4": 26,
+    "two_sided_ewma_a0.20_h5": 2,
+    "two_sided_cusum_k0.5_h20": 6,
+    "isolation_forest_c0.01": 12,
+    "rolling_z4_or_iforest": 25
+  },
+  "summary": {
+    "static_3sigma": {
+      "n_events": 33,
+      "new_onset_events": 14,
+      "event_recall_pct": 42.4242,
+      "preactive_events": 2,
+      "median_delay_seconds": 176.5,
+      "delay_q1_seconds": 147.5,
+      "delay_q3_seconds": 213.25,
+      "any_alert_events": 16,
+      "alert_point_fraction_pct": 3.247196,
+      "alert_points": 1714,
+      "new_transitions": 151
+    },
+    "prior_rolling_z4": {
+      "n_events": 33,
+      "new_onset_events": 26,
+      "event_recall_pct": 78.7879,
+      "preactive_events": 2,
+      "median_delay_seconds": 183.0,
+      "delay_q1_seconds": 127.25,
+      "delay_q3_seconds": 230.5,
+      "any_alert_events": 28,
+      "alert_point_fraction_pct": 1.559185,
+      "alert_points": 823,
+      "new_transitions": 617
+    },
+    "two_sided_ewma_a0.20_h5": {
+      "n_events": 33,
+      "new_onset_events": 3,
+      "event_recall_pct": 9.0909,
+      "preactive_events": 3,
+      "median_delay_seconds": 146.0,
+      "delay_q1_seconds": 115.0,
+      "delay_q3_seconds": 168.5,
+      "any_alert_events": 6,
+      "alert_point_fraction_pct": 3.120264,
+      "alert_points": 1647,
+      "new_transitions": 20
+    },
+    "two_sided_cusum_k0.5_h20": {
+      "n_events": 33,
+      "new_onset_events": 7,
+      "event_recall_pct": 21.2121,
+      "preactive_events": 1,
+      "median_delay_seconds": 146.0,
+      "delay_q1_seconds": 107.5,
+      "delay_q3_seconds": 171.5,
+      "any_alert_events": 8,
+      "alert_point_fraction_pct": 2.650424,
+      "alert_points": 1399,
+      "new_transitions": 1179
+    },
+    "isolation_forest_c0.01": {
+      "n_events": 33,
+      "new_onset_events": 13,
+      "event_recall_pct": 39.3939,
+      "preactive_events": 2,
+      "median_delay_seconds": 199.0,
+      "delay_q1_seconds": 152.0,
+      "delay_q3_seconds": 235.0,
+      "any_alert_events": 13,
+      "alert_point_fraction_pct": 8.525311,
+      "alert_points": 4500,
+      "new_transitions": 775
+    },
+    "rolling_z4_or_iforest": {
+      "n_events": 33,
+      "new_onset_events": 26,
+      "event_recall_pct": 78.7879,
+      "preactive_events": 4,
+      "median_delay_seconds": 183.0,
+      "delay_q1_seconds": 127.25,
+      "delay_q3_seconds": 230.5,
+      "any_alert_events": 28,
+      "alert_point_fraction_pct": 9.69612,
+      "alert_points": 5118,
+      "new_transitions": 1191
+    }
+  },
+  "per_event": [
+    {
+      "event_id": 117,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 27.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 27.0,
+          "any_alert_sample_in_event_window": true
+        }
+      }
+    },
+    {
+      "event_id": 119,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 184.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 184.0,
+          "any_alert_sample_in_event_window": true
+        }
+      }
+    },
+    {
+      "event_id": 120,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 161.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 161.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 161.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 161.0,
+          "any_alert_sample_in_event_window": true
+        }
+      }
+    },
+    {
+      "event_id": 122,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 182.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 182.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 182.0,
+          "any_alert_sample_in_event_window": true
+        }
+      }
+    },
+    {
+      "event_id": 123,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 191.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 191.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 191.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 191.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 191.0,
+          "any_alert_sample_in_event_window": true
+        }
+      }
+    },
+    {
+      "event_id": 124,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 146.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 146.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 146.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 146.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 146.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 146.0,
+          "any_alert_sample_in_event_window": true
+        }
+      }
+    },
+    {
+      "event_id": 126,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 152.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 91.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 152.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 91.0,
+          "any_alert_sample_in_event_window": true
+        }
+      }
+    },
+    {
+      "event_id": 128,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 243.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 242.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 242.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 242.0,
+          "any_alert_sample_in_event_window": true
+        }
+      }
+    },
+    {
+      "event_id": 129,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 162.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": true,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": true,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": true
+        }
+      }
+    },
+    {
+      "event_id": 131,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 218.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 218.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 218.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 218.0,
+          "any_alert_sample_in_event_window": true
+        }
+      }
+    },
+    {
+      "event_id": 132,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 233.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 233.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 233.0,
+          "any_alert_sample_in_event_window": true
+        }
+      }
+    },
+    {
+      "event_id": 133,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 223.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 223.0,
+          "any_alert_sample_in_event_window": true
+        }
+      }
+    },
+    {
+      "event_id": 134,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 131.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": true,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 131.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        }
+      }
+    },
+    {
+      "event_id": 135,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 235.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 235.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 235.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 235.0,
+          "any_alert_sample_in_event_window": true
+        }
+      }
+    },
+    {
+      "event_id": 136,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 158.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 158.0,
+          "any_alert_sample_in_event_window": true
+        }
+      }
+    },
+    {
+      "event_id": 137,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 98.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 98.0,
+          "any_alert_sample_in_event_window": true
+        }
+      }
+    },
+    {
+      "event_id": 138,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 98.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 97.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 97.0,
+          "any_alert_sample_in_event_window": true
+        }
+      }
+    },
+    {
+      "event_id": 141,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        }
+      }
+    },
+    {
+      "event_id": 142,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 239.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 239.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 239.0,
+          "any_alert_sample_in_event_window": true
+        }
+      }
+    },
+    {
+      "event_id": 143,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        }
+      }
+    },
+    {
+      "event_id": 146,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 284.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 284.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 284.0,
+          "any_alert_sample_in_event_window": true
+        }
+      }
+    },
+    {
+      "event_id": 148,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 154.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 32.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": true,
+          "delay_seconds_to_first_new_onset": 152.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": true,
+          "delay_seconds_to_first_new_onset": 152.0,
+          "any_alert_sample_in_event_window": true
+        }
+      }
+    },
+    {
+      "event_id": 149,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 199.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 199.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 199.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 199.0,
+          "any_alert_sample_in_event_window": true
+        }
+      }
+    },
+    {
+      "event_id": 150,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 261.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 261.0,
+          "any_alert_sample_in_event_window": true
+        }
+      }
+    },
+    {
+      "event_id": 152,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        }
+      }
+    },
+    {
+      "event_id": 155,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": true,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": true
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 143.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": true,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": true,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": true
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 143.0,
+          "any_alert_sample_in_event_window": true
+        }
+      }
+    },
+    {
+      "event_id": 156,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 122.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 122.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 122.0,
+          "any_alert_sample_in_event_window": true
+        }
+      }
+    },
+    {
+      "event_id": 157,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 259.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 259.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 259.0,
+          "any_alert_sample_in_event_window": true
+        }
+      }
+    },
+    {
+      "event_id": 158,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": true,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": true
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": true,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": true,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 223.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": true,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": true
+        }
+      }
+    },
+    {
+      "event_id": 164,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 62.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 62.0,
+          "any_alert_sample_in_event_window": true
+        }
+      }
+    },
+    {
+      "event_id": 165,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 194.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 194.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 194.0,
+          "any_alert_sample_in_event_window": true
+        }
+      }
+    },
+    {
+      "event_id": 166,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 84.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 84.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 84.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": 84.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": true,
+          "delay_seconds_to_first_new_onset": 84.0,
+          "any_alert_sample_in_event_window": true
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": true,
+          "preactive_at_event_start": true,
+          "delay_seconds_to_first_new_onset": 84.0,
+          "any_alert_sample_in_event_window": true
+        }
+      }
+    },
+    {
+      "event_id": 167,
+      "methods": {
+        "static_3sigma": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "prior_rolling_z4": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "isolation_forest_c0.01": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        },
+        "rolling_z4_or_iforest": {
+          "new_onset_hit": false,
+          "preactive_at_event_start": false,
+          "delay_seconds_to_first_new_onset": null,
+          "any_alert_sample_in_event_window": false
+        }
+      }
+    }
+  ],
+  "series_audit": {
+    "db_003::On_Off_State": {
+      "original_training_rows": 709,
+      "removed_documented_fault_rows": 5,
+      "clean_training_rows": 704,
+      "test_rows_unchanged": 2840
+    },
+    "db_003::Proc_Used_Pct": {
+      "original_training_rows": 709,
+      "removed_documented_fault_rows": 5,
+      "clean_training_rows": 704,
+      "test_rows_unchanged": 2837
+    },
+    "db_003::Proc_User_Used_Pct": {
+      "original_training_rows": 709,
+      "removed_documented_fault_rows": 5,
+      "clean_training_rows": 704,
+      "test_rows_unchanged": 2837
+    },
+    "db_003::Sess_Connect": {
+      "original_training_rows": 709,
+      "removed_documented_fault_rows": 5,
+      "clean_training_rows": 704,
+      "test_rows_unchanged": 2838
+    },
+    "db_003::tnsping_result_time": {
+      "original_training_rows": 709,
+      "removed_documented_fault_rows": 4,
+      "clean_training_rows": 705,
+      "test_rows_unchanged": 2840
+    },
+    "db_007::On_Off_State": {
+      "original_training_rows": 709,
+      "removed_documented_fault_rows": 0,
+      "clean_training_rows": 709,
+      "test_rows_unchanged": 2840
+    },
+    "db_007::Proc_Used_Pct": {
+      "original_training_rows": 709,
+      "removed_documented_fault_rows": 0,
+      "clean_training_rows": 709,
+      "test_rows_unchanged": 2836
+    },
+    "db_007::Proc_User_Used_Pct": {
+      "original_training_rows": 708,
+      "removed_documented_fault_rows": 0,
+      "clean_training_rows": 708,
+      "test_rows_unchanged": 2835
+    },
+    "db_007::Sess_Connect": {
+      "original_training_rows": 709,
+      "removed_documented_fault_rows": 0,
+      "clean_training_rows": 709,
+      "test_rows_unchanged": 2838
+    },
+    "db_007::tnsping_result_time": {
+      "original_training_rows": 709,
+      "removed_documented_fault_rows": 0,
+      "clean_training_rows": 709,
+      "test_rows_unchanged": 2840
+    },
+    "docker_001::container_cpu_used": {
+      "original_training_rows": 658,
+      "removed_documented_fault_rows": 4,
+      "clean_training_rows": 654,
+      "test_rows_unchanged": 2634
+    },
+    "docker_002::container_cpu_used": {
+      "original_training_rows": 660,
+      "removed_documented_fault_rows": 0,
+      "clean_training_rows": 660,
+      "test_rows_unchanged": 2640
+    },
+    "docker_003::container_cpu_used": {
+      "original_training_rows": 660,
+      "removed_documented_fault_rows": 0,
+      "clean_training_rows": 660,
+      "test_rows_unchanged": 2644
+    },
+    "docker_004::container_cpu_used": {
+      "original_training_rows": 663,
+      "removed_documented_fault_rows": 4,
+      "clean_training_rows": 659,
+      "test_rows_unchanged": 2656
+    },
+    "docker_005::container_cpu_used": {
+      "original_training_rows": 596,
+      "removed_documented_fault_rows": 4,
+      "clean_training_rows": 592,
+      "test_rows_unchanged": 2384
+    },
+    "docker_006::container_cpu_used": {
+      "original_training_rows": 657,
+      "removed_documented_fault_rows": 4,
+      "clean_training_rows": 653,
+      "test_rows_unchanged": 2631
+    },
+    "docker_008::container_cpu_used": {
+      "original_training_rows": 658,
+      "removed_documented_fault_rows": 0,
+      "clean_training_rows": 658,
+      "test_rows_unchanged": 2635
+    },
+    "os_001::Received_queue": {
+      "original_training_rows": 115,
+      "removed_documented_fault_rows": 0,
+      "clean_training_rows": 115,
+      "test_rows_unchanged": 460
+    },
+    "os_001::Sent_queue": {
+      "original_training_rows": 115,
+      "removed_documented_fault_rows": 0,
+      "clean_training_rows": 115,
+      "test_rows_unchanged": 460
+    },
+    "os_009::Received_queue": {
+      "original_training_rows": 115,
+      "removed_documented_fault_rows": 1,
+      "clean_training_rows": 114,
+      "test_rows_unchanged": 463
+    },
+    "os_009::Sent_queue": {
+      "original_training_rows": 115,
+      "removed_documented_fault_rows": 1,
+      "clean_training_rows": 114,
+      "test_rows_unchanged": 463
+    },
+    "os_017::Received_queue": {
+      "original_training_rows": 115,
+      "removed_documented_fault_rows": 0,
+      "clean_training_rows": 115,
+      "test_rows_unchanged": 462
+    },
+    "os_017::Sent_queue": {
+      "original_training_rows": 115,
+      "removed_documented_fault_rows": 0,
+      "clean_training_rows": 115,
+      "test_rows_unchanged": 462
+    },
+    "os_018::Received_queue": {
+      "original_training_rows": 142,
+      "removed_documented_fault_rows": 1,
+      "clean_training_rows": 141,
+      "test_rows_unchanged": 568
+    },
+    "os_018::Sent_queue": {
+      "original_training_rows": 142,
+      "removed_documented_fault_rows": 1,
+      "clean_training_rows": 141,
+      "test_rows_unchanged": 568
+    },
+    "os_020::Received_queue": {
+      "original_training_rows": 141,
+      "removed_documented_fault_rows": 0,
+      "clean_training_rows": 141,
+      "test_rows_unchanged": 568
+    },
+    "os_020::Sent_queue": {
+      "original_training_rows": 142,
+      "removed_documented_fault_rows": 0,
+      "clean_training_rows": 142,
+      "test_rows_unchanged": 569
+    },
+    "os_021::Received_queue": {
+      "original_training_rows": 142,
+      "removed_documented_fault_rows": 2,
+      "clean_training_rows": 140,
+      "test_rows_unchanged": 568
+    },
+    "os_021::Sent_queue": {
+      "original_training_rows": 142,
+      "removed_documented_fault_rows": 2,
+      "clean_training_rows": 140,
+      "test_rows_unchanged": 568
+    }
+  },
+  "provenance": {
+    "primary_results_sha256": "C6219D7B0299CCD5F8C79AFFD1041F1FBE75C3238C1BD7C4291772B2C0089974",
+    "primary_script_sha256": "37DF990227199DA4E03561FDB29D7A3F43481B7F66460F7D80D6212CC0833606",
+    "detector_script_sha256": "638B5D209211D8070C27D314DC6A66175ECE2D2D7530B9CE21F79E8428AFBA33",
+    "dataset_archive_sha256": "0B50D8A68101AF534EE5E3BE1730ABAEF6F04B059F0E9E0904B10FEE95162DCE",
+    "analysis_script_sha256": "24CEA7719866842890E38A0DD77C534865D1B96437A53F739E78DCBB32AD67F8",
+    "python": "3.13.1",
+    "numpy": "2.5.5",
+    "command": "python reproduction/aiops2020_oracle_clean_sensitivity.py --data-root <stage1_extracted>"
+  }
+}

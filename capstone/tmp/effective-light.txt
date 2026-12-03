@@ -1,0 +1,388 @@
+   Effective Lightweight Language Models for Edge
+        Deployment in Low-Resource Settings
+                Shivam Panjolia                           Akash Chaudhary                                Parth Yadav
+        Department of Computer Science             Department of Computer Science              Department of Computer Science
+         Lovely Professional University             Lovely Professional University              Lovely Professional University
+                 Punjab, India                              Punjab, India                               Punjab, India
+          shivampanjolia8@gmail.com                akashchoudhary9368@gmail.com                   parthmmyadav@gmail.com
+
+          Enjula Uchoi                              Jobanpreet Singh                           Kanika Debbarma
+Department of Computer Science              Department of Computer Science              Department of Computer Science
+ Lovely Professional University              Lovely Professional University             National Institute of Technology
+         Punjab, India                               Punjab, India                        Arunachal Pradesh , India
+  enjulapaintoma@gmail.com                    jobanpreet1992@gmail.com                   kanikadebbarma1@gmail.com
+
+
+
+   Abstract—Deploying transformer-based language models on         limited memory, compute, and energy budgets, deploying them
+edge devices with limited memory, compute and energy remain        on edge devices, including smartphones, Internet of Things
+A fundamental challenge. This work presents an end-to-end          (IoT) gateways, and embedded systems, limits this ability.
+Experimental study of effective lightweight language models for
+edge deployment in low-resource settings focusing on BERT-         Typical edge platforms contain RAM of 512 MB and 2 GB,
+family architectures and practical compression techniques. Using   relatively low CPU power, and a limited energy budget, which
+the GLUE SST-2 sentiment classification task as a running Bench-   makes it impractical to deploy a full BERT-base or larger
+mark: The study compares DistilBERT and TinyBERT using             LLM.
+MobileBERT under multiple compression strategies, including
+LoRA-based parameter-efficient fine-tuning, unstructured prun-
+                                                                      The current literature demonstrates an increasing need for
+ing, dynamic INT8 quantization, ONNX export, and knowledge         on-device inference to lower the time it takes to make in-
+distillation. On a Kaggle P100 GPU training environment and        ferences, protect sensitive data, function off-line, and reduce
+MobileBERT achieves the best CPU-based latency measures:           reliance on cloud services [2].This research is focused on
+accuracy of 92.55% with a compact footprint of 93.78 MB and        bridging the gap between the volume of information handled
+26.89ms latency, while TinyBERT achieves ultra-low latency.
+(2.96 ms) and size 54.74 MB with only a modest decrease in
+                                                                   by LLMs and the limited resources of edge devices through
+accuracy of 89.56%. LoRA fine-tuning on DistilBERT reaches         lightweight architectures such as DistilBERT, TinyBERT, and
+91.06% accuracy while updating only about 1.3% of the param-       MobileBERT [3] [5] [6], and through the use of various com-
+eters. (0.887M of 67.8M), showing strong performance under         pression methods, including quantization, pruning, and knowl-
+strict trainable parameter budgets. INT8 dynamic quantization      edge distillation [7], often combined with low-rank adaptation
+on DistilBERT yields a 1.93× compression ratio, with 255.45
+MB. → 132.29 MB) with no observable accuracy degradation
+                                                                   (LoRA) for parameter-efficient fine-tuning. However, much
+on SST-2 (90.48%). Device-aware analysis shows that TinyBERT       of the current research has either generated an evaluation
+is preferred for IoT and smartphone-class devices 2 GB RAM),       of techniques in ideal server conditions, or has evaluated
+while MobileBERT is best for edge servers (16 GB of RAM.           the benefits of one or more techniques together without an
+RAM. The paper presents a complete, reproducible methodology       established and reproducible edge-oriented pipeline.
+from Kaggle implementation to edge-oriented recommendations
+and highlights practical trade-offs between accuracy, speed, and
+memory for real-world deployments.                                 B. Problem Statement and Research Gap
+   Index Terms—Lightweight Language Models, Model Com-
+pression, Edge Computing, Knowledge Distillation, Quantization,       Even with considerable progress in the development of
+Pruning, LoRA, BERT Variants                                       edge-oriented transformer models, practitioners still have no
+                                                                   practical or experimentally supported guidelines for selecting
+                     I. I NTRODUCTION                              and compressing transformer models based on the constraints
+A. Background and Motivation                                       of specific edge devices. There is a lack of comprehensive
+   Edge-deploying transformer based language models with           end-to-end studies of several compression strategies applied
+memory, computing, and energy limitations has become a great       to the same model and dataset in accordance with a unified
+challenge. Transformer architectures are the architectures of      protocol.
+large-language models (LLMs). State-of-the-art performance            One major lack in existing work on trainable parameter effi-
+across many natural language processing (NLP) tasks has been       ciency is recognizing the critical importance of this capability
+achieved by transformer-based LLMs [4] [1]. However, due to        specifically in cases where fine-tuning has been performed
+using limited computational resources and restricted optimiza-   B. Model Compression Techniques
+tion budgets.                                                       Quantization refers to the conversion of a model from
+C. Objectives and Contributions                                  floating-point (FP32) precision to integer (INT8) format for the
+  In response to this knowledge gap, this paper extends          purpose of minimizing memory usage and accelerating matrix
+existing work on trainable parameter efficiency, focusing pri-   multiplication on architectures that use vectorized instructions
+marily on developing a highly reproducible study of exist-       for integer data types [7]. Post-training quantization (PTQ)
+ing lightweight Transformer models (DistilBERT, TinyBERT,        allows us to compress a model without requiring a retraining
+MobileBERT) over the GLUE SST-2 sentiment classification         of the model; however, the better performance provided by
+benchmark. The following key objectives will be explored:        quantization-aware training (QAT) also results in a higher cost
+                                                                 of training.
+  1) To conduct an evaluation of baseline performance of ex-
+                                                                    Pruning techniques can be used to remove redundant pa-
+       isting lightweight Transformer models in comparison to
+                                                                 rameters from a model. Unstructured pruning identifies and re-
+       a BERT-base reference, including evaluation of baseline
+                                                                 moves those weights/parameters that are deemed insignificant
+       performance with respect to accuracy, latency and model
+                                                                 using the weight magnitude. Achieving high levels of sparsity
+       size.
+                                                                 via unstructured pruning often requires the usage of specially
+  2) To assess the impact of various techniques (LoRA fine-
+                                                                 designed kernels to obtain maximum speed of execution
+       tuning, unstructured pruning, dynamic INT8 quantiza-
+                                                                 [9].Structured pruning results in the generation of models that
+       tion, export to ONNX, distillation) on the performance
+                                                                 can seamlessly integrate with traditional hardware. Knowledge
+       and efficiency of lightweight models.
+                                                                 distillation involves utilizing a larger capacity teacher model
+  3) Identify edge device-specific recommendation rules for
+                                                                 to inform the training of a smaller student model. A teacher
+       mapping existing lightweight Transformer model ar-
+                                                                 model serves to align both the output distributions of a student
+       chitectures to the following three target edge device
+                                                                 model and potentially intermediate states to the output distri-
+       deployment scenarios: IoT, smartphone, and edge server.
+                                                                 butions produced by the teacher model. Knowledge distillation
+  Contributions made by this research include:
+                                                                 has been shown to be particularly beneficial for improving
+  1) A complete implementation pipeline from environment         transformer performance by allowing the student model to
+       set-up through to final export of trained model and       reach or improve upon many performance levels of the teacher
+       simulation on targeted edge devices via Kaggle.           model for specialty tasks [3] [5]. Parameter-efficient fine-
+  2) A comparative study of five distinct lightweight Trans-     tuning methods such as LoRA (Low-Rank Adaptation) reduce
+       former models (MobileBERT; DistilBERT including           the number of parameters needing to be trained by incorpo-
+       LoRA, pruning, distillation; TinyBERT; quantized Dis-     rating low-rank matrices into the attention and feedforward
+       tilBERT and variants accelerated via ONNX) on the         layers of transformer models, allowing relatively efficient task
+       SST-2 sentiment classification benchmark.                 adaptation with lower memory and execution costs.
+  3) Rules for empirically defining device-specific recom-
+       mendations mapped to optimum lightweight Trans-           C. Edge-Oriented Benchmarks and Deployment
+       former model architectures in relation to specific mem-      Recent research has explored deploying transformers on
+       ory and latency constraints.                              smaller low-power platforms such as smartphones, microcon-
+                   II. L ITERATURE R EVIEW                       trollers, and single board computers (SBCs). Results demon-
+A. Lightweight Transformer Architectures                         strate that, in addition to the obvious benefits of accuracy,
+                                                                 latency, memory footprint, and energy consumption also play a
+   In order to facilitate efficient deployment of lightweight
+                                                                 major role in determining whether or not a model will actually
+Transformer models for edge computing, a number of dif-
+                                                                 be adopted into the real world [8]. Additionally, exporting
+ferent lightweight variant proposals (DistilBERT, TinyBERT,
+                                                                 models to formats such as ONNX or TensorRT will allow us to
+MobileBERT) have been developed.
+                                                                 further accelerate performance on a CPU- or GPU-side when
+   DistilBERT compresses BERT by significantly reducing the
+                                                                 conducting inference; although the exact level of performance
+number of layers used in the model by approximately 40%
+                                                                 will depend on the optimization of the baseline framework.
+while achieving on average 97% of the performance of BERT
+                                                                    For many organizations with educational and prototyping
+with a two times speed up in training [3]. TinyBERT employs
+                                                                 platforms such as Kaggle Notebooks, there is a requirement
+a multi-stage and layer-wise knowledge distillation process
+                                                                 for simple and reproducible workflows that combine all of
+to produce even smaller models than those produced using
+                                                                 these concepts into a single evaluation pipeline [1] [2].
+other distillation methods (for example TinyBERT-4), thus
+producing extremely small depth and dimensionality while                             III. M ETHODOLOGY
+providing accelerated speeds at the expense of some accuracy
+loss [5]. MobileBERT was explicitly designed for mobile          A. Overall Experimental Design
+devices with the goal to provide greater depth within a more        The experimental design is a multi-phase pipeline operated
+parameter efficient model and has achieved several notable       in a Kaggle notebook with access to GPU resources. The steps
+results in terms of functionality on GLUE and SQuAD [6].         of the pipeline are as follows:
+  1) Set Up and Validate the Environment: Install depen-           E. Compression Techniques
+     dencies such as transformers, datasets, torch                    1) LoRA Fine-tuning: LoRA adapters were added to the
+     etc., and validate the GPU availability.                      attention and feed-forward layers of DistilBERT using small
+  2) Prepare Datasets: The GLUE SST-2 dataset is loaded,           ranks. Only the adapter parameters, along with the layer norm
+     text is tokenized, and subsequently datasets are created      parameters and classifier parameters, will be trained. As a
+     for use with PyTorch format.                                  result, the total number of parameters that can be trained
+  3) Baseline and Lightweight Models: Train and evaluate           amounts to 0.887 million out of a total of 67.84 million. This
+     BERT (as the conceptual baseline) and then train Distil-      means there are roughly 1.3% of all the parameters that can
+     BERT, TinyBERT and MobileBERT (lightweight mod-               be trained.
+     els).                                                            2) Unstructured Pruning: In the case of DistilBERT, un-
+  4) Apply Compression Techniques: Use LoRA fine-tuning,           structured L1-based pruning was applied to the Linear layers,
+     unstructured pruning, dynamic INT8 quantization,              with 30% sparsity. All sparsely weighted (i.e., low-magnitude)
+     knowledge distillation, and ONNX export to Distil-            weights were set to zero. The resulting model (LoRA +
+     BERT.                                                         pruning) will then be fine-tuned and assessed.
+  5) Simulate Edge Devices: Evaluate the results from a               3) Dynamic INT8 Quantization: Dynamic quantization will
+     memory and latency standpoint, as it relates to IoT           be applied to all Linear layers in DistilBERT on the CPU; this
+     nodes, smartphones and edge servers.                          involves converting all floating-point representations (FP32s)
+                                                                   to integers (INT8s). Once this process is complete, the size of
+B. Dataset and Task                                                the model on disk has decreased from 255.45 MB to 132.29
+                                                                   MB, which represents a 1.93 times smaller disk footprint when
+   The dataset used in the experiments is the SST-2 (Stanford      compared to the original size. The latency associated with CPU
+Sentiment Treebank) from GLUE, which is a benchmark for            inference will additionally be recorded.
+binary sentiment classification. The task itself consists of          4) Knowledge Distillation: A DistilBERT model that has
+mapping a single sentence into either a positive or negative       been fine-tuned on SST-2 will serve as the teacher model
+label and is used as a baseline test for sentence-level language   or expert model. A fresh DistilBERT model will be trained
+understanding.                                                     as a student using a distillation loss that includes both the
+   The dataset is loaded via the datasets library and split        cross-entropy loss for correctly identifying labels and the KL-
+into training and validation sets and then tokenized with          divergence loss between the logits of the teacher and student
+model-specific tokenizers (such as for DistilBERT, TinyBERT        networks [3] [5]. This distilled student model will then be
+and MobileBERT) with a maximum sequence length of 128              validated using the same validation dataset as the teacher.
+tokens.                                                               5) ONNX Export and Run Time: A DistilBERT model was
+                                                                   converted to ONNX file format and run on the CPU using the
+C. Models and Variants                                             ONNX Runtime. To determine whether the ONNX Runtime
+                                                                   could provide an increase in speed, the latency values were
+   The following model variants are evaluated on SST-2: We         compared to those from the original DistilBERT model created
+ran a comparison that looked at model variants. The baseline       using PyTorch.
+models were MobileBERT DistilBERT and TinyBERT. The
+                                                                                  IV. S YSTEM A RCHITECTURE
+experimental comparison used Quantized DistilBERT with
+INT8 quantization. The experimental comparison fine-tuned          A. System Architecture Diagram
+DistilBERT with LoRA. The experimental comparison com-                The high-level architecture is illustrated in Fig. 1.
+bined LoRA on DistilBERT, with 30 percent pruning. The                The architecture separates training and compression (in
+experimental comparison distilled a model from an expert           Kaggle) from deployment simulation (edge device profiles),
+teacher. The experimental comparison optimized a DistilBERT        enabling clear reasoning about model selection under con-
+variant with ONNX Runtime, on CPU.                                 straints.
+                                                                   B. Flowchart
+D. Training and Evaluation Setup                                     Fig. 2 outlines the operational flow from raw data to device-
+    Training is carried out using the Hugging Face Trainer         specific recommendations.
+API with typically the following hyperparameters:                                V. A LGORITHMS AND E QUATIONS
+    i. Optimizer: AdamW                                            A. Distillation Loss
+ii. Learning rate: 2e-5
+                                                                     The knowledge distillation objective combines hard label
+iii. Batch size: 16 (training), 32 (evaluation)
+                                                                   cross-entropy and soft label KL divergence between teacher
+iv. Epochs: 1–3 for lightweight models, longer for distillation
+                                                                   and student distributions. The total loss is:
+v. Evaluation metric: accuracy and F1-score on the SST-2
+                                                                   L = (1 − α) · LCE (y, ps ) + α · T 2 · KL σ(zt /T ) ∥ σ(zs /T ) ,
+                                                                                                                                  
+validation set
+                                                                                                                                 (1)
+                                                                          C. Trainable Parameter Fraction (LoRA)
+                                                                            For LoRA-based fine-tuning, the percentage of trainable
+                                                                          parameters is:
+                                                                                                             Ptrainable
+                                                                                      Trainable Fraction =              × 100%,          (4)
+                                                                                                              Ptotal
+                                                                          where Ptrainable = 887,042 and Ptotal = 67,842,052, resulting
+                                                                          in approximately 1.31% trainable parameters.
+                                                                                           VI. E XPERIMENTAL S ETUP
+                                                                          A. Hardware and Software Environment
+                                                                             To conduct our experiments we used a Kaggle notebook,
+                                                                          NVIDIA P100 GPU (with 16 GB electric power consumption),
+                                                                          and a CPU backend for either INT8 or ONNX models. The
+Fig. 1. Overall System Architecture for Lightweight Model Training and    following software was utilized in our experiment:
+Edge Evaluation.
+                                                                             1) Python 3.11
+                                                                             2) PyTorch 2.1.0
+                                                                             3) Transformers 4.36.0
+                                                                             4) Datasets 2.16.0
+                                                                             5) scikit-learn, evaluate
+                                                                             We have endeavored to ensure that any randomness induced
+                                                                          during the experiments will be ameliorated by fixing the ran-
+                                                                          dom seed and producing a deterministic dataloader wherever
+                                                                          possible.
+                                                                          B. Models and Training Configuration
+                                                                             The initial, or baseline, models provided by Hugging Face
+                                                                          were used for fine-tuning the GLUE SST-2 (Stanford Senti-
+                                                                          ment Treebank) dataset, which consists of training and valida-
+                                                                          tion sets split in the same fashion. For all models trained in this
+                                                                          manner and with the same random seed until convergence, the
+Fig. 2. Experimental and Deployment Flow showing the complete pipeline.
+                                                                          accuracy/F1 were recorded for validation datasets. Inference
+                                                                          latency was determined by evaluating models on randomly
+                                                                          selected sentences multiple times.
+where y is the ground-truth label, ps is the student’s predicted
+distribution, zt and zs are teacher and student logits, T is the          C. Edge Device Profiles
+temperature, α controls the weight of soft targets, and σ is the
+                                                                             A series of representative edge device categories were
+softmax function.
+                                                                          created in order to evaluate how the experimental results could
+                                                                          be translated into practical use cases.
+B. Compression Ratio and Speedup                                             Deployment environment ”IoT” encompasses devices with
+                                                                          less than 512MB of RAM and latency requirements of less
+  The compression ratio of a compressed model relative to a               than 50ms. ”Smartphone” includes mobile devices with less
+baseline (e.g., full-precision DistilBERT) is defined as:                 than 2GB of RAM and latency constraints of less than 100ms.
+                                                                          ”Edge Server” includes a server with more than 16GB of RAM
+                                         Sizebaseline                     and provides relaxations in latency to less than 500ms, while
+              Compression Ratio =                      .           (2)
+                                        Sizecompressed                    the highest accuracy is a priority.
+                                                                             Our experimental outcomes were defined by these edge
+  The speedup in inference latency relative to a baseline                 device types in order to create a comprehensive understanding
+BERT or DistilBERT reference is given by:                                 of how their respective outcomes could be translated into
+                                                                          deployment recommendations.
+                                  Latencybaseline
+                    Speedup =                     .                (3)                             VII. R ESULTS
+                                  Latencymodel
+                                                                          A. Summary of Model Performance
+   These metrics are used to assess the effectiveness of quan-               The core experimental results from the baseline versus
+tization, pruning, and architectural changes.                             lightweight models is provided in Table I for SST-2.
+                                                                     TABLE I
+                                                        C ORE M ODEL C OMPARISON ON SST-2
+
+    Model                        Optimization            Acc.       F1       Lat. (ms)    Size (MB)   Train. P. (M)   Notes
+    MobileBERT                   Baseline               0.9255       -        26.89          93.78          -         Best     accuracy   among
+                                                                                                                      lightweight
+    DistilBERT                   Baseline               0.9048       -        4.47          255.41         -          Standard fine-tuned
+    TinyBERT                     Baseline               0.8956       -        2.96          54.74          -          Ultra-fast, compact
+    Quantized DistilBERT         INT8 Quant.            0.9048       -        4.00          132.29         -          1.93× compression
+    DistilBERT (LoRA)            LoRA FT                0.9106    0.9131        -             -          0.887        Only ∼1.3% trainable
+    DistilBERT (Distilled)       KD                     0.9025    0.9061        -             -            -          From expert teacher
+    DistilBERT (LoRA+Prune)      LoRA + 30% Prune       0.8933    0.8954        -             -            -          L1 unstructured pruning
+    DistilBERT (ONNX)            ONNX RT CPU               -         -        75.15         255.54         -          PyTorch: 69.70 ms (0.93×)
+
+
+
+                                                                             scenarios where there is limited access to training resources,
+                                                                             since complete fine-tuning is simply not feasible.
+                                                                                Whereas, using LoRA along with 30% unstructured pruning
+                                                                             yields a 0.8933 accuracy in a compressed manner. While it
+                                                                             does appear to drop considerably compared to using LoRA
+                                                                             alone, this does show that 30% sparsity is an applicable
+                                                                             method to use on SST-2 without an excessive drop in per-
+                                                                             formance as observed [9].
+                                                                             D. Knowledge Distillation
+                                                                                The student model of DistilBERT, distilled from a Distil-
+                                                                             BERT teacher, achieves an accuracy of 0.9025 and an F1
+                                                                             score of 0.9061. This is less than the LoRA-tuned variant
+                                                                             but comparable to the regular DistilBERT baseline [3] [5].
+Fig. 3. Lightweight Language Model Benchmarks (SST-2): (a) Accuracy vs.      Knowledge distillation will still remain beneficial when a
+Latency Pareto Frontier, (b) Model Memory Footprint, (c) Inference Speedup   strong teacher model is available and when there is willingness
+vs. BERT-Base, (d) Efficiency Score
+                                                                             to undergo another training phase.
+                                                                             E. ONNX Runtime Evaluation
+B. Quantization Effects                                                         Running the ONNX-exported version of the DistilBERT
+   The experimental results indicate that post-training INT8                 model on CPU takes 75.15 ms whereas using the original
+quantization, when applied to these models, results in the                   PyTorch implementation takes 69.70 ms with a speedup of
+capability to reduce the model size by almost half while                     only 0.93×, thus there isn’t much of a benefit with this
+maintaining similar accuracy on this dataset [7]. Thus, this                 particular hardware set and using the implemented PyTorch
+method of compression represents a very simple and effec-                    model is slightly faster than using this ONNX implementation
+tive technique for compression prior to training models for                  of the model. This suggests that the advantages of using
+deployment on CPU-bound applications.                                        ONNX are purely dependent on the hardware and baseline
+   Dynamic INT8 quantization on DistilBERT yields:                           setup and need to be validated via experimentation.
+  1) Original FP32 size: 255.45 MB                                                       VIII. E DGE D EVICE -O RIENTED A NALYSIS
+  2) Quantized size: 132.29 MB
+                                                                             A. Device-Specific Recommendations
+  3) Compression ratio: 1.93×
+  4) Accuracy: unchanged at 0.9048 on SST-2                                     Using the observations of accuracy, sizes and latencies we
+                                                                             can make the following recommendations for certain typical
+   This demonstrates that post-training INT8 quantization can                device classes. The best recommendation for IoT and smart-
+almost halve model size without sacrificing accuracy on this                 phone type devices is using TinyBERT since it would easily
+task, making it a strong baseline compression technique for                  satisfy the memory and latency requirements of these classes
+CPU-bound deployment.                                                        and provides an accuracy of approximately 89.6%. For edge
+                                                                             server implementations where a slight increase in memory and
+C. LoRA and Pruning Effects
+                                                                             latency is acceptable, we recommend using MobileBERT to
+  By applying LoRA on DistilBERT, our model improves its                     achieve the maximum level of accuracy.
+accuracy to 0.9106, which exceeds the baseline for standard                     TinyBERT is preferred for IoT and smartphone classes be-
+DistilBERT by 0.9048, with only 1.3% of the parameters                       cause it comfortably satisfies memory and latency constraints
+updated during this process. This is especially beneficial for               while maintaining nearly 89.6% accuracy. MobileBERT is
+                            TABLE II                               B. Latency and Framework Effects
+                E DGE D EVICE R ECOMMENDATIONS
+                                                                      The experimental study of ONNX, when importing into
+  Device   Constraints      Model          Acc.    Size (MB)       ONNX, demonstrates that an optimized baseline PyTorch
+  Class                                                            model (for example, running on a limited number of CPUs
+  IoT (512 Size < 512       TinyBERT      0.8956      54.7         from Kaggle) generates very similar, and in some cases
+  MB)      MB, Lat. <
+           50 ms
+                                                                   poorer, performance than the ONNX optimized models. This
+  Phone (2 Size < 2 GB,     TinyBERT      0.8956      54.7         suggests that there is a need to evaluate the hardware used
+  GB)      Lat. < 100                                              by the target deployment environment before assuming that
+           ms                                                      an optimized baseline PyTorch model will be equally efficient
+  Edge     Size < 16        MobileBERT 0.9255         93.8         when exported to ONNX.
+  Server   GB, Lat. <
+  (16 GB) 500 ms                                                                X. C ONCLUSION AND F UTURE W ORK
+                                                                      This paper presents a comprehensive experimental analysis
+                                                                   of lightweight transformer-based language models for use in
+recommended for edge servers where slightly higher memory          low-resource deployments. Three models MobileBERT, Dis-
+and latency budgets allow targeting the best accuracy [6] [5].     tilBERT, and TinyBERT have been analyzed using SST-2 as
+                                                                   the benchmark and a variety of techniques applied to reduce
+B. Baseline Comparison                                             the model size (i.e., LoRA fine tuning, pruning, quantizing,
+                                                                   distillation) and to export through ONNX.
+   To provide some context on the accuracy and overall size           There is significant opportunity for future research in-
+versus latency of the various model options, standard Distil-      cluding. Extending experimentation to multi-task benchmarks
+BERT sizes out at 255.41 MB with latency of 4.47 ms and            (full GLUE, SQuAD) and domain-specific datasets (e.g.,
+its quantized version (compressed with INT8) is 132.37 MB          biomedical, legal text).Incorporating quantization-aware train-
+size and 4.00 ms latency. TinyBERT is significantly smaller        ing (QAT) and more aggressive mixed-precision schemes
+(54.74 MB) and runs significantly faster (2.96 ms) with only       (e.g., INT4) with careful accuracy analysis.Investigating multi-
+a slight degradation in accuracy.                                  objective optimization frameworks or reinforcement learning
+                                                                   to automatically recommend model–technique combinations
+C. Strengthened Edge Deployment Considerations                     for arbitrary device profiles.
+   Recent studies reinforce that on-device model selection                                        R EFERENCES
+should consider not only benchmarked metrics but also               [1] K. Sun et al., “A Review of AI Edge Devices and Lightweight CNN
+                                                                        and LLM,” Neurocomputing, vol. 615, 2025.
+resilience to varying hardware configurations, intermittent         [2] Y. Zheng et al., “A Review on Edge Large Language Models: Design
+network connectivity, and support for real-time inference               Principles and Applications,” ACM Computing Surveys, vol. 57, no. 3,
+applications in rural and low-bandwidth scenarios [1] [2].              2025.
+                                                                    [3] V. Sanh et al., “DistilBERT, a Distilled Version of BERT: Smaller, Faster,
+Compression-aware fine-tuning and adaptive quantization pro-            Cheaper and Lighter,” arXiv preprint arXiv:1910.01108, 2020.
+tocols are particularly advantageous for applications in health-    [4] J. Devlin et al., “BERT: Pre-training of Deep Bidirectional Transformers
+care and industrial controls, where privacy, low latency, and           for Language Understanding,” NAACL-HLT, 2019.
+                                                                    [5] X. Jiao et al., “TinyBERT: Distilling BERT for Natural Language
+power efficiency are paramount [8]. Furthermore, practitioners          Understanding,” Findings of EMNLP, 2020.
+deploying these models should conduct device-specific profil-       [6] Z. Sun et al., “MobileBERT: a Compact Task-Agnostic BERT for
+ing to validate theoretical speedups and memory reductions, as          Resource-Limited Devices,” ACL, 2020.
+                                                                    [7] S. Han et al., “Model Compression and Acceleration for Deep Neural
+hardware-software interactions can significantly impact real-           Networks: The Principles, Progress, and Challenges,” IEEE Signal
+world performance.                                                      Processing Magazine, 2021.
+                                                                    [8] Y. Choi et al., “Toward Fully On-Device Neural Machine Translation
+                                                                        on Mobile Devices,” IEEE Transactions on Mobile Computing, 2021.
+          IX. E RROR A NALYSIS AND D ISCUSSION                      [9] H. Li et al., “Lottery Ticket Hypothesis for Pre-trained BERT Networks,”
+                                                                        NeurIPS Workshops, 2020.
+A. Accuracy vs Compression Trade-offs                              [10] E. Mosqueira-Rey, E. Hernández-Pereira, D. Alonso-Rı́os, J. Bobes-
+                                                                        Bascarán, and Á. Fernández-Leal, “Human-in-the-loop machine learn-
+   The analysis demonstrates that MobileBERT is the highest             ing: A state of the art,” Artificial Intelligence Review, vol. 56, no. 4, pp.
+                                                                        3005–3054, Apr. 2023.
+performing lightweight model (0.9255) tested below 100 MB          [11] G. Chen, Y. Wang, and J. Yang, “Automatic Classification of Online
+[6]. TinyBERT achieves roughly 3% lower accuracy than Mo-               Learner Reviews Via Fine-Tuned BERT Models,” Educational Technol-
+bileBERT but has much lower latency and occupies a smaller              ogy Research and Development, vol. 72, no. 3, pp. 1245–1268, Jun.
+                                                                        2024.
+footprint [5]. Quantized DistilBERT is also an option as it        [12] R. Satria, D. Purwitasari, and A. Yuniarti, “Multilabel Classification of
+maintains similar accuracy as MobileBERT while effectively              Student Feedback Data Using BERT and Machine Learning Methods,” in
+reducing model size by 50% [7]. However, the use of pruning             Proc. 6th Int. Conf. Informatics and Computing (ICIC), Bali, Indonesia,
+                                                                        Nov. 2023, pp. 1–6.
+methods has been shown to reduce accuracy significantly            [13] B. Schmidt and M. Weber, “Deep Learning with Humans-In-The-Loop:
+(approximately 30%) when 30% of the model’s parameters                  Active Learning for Natural Language Processing,” in Workshop on
+have been pruned [9].                                                   Active Learning for NLP, Kassel, Germany, Jun. 2025, pp. 15–28.
+

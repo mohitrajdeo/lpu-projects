@@ -1,0 +1,41 @@
+CAPSTONE PROJECT PROPOSAL & SYNOPSIS
+Closed-Loop Autonomous Infrastructure Self-Healing and Causal Fault Mitigation Engine
+1. GROUP / STUDENT DETAILS
+Capstone Group ID: K4C0405 (Total 6 Members)
+[TABLE]
+S.No. | Student Name | Registration / UID
+1 | Akash Choudhary | 12310625
+2 | Ujjwal Kumar | 12311218
+3 | Saif Siddique | 12308813
+4 | Mohit Raj Deo | 12323329
+5 | Priyanshu | [Pending]
+6 | Shyam | [Pending]
+2. RESEARCH AREA / CATEGORY
+Selected Area: 4️⃣ DevOps
+3. NATURE OF PROJECT / RESEARCH WORK
+Selected Nature: 4️⃣ Research(Justification: Focuses on algorithmic research in Bayesian causal DAG attribution, non-stationary multi-armed bandit optimization, and formal patent claims backed by IPO Application No. 202511089783).
+4. PROPOSED TOPIC / IDEA NAME
+Topic Title: Closed-Loop Autonomous Infrastructure Self-Healing and Causal Fault Mitigation Engine for Distributed Worker Fleets
+5. SOURCE OF THE TOPIC
+Source: Indian Patent Office (IPO) Application No. 202511089783 & Industry Site Reliability Engineering (SRE) Research
+6. WILL THE PROJECT CONTINUE IN THE NEXT SEMESTER?
+[X] Yes     [ ] NoNumber of Semesters: 2
+7. BRIEF DESCRIPTION OF THE PROJECT (Maximum 500 Characters)
+[TABLE]
+Addresses worker sandbox failures (deadlocks, memory leaks, queue floods) causing downtime. Proposes a patented closed-loop reliability engine automating detection, attribution, repair, and verification. Built with Python, River streaming detection, Bayesian causal DAG, UCB1 bandit optimizer, and Prometheus/OTel. Features automated fault isolation, progressive autonomy execution, and multi-horizon rollback verification to prevent harmful repairs.
+Character count: 450 characters (Maximum 500 characters)
+8. IS THE PROJECT INTERDISCIPLINARY?
+[X] Yes     [ ] NoOther Domain: Applied Statistics and Control Theory in Distributed Systems
+9. EXPECTED PROJECT / RESEARCH OUTCOMES
+Outcome 1: Working software prototype (closed-loop remediation engine with FastAPI, SQLite, and Prometheus/OTel integration).
+Outcome 2: Experimental results and benchmark suite (10-scenario ground-truth fault injection evaluation harness demonstrating root-cause causal attribution across deadlocks, memory balloons, and queue floods).
+Outcome 3: Intellectual property & patent documentation (complete patent specification, claims drafting, and formal experimental verification under Indian Patent Office guidelines for Computer-Related Inventions).
+10. CURRENT TECHNOLOGY READINESS LEVEL (TRL)
+Selected Level: Level 4 – Technology Validated in Lab
+11. SUSTAINABLE DEVELOPMENT GOALS (SDG)
+SDG 8: Decent Work and Economic Growth
+SDG 9: Industry, Innovation and Infrastructure
+SDG 12: Responsible Consumption and Production
+12. FINAL SUBMISSION FORMAT (PLAIN TEXT COPY)
+[TABLE]
+Group/Student ID: K4C0405Student Name(s): Akash Choudhary (12310625), Ujjwal Kumar (12311218), Saif Siddique (12308813), Mohit Raj Deo (12323329), Priyanshu ([Reg ID]), Shyam ([Reg ID])Research Area: DevOpsNature of Project: ResearchProposed Topic: Closed-Loop Autonomous Infrastructure Self-Healing and Causal Fault Mitigation Engine for Distributed Worker FleetsSource of Topic: Indian Patent Office (IPO) Application No. 202511089783 & Industry SRE ResearchContinue Next Semester: YesNo. of Semesters: 2Project Description: Addresses worker sandbox failures (deadlocks, memory leaks, queue floods) causing downtime. Proposes a patented closed-loop reliability engine automating detection, attribution, repair, and verification. Built with Python, River streaming detection, Bayesian causal DAG, UCB1 bandit optimizer, and Prometheus/OTel. Features automated fault isolation, progressive autonomy execution, and multi-horizon rollback verification to prevent harmful repairs.Interdisciplinary: YesOther Domain: Applied Statistics and Control Theory in Distributed SystemsExpected Outcome 1: Working software prototype (closed-loop remediation engine with FastAPI, SQLite, and Prometheus/OTel integration)Expected Outcome 2: Experimental results and benchmark suite (10-scenario ground-truth fault injection evaluation harness)Expected Outcome 3: Intellectual property & complete patent specification documentation with experimental validationTRL: Level 4 – Technology Validated in LabSDG Goal(s): SDG 8 (Decent Work and Economic Growth), SDG 9 (Industry, Innovation and Infrastructure), SDG 12 (Responsible Consumption and Production)

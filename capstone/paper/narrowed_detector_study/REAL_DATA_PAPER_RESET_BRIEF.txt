@@ -1,0 +1,48 @@
+REAL-DATA PAPER RESET — REVIEW BRIEF
+Prepared: 2 December 2026
+Workspace: D:\MOHIT\lpu-projects\capstone\paper\narrowed_detector_study
+
+GOAL
+Find a credible, feasible research paper direction based primarily or entirely on publicly available real datasets. The current synthetic-generator study is not the target paper. Do not try to make synthetic results look real or use them as the central evidence. The aim is a serious, narrow empirical contribution with a defensible question, reproducible evaluation, and realistic venue guidance—not a promise of acceptance.
+
+CURRENT PROJECT: VERIFIED CONTEXT
+- Current manuscript: “Validation-Only Calibration and Public-Telemetry Component Evaluation for Microservice Anomaly Detection.” It includes synthetic experiments plus a separate univariate Microsoft Cloud Monitoring component analysis. It explicitly does not claim the full multivariate detector transfers to public data.
+- Existing public-data audit: `OPENCODE_REAL_DATA_REVIEW.md`, `OPENCODE_MICROSOFT_EVAL_AUDIT.md`, `OPENCODE_RCAEval_LABELS_REVIEW.md`.
+- Microsoft Cloud Monitoring snapshot: 60 CSV series present while the dataset README says 67; univariate expert-labelled streams; audit reports 42 missing values, 241 duplicate timestamp rows, and positive labels in the training prefix for 37/60 series. Existing analysis is not the full hybrid detector and has material protocol/label limitations. Treat it as a candidate dataset requiring a fresh protocol and audit, not as ready-made validation.
+- RCAEval RE1 snapshot: only Online Boutique RE1-OB is present (125 cases); RE1-SS is incomplete and RE1-TT absent. RCAEval is for root-cause ranking, not pointwise anomaly detection. Do not relabel every post-injection sample as ground truth anomaly without a source-backed, justified protocol. It may support a separately framed RCA question, not be silently merged into detector metrics.
+- Current synthetic evidence can be mentioned as background or excluded. Never present it as real-world validation, production evidence, or proof of generalization.
+- Audit files are in the named workspace. Read the actual files and current source artifacts before relying on this summary; identify disagreements or newer results.
+
+REVIEWER RISKS TO AVOID
+1. Dataset/task mismatch or labels invented from injection time without justification.
+2. Leakage from labels, preprocessing, threshold choice, or train/test contamination.
+3. Comparing methods on different traces, splits, label definitions, or cohorts as if paired.
+4. Reporting point-level false-positive ticks as operator alerts/notification burden.
+5. Claiming novelty for standard EWMA, CUSUM, z-score, Isolation Forest, or a simple ensemble.
+6. Calling injected faults production incidents; claiming Kubernetes recovery when no detector-driven recovery experiment exists.
+7. Selecting methods/thresholds on test labels, cherry-picking datasets, or reporting only favorable series.
+8. Treating a dataset as “little studied” without a systematic literature search and primary-source verification.
+
+WHAT I NEED FROM THE INDEPENDENT REVIEW
+A. First inspect the project, artifacts, and audit reports. Separate verified facts, claims from prior reports, and facts you independently checked. Note any stale/conflicting evidence.
+B. Search the web for additional public datasets that fit a real-data empirical paper. Prioritize downloadable, documented datasets with usable labels and a task the data actually supports. Consider anomaly detection, change detection, alert quality, or RCA as distinct possible paper scopes; do not force incompatible tasks together. Use official dataset/paper sources and current links.
+C. Compare the strongest 3–5 candidate paper directions in a compact table: research question, dataset(s), labels/task, likely baselines, leakage risks, compute/time, prior-work saturation, and what the novel contribution could honestly be. Make clear if no direction is genuinely novel enough.
+D. Recommend ONE best path for a credible paper achievable by a student with limited compute (Colab/M4-class acceleration available but not assumed necessary). Prefer a carefully controlled, reproducible real-data study over a large model that adds no insight. State the minimum experiments, exact split/calibration protocol, metrics, and artifacts required.
+E. If the best path uses a dataset already downloaded, inspect its full manifest/schema and data quality before proposing experiments. If new data is required, give exact source URLs, files, licenses, expected size, and download/verification steps. Do not download or run experiments unless explicitly asked in a follow-up.
+F. Give an honest assessment of likely contribution and venue tier/fit; never guarantee acceptance or imply “Tier 1” readiness. Distinguish a publishable capstone paper from a high-selectivity conference paper.
+
+OUTPUT FORMAT
+1. Verdict (go / conditional go / no-go) and why, in plain language.
+2. “Verified now” vs “still unknown” evidence list.
+3. Candidate-direction table (3–5 rows maximum).
+4. One recommended paper: provisional title, one-sentence research question, contribution claim, datasets, protocol, baselines, metrics, and known limits.
+5. A staged execution plan with effort estimates (hours/days, not false precision) and explicit stop/go gates.
+6. Exact next task(s) for coding/research agents, each with narrow scope and file outputs; prevent overlapping edits. Agents must not modify the manuscript or overwrite source data unless separately authorized.
+7. Primary-source citations/links for dataset properties and related work; mark any uncertain or unverified point.
+
+RULES
+- Be skeptical, specific, and constructive. Do not flatter or reassure without evidence.
+- Do not invent metrics, results, citations, dataset contents, licenses, or novelty.
+- Do not edit the manuscript, rebuild the PDF, commit, push, or upload anything in this review.
+- Do not run expensive experiments yet. First deliver a defensible research design and identify what evidence it needs.
+- If the best direction is not anomaly detection, say so. A real RCA dataset may support a separate RCA paper if the question and labels fit.

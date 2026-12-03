@@ -1,0 +1,21 @@
+{
+  "record": "https://zenodo.org/records/14590730",
+  "doi": "10.5281/zenodo.14590730",
+  "suite": "RE1 metric-only; Online Boutique, Sock Shop, Train Ticket",
+  "license": "CC BY 4.0",
+  "downloaded_at_utc": "2026-12-02T16:38:34.843281+00:00",
+  "archives": {
+    "RE1-OB.zip": {
+      "bytes": 30966778,
+      "md5": "47cce26ed24140e8974e68f9db2a5e9c"
+    },
+    "RE1-SS.zip": {
+      "bytes": 79089075,
+      "md5": "d2b15cbd3bb3cf6ec5f3cc65f7fac225"
+    },
+    "RE1-TT.zip": {
+      "bytes": 279663965,
+      "md5": "48a26925ce47fd4bcfbedbae4f31475b"
+    }
+  }
+}

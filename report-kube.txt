@@ -1,0 +1,337 @@
+1. Blunt Feasibility Verdict
+Strongest defensible paper: A rigorous, reproducible empirical benchmark and calibration methodology study evaluating how validation-only threshold selection, alert-episode grouping, and fault-onset ambiguity govern the trade-off between detection recall and operational false-alert burden across streaming statistical detectors, tree/rolling-window hybrids, and lightweight learned baselines on real microservice and cloud telemetry.
+
+Is a top-tier IEEE conference held in India a realistic target? No—for two independent reasons:
+
+The scientific gap is currently disqualifying. On the present evidence—noise-seed perturbations of a single synthetic five-metric generator with fixed fault shapes, fixed timestamps, a 20.8% anomaly rate, grid-capped EWMA/CUSUM baselines, three non-comparable evaluation cohorts, withheld episode-level counts, and a benchmark scorer that diverges from the application scorer—the manuscript would be cleanly rejected at any Tier 1 computer-science venue. Without a novel algorithm, a Tier 1 empirical paper must deliver cross-system generality, real operational telemetry, uncapped fair baselines, and decisive methodological insight. None of those exist yet.   
+ONLINE_REVIEW_PACKET.txt
+
+"Tier 1," "IEEE," and "held in India" essentially do not intersect for this topic in 2027. Using the ICORE/CORE Conference Portal (A* and A) and CCF (A) definitions of Tier 1:
+
+Every verified Tier 1 IEEE venue in software engineering, distributed systems, dependability, or data mining for 2027 is hosted outside India (e.g., ICSE in Ireland, ASE in the USA, ICDE in Denmark, ICDCS in Australia, DSN in Germany, ISSRE in Macao, ICDM in Australia, IEEE SERVICES/ICWS in the UAE).
+
+The only verified CORE A* IEEE conference hosted in India in 2027 is IEEE PerCom 2027 (Goa, March 2027), whose submission deadline closed in September 2026 and whose pervasive/edge-sensing scope does not fit microservice telemetry.
+
+Prominent IEEE-published conferences regularly held in India—such as HiPC, COMSNETS, ANTS, INDICON, and CONECCT—are not Tier 1 under CORE/ICORE (classified as National: India or unranked in CORE A*/A), regardless of IEEE Xplore indexing.
+
+What evidence could change the Tier 1 assessment (targeting a non-India Tier 1 IEEE venue in mid-to-late 2027)? Completing a unified, leakage-free multi-benchmark empirical study across at least two independent public cloud/microservice telemetry corpora (e.g., RCAEval + Microsoft Cloud Monitoring and/or IBM Cloud Telemetry), quantifying how episode-based calibration and state-reset/debouncing rules reverse standard pointwise rankings (as already hinted by EWMA's 4.05 vs. CUSUM's 48.65 false-positive episodes on seeds 122–141), and releasing a fully audited reproduction artifact. Even then, the realistic Tier 1 ceiling is an empirical/evaluation or experience paper at IEEE ISSRE 2027, IEEE ICDM 2027, or IEEE ICWS/CLOUD (SERVICES 2027)—not a novel-detector research paper at ICSE/DSN.   
+ONLINE_REVIEW_PACKET.txt
+
+2. Novelty and Literature Review
+Closest Prior Work and Positioning
+Islam & Miranskyy (Feb 2026), Benchmarking Anomaly Detection Across Heterogeneous Cloud Telemetry Datasets (arXiv:2602.13288): Closest direct competitor. Benchmarks GRU, TCN, Transformer, TSMixer, and Isolation Forest across four cloud/telemetry datasets (including NAB, Microsoft Cloud Monitoring, and IBM Cloud) under a strict no-leakage training-only likelihood calibration protocol, demonstrating that poor scores frequently stem from calibration instability under distribution shift rather than detector failure. How your study can differ: Islam & Miranskyy center on deep reconstruction models and NAB/likelihood scoring; they do not compare classical sequential control charts (EWMA, CUSUM, EVT/SPOT) or rule/tree hybrids, nor do they dissect how sample-level tick optimization versus alert-episode grouping (and CUSUM state resets) reverses operational rankings.
+
+Islam et al. (ICSE-SEIP 2025), Anomaly Detection in Large-Scale Cloud Systems: An Industry Case and Dataset (arXiv:2411.09047, Zenodo 14062900): Releases 4.5 months of production IBM Cloud Console telemetry with ops-confirmed incident labels and evaluates supervised/unsupervised detectors under non-stationarity.
+
+Liu & Paparrizos (NeurIPS 2024), The Elephant in the Room: Towards a Reliable Time-Series Anomaly Detection Benchmark (TSB-AD) (NeurIPS 2024 PDF): Audits dataset quality, enforces tuning/evaluation separation, and benchmarks 40 detectors, showing simple statistical and shallow methods frequently rival deep networks. Already cited in the packet, but its tuning/quality discipline is not yet applied to real data here.   
+ONLINE_REVIEW_PACKET.txt
+
+Schmidl, Wenig, & Papenbrock (PVLDB 2022), Anomaly Detection in Time Series: A Comprehensive Evaluation (TimeEval) (PVLDB PDF): Evaluates 71 algorithms across 976 series; establishes that no universal winner exists and classical methods remain highly competitive.
+
+Wu & Keogh (IEEE TKDE 2021/2023), Current Time Series Anomaly Detection Benchmarks are Flawed and are Creating the Illusion of Progress (arXiv:2009.13807): Formalizes benchmark flaws—unrealistic anomaly density, fixed fault positions, label-onset noise, and triviality—that directly implicate the current synthetic generator (20.8% anomaly rate, hardcoded windows) and the uncritical citation of NAB.   
+ONLINE_REVIEW_PACKET.txt
+
+Evaluation metrics & onset ambiguity: Kim et al. (AAAI 2022) (point-adjustment inflation, cited in packet); Tatbul et al. (NeurIPS 2018) (range-based P/R); Garg et al. (IEEE TNNLS 2022) (arXiv:2109.11428, composite event-level evaluation for multivariate series); Paparrizos et al. (PVLDB 2022) (VUS, buffer-tolerant surface metrics directly addressing onset ambiguity); Huet, Navarro, & Rossi (KDD 2022) (Affiliation metrics, physical time-distance evaluation); and Sørbø & Ruocco (DMKD 2024) (arXiv:2303.01272, metric taxonomy).   
+ONLINE_REVIEW_PACKET.txt
+
+Streaming threshold calibration: Siffer et al. (KDD 2017) (SPOT/DSPOT HAL PDF), Extreme Value Theory (EVT) automatic streaming threshold selection for stationary and drifting streams—a mandatory classical baseline missing from the current study.
+
+Microservice telemetry & RCA benchmarks: Pham et al. (WWW Companion 2025, RCAEval) (Paper, GitHub, Zenodo 14590730) provides 735 fault-injected microservice runs across three systems; Panahandeh et al. (JSS 2024, ServiceAnomaly) and Xie et al. (ESEC/FSE 2023, GTrace) operate on distributed traces rather than metric-only streaming alerts.   
+ONLINE_REVIEW_PACKET.txt
+
+Differentiation Verdict
+Current manuscript: Not sufficiently differentiated for publication. It evaluates established detectors on one synthetic script without new algorithmic insight or real-world empirical scope.   
+ONLINE_REVIEW_PACKET.txt
+
+Upgraded program (below): Useful, publishable empirical evaluation and calibration-methodology contribution—not an algorithmic novelty paper. Its genuine differentiation lies in the operational bridge that general TSAD benchmarks (TSB-AD, TimeEval) and deep-learning cloud studies (arXiv:2602.13288) omit: how validation-only threshold calibration, post-alarm state resets/debouncing, and sample-tick vs. alert-episode objectives reshape detector rankings and false-alarm burden on real microservice and cloud metric streams.
+
+3. Best Research Direction
+Working Title: Sample Ticks Are Not Operator Pages: Validation-Only Calibration and Alert-Episode Trade-Offs for Microservice and Cloud Metric Anomaly Detectors
+
+Focused Research Question: Under strict validation-only calibration without test leakage, how do classical streaming statistical detectors (EWMA, CUSUM, EVT/SPOT), rule-and-tree hybrids, and a lightweight learned baseline trade event-level fault recall and detection delay against false-alert episode rate across heterogeneous microservice and cloud metric datasets—and how sensitive are detector rankings to sample-level versus episode-level calibration objectives and fault-onset ambiguity?
+
+Proposed Contributions (Maximum 3)
+Empirical comparison under a unified, leakage-free operational protocol: A common-cohort evaluation of classical streaming detectors, multi-rule hybrids (including both 1-of-N and k-of-N voting), and a lightweight learned baseline across multiple public microservice/cloud telemetry benchmarks using uncapped hyperparameter grids and pre-specified validation/test partitions.
+
+Quantification of the sample-tick vs. alert-episode calibration reversal: Demonstrating empirically (both on controlled synthetic ablations and real service telemetry) when optimizing sample-level false positives selects detectors or state-reset policies that inflate operational alert episodes, and measuring the effect of symmetric debouncing/cooldown rules.
+
+Detector-agnostic onset-sensitivity and cross-workload audit: Quantifying how label-onset ambiguity and cross-system transfer (leave-one-system-out calibration) alter operating points, packaged as a reproducible open-source benchmark harness.
+
+Strict Separation of Current Evidence vs. Hypotheses
+Currently supported (confined to one synthetic generator): Validation-only calibration reduces the benchmark hybrid's FP ticks by 32.24% on seeds 102–121 while leaving a 36.04% FPR; on shared cohort 122–141, EWMA (98.83% recall, 9.26% FPR, 91.70 FP ticks, 4.05 FP episodes) and CUSUM (93.21% recall, 6.68% FPR, 66.15 FP ticks, 48.65 FP episodes) outperform the calibrated hybrid (348.50 FP ticks, 91.80 FP episodes) on FP ticks, while exhibiting a 12× episode-count reversal between EWMA and CUSUM; label-onset choice (650 vs. 720) materially shifts recall and FP rates.   
+ONLINE_REVIEW_PACKET.txt
+
+Hypotheses requiring new experiments (not yet supported): That the tick-vs.-episode ranking reversal and the competitiveness of uncapped EWMA/CUSUM/SPOT over rolling-window/IF hybrids persist on real containerized microservice faults and production cloud telemetry, under realistic (<5%) anomaly prevalence, symmetric alert debouncing, and cross-service threshold transfer.
+
+4. Evidence Plan
+Verified Public Dataset Audit
+Dataset	Primary Source & Access	Verified License / Terms	Modalities & Scale	Labels & Provenance	Fit for This Study
+RCAEval (RE1 / RE2) (Primary microservice benchmark)	Zenodo 14590730, GitHub, WWW '25 Paper	Data: CC BY 4.0 (Zenodo). Code: MIT (individual baseline scripts vary).	735 real failure cases across Online Boutique, Sock Shop, Train Ticket; RE1 has 375 metric-only cases (49–212 CSV metrics); RE2 adds logs/traces.	inject_time.txt (exact fault injection timestamp), root-cause service, and metric indicator from controlled chaos injection.	Strong fit (with framing caveat). Best open multi-system microservice metric corpus for cross-system calibration. Caveat: Short single-fault runs lack explicit fault-end timestamps; requires pre-declaring a fixed post-injection detection horizon H and using pre-injection/normal segments for FP episode rate.
+Microsoft Cloud Monitoring Dataset (Primary production cloud benchmark)	GitHub (public read-only archive, Jul 2024)	MIT License.	67 real production Microsoft service metric series across 8 domains (API query rate, API latency, DB query rates, crash rates). CSV + CSVW JSON metadata.	Pointwise binary labels (0/1) manually annotated by Microsoft experts; explicitly includes anomaly-free series to test false-positive suppression.	Strong fit. Directly tests realistic low anomaly density and zero-fault alert-episode rates on production cloud telemetry. Caveat: Univariate per series (tests univariate control charts & scalar hybrids, not cross-metric multivariate fusion).
+IBM Cloud Telemetry Dataset (Secondary production multivariate benchmark)	Zenodo 14062900, ICSE-SEIP '25 Paper	CC BY 4.0 (Zenodo).	4.5 months of production IBM Cloud Console telemetry (39,365 rows × 117,448 sparse high-dimensional columns).	Ops-confirmed incident labels triangulated from issue trackers, test logs, and instant-messenger records.	Conditional fit (high effort). High real-world credibility and direct link to arXiv:2602.13288. Caveat: Extreme dimensionality/sparsity requires pre-declared feature-selection/aggregation pipeline to run classical detectors fairly without leakage.
+SMD (via TSB-AD curated subset) (Host-level complement)	OmniAnomaly GitHub, TSB-AD GitHub	MIT (SMD) / Apache-2.0 (TSB-AD).	28 production server machines, 38 infrastructure metrics each, 5 weeks continuous.	Pointwise binary anomaly intervals + contributing dimension labels.	Optional complement only. Single-host infrastructure telemetry, not microservices; must use TSB-AD's quality-vetted subset to avoid documented label flaws.
+AIOps Challenge 2020 (Do NOT use as primary)	GitHub, arXiv:2208.03938	Non-commercial only (README clause; paper CC BY-NC-SA 4.0).	Business KPIs, infrastructure metrics, OpenTracing spans (Tsinghua Cloud / Google Drive archives, Oct 2020).	Competition incident CSV (故障整理（预赛）.csv) with incident start timestamps and fault locations.	Poor fit. Restrictive non-commercial terms, raw Chinese-schema files on external cloud links, and coarse incident timestamps lacking verified end boundaries.
+TrainTicketTrace (2026) (Audit before use)	Zenodo 17811972, IEEE SANER-C '26	Exact Zenodo license & file schema not verified without downloading archive (IEEE paper paywalled).	Traces, metrics, and logs from clean & fault-seeded TrainTicket under simulated load.	Multi-fault detection/localization labels claimed in abstract; metric-level granularity unverified.	Hold pending inspection. Single simulated application and trace-oriented; only include if downloading Zenodo 17811972 confirms open licensing and clean metric timestamps.
+Minimal High-Impact Experiment Suite
+Keep the experiment count tight and strictly common-cohort:
+
+Experiment 1 — Clean Synthetic Mechanistic Ablation (Controlled Sandbox): Fix the existing generator flaws by (a) evaluating all detectors on one shared evaluation cohort (e.g., 50 fresh seeds), (b) expanding EWMA/CUSUM grids well beyond current endpoints (EWMA > 5.0, CUSUM > 20.0), (c) adding the actual application-level 2-of-5 z-score rule alongside the 1-of-5 benchmark rule, (d) testing randomized fault onset times and realistic anomaly density (2%–5% instead of 20.8%), and (e) decoupling sliding-window adaptation (30-sample rolling window vs. baseline-standardized window) from detector family. This explains mechanistically why the current hybrid underperforms EWMA/CUSUM.
+
+Experiment 2 — Multi-System Microservice Calibration & Cross-System Transfer (RCAEval RE1): Use RCAEval RE1's 375 metric cases across Online Boutique, Sock Shop, and Train Ticket.
+
+In-system split: Stratified by fault type (CPU, MEM, DISK, DELAY, LOSS), 50% validation cases (calibration) / 50% frozen test cases (evaluation), ensuring zero case overlap.
+
+Cross-system transfer split (Leave-One-System-Out): Calibrate thresholds on two microservice applications (e.g., Online Boutique + Sock Shop) and evaluate frozen settings on the third (Train Ticket), rotating across all three systems. This directly tests workload generalization.
+
+Experiment 3 — Production Cloud Low-Prevalence & Zero-Fault False-Alert Burden (Microsoft Cloud Monitoring + optionally IBM Cloud subset):
+
+On Microsoft Cloud Monitoring (67 series), run a strict chronological split per series (or stratified series-level validation/test split preserving anomaly-free series in both splits) to measure false-alert episodes per 24 hours on normal production streams alongside event recall and detection delay.
+
+Optional stretch (if IBM Cloud preprocessing passes Phase 2 audit): Evaluate on a pre-declared top-
+𝑘
+k non-sparse metric subset of the ICSE-SEIP 2025 IBM Cloud dataset with chronological train/validation/test splits.
+
+Experiment 4 — Tick vs. Episode Calibration Objective & Debouncing Ablation: On Experiments 1–3, compare two pre-declared calibration rules on the validation set: (A) minimize sample-level FP ticks subject to 
+≥
+90
+%
+≥90% event recall vs. (B) minimize false-alert episodes per hour under a fixed symmetric refractory/cooldown window 
+𝑊
+W (e.g., 
+𝑊
+∈
+{
+60
+s
+,
+300
+s
+}
+W∈{60s,300s}), testing CUSUM both with and without post-alarm state reset.
+
+Baselines & Compute (GPU) Requirement
+All methods run on the exact same evaluation traces, normal warm-up windows, and labels:
+
+Static / Empirical Quantile Thresholds (per-metric upper quantile from normal warm-up).
+
+Rolling Z-Score (1-of-N OR rule and k-of-N voting rule matching kuberevive/anomaly_detection/metrics_detector.py).   
+ONLINE_REVIEW_PACKET.txt
+
+EWMA (uncapped threshold grid; 
+𝛼
+∈
+{
+0.1
+,
+0.2
+,
+0.3
+}
+α∈{0.1,0.2,0.3}).
+
+One-Sided CUSUM (uncapped threshold grid; tested with immediate reset vs. refractory cooldown).
+
+SPOT / DSPOT (Siffer et al., KDD 2017, EVT streaming thresholding—directly tests distribution-free automatic thresholding).
+
+Standalone Isolation Forest (fixing the redundant score > threshold bug so score-thresholding actually varies operating points) and Calibrated Hybrid (rolling z + IF + critical/quantile rule).   
+ONLINE_REVIEW_PACKET.txt
+
+One Lightweight Learned Baseline: PCA Reconstruction Error (fast, deterministic, zero-GPU linear multivariate baseline) plus, only if you want direct comparison against modern TSAD benchmarks, one compact GRU or 1D-CNN Autoencoder (matching arXiv:2602.13288).
+
+Is a GPU necessary? No for baselines 1–6 and PCA—all run cleanly on an 8–16 core CPU in minutes to a few hours. A single modest GPU (e.g., 8–16 GB VRAM) is only helpful for speeding up validation sweeps of the single optional GRU/CNN autoencoder on RCAEval/IBM Cloud; do not add multiple heavy Transformer/foundation models unless they answer a specific research question.
+
+Metrics, Onset-Ambiguity Handling, and Statistical Protocol
+Primary Operational Metrics:
+
+Event-level recall: Fraction of injected/confirmed fault episodes receiving 
+≥
+1
+≥1 alert within a pre-declared detection horizon 
+𝐻
+H after onset.
+
+False-alert episodes per unit normal time (e.g., episodes/hour or episodes/day) after applying an identical episode-grouping/cooldown window 
+𝑊
+W across all detectors.
+
+Detection delay (Time-to-Detect, TTD): Median and 90th-percentile latency from fault onset to first alert on detected events.
+
+Secondary / Standardized TSAD Metrics:
+
+VUS-PR (Paparrizos et al., 2022) and Affiliation F1 (Huet et al., 2022).
+
+Unadjusted pointwise Precision, Recall, F1, and FPR (never point-adjusted F1).
+
+Handling Ambiguous Onset Without Tuning Labels to a Detector: Never pick the onset rule after inspecting detector performance. Before running any test evaluation, (a) define primary ground truth strictly from dataset metadata (inject_time.txt or ops-confirmed timestamps), (b) use VUS-PR with a pre-specified buffer width 
+ℓ
+ℓ derived from sampling interval/propagation physics (not detector scores), and (c) run a single pre-declared deterministic sensitivity shift (e.g., 
+±
+Δ
+𝑡
+±Δt pre-onset grace zone) reported uniformly across all detectors.
+
+Statistical Unit & Inference:
+
+Unit: Independent failure case (RCAEval) or independent time series (Microsoft Cloud Monitoring)—never individual telemetry ticks or noise-only copies of one fixed synthetic trace.
+
+Uncertainty & Effect Sizes: Report medians + IQR alongside means + 95% stratified bootstrap confidence intervals, plus paired effect sizes (median paired reduction in episodes/hour and Hodges–Lehmann shift or Cliff's 
+𝛿
+δ).
+
+Multiple Comparisons: Pre-register the exact protocol on OSF (osf.io) or AsPredicted before touching held-out test splits; run an omnibus Friedman test across all detectors on the shared cohort followed by Holm-Bonferroni–adjusted paired Wilcoxon signed-rank tests across the single pre-specified comparison family.
+
+5. Reviewer Objection Map
+Objection	Severity	Current Evidence	Additional Evidence Needed	Effort	Fix Type
+Single synthetic 5-metric script; fixed fault windows; 20.8% anomaly rate; no workload generalization 
+ONLINE_REVIEW_PACKET.txt
+
+Critical	
+80 traces varying only random noise seeds from one generator 
+ONLINE_REVIEW_PACKET.txt
+
+Multi-system real telemetry (RCAEval RE1 + Microsoft Cloud Monitoring) with cross-system splits and realistic low-prevalence normal runs	High	New experiment
+Episode-level false alerts omitted from tables, hiding 12× EWMA vs. CUSUM ranking reversal 
+ONLINE_REVIEW_PACKET.txt
+
+Critical	
+Packet notes episodes exist in JSON (EWMA 4.05 vs. CUSUM 48.65), omitted from Tables II–IV 
+ONLINE_REVIEW_PACKET.txt
+
+Report FP episodes/hour, event recall, TTD, and symmetric debouncing/cooldown ablations on all cohorts	Low (existing) / Med (new)	Editing + New experiment
+EWMA and CUSUM thresholds hit upper grid bounds (5.0 and 20.0) 
+ONLINE_REVIEW_PACKET.txt
+
+High	
+Both selected top grid value while still >93% recall 
+ONLINE_REVIEW_PACKET.txt
+
+Expand grids until recall crosses below floor; verify interior optima on validation before frozen test	Low	New experiment
+Fragmented, non-comparable evaluation cohorts (102–121, 122–141, 142–161) and reused validation set 
+ONLINE_REVIEW_PACKET.txt
+
+High	
+Three separate 20-seed cohorts; seeds 62–101 exploratory runs missing 
+ONLINE_REVIEW_PACKET.txt
+
+Single shared frozen test cohort per benchmark; externally timestamped protocol (OSF) before test evaluation	Medium	New experiment
+Benchmark detector (1-of-5 OR) differs from application scorer (2-of-5 z-score) 
+ONLINE_REVIEW_PACKET.txt
+
+High	
+Section III.B discloses discrepancy; app scorer unevaluated 
+ONLINE_REVIEW_PACKET.txt
+
+Evaluate both 1-of-N and k-of-N rules (and remove unexplained kuberevive path or evaluate it explicitly)	Low	New experiment + Editing
+Redundant IF score > threshold branch under OR rule (confirmed in standalone IF; suspected in primary 31-row grid) 
+ONLINE_REVIEW_PACKET.txt
+
+Medium-High	
+Disclosed for standalone IF; primary hybrid swept score thresholds 0.55–0.90 under same OR rule 
+ONLINE_REVIEW_PACKET.txt
+
+Audit primary code; decouple IF score thresholding from predict == -1 in new sweeps	Low	New experiment + Editing
+Unvalidated 70-sample memory-ramp onset offset (650 vs. 720) flips CUSUM below 90% recall 
+ONLINE_REVIEW_PACKET.txt
+
+Medium-High	
+Post-hoc sensitivity table on synthetic ramp 
+ONLINE_REVIEW_PACKET.txt
+
+Real datasets with independent injection/ops timestamps + pre-declared VUS-PR buffer & grace-zone sensitivity	Medium	New experiment
+Missing foundational TSAD baselines & literature (SPOT/EVT, Wu & Keogh, VUS, Affiliation, TimeEval, Islam & Miranskyy 2025/2026)	Medium	
+Section II cites NAB, TSB-AD, Kim et al., trace detectors, and LLM RCA 
+ONLINE_REVIEW_PACKET.txt
+
+Add SPOT/DSPOT + PCA/lightweight neural baseline; rewrite Section II positioning clearly against arXiv:2602.13288	Medium	New experiment + Editing
+Internal terminology contradictions ("confirmatory extensions" vs. "exploratory"; "microservice telemetry" title; missing Table I SDs; broken Ref [2] URL) 
+ONLINE_REVIEW_PACKET.txt
+
+Low-Medium	
+Present in Sections III.A, VII, Table I, Ref [2] 
+ONLINE_REVIEW_PACKET.txt
+
+Consistent framing, full dispersion metrics (SD + median/IQR), clean BibTeX/URL escaping	Low	Editing
+6. Execution Roadmap
+Phase 0: Immediate Artifact Audit & Synthetic Hygiene (1–2 Weeks — Zero external dependencies)
+Tasks: Inspect local code/JSONs to verify whether the primary 31-row grid had redundant IF score branches; extract and verify the exact episode-grouping logic; re-run one clean unified synthetic experiment with uncapped EWMA/CUSUM grids, SPOT/DSPOT, the 2-of-5 z-score rule, and randomized fault positions at 2%–5% prevalence.
+
+Go/No-Go Gate 0: Confirm the mechanistic explanation (window contamination + OR-union noise + CUSUM reset bursts) holds cleanly on controlled synthetic data. If EWMA/CUSUM/SPOT show no meaningful divergence between tick-level and episode-level rankings once grids are uncapped, rethink the central thesis before scaling up.
+
+Phase 1: Dataset Acquisition & Independent Quality Audit (2–3 Weeks — Depends on downloads)
+Tasks: Download RCAEval RE1 (Zenodo 14590730) and Microsoft Cloud Monitoring (GitHub). Optionally download and inspect IBM Cloud Telemetry (Zenodo 14062900) and TrainTicketTrace (Zenodo 17811972) to verify license terms, missingness, sampling cadence, and label cleanliness. Audit timestamp alignment, pre-injection normal duration, and anomaly prevalence without running any detector on test splits.
+
+Go/No-Go Gate 1: Proceed with a dataset only if (a) licensing permits open academic reproduction, (b) normal baseline windows are cleanly separated from fault injections, and (c) at least 2 independent datasets pass audit. Stop and pivot if metric granularity or labels are too noisy to compute unambiguous TTD and normal-period FP episode rates.
+
+Phase 2: External Protocol Preregistration & Harness Freeze (1 Week)
+Tasks: Lock exact validation/test case IDs, cross-system folds, hyperparameter grids (verified wide enough on validation data only), episode cooldown windows 
+𝑊
+W, detection horizon 
+𝐻
+H, VUS buffer 
+ℓ
+ℓ, and statistical tests. Deposit a timestamped preregistration on OSF (osf.io) before executing on held-out test splits.
+
+Go/No-Go Gate 2: Zero test-set leakage verified via automated script assertions; all selected validation hyperparameters lie strictly inside grid interiors (none pinned at endpoints).
+
+Phase 3: Common-Cohort Execution & Statistical Analysis (3–4 Weeks)
+Tasks: Run all detectors (static/quantile, 1-of-N & k-of-N rolling z, EWMA, CUSUM with/without reset, SPOT/DSPOT, fixed IF, hybrid, PCA, and optionally 1 compact GRU/CNN autoencoder) on the frozen test sets across RCAEval RE1 and Microsoft Cloud Monitoring (+ optional IBM Cloud subset). Compute operational metrics, VUS-PR, Affiliation F1, pointwise metrics, bootstrap CIs, and Holm-adjusted Wilcoxon tests.
+
+Go/No-Go Gate 3 (Publication Viability Check): Evaluate honestly whether the empirical findings yield clear, non-trivial, reproducible takeaways (e.g., statistically and practically large episode-rate shifts under tick vs. episode calibration, or clear cross-system threshold transfer failure modes). If results are noisy, inconclusive, or strictly duplicate arXiv:2602.13288 / TSB-AD without new operational insight, stop targeting Tier 1 full research tracks and scope cleanly to a short empirical/experience or artifact-focused venue.
+
+Phase 4: Manuscript Rewrite & Public Artifact Packaging (3–4 Weeks)
+Tasks: Rewrite from scratch around the new multi-dataset evidence (retaining the synthetic study strictly as a brief controlled mechanistic ablation, not the centerpiece). Package anonymized reproduction scripts, environment lockfiles, and exact dataset download checksums for double-blind review.
+
+7. Venue Strategy
+Ranking Basis: "Tier 1" below follows the ICORE/CORE Conference Portal (A* = flagship, A = excellent) and CCF (A). All statuses are verified as of December 2, 2026.
+
+A. Verified Tier 1 (and Selective CORE B) International IEEE Venues — All Outside India
+Venue	Sponsor & Rank	2027 Location & Dates	Verified Deadline & Status	Page Limit & Review Policy	Fit for Upgraded Study
+IEEE ISSRE 2027 (Best Tier 1 target)	IEEE CS; CORE A	Taipa, Macao SAR, China (Oct 19–22, 2027)	2027 CFP not yet published (Official Site). Historically May deadline.	Verify upon CFP release (typically IEEE 2-column, double-blind, ~10–12 pp).	Strongest Tier 1 fit. Core home for software reliability, microservice fault detection, empirical AIOps evaluations, and practical experience reports. Realistic timeline (6+ months).
+IEEE ICDM 2027	IEEE CS; CORE A* / CCF B	Brisbane, Australia (Nov 15–18, 2027)	June 6, 2027 (AoE) (ICDM 2027 Site).	Max 10 pages, IEEE 2-column; verify full anonymity/AI rules when full CFP posts.	Ambitious Tier 1 fit only if framed around rigorous TSAD calibration methodology & metric-reversal theory across diverse cloud/service benchmarks.
+IEEE ICWS / CLOUD (IEEE SERVICES 2027)	IEEE CS / TCSVC; ICWS: CORE A, CLOUD: CORE B	Abu Dhabi, UAE (Jul 5–9, 2027) (IEEE CS)	2027 CFP not yet published (historically Feb–Mar deadline).	Verify upon CFP release (typically IEEE 2-column, double-blind, 8–10 pp).	Very strong domain fit for microservice/cloud telemetry monitoring & alert calibration; check exact CFP when released.
+IEEE IC2E 2027	IEEE CS; CORE B (Not Tier 1, but strong domain venue)	Hannover, Germany (Sep 28, 2027 start)	April 16, 2027 (reported on aggregators; confirm on official IC2E 2027 site once linked).	Verify on official CFP (typically IEEE 2-column, double-blind).	High-fit fallback specifically targeting cloud engineering & operational monitoring systems.
+IEEE/ACM ASE 2027	IEEE CS / ACM; CORE A* / CCF A	El Paso, TX, USA (Oct 24–28, 2027)	Abstract Mar 4, 2027; Paper Mar 10, 2027 (Official Site).	Full CFP/page limit details still posting on official site (double-blind).	High bar / tight timeline (~3 months); realistic only if Phases 0–3 complete rapidly with compelling SE/AIOps empirical findings.
+IEEE ICDCS 2027	IEEE CS; CORE A / CCF B	Melbourne, Australia (Jul 5–8, 2027)	Abstract Jan 6, 2027; Paper Jan 13, 2027 (Official CFP).	Max 11 pages total (incl. refs, appendices, AI disclosure); double-blind; ORCID required.	Too soon (~6 weeks) to complete multi-dataset experiments honestly.
+IEEE/IFIP DSN 2027	IEEE CS / IFIP; CORE A / CCF B	Berlin, Germany (Jun 22–25, 2027)	December 2, 2026 (today — missed) (Official CFP).	Double-blind; IEEE template; AI disclosure required.	Missed for 2027; consider DSN 2028 (Dec 2027 deadline) if aiming for dependability flagship.
+(Also verified as closed or out of timeline for 2027: ICDE 2027 [CORE A*, Copenhagen, closed Nov 11, 2026], ICSE 2027 [CORE A*, Dublin, closed], INFOCOM 2027 [CORE A*, Honolulu, closed Jul 31, 2026].)
+
+B. IEEE Conferences Held in India — Verified Rank & Scope (None Are Both Tier 1 and In-Scope/Open)
+Venue	Verified Location & Dates	CORE/ICORE Status	Deadline & Policy Status	Honest Assessment
+IEEE PerCom 2027	Goa, India (Mar 8–12, 2027)	CORE A* (Tier 1)	Closed (Sep 2026). Double-blind, 9 pp + refs.	Out of scope (pervasive/IoT/edge sensing) and deadline passed.
+IEEE HiPC (hipc.org)	Bengaluru, India (2026: Dec 16–19, 2026)	Not Tier 1 (National: India in ICORE/CORE)	2026 closed (Jul 8, 2026; double-blind); 2027 CFP not yet published.	Well-regarded Indian-hosted IEEE CS venue, but not CORE A*/A, and its HPC/AI-systems scope is only a partial match (Edge/Cloud DevOps track).
+COMSNETS (comsnets.org)	Bengaluru, India (2027: Jan 5–9, 2027)	Not Tier 1 (National: India in CORE)	2027 main track closed; 2028 CFP not yet published (IEEE ComSoc technical sponsorship).	Respected Indian networking/systems venue, but not Tier 1 and primarily networking-oriented (cloud/systems workshops fit better than main track).
+IEEE ANTS (ants2026.ieee-ants.org)	Roorkee, India (2026: Dec 17–20, 2026)	Not Tier 1 (unranked in CORE A*/A)	2026 closed (Jul 8, 2026; max 6 pp); 2027 CFP not yet published.	Networking/telecom focus; not Tier 1.
+IEEE INDICON (indicon2026.com)	Chennai, India (2026: Dec 18–20, 2026)	Not Tier 1 (unranked in CORE A*/A)	2026 closed (Aug 31, 2026); 2027 CFP not yet published.	Broad IEEE India Council multidisciplinary conference; IEEE Xplore indexing does not make it Tier 1.
+IEEE CONECCT 2027 (ieee-conecct.org)	Bengaluru, India (Jul 29–31, 2027)	Not Tier 1 (regional IEEE section venue)	Open: Dec 15, 2026 (too soon for new datasets).	Regional IEEE Bangalore Section venue; do not treat as Tier 1.
+Strategic venue takeaway: Decide explicitly whether your priority is Tier 1 impact or hosting in India. If you want Tier 1 IEEE, drop the India-location constraint and build toward IEEE ISSRE 2027 (Macao, likely May 2027 deadline), IEEE SERVICES / ICWS 2027 (Abu Dhabi), or IEEE ICDM 2027 (Brisbane, June 6, 2027). If local travel in India is mandatory, HiPC 2027 (cloud/edge systems track) or COMSNETS 2028 (cloud/systems workshops) are the most credible Indian-hosted IEEE venues—while accurately recognizing they are not CORE A*/A Tier 1 venues.
+
+8. Final Recommendation
+Single best next action: Execute Phase 0 and Phase 1 immediately—before writing a single new paragraph of manuscript prose. Specifically: (1) audit your local scripts to verify whether the primary 31-row grid had redundant Isolation Forest score branches and pull the exact episode-grouping code, (2) download RCAEval RE1 (Zenodo 14590730) and Microsoft Cloud Monitoring (GitHub), and (3) verify whether the tick-vs.-episode ranking reversal and uncapped EWMA/CUSUM/SPOT advantage actually materialize on validation splits of real service telemetry.
+
+Realistic assessment of competitiveness: Upgrading this project to be competitive at IEEE ISSRE 2027, IEEE ICWS/CLOUD 2027, or IEEE ICDM 2027 is achievable in 3–5 months of disciplined engineering, provided you treat the current synthetic study as a minor diagnostic prelude rather than the core paper, preregister your multi-dataset protocol externally before touching held-out test splits, and let real operational telemetry dictate the story. If Phase 1–3 reveals that classical baselines and hybrids behave inconsistently or add little beyond Islam & Miranskyy (2026) and TSB-AD (2024), pivot cleanly to a shorter empirical/experience venue (e.g., IEEE IC2E, HiPC, or an AIOps workshop) rather than overclaiming novelty.
+
+Verification Boundary (What Was / Was Not Verified)
+Verified from ONLINE_REVIEW_PACKET.txt: The extracted six-page manuscript text, reported per-cohort means and sample SDs, arithmetic consistency of primary FP-tick reductions (32.24%) and prevalence (20.8%), exact two-sided Holm-adjusted Wilcoxon 
+𝑝
+=
+3.81
+×
+10
+−
+6
+p=3.81×10 
+−6
+  for uniform-sign 
+𝑛
+=
+20
+n=20 pairs, the mathematical redundancy of clip(0.5 - decision_function, 0, 1) > threshold under OR predict == -1 for thresholds 
+≥
+0.5
+≥0.5, and the packet's summary showing EWMA (4.05) vs. CUSUM (48.65) false-positive episodes on seeds 122–141.   
+ONLINE_REVIEW_PACKET.txt
+
+Verified via live web research: Primary literature links, dataset licenses/hosting for RCAEval, Microsoft Cloud Monitoring, IBM Cloud Telemetry, SMD/TSB-AD, and AIOps 2020; official 2027 conference locations, deadlines, and CORE/ICORE status for the venues listed in Section 7.
+
+Could NOT verify (raw files not attached): Source code (validation_only_calibration.py, ewma_cusum_extension.py, iforest_baseline_extension.py, label_onset_sensitivity.py, generate_telemetry_data.py, kuberevive/anomaly_detection/metrics_detector.py), raw JSON result artifacts, local SHA-256 hashes and preregistration timestamps, the full 31-candidate primary grid, the algorithmic definition of "FP episodes" in the JSONs, main.tex/references.bib, rendered figures, and the internal license/metric schema inside the TrainTicketTrace Zenodo archive (17811972).   
+ONLINE_REVIEW_PACKET.txt

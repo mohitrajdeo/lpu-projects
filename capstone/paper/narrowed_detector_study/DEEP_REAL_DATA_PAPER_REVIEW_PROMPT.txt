@@ -1,0 +1,122 @@
+DEEP REVIEW PROMPT — BUILD A CREDIBLE REAL-DATA RESEARCH PAPER
+
+ROLE
+Act as an independent research-design panel: (1) a skeptical systems/ML reviewer, (2) a time-series/anomaly-detection methodologist, (3) a dataset and reproducibility auditor, and (4) a practical student research adviser. Be direct and evidence-led. Your goal is not to defend the current manuscript; it is to identify the strongest feasible paper the evidence can honestly support.
+
+MY OBJECTIVE
+I want to produce a serious empirical research paper using public, real-world data. I do not want another paper whose central evidence is synthetic telemetry. The existing synthetic study may be excluded, retained only as background, or used for a clearly separated preliminary experiment; it must not be described as real-world validation. I have limited time and compute, but can use Colab and an Apple M4-class machine if needed. Optimize for a credible, reproducible contribution that could be submitted to an appropriate IEEE conference or other legitimate venue. Do not promise publication or claim a top-tier outcome without evidence.
+
+ATTACHED MATERIAL
+Read the attached `REAL_DATA_PAPER_RESET_BRIEF.txt` first. It describes the current paper and prior audits. Treat it as a map, not as unquestionable truth: inspect actual source files and artifacts, check timestamps and contradictions, and say which findings you independently verified. If the project directory is accessible, inspect:
+`D:\MOHIT\lpu-projects\capstone\paper\narrowed_detector_study`
+Key files include `main.tex`, `README.md`, `references.bib`, reproduction scripts/results, `OPENCODE_MANUSCRIPT_PLAN.md`, `OPENCODE_REAL_DATA_REVIEW.md`, `OPENCODE_MICROSOFT_EVAL_AUDIT.md`, `OPENCODE_RCAEval_LABELS_REVIEW.md`, and `reproduction/shared_cohort_162_181_AUDIT.md`. Do not assume a named file is current until you check it.
+
+CURRENT KNOWN CONTEXT TO VERIFY
+- The narrowed paper studies calibration and baseline comparisons on one synthetic telemetry generator, plus a separate univariate component analysis on Microsoft Cloud Monitoring telemetry.
+- Prior audits report a local Microsoft snapshot with 60 CSV series while its README describes 67; expert point labels; univariate values; 42 missing values; 241 duplicate timestamp rows; and positive labels in the first/training prefix for 37/60 series. The existing experiment is not the full multivariate detector and has protocol limitations. Verify these facts and determine whether the source snapshot has since changed.
+- Prior audits say RCAEval RE1 is an RCA ranking benchmark, not a pointwise anomaly-detection dataset; only RE1-OB was present locally, RE1-SS incomplete and RE1-TT absent. Verify this and do not turn post-injection time into ground truth anomaly labels unless the benchmark documentation supports the task and you present the resulting protocol as a justified, separate labeling choice.
+- The manuscript itself reports synthetic holdout results and public-data component results separately. Do not combine their denominators or rank across cohorts.
+- There may be other real datasets, reports, scripts, or prior candidate papers in the workspace. Search before recommending new work.
+
+REQUIRED RESEARCH AND AUDIT WORK
+1. Establish the current state
+   - List the files actually inspected and their timestamps/revisions where available.
+   - Summarize the current manuscript’s question, methods, datasets, splits, baselines, main claims, and stated limitations.
+   - Trace every headline number you discuss to an exact artifact field/table/script. If you cannot verify it, label it unverified.
+   - Identify stale reports, conflicting numbers, missing files, and any claims unsupported by code or artifacts.
+   - Do not execute expensive model training or alter data. Read-only inspection and lightweight metadata checks are allowed.
+
+2. Search for real-data research opportunities
+   - Search the web for public datasets with official documentation, papers, licenses, and downloadable files. Prefer primary sources (dataset maintainers, original papers, official benchmark repositories, DOI/Zenodo records).
+   - Search broadly enough to avoid tunnel vision: cloud and microservice telemetry, infrastructure metrics, incident/alert streams, industrial time series, log anomaly detection, and root-cause analysis can be considered, but keep their tasks separate.
+   - For every candidate, verify: task intended by dataset authors; data modality and schema; ground-truth type and provenance; sample/case count; train/validation/test guidance; license and redistribution restrictions; current availability; approximate download/storage/compute needs; and known benchmark contamination or prior-work saturation.
+   - Search related work for each plausible question, including recent work and benchmark papers. Verify exact titles, venues, years, and DOI/arXiv/publisher records. Do not infer “underexplored” from a few search results. State search terms, sources, date searched, and what may have been missed.
+   - Do not claim a dataset or method is novel, unused, or first-of-its-kind unless a defensible systematic search supports that wording.
+
+3. Separate candidate tasks
+   Consider at least these possibilities, only if the evidence supports them:
+   A. Univariate time-series anomaly detection with expert point labels.
+   B. Event/window-level anomaly detection where point labels are weak or sparse.
+   C. Microservice telemetry change/fault detection using injected faults, clearly distinguished from natural incidents.
+   D. Root-cause localization/ranking on RCA datasets, using the benchmark’s intended metrics and ground truth.
+   E. Alert burden, threshold calibration, or operating-point selection on real labelled data.
+   F. Log anomaly detection with a real labelled log corpus and an appropriate parsing/classification protocol.
+   Do not mix detection, diagnosis, and remediation into one paper unless the data evaluates all stages end-to-end.
+
+4. Compare candidate directions
+   Give a table of 3–5 directions, no more. For each include:
+   - provisional title and precise research question;
+   - dataset(s), source link, task fit, labels, license, data-quality risks;
+   - what prior work already did and the verified gap (or explain that no gap is apparent);
+   - simple, strong, and published baselines appropriate to the same task;
+   - leakage-safe split and calibration protocol;
+   - primary metric and secondary metrics, including the right treatment of sparse labels and alert burden;
+   - compute, implementation, and human effort estimate;
+   - strongest likely reviewer objection;
+   - honest contribution type (new method, controlled empirical result, benchmark audit, replication, or applied case study);
+   - go/no-go confidence and what evidence would change it.
+   Do not assign fake numerical acceptance probabilities or unsupported venue rankings.
+
+5. Recommend one path
+   Choose one direction, or say “none is ready” if appropriate. Provide:
+   - one-sentence thesis and research question;
+   - provisional title and a 3–5 sentence contribution statement;
+   - exact dataset versions/files to use, split units, excluded data, and handling of missing/duplicate timestamps;
+   - frozen preprocessing and label protocol, with no test-label tuning;
+   - baseline list with citations and fair implementation rules;
+   - metrics and aggregation level (per series, per incident, pooled, macro; explain which is primary);
+   - statistical analysis plan, including paired unit, uncertainty intervals, multiple-comparison control if applicable, and what not to test;
+   - ablations/sensitivity checks needed to support the thesis;
+   - reproducibility package contents (manifest, hashes, code, environment, commands, result schema, license notices);
+   - threat-to-validity statement and boundaries of claims;
+   - realistic venue categories and format/policy checks to do later.
+   Avoid proposing a large neural model just because GPU/accelerator access exists. Use a model only if it answers the research question and can be compared fairly.
+
+6. Produce a staged plan with stop/go gates
+   Break work into:
+   - Stage 0: verify data and literature fit;
+   - Stage 1: reproduce a minimal baseline on a small pilot subset;
+   - Stage 2: freeze protocol before final evaluation;
+   - Stage 3: run full evaluation and robustness checks;
+   - Stage 4: write and independently audit the paper.
+   For each stage provide expected effort in focused hours or working days, dependencies, deliverables, and explicit stop/go criteria. Explain the fastest credible route and which shortcuts would invalidate the study. Include a plan B if the preferred dataset’s labels or data quality fail audit.
+
+OUTPUT (USE THESE HEADINGS)
+1. Executive verdict: GO / CONDITIONAL GO / NO-GO
+2. What I independently verified (with file paths, fields, and source links)
+3. What remains unverified or contradictory
+4. Current paper: what it can and cannot claim
+5. Candidate directions table (3–5 maximum)
+6. Recommended real-data paper design
+7. Dataset acquisition and license checklist
+8. Experimental protocol and analysis plan
+9. Staged schedule with stop/go gates
+10. Reviewer attack list: top five objections and concrete mitigation
+11. Agent work allocation: up to seven non-overlapping tasks
+12. Final decision: next three actions, in exact order
+
+AGENT DELEGATION (IF YOU HAVE SUBAGENTS)
+You may use up to seven agents, but delegate only bounded, non-overlapping read-only tasks. Suggested roles:
+- Agent A: official-source dataset discovery and license/provenance verification.
+- Agent B: literature/novelty search for time-series anomaly detection candidates.
+- Agent C: literature/benchmark search for microservice telemetry and RCA candidates.
+- Agent D: inspect local Microsoft dataset, manifest, labels, duplicates, missingness, split risks.
+- Agent E: inspect local RCAEval and any other local real datasets for task/schema fit.
+- Agent F: audit manuscript claims and trace reported values to current artifacts.
+- Agent G: independently challenge the proposed protocol and identify leakage/statistical risks.
+Give each agent its own output file or response; no two agents edit the same file. The lead reviewer must reconcile disagreements, verify key claims against primary sources, and write one consolidated recommendation. Agents must not edit the manuscript, run expensive experiments, download large datasets, or commit/push.
+
+STRICT INTEGRITY RULES
+- Do not invent or extrapolate results. Do not report experiment outcomes that were not run.
+- Do not call injected faults “production incidents” or benchmark simulations “live production.”
+- Do not describe a local k3d control harness as detector-driven recovery unless the detector actually triggers and the experiment measures end-to-end recovery.
+- Do not equate false-positive ticks, anomaly points, alert episodes, and operator notifications.
+- Do not compare results across different datasets/cohorts as paired comparisons.
+- Do not select a threshold, dataset, or metric based on final test results.
+- Do not claim broad generalization from one dataset, one generator, or one deployment.
+- Do not edit `main.tex`, the PDF, source datasets, result artifacts, or git state. Do not commit, push, upload, or submit anything.
+- Cite primary sources for dataset properties and methods. Distinguish observed evidence, source-backed facts, interpretation, and recommendation.
+- If the honest conclusion is that the current material cannot support a strong paper, say that clearly and recommend the smallest experiment or new data needed to find out.
+
+FINAL QUALITY BAR
+The answer should let me decide whether to invest the next several days, what exact real-data study to run, and what outcome would make me stop. Prefer a narrow question with a sound protocol over inflated claims, a large model, or superficial dataset accumulation.

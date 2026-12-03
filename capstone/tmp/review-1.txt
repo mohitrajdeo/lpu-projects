@@ -1,0 +1,378 @@
+      Comparative Analysis of Zero-Shot and
+  Parameter-Efficient Fine-Tuning Approaches for
+ Bengali Automatic Speech Recognition: Evaluating
+       Whisper Small and MMS-1B Models
+                              Souvik Gupta                                            Anurag Kumar
+                    Department of Computer Science                            Department of Computer Science
+                     Lovely Professional University                            Lovely Professional University
+                             Punjab, India                                             Punjab, India
+                       souvikgupta64@gmail.com                                 anuragkumar9624@gmail.com
+
+
+
+
+   Abstract—Speech recognition technology has made tremendous           Bengali presents a compelling case study in this linguistic
+strides for high-resource languages like English, Mandarin, and      divide. As the second most spoken language in South Asia
+Spanish. Still, significant challenges remain for Automatic Speech   with over 300 million native speakers, Bengali’s computa-
+Recognition (ASR) of low-resource languages. Bengali, with
+more than 300 million native speakers globally, exemplifies this     tional underrepresentation contrasts sharply with its linguistic
+paradox: millions of potential users yet significant computational   prominence. The language’s absence from major commercial
+and linguistic underrepresentation.                                  platforms (Google Assistant, Amazon Alexa, earlier Apple Siri
+   This study presents the first empirical comparison between        versions) reflects systemic resource constraints and historical
+advanced speech recognition systems: OpenAI’s Whisper (small-        research biases toward linguistically dominant communities.
+est version) and Meta’s MMS-1B speech model (massively
+multilingual). Zero-shot evaluation yielded dramatically different      Bengali ASR faces multifaceted challenges:
+outcomes: Whisper Small failed catastrophically with an average        1) Data Scarcity: Limited high-quality labeled speech
+Word Error Rate (WER) of 181.13% due to script confusion                  corpora. Mozilla Common Voice Bengali comprises
+(transcribing Bengali into Devanagari script) and hallucination
+loops. Conversely, MMS-1B demonstrated exceptional promise                fewer than 200 hours of validated audio, compared to
+with a zero-shot WER of 27.10%, accurately capturing the script           LibriSpeech’s 1,000+ hours for English [7].
+and providing appropriate semantic content.                            2) Script Complexity: Bengali employs an Abugida writ-
+   In follow-up experiments using Low-Rank Adaptation (LoRA),             ing system with conjunct consonants, numerous diacrit-
+results were surprising. Whisper Small improved by more                   ics, and complex orthographic rules requiring special-
+than 65% to a WER of 77.68%, while MMS-1B regressed by
+59% to 43.07% WER, indicating catastrophic forgetting. Key
+                                                                          ized processing.
+practical implications emerge: (1) models with explicit adapters       3) Linguistic Complexity: Complex verb conjugation,
+are superior for immediate deployment; (2) parameter-efficient            gender-person agreement, and extensive compound noun
+fine-tuning cost-effectively recovers failing models; (3) highly          usage present linguistic modeling challenges.
+optimized models fail when out-of-distribution adaptation data         4) Acoustic Variability: Significant regional phonological
+is insufficient.
+                                                                          variation exists across Bangladesh, West Bengal (India),
+   Index Terms—Automatic Speech Recognition, Low-Resource
+Languages, Bengali, Whisper, MMS-1B, Parameter-Efficient                  and diaspora communities [9].
+Fine-Tuning, Low-Rank Adaptation, Zero-Shot Learning, Word             5) Limited Research Infrastructure: Bengali receives
+Error Rate, Catastrophic Forgetting                                       minimal ASR research attention compared to English
+                                                                          and Mandarin Chinese [10].
+                      I. I NTRODUCTION
+A. Problem Statement and Motivation                                  B. Recent Advances in Multilingual ASR
+
+   The digital revolution has created incredible opportunities         Recent years have witnessed paradigm shifts in ASR devel-
+for voice-based human-computer interaction, yet these benefits       opment:
+remain unequally distributed across linguistic landscapes. Au-         1) Large-Scale Pre-training: OpenAI’s Whisper, trained
+tomatic Speech Recognition, once niche, now powers voice-                 on 680,000 hours of multilingual internet audio via weak
+activated devices, live transcription, and accessibility technolo-        supervision, exemplifies contemporary approaches [2].
+gies. However, this technological transformation has primar-           2) Multilingual Model Design: Unified architectures
+ily benefited high-resource languages while billions of low-              trained across many languages simultaneously enable
+resource language speakers remain excluded.                               cross-lingual transfer learning.
+  3) Adapter-Based Architectures: Meta’s MMS project           B. Large-Scale Multilingual ASR Models
+     employs language-specific adapters for over 1,100 lan-       1) OpenAI’s Whisper: Whisper was trained on 680,000
+     guages, enabling efficient multilingual deployment [3].   hours of multilingual audio using weak supervision from
+                                                               internet video captions [2]. Key characteristics include:
+C. Research Objectives and Questions                              • Coverage of 99 languages
+                                                                  • Multitask training (speech recognition, translation, lan-
+  Primary Objective: Conduct rigorous empirical compari-
+son of contemporary ASR architectures on Bengali, assessing         guage identification)
+                                                                  • Documented robustness to noise and acoustic variations
+both zero-shot capabilities and fine-tuning adaptability.
+                                                                  • Multiple model sizes (Tiny: 39M to Large: 1.5B param-
+  Research Questions:
+                                                                    eters)
+  1) RQ1: How do zero-shot performances of generalist
+                                                                  2) Meta’s MMS-1B: MMS-1B extends multilingual cover-
+     (Whisper) versus language-specialized (MMS-1B) mod-
+                                                               age to over 1,100 languages through [3]:
+     els differ on Bengali ASR?
+                                                                  • Language-specific      adapter    architecture    enabling
+  2) RQ2: To what extent can parameter-efficient fine-tuning
+     via LoRA recover performance in catastrophic zero-shot         parameter-efficient scaling
+                                                                  • Self-supervised pre-training following wav2vec 2.0
+     failures?
+  3) RQ3: What relationship exists between zero-shot per-           methodology [17]
+                                                                  • Efficient inference scaling across thousands of languages
+     formance and PEFT fine-tuning effectiveness?
+  4) RQ4: What practical guidance emerges for practitioners    C. Parameter-Efficient Fine-Tuning (PEFT) Methods
+     selecting ASR models for Bengali and low-resource
+     languages?                                                  1) Low-Rank Adaptation (LoRA): LoRA reduces fine-
+                                                               tuning parameters by introducing low-rank decomposition
+                                                               updates:
+D. Key Contributions
+  1) First Comparative Study: Direct empirical comparison                               ∆W = BA                            (1)
+     of Whisper and MMS-1B on Bengali ASR.
+  2) Characterization of Failure Modes: Detailed analysis         where A ∈ Rr×k and B ∈ Rd×r , with rank r ≪ min(d, k)
+     of Whisper’s zero-shot failure mechanisms.                [4].
+  3) Empirical Validation of PEFT: Demonstrates LoRA              The modified forward pass becomes:
+     can improve models from 181.13% to 77.68% WER
+     with minimal training data.                                            h = W0 x + BAx = W0 x + ∆W x                   (2)
+  4) Catastrophic Forgetting Documentation: Evidence
+                                                                 Benefits include:
+     that fine-tuning optimized models on small datasets
+     induces performance regression.                             1) Reduced memory requirements (∼2× smaller)
+  5) Practical Decision Framework: Actionable guidance           2) Faster training than full fine-tuning
+     for practitioners deploying ASR systems.                    3) Compatibility with consumer-grade hardware
+                                                                 4) Task-specific adapter swapping without reloading base
+                                                                    weights
+                 II. L ITERATURE R EVIEW
+                                                               D. Prior Work on Bengali ASR
+A. Evolution of Automatic Speech Recognition
+                                                                  Previous research has explored Bengali ASR using fine-
+   ASR has undergone profound transformation from rule-        tuned Whisper models. One study achieved 4.58% WER
+based acoustic models through statistical methods to deep      after fine-tuning on Mozilla Common Voice Bengali data
+learning architectures [6].                                    [5]. Another comparative analysis of Whisper with Wav2Vec-
+   Traditional ASR (1980s-2000s): Systems relied on Hidden     BERT reported 32.61% WER [12]. Self-supervised approaches
+Markov Models combined with n-gram language models [21].       using Wav2Vec 2.0 have reported WERs in the 10-15% range
+   Deep Learning Era (2010s): Deep Neural Networks dra-        after fine-tuning on Common Voice Bengali [17].
+matically improved accuracy through Convolutional Neural
+Networks for hierarchical feature extraction, RNNs/LSTMs for   E. Catastrophic Forgetting in Sequential Learning
+temporal modeling, end-to-end architectures like Connection-      When models undergo sequential training on different tasks
+ist Temporal Classification (CTC), and attention mechanisms    or data distributions, performance on earlier learned content
+[13], [20].                                                    often degrades [8]. Proposed mitigation strategies include
+   Transformer Revolution (2017 onwards): Self-attention       Elastic Weight Consolidation (EWC), Progressive Neural Net-
+mechanisms enabled parallel processing and superior scaling    works, and Rehearsal/Replay methods. This phenomenon be-
+properties, leading to fully Transformer-based ASR models      comes particularly critical when adapting highly optimized
+[14], [18].                                                    models to out-of-distribution data.
+                    III. M ETHODOLOGY                               2) Character Error Rate (CER):
+A. Research Design                                                                        Sc + Dc + Ic
+                                                                                     CER =             × 100             (6)
+  This empirical comparative study evaluates two distinct                                      Nc
+conditions:                                                          CER provides particular relevance for Bengali’s complex
+  Experimental Conditions:                                        script and conjunct consonants.
+  1) Zero-Shot Evaluation: Models evaluate Bengali audio
+                                                                         IV. S YSTEM A RCHITECTURE AND DATA F LOW
+      using only pre-trained weights without adaptation.
+  2) Parameter-Efficient Fine-Tuning: Models undergo                The experimental pipeline processes Bengali audio through
+      LoRA-based adaptation on 500 Bengali speech samples.        two parallel paths, with distinct architectural characteristics
+                                                                  and adaptation strategies.
+B. Model Architectures
+   1) Whisper Small: Whisper Small is a Transformer-based
+sequence-to-sequence model with:
+   • Encoder: 12 transformer blocks with multi-head atten-
+     tion
+   • Decoder: 12 transformer blocks with cross-attention
+   • Total Parameters: ∼244 million
+Audio preprocessing converts waveforms to 80-channel log-
+Mel spectrograms with 25ms windows and 10ms stride.
+   2) MMS-1B: MMS-1B employs wav2vec 2.0 architecture
+with language-specific adapters:
+   • Backbone Encoder: Single large shared encoder across
+     all languages
+   • Language Adapters: Small language-specific adapter
+     modules
+   • CTC Head: Connectionist Temporal Classification en-
+     abling frame-independent training                            Fig. 1. System architecture and data flow for Bengali ASR evaluation. The
+   • Total Parameters: ∼1 billion                                 pipeline processes the Bengali audio corpus through parallel Whisper Small
+                                                                  and MMS-1B paths, subjecting each to zero-shot evaluation and LoRA fine-
+   CTC enables efficient training without requiring frame-level   tuning before computing performance metrics.
+alignments:
+                                     T                              Pipeline Components:
+                             X       Y
+               P (y|x) =                    p(zt |x)        (3)     1) Input: Bengali audio corpus with 100 test utterances
+                           z∈B −1 (y) t=1                               and 500 fine-tuning samples
+                                                                    2) Model Paths: Parallel evaluation of Whisper Small and
+  where B −1 (y) represents the set of valid label sequences            MMS-1B architectures
+mapping to output y.                                                3) Evaluation Conditions: Zero-shot performance and
+C. LoRA Implementation                                                  LoRA-based parameter-efficient fine-tuning
+                                                                    4) Output Metrics: Word Error Rate (WER), Character
+  For weight matrix W0 ∈ Rd×k :
+                                                                        Error Rate (CER), and detailed error analysis
+               W ′ = W0 + ∆W = W0 + BA                      (4)     Computational Infrastructure:
+                                                                    • GPU: NVIDIA A100 (40GB) or RTX 3090 (24GB)
+  Parameter Reduction Analysis (Whisper Small,                      • Framework: PyTorch 2.0.1 with Transformers 4.30.2
+rank=16):                                                           • Optimization: PEFT 0.4.0 library for LoRA implementa-
+  1) Original attention parameters per layer: 768 × 768 =             tion
+     589, 824                                                       • Precision: FP16 mixed precision training
+  2) LoRA parameters per layer: 2 × 768 × 16 = 24, 576              • Batch configuration: 8 samples with 4-step gradient ac-
+  3) Parameter reduction factor: ∼24× per adapted layer               cumulation
+D. Evaluation Metrics                                                                 V. E XPERIMENTAL S ETUP
+  1) Word Error Rate (WER):                                       A. Datasets
+                         S+D+I                                      1) Test Dataset:
+                 WER =              × 100                (5)
+                             N                                      1) Source: Mozilla Common Voice Bengali (validated sub-
+  where S = substitutions, D = deletions, I = insertions, N            set)
+= reference word count.                                             2) Size: 100 utterances
+  3) Duration Range: 3-10 seconds per utterance                           Root Cause Hypothesis: Minimal Bengali representation in
+  4) Speaker Diversity: 30+ distinct speakers                          Whisper’s training data, combined with generalist architecture
+  5) Demographics: 45% female, 55% male; 60%                           lacking explicit language conditioning.
+     Bangladesh, 25% West Bengal, 15% diaspora                            2) MMS-1B: Strong Zero-Shot Performance: 27.10% WER
+  2) Fine-Tuning Dataset:                                              represents acceptable practical performance without any model
+  1) Total Size: 500 samples (∼1 hour duration)                        adaptation.
+  2) Composition: 80% Mozilla Common Voice Bengali,                       Error Composition:
+     20% Kaggle Bengali speech datasets                                   1) Script errors: < 1% (near-perfect script recognition)
+  3) Speaker Count: 50+ unique speakers                                   2) Phonetic confusion: ∼15%
+  4) Acoustic Coverage: Diverse recording environments                    3) Deletion errors: ∼8%
+     and audio qualities                                                  4) Insertion errors: ∼4%
+                                                                          Performance Drivers: Language-specific adapters com-
+B. Fine-Tuning Configuration                                           bined with substantial Bengali pre-training data and CTC
+                                                                       architecture preventing hallucinations.
+                              TABLE I
+                     L O RA H YPERPARAMETERS                           C. Fine-Tuning Results and Catastrophic Forgetting
+                                                                         1) Whisper Small: Dramatic Improvement: LoRA fine-
+         Parameter       Whisper Small       MMS-1B
+                                                                       tuning reduced WER from 181.13% to 77.68%—a 62.16
+         Rank (r)             16                16                     percentage point reduction (65% relative improvement).
+         Alpha (α)            32                32
+         Dropout             0.05              0.05                      Improvement Mechanisms:
+         Target Layers   q_proj, v_proj   Encoder attention              1) Script accuracy improved from 6% to 98%
+                                                                         2) Hallucination patterns eliminated
+  Training Configuration:                                                3) Phonetic pattern adaptation to Bengali phonology
+  1) Optimizer: AdamW with learning rate 1.0 × 10−4                      2) MMS-1B: Unexpected Regression: Performance de-
+  2) Weight decay: 0.01                                                graded from 27.10% to 43.07% WER—a 15.97 percentage
+  3) Training epochs: 3                                                point increase (59% relative degradation).
+  4) Random seed: 42 (reproducibility)                                   Catastrophic Forgetting Analysis:
+  5) Batch size: 8                                                       1) Fine-tuning on 500 narrow samples caused overspecial-
+  6) Gradient accumulation steps: 4                                          ization
+                         VI. R ESULTS                                    2) Loss of pre-trained robustness to acoustic variation
+                                                                         3) Overfitting to limited training distribution
+A. Quantitative Performance Comparison                                   4) Optimization signal conflicts between pre-training and
+                                                                             adaptation objectives
+                           TABLE II
+ C OMPARATIVE W ORD E RROR R ATE ACROSS M ODEL AND C ONDITION                              VII. E RROR A NALYSIS
+                                                                       A. Error Categorization
+ Model           Condition   WER (%)      CER (%)      Inference (s)
+ Whisper Small   Zero-Shot     181.13      185.42             0.8
+ Whisper Small   LoRA          77.68       82.15              0.8                                 TABLE III
+ MMS-1B          Zero-Shot      27.10       25.33             0.6              W HISPER S MALL Z ERO -S HOT E RROR D ISTRIBUTION
+ MMS-1B          LoRA          43.07       41.89              0.6
+                                                                                  Error Type                 Count    Percentage
+                                                                                  Substitution                340        38%
+B. Zero-Shot Performance Analysis                                                 Hallucination/Insertion     285        32%
+                                                                                  Deletion                    185        20%
+   1) Whisper Small: Catastrophic Failure: WER of 181.13%                         Script Confusion            145        16%
+indicates transcriptions approximately 2.8 times longer than
+references with pervasive content errors.
+   Failure Mode Analysis:                                                                        TABLE IV
+   1) Script Confusion (16% error contribution): Bengali                           MMS-1B Z ERO -S HOT E RROR D ISTRIBUTION
+      transcribed as Devanagari, indicating script classification
+                                                                                 Error Type                   Count    Percentage
+      failure.
+   2) Hallucination Loops (32% errors): Repeated non-                            Phonological Substitution     195        72%
+                                                                                 Word Deletion                 52         19%
+      sensical sequences (e.g., “Thanks for watching”) unre-                     Lexical Substitution          23          8%
+      lated to audio content.                                                    Script Errors                  3          1%
+   3) Length Mismatches (52% of errors): Generated se-                           Hallucinations                 0          0%
+      quences 2.8× longer than ground truth.
+                            TABLE V                                 4) Robustness Loss: Fine-tuning on narrow data over-
+                 S CRIPT ACCURACY C OMPARISON                          writes acoustic robustness learned during self-supervised
+                                                                       pre-training
+             Model           Pre-LoRA   Post-LoRA
+             Whisper Small      6%         98%                    C. Practical Recommendations
+             MMS-1B            99%         77%
+                                                                     Recommendation 1 (Immediate Deployment): Prefer
+                                                                  language-specialized models (MMS-1B) for immediate de-
+B. Script Accuracy Analysis                                       ployment without adaptation, achieving superior zero-shot
+                                                                  performance.
+C. Phonological Error Patterns                                       Recommendation 2 (MMS-1B Fine-Tuning Safety):
+  Common confusion patterns in Bengali ASR:                       Avoid fine-tuning MMS-1B without substantial data (≥5,000
+  • Retroflex/alveolar confusion: ∼8-12% of phonological          samples) due to catastrophic forgetting risks.
+    errors                                                           Recommendation 3 (Whisper Recovery): Consider
+  • Aspiration distinctions: ∼5% error rate                       LoRA-based adaptation for Whisper as cost-effective salvage
+  • Vowel length contrasts: ∼8% errors                            approach when generalist models fail.
+  • Semivowel deletion patterns: ∼3-6% errors                        Recommendation 4 (Data Collection Priority): Prioritize
+                                                                  high-quality data collection as highest-impact development
+                     VIII. D ISCUSSION                            activity for any low-resource ASR initiative.
+A. Interpreting Zero-Shot Performance Divergence
+                                                                         IX. C ONCLUSION AND F UTURE D IRECTIONS
+  The 6.7× difference (181% vs. 27% WER) reflects funda-
+mental architectural choices:                                     A. Summary of Key Findings
+  Whisper’s Generalist Limitations:                                 1) Dramatic       Zero-Shot       Divergence:      Language-
+  1) Bengali underrepresented in 680K-hour training corpus             specialized MMS-1B (27.10% WER) vastly outperforms
+  2) Generalist architecture lacks explicit language condition-        generalist Whisper (181.13% WER).
+     ing                                                            2) LoRA Effectiveness Context-Dependent: 65% im-
+  3) Language model priors dominate acoustic signals, caus-            provement for broken models; 59% degradation for
+     ing hallucinations                                                optimized models when adaptation data insufficient.
+  4) Script confusion indicates category-level misclassifica-       3) Language-Specific Inductive Biases Critical: Explicit
+     tion                                                              language conditioning provides superior zero-shot per-
+                                                                       formance and adaptation stability.
+  MMS-1B’s Language-Specialized Advantages:
+                                                                    4) Small Datasets Pose Overfitting Risks: 500 sam-
+  1) Explicit language-specific adapters provide strong induc-         ples insufficient for preventing catastrophic forgetting in
+     tive bias                                                         highly optimized models.
+  2) Substantial Bengali audio in pre-training corpus
+  3) CTC architecture prevents hallucination patterns inher-      B. Research Questions Addressed
+     ent to sequence-to-sequence models
+                                                                     RQ1 Answer: Language-specialized models (MMS-1B:
+  4) Robustness to acoustic variation from diverse source
+                                                                  27.10% WER) vastly exceed generalist approaches (Whisper:
+     data
+                                                                  181.13% WER) on Bengali ASR.
+B. Understanding Fine-Tuning Trade-Offs                              RQ2 Answer: LoRA achieves substantial performance re-
+                                                                  covery (65% relative improvement) in catastrophically failing
+   Whisper LoRA Success Mechanism: Parameter-efficient
+                                                                  models with minimal training data.
+fine-tuning successfully address multiple failure modes:
+                                                                     RQ3 Answer: Models with strong zero-shot performance
+   1) Script association learning establishes Bengali-specific    may degrade significantly with small adaptation datasets, sug-
+       output mappings                                            gesting non-monotonic relationships.
+   2) Acoustic grounding reduces language model dominance            RQ4 Answer: Practitioners should: (a) prefer language-
+   3) Phonological adaptation captures Bengali-specific pho-      specialized models for immediate deployment; (b) avoid fine-
+       netic patterns                                             tuning without substantial data; (c) prioritize data collection
+   MMS-1B Catastrophic Forgetting Root Causes:                    infrastructure.
+   1) Insufficient Data Scale: 500 samples provide inade-
+       quate coverage of pre-training distribution breadth        C. Limitations
+   2) Distribution Shift: Mozilla Common Voice samples              1) Small evaluation set (100 utterances limits statistical
+       differ substantially from pre-training sources                  power)
+   3) Optimization Conflicts: LoRA updates conflict with            2) Minimal fine-tuning data (500 samples insufficient for
+       pre-trained parameter configurations optimized for broad        robust conclusions)
+       language coverage                                            3) Single training run without statistical variance estimation
+   4) Limited model scope (two architectures; many alterna-                     [12] H. R. G. and S. K., “Automatic speech recognition: A survey of deep
+      tives exist)                                                                   learning based end-to-end models,” Heliyon, vol. 10, no. 13, p. e33849,
+                                                                                     July 2024.
+   5) No systematic hyperparameter search                                       [13] T. N. Sainath, B. Kingsbury, A. Mohamed, and B. Ramabhadran,
+   6) Limited domain coverage (no specialized domain eval-                           “Convolutional, LSTM, fully connected DNNs for acoustic modeling,”
+      uation)                                                                        in Proc. ICASSP, 2015, pp. 4580–4584.
+                                                                                [14] A. Gulati et al., “Conformer: Convolution-augmented Transformer for
+D. Future Research Directions                                                        speech recognition,” in Proc. ICASSP, 2020, pp. 5874–5878.
+                                                                                [15] Z. Yang, Z. Dai, Y. Yang, J. Carbonell, R. Salakhutdinov, and Q.
+   1) Scale Fine-Tuning Data: Increase from 500 to                                   V. Le, “XLNet: Generalized autoregressive pretraining for language
+                                                                                     understanding,” in NeurIPS, 2019, pp. 5753–5763.
+      100,000+ samples for robust adaptation analysis                           [16] J. Devlin, M. Chang, K. Lee, and K. Toutanova, “BERT: Pre-training of
+   2) Advanced PEFT Techniques: Evaluate QLoRA, Prefix                               deep bidirectional Transformers for language understanding,” in Proc.
+      Tuning, and Adapter modules                                                    NAACL-HLT, 2019, pp. 4171–4186.
+                                                                                [17] S. Baevski, H. Zhou, A. Mohamed, and M. Auli, “Wav2vec 2.0: A
+   3) Catastrophic Forgetting Mitigation: Implement Elas-                            framework for self-supervised learning of speech representations,” in
+      tic Weight Consolidation and rehearsal-based ap-                               NeurIPS, 2020, pp. 12449–12460.
+      proaches                                                                  [18] A. Vaswani et al., “Attention is all you need,” in NeurIPS, 2017, pp.
+                                                                                     5998–6008.
+   4) Domain-Specific Evaluation: Assess performance on                         [19] D. Amodei et al., “Deep speech 2: End-to-end speech recognition in
+      specialized domains (medical, technical, conversational)                       English and Mandarin,” in Proc. ICML, 2016, pp. 173–182.
+   5) Multilingual Comparative Analysis: Extend evaluation                      [20] J. K. Chorowski, D. Bahdanaju, K. Cho, and Y. Bengio, “Attention-based
+                                                                                     models for speech recognition,” in NeurIPS, 2014, pp. 577–585.
+      to other low-resource languages (Oriya, Gujarati, As-                     [21] A. Graves, A. Mohamed, and G. Hinton, “Speech recognition with deep
+      samese)                                                                        recurrent neural networks,” in Proc. ICASSP, 2013, pp. 6645–6649.
+   6) Script-Aware Architecture Design: Develop architec-                       [22] J. Chorowski and N. Jaitly, “Towards better decoding and language
+                                                                                     model integration,” in Proc. Interspeech, 2017, pp. 523–527.
+      tures explicitly handling Abugida writing systems                         [23] Y. Park, W. Wan, and I. Lane, “A study on data augmentation for
+   7) Downstream Task Evaluation: Assess ASR perfor-                                 automatic speech recognition,” in Proc. Interspeech, 2020, pp. 2230–
+      mance on downstream NLP tasks (machine translation,                            2234.
+                                                                                [24] J. S. Chung, A. Senior, O. Vinyals, and A. Zisserman, “Lip reading
+      question answering)                                                            sentences in the wild,” in Proc. CVPR, 2017, pp. 6585–6594.
+   8) Inference Optimization: Explore model compression,                        [25] A. Mohamed et al., “The cascade transformer,” in Proc. EMNLP, 2021,
+      quantization, and edge deployment                                              pp. 10047–10061.
+
+                         ACKNOWLEDGMENT
+  The authors acknowledge the Mozilla Common Voice
+project contributors for providing open-source Bengali speech
+data, enabling this research.
+                             R EFERENCES
+ [1] M. S. I. Ridoy, S. Akter, and M. A. Rahman, “Adaptability of ASR
+     models on low-resource language: A comparative study of Whisper
+     and Wav2Vec-BERT on Bangla,” arXiv preprint arXiv:2507.01931, July
+     2025.
+ [2] A. Radford, J. W. Kim, T. Xu, G. Brockman, C. McLeavey, and A.
+     Sutskever, “Robust speech recognition via large-scale weak supervision,”
+     arXiv preprint arXiv:2212.04356, Dec. 2022.
+ [3] V. Pratap et al., “Scaling speech technology to 1,000+ languages,” arXiv
+     preprint arXiv:2305.13516, May 2023.
+ [4] E. J. Hu, Y. Shen, P. Wallis, Z. Allen-Zhu, Y. Li, S. Wang, L. Wang,
+     and W. Chen, “LoRA: Low-rank adaptation of large language models,”
+     in Proc. Int. Conf. Learn. Represent. (ICLR), 2022.
+ [5] P. S. A., S. M. Islam, M. S. Hossain, and M. Alamgir, “An end-to-end
+     Bengali speech-to-sign language generation using fine-tuned Whisper-
+     small ASR,” Research Square, Sept. 2025.
+ [6] J. Li and B. Rao, “Recent advances in end-to-end automatic speech
+     recognition,” APSIPA Trans. Signal Inf. Process., vol. 11, no. 1, pp.
+     1–25, Jan. 2022.
+ [7] A. Bapna et al., “mSLAM: Massively multilingual speech and language
+     modeling,” in Proc. NAACL-HLT, 2022, pp. 5464–5481.
+ [8] Y. Wang et al., “An overview of end-to-end automatic speech recogni-
+     tion,” arXiv preprint arXiv:2010.08090, 2020.
+ [9] S. L. Shazi, M. S. Islam, and M. S. Hossain, “A lightweight deep
+     learning model for ASR for Bengali language,” in Proc. ECCE, 2023,
+     pp. 1–6.
+[10] S. O. Akinola, P. O. Apeh, N. Alozie, H. Adelabu, and G. T. Uduwala,
+     “A systematic literature review on bias in ASR models for low-resource
+     African languages,” ACM J. Responsible Comput., vol. 5, no. 1, pp.
+     1–28, Oct. 2024.
+[11] BanglaASR contributors, “BanglaASR: Automatic speech recognition
+     for Bengali,” Hugging Face Model Repository, June 2023.
+
