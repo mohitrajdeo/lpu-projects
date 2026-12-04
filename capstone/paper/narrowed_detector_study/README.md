@@ -41,6 +41,14 @@ A separate **post-hoc onset audit** reanalyzes the same fresh cohort without cha
 
 On NAB AWS, rolling z produced new alert onsets in 25/27 complete scored windows and the rolling-z/forest union in 24/27. Outside-window alert-point shares were 1.23% and 12.67% over 48,147 points. These are window-relative activity measures, not measured false-positive rates or operator alerts. Three windows overlap fitting and 22 duplicate-timestamp rows are retained. The protocol was amended after an initial partial run exposed duplicates; this analysis is post-hoc. See `reproduction/nab_aws_fixed_policy_PROTOCOL.md` and `reproduction/nab_aws_fixed_policy_results.json`.
 
+## NAB threshold sensitivity (post-hoc)
+
+`reproduction/nab_validation_tail.py` applies the same 80/20 fit/calibration split within each 20% prefix to the 17 NAB AWS series. The fixed union produced new onsets in 24/27 eligible windows and the tail-calibrated union in 22/27; pooled outside-window alert activity rose from 13.97% to 14.65%, although it fell in 10 of 17 series. Outside-window activity is not a false-positive rate or official NAB score. Three labeled windows overlap the calibration tails. The analysis is post-hoc and separate from the Microsoft point-label evaluation and the earlier NAB full-prefix comparison. See `reproduction/nab_validation_tail_PROTOCOL.md` and `reproduction/nab_validation_tail_results.json`.
+
+```powershell
+python reproduction/nab_validation_tail.py --data-root <nab_cloud_snapshot>
+```
+
 ## Microsoft threshold sensitivity (post-hoc)
 
 `reproduction/microsoft_validation_tail.py` compares fixed component thresholds with per-series 99th-percentile thresholds from a separate finite-prefix tail. Both configurations use the same shorter fitting prefix and the same test suffix; 59 series qualify under the predeclared length rule, and one short series is excluded. No test labels set thresholds. For the union, pooled recall/FPR changes from 70.21%/16.76% to 58.85%/15.22%, while mean per-series FPR rises from 7.47% to 15.22%. False-positive ticks increase for 39 series, decrease for 18 and tie for two. The prefixes contain 543 positive-labeled fit points and 207 calibration points; labels were used only in this post-hoc contamination count. Results are exploratory, threshold quantiles are based on dependent time points, and this is not the full hybrid. The per-series aggregation was selected after examining the result; see `reproduction/microsoft_validation_tail_PROTOCOL.md`, `reproduction/microsoft_validation_tail_results.json`, and `reproduction/microsoft_validation_tail_audit_results.json`.
