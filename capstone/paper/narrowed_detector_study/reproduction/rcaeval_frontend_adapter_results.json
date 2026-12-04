@@ -1,0 +1,5055 @@
+{
+  "scope": "post-hoc adapted 2-feature frontend component, not full application",
+  "features": [
+    "frontend_cpu",
+    "frontend_mem"
+  ],
+  "files_found": 125,
+  "cases": [
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\adservice_cpu\\1\\data.csv",
+      "sha256": "42e972d3691a20a4db8b0864b50e88212dd24690252c6b29fdecb343e6e6d387",
+      "inject_sha256": "392017698b9b1df43c5b9a5e96dfb9c19676348d67d2ee6a4ad2061abe729112",
+      "fault": "cpu",
+      "fit_rows": 210,
+      "pretest_rows": 210,
+      "post_rows": 421,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 8,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 35.0,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 11,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 35.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\adservice_cpu\\2\\data.csv",
+      "sha256": "b03f8d9737661869dbd15e627cd56632a7fc6f407f075c6a0fb2899c518f8698",
+      "inject_sha256": "d6819c7dc9a5eef5aa2c0ee4ae2494c29ad5c68e2be6bfff450e1e3999c9529b",
+      "fault": "cpu",
+      "fit_rows": 210,
+      "pretest_rows": 210,
+      "post_rows": 421,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 6,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 25.0,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 2,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": true
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 12,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 10.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\adservice_cpu\\3\\data.csv",
+      "sha256": "440cfb7016885b19b8de4273ad118b66958fcdc8a33cdf1afa14db6c08d52776",
+      "inject_sha256": "e0f19a38dc3ed54b4e6ed544117b91d996c0a2098634070cd5937ef430a3e36d",
+      "fault": "cpu",
+      "fit_rows": 210,
+      "pretest_rows": 210,
+      "post_rows": 421,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 4,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 7,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\adservice_cpu\\4\\data.csv",
+      "sha256": "eadb255014de4c7ac03b983968bc8eaae0715d917895d87a5f4dde9311541b49",
+      "inject_sha256": "ee5d379440507cd245c81e08929295d9af1441c4d14541a116b95fb353e72337",
+      "fault": "cpu",
+      "fit_rows": 210,
+      "pretest_rows": 210,
+      "post_rows": 421,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 9,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 35.0,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 2,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 14,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 35.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\adservice_cpu\\5\\data.csv",
+      "sha256": "3d89c34ce249167cb49508b362c066863d1f6d8c52b59ced6ca041db5af23d68",
+      "inject_sha256": "4762d68f3b71195c32898e42aea31a6b69e0a21fa4fcaf9ae58aa30d445ef658",
+      "fault": "cpu",
+      "fit_rows": 210,
+      "pretest_rows": 210,
+      "post_rows": 419,
+      "rows_dropped": 2,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 2,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\adservice_delay\\1\\data.csv",
+      "sha256": "1e7684d5b1e2c3bb5fda47ad2e16389cdab1a6f91cd1c3e4f33aba4527fed5da",
+      "inject_sha256": "ad166a1b84a89404204f1f044c04a6a958dcd80bb108dd0735f67e8778fedc50",
+      "fault": "delay",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 2,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": true
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": true
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 2,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": true
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\adservice_delay\\2\\data.csv",
+      "sha256": "ea1a85c9ccb277c0d484adb74f9609cd073017e4ac9d8fdeaa873ded74e2fdf3",
+      "inject_sha256": "d84e4c362a60c615a87c0cf75437503c9ab4ed0ce2df88fff4de3493ea0044c1",
+      "fault": "delay",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 40.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\adservice_delay\\3\\data.csv",
+      "sha256": "d885c3111f7648edf8408c91a9578df3f60a56ac1f10646a32739fa852c232f6",
+      "inject_sha256": "1e681c9337fa1b86eaefed0b66438abc35b7166179e7e432c2fd35924ff2368f",
+      "fault": "delay",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": true
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 55.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\adservice_delay\\4\\data.csv",
+      "sha256": "8e1451ee25870d1a19f41622e62e8d624467ce48f812ad5a2f5726eb9e3c6c8b",
+      "inject_sha256": "6d348f0680bf4c5f971ea53bdb0755197a6aae949e5a7e2f367a61cfbdf42f7a",
+      "fault": "delay",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 2,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 25.0,
+          "active_at_injection": true
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 5,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 5.0,
+          "active_at_injection": true
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\adservice_delay\\5\\data.csv",
+      "sha256": "e2f4cebbe0cc1a3f898057ae7ebf8cbea7aec11ba158b0f50cfc96f7961a6ffd",
+      "inject_sha256": "30aa2090ce0aa53bfaccb737d1dfd2f2fbc68e1c21f3f42b833aaacdbd71a836",
+      "fault": "delay",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 2,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\adservice_disk\\1\\data.csv",
+      "sha256": "d9b742f8d4fd89d6e4618e0ad8908a6bc4cd8d938bceba73bbcd8ec374459f17",
+      "inject_sha256": "7611f2ad5546140fa48359848efc3d9f79a88ebddb51cb61d116ec78a8f9fd0c",
+      "fault": "disk",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 4,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 4,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\adservice_disk\\2\\data.csv",
+      "sha256": "be813f93ada2ce674242a6c8fa9580d586f485fc004585c1804db3a856122331",
+      "inject_sha256": "253de7a470f06d63ced1295daf5b0e11777ac376b7c4b5b048df295a1a49385e",
+      "fault": "disk",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 3,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 60.0,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 3,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 60.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\adservice_disk\\3\\data.csv",
+      "sha256": "3438c85d48d32e55cf31a6ea47fae7cf53af74b3bb7e3d9639118bc625c39c4d",
+      "inject_sha256": "1d77b9119592add1dbf01913a351a77c2414b9294aa1ecd67a8ad358ec53e24c",
+      "fault": "disk",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 3,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 5.0,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 3,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 15.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\adservice_disk\\4\\data.csv",
+      "sha256": "8f3f1448c2f34f7fca41bcc2d6e5915e970ff1bf7916c47eb8b99c3ab544ed7d",
+      "inject_sha256": "5c9f663cbfc441127c2f604ab120e6d98fbb08fcba1d42e68ef96d51ec267c2d",
+      "fault": "disk",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 4,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 30.0,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 4,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 0.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\adservice_disk\\5\\data.csv",
+      "sha256": "4490870d2e040f3bbb674f9a7b69e96c8cdd9efad9c8210b6bfe81fbd80b01ac",
+      "inject_sha256": "84ae15c6f84d0c8854d4f6383833639a82b02abc4b898ee3b412a8154a2cc005",
+      "fault": "disk",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 25.0,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 2,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 25.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\adservice_loss\\1\\data.csv",
+      "sha256": "33bde48bc79079effbf0e64866849ed40e1cfa256694a092335436870b3b8a4e",
+      "inject_sha256": "5f77840edbf18cad8bd56d15857390c4083fb5edf701254177046e87ea3b07e7",
+      "fault": "loss",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 3,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\adservice_loss\\2\\data.csv",
+      "sha256": "9e3b69af80979d2b6915f32489539bef73d8d2753d4a0805902d9cf54dc46c91",
+      "inject_sha256": "b4e88a89a2b5d1f361e0f86ca3f4eaa211db0058774428a21b69063104a19d73",
+      "fault": "loss",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": true
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 4,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": true
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\adservice_loss\\3\\data.csv",
+      "sha256": "4dae842bb6c8763d7c5ad3ccd3aadad680a17ad1b1172944c984c15174b69409",
+      "inject_sha256": "338fc9a5e8d322230fcff19ea2767aae960a59d5224f4f8c17f576c0a13b2e5a",
+      "fault": "loss",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 2,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 10.0,
+          "active_at_injection": true
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 2,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 10.0,
+          "active_at_injection": true
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\adservice_loss\\4\\data.csv",
+      "sha256": "2d64c52a4714aa940bbd8edf46c4df0a21cf460ff02e14979c4742f368646b49",
+      "inject_sha256": "1791aca0d9d7188fee83328672db93a8f3aba23c6487c670504fc5d5db91e4e5",
+      "fault": "loss",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 45.0,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 45.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\adservice_loss\\5\\data.csv",
+      "sha256": "06d587dcb6f830a5d2b999d4f5a5d0930c8f9d9c0dd1070351c6e101fd42ee2e",
+      "inject_sha256": "0c3d2c2cb9fdca6fae20ce2c9064169ce0616611e3265939d1349fa2233134ad",
+      "fault": "loss",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 2,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": true
+        },
+        "ewma": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": true
+        },
+        "cusum": {
+          "pre_alert_episodes": 2,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": true
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 2,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\adservice_mem\\1\\data.csv",
+      "sha256": "88ab90db9c7b5166d07920024681b26c31e76e6595ad2c2a764d75f3e23c5c4b",
+      "inject_sha256": "8fcb5305266f1cedaac5e77de60af13fae7f3129b16b14b172c5b76b4ba6b656",
+      "fault": "mem",
+      "fit_rows": 210,
+      "pretest_rows": 210,
+      "post_rows": 421,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 4,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 9,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 50.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\adservice_mem\\2\\data.csv",
+      "sha256": "51b815a3879ac993678fd773905fd661569c8f48688f747d6a26ca8d46d36628",
+      "inject_sha256": "d1c0c4bde97dca5efa03b59533c10cee3bb10f09f4e9f49ab30170105668635d",
+      "fault": "mem",
+      "fit_rows": 210,
+      "pretest_rows": 210,
+      "post_rows": 421,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 3,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 13,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 15.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\adservice_mem\\3\\data.csv",
+      "sha256": "0147670f22de36a5792584bddbcede545b99b0363e814325c637e3d4f061bb28",
+      "inject_sha256": "c976b4fbd812a98160eb1d2959c14160fd0e6ce0d2f041a289e60eda6c5a7a7a",
+      "fault": "mem",
+      "fit_rows": 210,
+      "pretest_rows": 210,
+      "post_rows": 421,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 4,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 45.0,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 15.0,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 10,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 10.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\adservice_mem\\4\\data.csv",
+      "sha256": "1c77b3435c5000fff5112739634df4b033d12c5ad5cb8c16b75eaa1c97cac21b",
+      "inject_sha256": "d00dcc4fad2d271f088f1c8b86254a200515a061187e6831b1fa1e47644e4456",
+      "fault": "mem",
+      "fit_rows": 210,
+      "pretest_rows": 210,
+      "post_rows": 421,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 3,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 9,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 15.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\adservice_mem\\5\\data.csv",
+      "sha256": "e638a48bfd6fbcf4ba9d53ee7697f82c0f67fcbda002dd1d8f9b08ff2fd52d52",
+      "inject_sha256": "1b61e04d3d6cb2bda9ced681e4918125abf36f01fcaae4b7ca31ee6b3955dd08",
+      "fault": "mem",
+      "fit_rows": 210,
+      "pretest_rows": 210,
+      "post_rows": 421,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 7,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 5.0,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 14,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\cartservice_cpu\\1\\data.csv",
+      "sha256": "b2e396b8e100534f9b7aaa2ad4f67596b33e205938e14a3d9d38529118f89475",
+      "inject_sha256": "72b74f590a5fdeb7f0df289b7afaa56a73108248600c824ac3e8ba99b13f5a6c",
+      "fault": "cpu",
+      "fit_rows": 210,
+      "pretest_rows": 210,
+      "post_rows": 421,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 13,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 22,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 15.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\cartservice_cpu\\2\\data.csv",
+      "sha256": "f84a91f584aade6775d01f45507ef3745e0d832efd1362b55f6907f4ddb23bcf",
+      "inject_sha256": "6f5008f7377bcaf563d5ee626408c8cf8cbbfaff10184d103e98a798dc3cd46c",
+      "fault": "cpu",
+      "fit_rows": 210,
+      "pretest_rows": 210,
+      "post_rows": 421,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 7,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": true
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\cartservice_cpu\\3\\data.csv",
+      "sha256": "bd17c0f115473b93b66add96f0c9d6b922cba18daf34352502af653c46b803b8",
+      "inject_sha256": "86ed153261f54f8cf0d745e2c865450f0e90211e11ef24c4a3874b549d7b7c73",
+      "fault": "cpu",
+      "fit_rows": 210,
+      "pretest_rows": 210,
+      "post_rows": 421,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 5,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 9,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 60.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\cartservice_cpu\\4\\data.csv",
+      "sha256": "bfbf0f971bd2bca1afe43a0076be013ddc7d1cf3672d79dba9a617aa2154c5a9",
+      "inject_sha256": "2b2f2ff05f22de055048f77358979316807c0982cabe8b7778c1fc79adadf3e1",
+      "fault": "cpu",
+      "fit_rows": 210,
+      "pretest_rows": 210,
+      "post_rows": 421,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 8,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 12,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\cartservice_cpu\\5\\data.csv",
+      "sha256": "b5eb93aa654e4c3d050c0472ce3201f68c2378aa8087b828ec9438a5786d8cf3",
+      "inject_sha256": "b322e2deb07aab511a773ddc2809adb3d3cabba9b383904d2f6d0cb9408c5a27",
+      "fault": "cpu",
+      "fit_rows": 210,
+      "pretest_rows": 210,
+      "post_rows": 421,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 6,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 18,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\cartservice_delay\\1\\data.csv",
+      "sha256": "ba24fe943b05348bcb0fe82fb6c9f332d3ab1572294f55accab4af3405437a4a",
+      "inject_sha256": "e91afb93ad52f2c685d3dae217fd92aa56a035f3a17f43510bfcc40248c72e6f",
+      "fault": "delay",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 0.0,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 35.0,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 0.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\cartservice_delay\\2\\data.csv",
+      "sha256": "1a341abc9bf9c29f00a7a27a7d9a3e29e50cab0583ca1dc98da09ff07b2b4d53",
+      "inject_sha256": "980f66603690e98054776802c98b230d7c0f4b2b0d42bcfb6a69d7082af075c5",
+      "fault": "delay",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 20.0,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": true
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 5,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 20.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\cartservice_delay\\3\\data.csv",
+      "sha256": "62c3a2ccf1edc3d5d7ed8b27d82e9218be5b5b6a421ff03b0ef826c382fa3d52",
+      "inject_sha256": "8e841ba139f7588c6e8aa2a794135b77a940977b2d20b6a674006f1c3dc8c917",
+      "fault": "delay",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 30.0,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 40.0,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 30.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\cartservice_delay\\4\\data.csv",
+      "sha256": "1aa6d7d058de200c3346eb2b3339cfdd2fd86619e070a3d127b35e0f1c32382f",
+      "inject_sha256": "cf0c20bfa9afd617b628a946ca5a995ebe450073a1f9cd7eab7221e01a99bf3c",
+      "fault": "delay",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 3,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 20.0,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 35.0,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 2,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": true
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 3,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 20.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\cartservice_delay\\5\\data.csv",
+      "sha256": "488c163608b17727672818c1d2b17c8ef83246776575a97bbefb038806d68e69",
+      "inject_sha256": "9a8ffd026d8687a16d19bb364e61e8ea1b2cc5e20e762eacc852e9968926f07c",
+      "fault": "delay",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 3,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 20.0,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 20.0,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 2,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 20.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\cartservice_disk\\1\\data.csv",
+      "sha256": "4b709d499b263e0588b44bd0b9189771a8fabc28431afd201588b1e2c43de63b",
+      "inject_sha256": "14d275f5816b6e94edc0b615941d78d49834eb3dfdedbf47f234a6ccb353e1f9",
+      "fault": "disk",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 3,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": true
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 2,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 10.0,
+          "active_at_injection": true
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\cartservice_disk\\2\\data.csv",
+      "sha256": "04431477f10fe157e781015164b8caa1e7b51184c54f27ec52fcb74ef251e7a5",
+      "inject_sha256": "4b3ba6da2977c0eb12f0a4fd6366ea3b1aa7cb68d1db46601c67a40c46bb56d4",
+      "fault": "disk",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 3,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\cartservice_disk\\3\\data.csv",
+      "sha256": "25a39aa53e8006d8d4ffa5f88af2526c65ed9cfbf133497f634bc4c7b64ea7de",
+      "inject_sha256": "c4af0046d759a33f8ab549b20db17c6e852250976d8dc07284af8ce0a1a0686e",
+      "fault": "disk",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": true
+        },
+        "ewma": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": true
+        },
+        "cusum": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": true
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": true
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\cartservice_disk\\4\\data.csv",
+      "sha256": "4dde9046faa0171712bb4363fd134993ed67d64349f53749bdd9cd9a17e20f4e",
+      "inject_sha256": "2b5963fba7347479c26129fdf4336755f88b9a235a52aeca78594e05fa4f9607",
+      "fault": "disk",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\cartservice_disk\\5\\data.csv",
+      "sha256": "88e3bc9bfaffcbffd07cf835fb506c6b10bce0a9a67d71fdd6c769460c816f5d",
+      "inject_sha256": "179026ad5296f7c01edcfaaf28b9255b9945c83f8b5eacd140372c41da8ce87d",
+      "fault": "disk",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 20.0,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 45.0,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 2,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 5.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\cartservice_loss\\1\\data.csv",
+      "sha256": "d3c8a8e2692af5e45be1bfa322740caecd9ed9cc08cc0629abccd76ae73464aa",
+      "inject_sha256": "18ab5493f5c5684338bbe734e55fb0c9038e75df5c59a07d3c17611daca59fe5",
+      "fault": "loss",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": true
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 4,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 15.0,
+          "active_at_injection": true
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\cartservice_loss\\2\\data.csv",
+      "sha256": "f78c4ef85572308fa2ee92e02736c5bcd37e960e84f8363b3fadffc8628e7f9d",
+      "inject_sha256": "c492e0445f3fc3d348efe56dbcefd65469e05528afb1085a62fc5beedfc61c6a",
+      "fault": "loss",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 2,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": true
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 3,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 5.0,
+          "active_at_injection": true
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\cartservice_loss\\3\\data.csv",
+      "sha256": "ec2f3fafa9941d418fe18d679ee09408293b77d5f453c4d100b6829d788f1dcf",
+      "inject_sha256": "0d084ac4f56dc69c35837ec1d8aca2bae5e27355e5b3b27dbb917006ea190a3b",
+      "fault": "loss",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 2,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\cartservice_loss\\4\\data.csv",
+      "sha256": "9e071012d3630e91a73202b19e609342bd8186e37383c65b460976713dd2f685",
+      "inject_sha256": "5e0749fb3a0d04ede3584c115b2fd42c0616042e03172fcbc34fa5e341a38d69",
+      "fault": "loss",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 2,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\cartservice_loss\\5\\data.csv",
+      "sha256": "71c71eb3531d060951f828d128e21992693e0f0ddc9df35da65ffe08a1bdbb75",
+      "inject_sha256": "535c0d9a71287daf0ba4707e7f80b0a74b39a7096703a3aaa4e822a324e3c11c",
+      "fault": "loss",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 3,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 10.0,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 4,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 25.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\cartservice_mem\\1\\data.csv",
+      "sha256": "de4eda2c6cc21444cd820c6a08c159a435a5183c05c4cac1bed168875f40afc5",
+      "inject_sha256": "2b7dfa4193e63e2a5abe88cc7435c0d0591ebbf703c9e1e7c7c77beefc7ca8e3",
+      "fault": "mem",
+      "fit_rows": 210,
+      "pretest_rows": 210,
+      "post_rows": 421,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 5,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 7,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\cartservice_mem\\2\\data.csv",
+      "sha256": "876f28ecdacb6c97abb6a51d06f8339fe7d326a06c1424f92a478dfb1e2ba4b0",
+      "inject_sha256": "c074aaa7ccf687af8e4fbf01e9137ee91fd987835e4df97d94c20ac5208a0063",
+      "fault": "mem",
+      "fit_rows": 210,
+      "pretest_rows": 210,
+      "post_rows": 421,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 3,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 7,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 30.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\cartservice_mem\\3\\data.csv",
+      "sha256": "d6b239770f4653c72266c2527dbf55d129f1d2c5af697b67911582c3152caea8",
+      "inject_sha256": "ada64b370897057044cfa9d049e4305175e7bcd68c9c4358b05cb8f211a14e6c",
+      "fault": "mem",
+      "fit_rows": 210,
+      "pretest_rows": 210,
+      "post_rows": 421,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 10,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 10,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 30.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\cartservice_mem\\4\\data.csv",
+      "sha256": "2e97e58631d87bfc032ac2aa6d6e017a800e42c298f325fa154c1541c8b46814",
+      "inject_sha256": "131661c4bdd74fde762fb08c5ea48dc470cc64d416187f7cbc27ca365cce8552",
+      "fault": "mem",
+      "fit_rows": 210,
+      "pretest_rows": 210,
+      "post_rows": 421,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 16,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 40.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\cartservice_mem\\5\\data.csv",
+      "sha256": "7040fe4ced8933a963449ec9cc5fb6cf46dddd13af4d080354e1971e579fc76a",
+      "inject_sha256": "57cf986d37ffd18f7126ff9f0ad9fb9d680543c3b3b2e37b6f9804c4b3c41a4d",
+      "fault": "mem",
+      "fit_rows": 210,
+      "pretest_rows": 210,
+      "post_rows": 421,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 30.0,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 2,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 8,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 30.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\checkoutservice_cpu\\1\\data.csv",
+      "sha256": "baa42073185c464d9e7d2d979de4af9c8ded8a85078cb21f22cd8a86d4551699",
+      "inject_sha256": "5d562cc312d14c858401638bf38ddc3ad35e2f2f873e3e0357fd28030c842f8a",
+      "fault": "cpu",
+      "fit_rows": 210,
+      "pretest_rows": 210,
+      "post_rows": 421,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 4,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 3,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 9,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 50.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\checkoutservice_cpu\\2\\data.csv",
+      "sha256": "a793bcb9ca9fef6e8ada13392311e46310fc1b59e652f68fbb37c849c62f29d4",
+      "inject_sha256": "9fec8c9f8d87af51dd64a330259dd166077d8b49cd4905c64764b4ee421f317a",
+      "fault": "cpu",
+      "fit_rows": 210,
+      "pretest_rows": 210,
+      "post_rows": 421,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 10,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 4,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": true
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 20,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\checkoutservice_cpu\\3\\data.csv",
+      "sha256": "32207dce1c526ad2565016bc6559fd59f7dd4baedcccfb04f951947fe82f19ac",
+      "inject_sha256": "014bcf281b62312b5c226b18b5e083b90b48dd1a20061b2e07dc7f4941402603",
+      "fault": "cpu",
+      "fit_rows": 210,
+      "pretest_rows": 210,
+      "post_rows": 421,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 7,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": true
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 16,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\checkoutservice_cpu\\4\\data.csv",
+      "sha256": "3047c41dbb35e0882621b4370225cbbd57d24e534a93ddc406bcb5202032f25a",
+      "inject_sha256": "014aab09738b61f945b3fbacc552884037b495833689f6b4050cb48dd68376da",
+      "fault": "cpu",
+      "fit_rows": 210,
+      "pretest_rows": 210,
+      "post_rows": 93,
+      "rows_dropped": 53,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 4,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 40.0,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 11,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 50.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\checkoutservice_cpu\\5\\data.csv",
+      "sha256": "1c8908745868a806d180786330bcc88a63f0d3a8eb9f70b190ac28d60dad582b",
+      "inject_sha256": "f2c95beaf178fd37ed1ba1fc9c175d9406818a0cfd91eb67e624b3c9b9a40ad6",
+      "fault": "cpu",
+      "fit_rows": 210,
+      "pretest_rows": 210,
+      "post_rows": 421,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 10,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 40.0,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 2,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 20.0,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 15,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 40.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\checkoutservice_delay\\1\\data.csv",
+      "sha256": "733a6540474d0ac55a61edb261f1e539b945e061946626ed79b19d493793f0bb",
+      "inject_sha256": "45c96e8b34292cef23442920aa0f4e67ed53384eb0e47c62e03b87f6ea7e5b77",
+      "fault": "delay",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 5,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 60.0,
+          "active_at_injection": true
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 50.0,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 6,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 60.0,
+          "active_at_injection": true
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\checkoutservice_delay\\2\\data.csv",
+      "sha256": "08a430fa1588730d98dec71e23c67d5d9fa7286d65ae3c90de8236c2a2f11ed6",
+      "inject_sha256": "539bbe2e715c86b7598883a9700225a1e5c865238af3a00f63b050c2f268233f",
+      "fault": "delay",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 15.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\checkoutservice_delay\\3\\data.csv",
+      "sha256": "0658f0307d6527a97561b6a4a99c5f883aefdc7c638bad83f9cc72a624df1307",
+      "inject_sha256": "2b63377e57d336cdcd006d2c926b2e6bf7dcf4800fa32006a634e4f166fe45dd",
+      "fault": "delay",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 3,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 5.0,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 15.0,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 10.0,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 2,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 30.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\checkoutservice_delay\\4\\data.csv",
+      "sha256": "6ab3bd40c9544e3d8c6aaf430fdab7900870dae196ac4da89940c0a7964bc958",
+      "inject_sha256": "9a5062a34b1ae701269faa3d7ac47deedf48610e8e4aba2f9ec3ef31c8fcdfaa",
+      "fault": "delay",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 4,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 40.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\checkoutservice_delay\\5\\data.csv",
+      "sha256": "7e52a8e5650b1b60e5eafec2a6946cb463e75a968cd58a16dfdc729948d3f7df",
+      "inject_sha256": "00a5f218db6b6a05e11d73627f7abc751883194bfb0b78598d35f7a722d29da4",
+      "fault": "delay",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 2,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 30.0,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 2,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\checkoutservice_disk\\1\\data.csv",
+      "sha256": "072e646eae5fbc53d68072a60e54fcf5d879665cc17ba74f0b37f21d080eaf6d",
+      "inject_sha256": "e36a1281ac4db480b4166a7677fac870a8bcbaa69cb51b908acce949bd4cf81b",
+      "fault": "disk",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 2,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 3,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 25.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\checkoutservice_disk\\2\\data.csv",
+      "sha256": "372656f4ea38118dddb10d9d3909db9e8fd99b5d1eaf007d7655abe9d7782397",
+      "inject_sha256": "8553f2a8530b2e640b82f4dc1389e48de2d92f645406626b1b80542c62c7f9e5",
+      "fault": "disk",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": true
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 5.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\checkoutservice_disk\\3\\data.csv",
+      "sha256": "1f5a9eead1c9b6738f65f919c64dca1fffb80df208214f372a19f90e4fc7bf10",
+      "inject_sha256": "86e70b2e4d8ffe23890f749e749fb0aa6bb0acd19dc3c49c4901d03be9c374a1",
+      "fault": "disk",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 3,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\checkoutservice_disk\\4\\data.csv",
+      "sha256": "fb2da0f3699b4ff2c8ab74eb5ee2e9e0cb2e0e7d654ee2003131eb76280fb14f",
+      "inject_sha256": "4d82559df977c103a62d07461ffbd4771846ca49b3e54d7679d7e3d1b38a56c0",
+      "fault": "disk",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 5,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": true
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": true
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 4,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 0.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\checkoutservice_disk\\5\\data.csv",
+      "sha256": "3a4ff5f87a19a8f0da02bed7f0fbe16e4aba26eba1cd08dff1f8e64d833f0195",
+      "inject_sha256": "902292ae0052066745d91bc35fdcceb7423b0621de4e49931f8d4d730e36d849",
+      "fault": "disk",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 3,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 15.0,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 25.0,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": true
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 2,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 15.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\checkoutservice_loss\\1\\data.csv",
+      "sha256": "b4b8ad43fb409756ab9cfd144017009da04ff8154e14bd93c71ea44107027165",
+      "inject_sha256": "1c8e3882d9d45e0d78a84bccd7e4931d0c9f351f834051411609828564bca1d3",
+      "fault": "loss",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 4,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 35.0,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 4,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 35.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\checkoutservice_loss\\2\\data.csv",
+      "sha256": "0392b5be29f82d795c4728609041b94d404fb0a22d83edbb72567cbd3f2e908c",
+      "inject_sha256": "1c185af3565849a34efd4b65b259fbba1c073ea2066f54f65c904ac981af562c",
+      "fault": "loss",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 4,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 5.0,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 5.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\checkoutservice_loss\\3\\data.csv",
+      "sha256": "3478fac8c504a516e90ed4aedc7270852c6afa37a5da035bf6e6b0991680f009",
+      "inject_sha256": "be7f2828af1fbee0ec2cb7fcb7e20a51944ff5468efdc2cf831bd0915a69f83f",
+      "fault": "loss",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": true
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\checkoutservice_loss\\4\\data.csv",
+      "sha256": "556e3e4bda90b70c80f618ab9d76a0d467a4fbadac430612e5071f792aecf3ca",
+      "inject_sha256": "fdcb5b4f62a08e46862924e918a1b31bc6aeb4c09470ae460e01da46a1d23bf0",
+      "fault": "loss",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\checkoutservice_loss\\5\\data.csv",
+      "sha256": "35b100bb9913d79f8901c1999414fb6230750394ee362adb5772075eb0a2878a",
+      "inject_sha256": "171b5ef1ee2e32cd541a4865ecad6383bfc09e397322c92ea3ed1ca399aa3051",
+      "fault": "loss",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 2,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 15.0,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": true
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 2,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 0.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\checkoutservice_mem\\1\\data.csv",
+      "sha256": "e6260e718fbd0393fec3182dbcdafac10125b4d919062c54b837990773ad203d",
+      "inject_sha256": "8f37f52ce6a97b86341b38905a8cf92b2b4e9c11c80ca3e44fda1042c6a29729",
+      "fault": "mem",
+      "fit_rows": 210,
+      "pretest_rows": 210,
+      "post_rows": 421,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 6,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 40.0,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": true
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 9,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 10.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\checkoutservice_mem\\2\\data.csv",
+      "sha256": "c86dbf8e72e24ead36cd52aea84eb308ddaba6bc6e596eb2f8c465e4e6da137b",
+      "inject_sha256": "5a6dd073a640f16fa583cd0549a4f77f9e1e811ee87dca43348bb81e49add5a7",
+      "fault": "mem",
+      "fit_rows": 210,
+      "pretest_rows": 210,
+      "post_rows": 421,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 3,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": true
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 14,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\checkoutservice_mem\\3\\data.csv",
+      "sha256": "eacf85c85d890a991974acf7267dbc82cf013cec958df544bcef9858a42813bb",
+      "inject_sha256": "7270b9fde362e7d9f3fd2085e3abb60671781186f438f3fcaf0b0475c49e8297",
+      "fault": "mem",
+      "fit_rows": 210,
+      "pretest_rows": 210,
+      "post_rows": 421,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 5,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 6,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\checkoutservice_mem\\4\\data.csv",
+      "sha256": "0e90d9dfc3f9f5eafbce408d3e0815f1ac6948f01d101948485edadac87c102f",
+      "inject_sha256": "7bc5e48e17273dd13ed6caad688c658ef4699ef0b581db5c1ca4b0c11675c933",
+      "fault": "mem",
+      "fit_rows": 210,
+      "pretest_rows": 210,
+      "post_rows": 421,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 17,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 55.0,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 16,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\checkoutservice_mem\\5\\data.csv",
+      "sha256": "0856e689e6d355071b2b2bd4d33da0dc5188997fff3eb6a65e73b8eecfb91c6c",
+      "inject_sha256": "9111f75c5385ec9fa9b64f55a44e313028244f3c597753caa7e937f454cb51ed",
+      "fault": "mem",
+      "fit_rows": 210,
+      "pretest_rows": 210,
+      "post_rows": 421,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 3,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": true
+        },
+        "ewma": {
+          "pre_alert_episodes": 5,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 30.0,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": true
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 18,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 40.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\currencyservice_cpu\\1\\data.csv",
+      "sha256": "edc33671e7286e5cbad4bb99d9179a76abe4c4098d1d4b97663dbe5251c6bc57",
+      "inject_sha256": "d2a0c0ecc8d8959dc9440e2acf891ca1507da20763eb1741292d3aa01e330bc5",
+      "fault": "cpu",
+      "fit_rows": 210,
+      "pretest_rows": 210,
+      "post_rows": 421,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 5,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 4,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 4,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\currencyservice_cpu\\2\\data.csv",
+      "sha256": "3642e64168b89cc2acfecc51e9a454c585c663a316517925ed666fe080a12db5",
+      "inject_sha256": "3704b2d5df1dd50474cafc4d8de4f9e33a3f286c6358de000ffa24b5afb45da5",
+      "fault": "cpu",
+      "fit_rows": 210,
+      "pretest_rows": 210,
+      "post_rows": 421,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 2,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 9,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 15.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\currencyservice_cpu\\3\\data.csv",
+      "sha256": "281cc54ad4665a80da77fbd3e70df30cf74a69bec7e020003ee9fa01afb992e6",
+      "inject_sha256": "f50a7b32d182738d750caa9779e31bead5ccec274356facfd081ee90a690ce0c",
+      "fault": "cpu",
+      "fit_rows": 210,
+      "pretest_rows": 210,
+      "post_rows": 421,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 7,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 15,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 35.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\currencyservice_cpu\\4\\data.csv",
+      "sha256": "7e8ca457a205fffb67bcd6de20247ca2b7552b772c98e2144f3c7dd43f4b7ce5",
+      "inject_sha256": "3b79b5377b3fa027d4d77a5ea5d5f726d7a1a852b0d589b62a4f3f5bc6e2c1bd",
+      "fault": "cpu",
+      "fit_rows": 210,
+      "pretest_rows": 210,
+      "post_rows": 421,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 2,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 11,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\currencyservice_cpu\\5\\data.csv",
+      "sha256": "7fd5d4c1f81d708b8205bd55eefe786f2a4735c939a236d665ceab3f090a1dae",
+      "inject_sha256": "8ec76b4540a9c29009bb75885e8eed86f127dda82936685f89ac6df4f69b968e",
+      "fault": "cpu",
+      "fit_rows": 210,
+      "pretest_rows": 210,
+      "post_rows": 421,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 2,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 2,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 9,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\currencyservice_delay\\1\\data.csv",
+      "sha256": "2e6be99e3c21d8943e1ab7656433016d0fe7e915f26d3d14e036ad8ebd8876c6",
+      "inject_sha256": "c358c0b5687a7e28205ffc9605a875520611bee194383b8da42299006ce88dd4",
+      "fault": "delay",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 15.0,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 35.0,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 20.0,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 2,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\currencyservice_delay\\2\\data.csv",
+      "sha256": "6356ce8c86c74e8b2c4065a86a1a4e6c01373da15df3bc3641d72d209e46580f",
+      "inject_sha256": "c987520633b34e174053b3239f731be8f29250939042601d9f117ed07511a3d6",
+      "fault": "delay",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 45.0,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 45.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\currencyservice_delay\\3\\data.csv",
+      "sha256": "e976e16135ac486029f68906a7d20c047321c0866efb08c72d90ec3b28d301f7",
+      "inject_sha256": "172facccf0ef02690c48942ed14f1cad5854324fa0b2f5fbce96b5d816c9f2e0",
+      "fault": "delay",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 20.0,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 40.0,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 20.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\currencyservice_delay\\4\\data.csv",
+      "sha256": "22558d8d2c03a202d734b8ee620468ff9764c1b2c06af66b9651990b6fc086fc",
+      "inject_sha256": "4b72f279cc8113033ed627927055f794df493257ca95a30731d82973211f9346",
+      "fault": "delay",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 2,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 10.0,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 25.0,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 35.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\currencyservice_delay\\5\\data.csv",
+      "sha256": "49a1824988af1dd3a9c14aceaade4ae0fe67aef19ea6ec6b465260a6701c6573",
+      "inject_sha256": "4fcd3bb2f5495558f44fe5fcb3f88de578d9744de157566de18397a5f40406b5",
+      "fault": "delay",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 50.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\currencyservice_disk\\1\\data.csv",
+      "sha256": "5bef83789d50b31760330f8b6e311e96925e5afbdca370b1b0b5956511557b95",
+      "inject_sha256": "0466401755aec71a9f0dc7108d58f0508a51ee40ee2f36a23a99120b181d0899",
+      "fault": "disk",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 5,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 10.0,
+          "active_at_injection": true
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 2,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": true
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 20.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\currencyservice_disk\\2\\data.csv",
+      "sha256": "354c37d7d918035a6969fd9587606494037558e2517dfe8091d1e044bed2dfab",
+      "inject_sha256": "3ee963731883df4c52652db6fa60d77f4f76671e347558a28f9fce5516e3131e",
+      "fault": "disk",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 45.0,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 15.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\currencyservice_disk\\3\\data.csv",
+      "sha256": "d69d18ee15628d67d8cd5a89609fe8a18cff9cc8a9308884de62a41808f16d89",
+      "inject_sha256": "58e04b8fac33734fc64a95a7a627adfd10f5a380a570e5c0b154530574eedf14",
+      "fault": "disk",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\currencyservice_disk\\4\\data.csv",
+      "sha256": "490ca118c3b9dff3a0ff2c679a07f6b1a1e2eac4499b5f9448d9067613d110ce",
+      "inject_sha256": "c45d1a5dd7f1b9a7c4d0085a136ce9dc15ac5f908a224cb76a7f6145f50b7d3b",
+      "fault": "disk",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 2,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 15.0,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 3,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 15.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\currencyservice_disk\\5\\data.csv",
+      "sha256": "e05ea6f968bdeec651cc2e03de1687a90d59d49d28c36c049b5e83055b2b307e",
+      "inject_sha256": "4a91d2e3a5d36e14065b5b72e557fd1ebaee78d25e45cd657d452368a8593825",
+      "fault": "disk",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 40.0,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 40.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\currencyservice_loss\\1\\data.csv",
+      "sha256": "0f0696adf49e74c659a40f957a2907d3dc5802e2b3109d8a8ced4acb73ce9a50",
+      "inject_sha256": "88b1d438326be4ecc41493b7f4b179f5c6a8b144280bf68e6bfd96dc1d8c3491",
+      "fault": "loss",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 30.0,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 45.0,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 30.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\currencyservice_loss\\2\\data.csv",
+      "sha256": "d39ffeda888fc54236e6ff88a912015544b75b9755841e5297ccab1bfa17f67f",
+      "inject_sha256": "e784fffdb08733398f029485f2988788c4660b49aabf823ee06971b3b60b7387",
+      "fault": "loss",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\currencyservice_loss\\3\\data.csv",
+      "sha256": "88384e98b7c77d4bea628fa1e830b80f2dd74a05599aacf494782db012144954",
+      "inject_sha256": "f6ce5c8393643ff553e1972e57a247329334a8a6678f2388769eeb8a70e424b1",
+      "fault": "loss",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 4,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 15.0,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 50.0,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 4,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 15.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\currencyservice_loss\\4\\data.csv",
+      "sha256": "373327c2fbb95651c443f28f9d433a9867c66d1c48d46c83db11c6a1fad8b5a2",
+      "inject_sha256": "d413b5255b75a416e0c8056460a4d2ce382b87d3fd8d641865c8de52bec13f5f",
+      "fault": "loss",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 20.0,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": true
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\currencyservice_loss\\5\\data.csv",
+      "sha256": "e9c158b2dc9175419c9d69330e11a99dc36d4eee26f6d9b0f7627f10f6c318e7",
+      "inject_sha256": "8e4f584d3700d0e65bd840540f2748c8b3d9f8101465804771dc7156db5b1a9b",
+      "fault": "loss",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 15.0,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 30.0,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 15.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\currencyservice_mem\\1\\data.csv",
+      "sha256": "8c73f8261a5a271a8b5fe9a7c7aae0e45cca9650ed76131e9d98fb43ac729400",
+      "inject_sha256": "83e835b4d39d0e666c79335520a3c23a543685a1b26b42d7a5ccdd6ebfedc259",
+      "fault": "mem",
+      "fit_rows": 210,
+      "pretest_rows": 210,
+      "post_rows": 421,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 3,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 35.0,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": true
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 10,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 10.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\currencyservice_mem\\2\\data.csv",
+      "sha256": "2fab13602ffd5c75ab417c2da91b1642af40a1d496ecf3ed027c16c64b8b9b0a",
+      "inject_sha256": "d3bf80e4406851b9dc090d0ffd2b68700ce909f968bf5869adf92d7490722d21",
+      "fault": "mem",
+      "fit_rows": 210,
+      "pretest_rows": 210,
+      "post_rows": 421,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 8,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 15.0,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 30.0,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 20.0,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 13,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 15.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\currencyservice_mem\\3\\data.csv",
+      "sha256": "0e395ed0bd9a5cb64b24066937253ef4cee07482079b2f1fcf7efbaf6ca03ee9",
+      "inject_sha256": "7bf702cce2d56b999fca7784db904ec8bc1ae4ab8eab0c5a366950196ed3d181",
+      "fault": "mem",
+      "fit_rows": 210,
+      "pretest_rows": 210,
+      "post_rows": 421,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 5,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 10.0,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 60.0,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 45.0,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 16,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 10.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\currencyservice_mem\\4\\data.csv",
+      "sha256": "5aa7af1460934e9061bf14cb6b6e30850b9408d8dd705b261867401a507e3a44",
+      "inject_sha256": "1431f681e03a5b9f91c9814d688e0192f92cee11a08beed8493d0910de3eaebb",
+      "fault": "mem",
+      "fit_rows": 210,
+      "pretest_rows": 210,
+      "post_rows": 421,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 3,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 35.0,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 40.0,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 9,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 25.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\currencyservice_mem\\5\\data.csv",
+      "sha256": "d6b874b3ada092e69a4b4f89381d54bed3c459c7147d809d96a87a843c0abebb",
+      "inject_sha256": "51731af7bb2ae45814048a15d504672740bbf369ee6a47c28d5db86f2916cb70",
+      "fault": "mem",
+      "fit_rows": 210,
+      "pretest_rows": 210,
+      "post_rows": 421,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 5,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 25.0,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 16,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 25.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\productcatalogservice_cpu\\1\\data.csv",
+      "sha256": "0ec89eb2d7f66459e3dd1d41d1a810905ca2da12b51641ae09e0685597cceae6",
+      "inject_sha256": "7d6322b6de321ced64d5af25f12084ecb96d90a28e59620247158f51b3a72618",
+      "fault": "cpu",
+      "fit_rows": 210,
+      "pretest_rows": 210,
+      "post_rows": 421,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 4,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": true
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 10,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 60.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\productcatalogservice_cpu\\2\\data.csv",
+      "sha256": "83b8cf61cc0061cd9fadbde47e330c3cdd3fc5ed938e5201d533f529b879eb03",
+      "inject_sha256": "894e9b338721dd92fd7061676231d1355bb5f903cee0efeac9914b880f0c6f90",
+      "fault": "cpu",
+      "fit_rows": 210,
+      "pretest_rows": 210,
+      "post_rows": 421,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 5,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 15.0,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 2,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 11,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 15.0,
+          "active_at_injection": true
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\productcatalogservice_cpu\\3\\data.csv",
+      "sha256": "a789527874f5bbb7254d307e2ac22df5894dce8277b4bb37e35e3725708f0e04",
+      "inject_sha256": "fb8cb94e0ab1a8ee4ac4ae1c4ec0f315094a5bda808ed9e3626eaf116299d028",
+      "fault": "cpu",
+      "fit_rows": 210,
+      "pretest_rows": 210,
+      "post_rows": 421,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 3,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 2,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 7,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\productcatalogservice_cpu\\4\\data.csv",
+      "sha256": "5591e54a4288716d46c983b20bbda8357ed2b834a5b60adf496618554b5ec582",
+      "inject_sha256": "1ebdcf7f2a78859e806600237a71391d0abbfaeab21bfbf995f877767211666d",
+      "fault": "cpu",
+      "fit_rows": 210,
+      "pretest_rows": 210,
+      "post_rows": 418,
+      "rows_dropped": 3,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 6,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 50.0,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 9,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 50.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\productcatalogservice_cpu\\5\\data.csv",
+      "sha256": "0bf22668fcd55f1f9856887a6d8ae1666bc4cd080fe09b95de6ba61ae7451ce3",
+      "inject_sha256": "bbe1a8d6c8136bf6140d970bd1dc1fef06f21ebc558fd15bffc5c3f6867929d9",
+      "fault": "cpu",
+      "fit_rows": 210,
+      "pretest_rows": 210,
+      "post_rows": 421,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 7,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 15,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 30.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\productcatalogservice_delay\\1\\data.csv",
+      "sha256": "a774197d7f8cefc2a2c7a055a647a3cf5635def928c51f112ac0570e763f3556",
+      "inject_sha256": "2bf32047f98d9e98f74b21eb576eb86e4df650a54aa34cbb0ecc77f06ddc9581",
+      "fault": "delay",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 3,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 20.0,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 30.0,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 30.0,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 2,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 20.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\productcatalogservice_delay\\2\\data.csv",
+      "sha256": "f7a72b885604ef19349a81aa1e2249d19e1a1bc539856f180436f754b85c6629",
+      "inject_sha256": "0027d2bd3073f7bca964bef3c15b2fcdb460bca71a8c042d9707ce4e482a8fe1",
+      "fault": "delay",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 10.0,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 30.0,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 25.0,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 3,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 40.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\productcatalogservice_delay\\3\\data.csv",
+      "sha256": "52dd82cf30f9e0d8553e0fc78c00195e76ce16d957298df3b85b664399cdcf3f",
+      "inject_sha256": "889f4eaef9f57f14ce3a3b68d7327f07bf8894cab8149d6626219f37b963a3e2",
+      "fault": "delay",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 3,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 20.0,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 30.0,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 25.0,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 4,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 35.0,
+          "active_at_injection": true
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\productcatalogservice_delay\\4\\data.csv",
+      "sha256": "ff0ad569a2b2f8b79f5166a11a305c28bda87cf22c28696ab5b8fec91f0b21c0",
+      "inject_sha256": "0b1d3b8bca00dd2aa434e5261762b0d8bce46e260dfda4f6fe2dcd904d58ed97",
+      "fault": "delay",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 10.0,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 30.0,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 10.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\productcatalogservice_delay\\5\\data.csv",
+      "sha256": "da3859965e7db9e5da496a0d3e9aae408a85e7833c3943242b16dfbd32be05ae",
+      "inject_sha256": "e553b2803fa8ec6b18446148f562628b444a473500aff3d3f07702f09427461d",
+      "fault": "delay",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 15.0,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 30.0,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 25.0,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 15.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\productcatalogservice_disk\\1\\data.csv",
+      "sha256": "80add2cae35a7a9f5f431fc3da85a48c752a54be2dcb0bc805c00ccaa2315519",
+      "inject_sha256": "b56adac97771aa38e0a1b097ea4b104155c55b47a9c61799cc38fd6eff66b64d",
+      "fault": "disk",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 55.0,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": true
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 3,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 35.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\productcatalogservice_disk\\2\\data.csv",
+      "sha256": "8fc7088fd1aa9a3ac456b695743cd52734c1447d768432c4e79bf0dc246c08d3",
+      "inject_sha256": "a64e5f26863e03d173c2e234a5e9563339df612fc18ab12023e2194241f71063",
+      "fault": "disk",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 3,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 25.0,
+          "active_at_injection": true
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 0.0,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": true
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 2,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 5.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\productcatalogservice_disk\\3\\data.csv",
+      "sha256": "1fff50a2b5ba270e6ea2f3c2d4e139e8c76ec9913fc5cfd5a8b72cef2c52fb6e",
+      "inject_sha256": "4919f139bc06b68410ec3ce132810c10dcffbbae9ccf59198cdc74fd058e33cf",
+      "fault": "disk",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 2,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 55.0,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 2,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 55.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\productcatalogservice_disk\\4\\data.csv",
+      "sha256": "769c3c05e2e6017a54d18d49f7bca725ce3f8f3fa6a04257c747c11d8be7b823",
+      "inject_sha256": "7e6a2bb19749eac8b75e4caae5a28f52a8eb80ae870836f95214aa6a00aa966e",
+      "fault": "disk",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\productcatalogservice_disk\\5\\data.csv",
+      "sha256": "90c4742952cce5e390ce6bad3b8b0477662180e706df1b27360674c82c28bf5e",
+      "inject_sha256": "fa6a3f5576e86402417baa92802194d19a4ac1a9a771c12b4054d489dc8534fe",
+      "fault": "disk",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 4,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 0.0,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 3,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 0.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\productcatalogservice_loss\\1\\data.csv",
+      "sha256": "a0543bf962020e9e3acda5b726f06681fdedf2b9baa1b8d6e40680ff4a6102ec",
+      "inject_sha256": "43d58fdd8783811d57b9f17137d58b50f3f2f85fc7cd03f10ced9366951f51c6",
+      "fault": "loss",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 3,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 40.0,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 60.0,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 3,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 40.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\productcatalogservice_loss\\2\\data.csv",
+      "sha256": "c559a37cac9c941f2d3aa445ee53350826a1b46403c3f14d700e4d3e804b5ec1",
+      "inject_sha256": "240ca16053f547be21710431eda2b4cc2b47d216f3ace3189a2ddf94fe0a0b01",
+      "fault": "loss",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 30.0,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 30.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\productcatalogservice_loss\\3\\data.csv",
+      "sha256": "32011295979a3a9d6a0c201c0fb0a49e3775236da61506abca5ef2f3e51a83c9",
+      "inject_sha256": "4fc009dc8c7ed554da7a3d65d72bcc34abeb504626fa34d77b90bf5e78646c01",
+      "fault": "loss",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 2,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 55.0,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": true
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 3,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 20.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\productcatalogservice_loss\\4\\data.csv",
+      "sha256": "549582989f1f663d259d34b536de5a44d611477a43db72fd71ab2a1a04d0de25",
+      "inject_sha256": "509538e147496af704663084a6a8132b8ffa9755073febdb8aa5ea5bc85f3dc6",
+      "fault": "loss",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 2,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 50.0,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": true
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 3,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 35.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\productcatalogservice_loss\\5\\data.csv",
+      "sha256": "2511b738db7d3cd7c5d5faa9e7afc635ceb4c3e5968ce104b794b1a9954224e6",
+      "inject_sha256": "b98e8b195bf08a8f1ed84bdc6cdca165180abafc9a78e2f2d41b0a39f5c243a8",
+      "fault": "loss",
+      "fit_rows": 36,
+      "pretest_rows": 36,
+      "post_rows": 73,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 15.0,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.05,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 4,
+          "pre_hours": 0.05,
+          "event_onset_60s": true,
+          "delay_s": 15.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\productcatalogservice_mem\\1\\data.csv",
+      "sha256": "2a70573b6eae8bc43183b3e3d58cb36a34b25a791796430d60293e6b3bb9b37e",
+      "inject_sha256": "c8302837704e4d94ebe70e631fda12736f304925dbaa8b47014801db4dcda773",
+      "fault": "mem",
+      "fit_rows": 210,
+      "pretest_rows": 210,
+      "post_rows": 421,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 4,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 10.0,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 30.0,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 4,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 10.0,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 13,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 0.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\productcatalogservice_mem\\2\\data.csv",
+      "sha256": "8a502b8b87ba7a444e963c496606eb2ba7e39773a5227cc5de376ae565c1eec9",
+      "inject_sha256": "0de7d8ded29ad7d23f2e042d6d4c2a44de54a7787925248bee3518ca19ed7c85",
+      "fault": "mem",
+      "fit_rows": 210,
+      "pretest_rows": 210,
+      "post_rows": 421,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 6,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 25.0,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 60.0,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 1,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": true
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 7,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 35.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\productcatalogservice_mem\\3\\data.csv",
+      "sha256": "fffb2d1c28cf134b9a847c4544cf89b0aec70406ed661f56c28a06b55f21b32a",
+      "inject_sha256": "9d3204127bfe328634854b1132f8d6e9568bbf89c97c478a85b6b233af087ac3",
+      "fault": "mem",
+      "fit_rows": 210,
+      "pretest_rows": 210,
+      "post_rows": 421,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 4,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 10.0,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 40.0,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 25.0,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 9,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 10.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\productcatalogservice_mem\\4\\data.csv",
+      "sha256": "727838c8d3cbc62ee7ff787760702dad798bab035e76d0e5a28304203c1b11f4",
+      "inject_sha256": "dee60370535327d444ba669e2bdf6e496771211206450ca40187de2fef6a8d6d",
+      "fault": "mem",
+      "fit_rows": 210,
+      "pretest_rows": 210,
+      "post_rows": 421,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 5,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 20.0,
+          "active_at_injection": false
+        },
+        "ewma": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": false
+        },
+        "cusum": {
+          "pre_alert_episodes": 0,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 40.0,
+          "active_at_injection": false
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 7,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": true,
+          "delay_s": 20.0,
+          "active_at_injection": false
+        }
+      }
+    },
+    {
+      "path": "datasets\\rcaeval_re1\\extracted\\RE1-OB\\RE1-OB\\productcatalogservice_mem\\5\\data.csv",
+      "sha256": "4e160d188bd752847f74d48b445ec3d57e3da15b8307d85894bcdffa5b731a14",
+      "inject_sha256": "8e2486040aa30af01a4908a3dbb75b2bebc66968e9b104c566ccd24ba0ea5ed6",
+      "fault": "mem",
+      "fit_rows": 210,
+      "pretest_rows": 210,
+      "post_rows": 421,
+      "rows_dropped": 0,
+      "policies": {
+        "static_3sigma": {
+          "pre_alert_episodes": 10,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": true
+        },
+        "ewma": {
+          "pre_alert_episodes": 3,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": true
+        },
+        "cusum": {
+          "pre_alert_episodes": 3,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": true
+        },
+        "adapted_application_hybrid": {
+          "pre_alert_episodes": 15,
+          "pre_hours": 0.2916666666666667,
+          "event_onset_60s": false,
+          "delay_s": null,
+          "active_at_injection": true
+        }
+      }
+    }
+  ],
+  "failures": [],
+  "summary": {
+    "static_3sigma": {
+      "event_onsets_60s": 66,
+      "cases": 125,
+      "pre_alert_episodes": 388,
+      "pre_hours": 18.333333333333357,
+      "pooled_episodes_per_hour": 21.163636363636336,
+      "active_at_injection": 15
+    },
+    "ewma": {
+      "event_onsets_60s": 15,
+      "cases": 125,
+      "pre_alert_episodes": 12,
+      "pre_hours": 18.333333333333357,
+      "pooled_episodes_per_hour": 0.6545454545454537,
+      "active_at_injection": 3
+    },
+    "cusum": {
+      "event_onsets_60s": 28,
+      "cases": 125,
+      "pre_alert_episodes": 70,
+      "pre_hours": 18.333333333333357,
+      "pooled_episodes_per_hour": 3.8181818181818135,
+      "active_at_injection": 27
+    },
+    "adapted_application_hybrid": {
+      "event_onsets_60s": 88,
+      "cases": 125,
+      "pre_alert_episodes": 721,
+      "pre_hours": 18.333333333333357,
+      "pooled_episodes_per_hour": 39.32727272727268,
+      "active_at_injection": 13
+    }
+  },
+  "provenance": {
+    "protocol_sha256": "6a8f4a69be6c87c9be3f89afc71b879cd52d0607e7e935f850018a3618b4badc",
+    "script_sha256": "460beaebe9926107cdcadaf4e1a390d5458c8bd4043120028569fb0b847e4832",
+    "application_sha256": "96694a40fa52e13ef105d5d8b6f39025c1cd2f81768f32d8f5a6ea6e972724dd",
+    "python": "3.13.1",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "sklearn": "1.9.1",
+    "seconds": 402.67920565605164
+  }
+}

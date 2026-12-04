@@ -189,13 +189,6 @@ Table~\ref{tab:shared-cohort} reports the 100-seed replication (202--301). CUSUM
 
 Across 300 labelled-region opportunities, new onsets occurred in 300 static, 212 calibrated-hybrid, 186 uncalibrated-hybrid, 200 EWMA, 210 CUSUM, and 218 standalone-forest regions. Mean negative-label onsets per trace were 1.00 for EWMA, 47.49 for CUSUM, and 88.85 for the calibrated hybrid. These label-relative counts are not operator pages and do not identify the cause of policy differences.
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.98\columnwidth]{figures/shared_cohort_tradeoff.png}
-\caption{Recall versus false-positive rate on the extended synthetic cohort (seeds 202--301). Points show means; bars show sample SD across 100 traces.}
-\label{fig:shared-cohort-tradeoff}
-\end{figure}
-
 \begin{table*}[t]
 \centering
 \caption{Matched replication on seeds 202--301; mean $\pm$ sample SD over 100 traces. FP ticks are negative-label samples with an alert, not operator notifications. Holm $p$ is for the paired FP-tick contrast with calibrated hybrid.}
@@ -219,6 +212,9 @@ Standalone Isolation Forest & $42.93\pm5.29$ & $90.32\pm4.81$ & $32.30\pm6.50$ &
 \subsection{Alternate-generator stress test}
 On burst traces, EWMA achieved mean recall/FPR/F1 of 98.83/1.69/95.98\%, versus 76.02/27.98/53.03\% for calibrated hybrid. On demand drops, EWMA recall was 0\%, while the hybrid achieved 84.50\% recall and 29.08\% FPR. The upper-only EWMA and static rules cannot directly detect decreases, explaining part of this reversal. Results are post-hoc and conditional on these artificial fault shapes.
 
+\subsection{Recorded microservice telemetry replay}
+In a post-hoc RCAEval RE1 Online Boutique replay~\cite{rcaeval}, all 125 injected-fault recordings shared frontend CPU and memory metrics; other application inputs were not consistently available. We adapted the application's forest to these two recorded features, omitted its critical rules, and disabled its optional temporal model. A per-recording pre-injection prefix fitted each method; the remaining pre-injection period measured alert episodes. Sampling every fifth row, the adapted hybrid produced a new onset within 60 s in 88/125 injections and 39.33 pre-injection episodes/hour; static 3-sigma, EWMA, and CUSUM yielded 66/125 and 21.16/hour, 15/125 and 0.65/hour, and 28/125 and 3.82/hour, respectively. These fixed baselines were not matched at equal alert budgets. Injection is not verified impact onset, and episodes are not operator pages. This offline adaptation tests neither the complete application nor Kubernetes recovery.
+
 \subsection{Sensitivity to memory-ramp onset labels}
 On seeds 102--121, moving the memory-ramp label from sample 720 to injection at 650 changed calibrated mean false-positive ticks from 356.80 to 287.05 and recall from 93.21\% to 94.58\%; labels remain generator-defined.
 
@@ -240,7 +236,7 @@ In matched synthetic cohorts, EWMA and CUSUM improved F1 over the calibrated hyb
 
 \section{Reproducibility and Availability}
 
-Code, protocols and results are available at the fixed snapshot \url{https://github.com/mohitrajdeo/lpu-projects/tree/d57356b12bb8c989f14bb8a80d0aa0edb5a151bb/capstone}. Microsoft is commit-pinned; AIOps and SMD are not redistributed. SMD is pinned to the OmniAnomaly repository~\cite{omnianomaly_repo}; protocols are local records, not external registrations.
+Code, protocols and results for the original study are available at \url{https://github.com/mohitrajdeo/lpu-projects/tree/d57356b12bb8c989f14bb8a80d0aa0edb5a151bb/capstone}. The RCAEval replay files are in the repository's \path{capstone/paper/narrowed_detector_study/reproduction} directory. Microsoft is commit-pinned; AIOps and SMD are obtained from their sources. SMD is pinned to the OmniAnomaly repository~\cite{omnianomaly_repo}; protocols are local records, not external registrations.
 
 \section{Conclusion}
 
