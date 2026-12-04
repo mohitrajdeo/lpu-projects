@@ -6,16 +6,17 @@ The current review PDF is a six-page IEEEtran conference-format draft: `Calibrat
 
 ## Scope
 
-The paper reports six dataset evaluations and one exploratory Kubernetes pilot:
+The paper reports multiple separate evaluations and an exploratory Kubernetes study:
 
 - Validation-only calibration of an existing detector on one synthetic microservice telemetry generator (calibration seeds 42--61; primary held-out seeds 102--121).
 - An earlier exploratory matched comparison of six fixed policies on seeds 182--201, reported separately because its results informed later study design, plus an extended 100-seed matched cohort on seeds 202--301. The cohorts are reported separately and are not pooled.
+- A separate researcher-designed autoregressive generator with burst, ramp and demand-drop fault families, tested on 20 seeds per family with the same fixed policies. It is a post-hoc synthetic stress test, not independent production validation.
 - A fixed, univariate component comparison on a pinned snapshot of Microsoft's public Cloud Monitoring Dataset. It does **not** evaluate the complete five-feature application detector.
 - An event-level component evaluation on AIOps Challenge 2020 Stage One telemetry: 33 of 70 documented injected-fault events are eligible under the frozen target-KPI and chronological-split rules. This is not a natural-incident or full-pipeline test.
 - Fixed multivariate baselines on the public Server Machine Dataset (SMD): 28 server entities, 38 metrics, and official train/test/test-label files. SMD is server telemetry, not microservice telemetry.
 - An exploratory fixed-rule comparison on 17 NAB AWS series and 27 eligible anomaly windows, with the same univariate components and a chronological 20% fitting prefix. It is not an official NAB score.
 
-The study proposes no new detector and makes no full-application recovery, production-readiness, operator-alert-reduction, or cross-workload generalization claim. A small Kubernetes pilot measures a fixed restart following a rolling-component or static alert for one constructed HTTP fault. The Microsoft dataset has also appeared in a broader benchmark; this paper's small fixed-rule analysis is a descriptive component check, not a new benchmark contribution. The AIOps event study uses injected failures and only events with explicit KPI annotations; it does not claim performance on natural production outages.
+The study proposes no new detector and makes no full-application recovery, production-readiness, operator-alert-reduction, or cross-workload generalization claim. Exploratory Kubernetes studies measure fixed restarts after detector alerts under constructed HTTP faults; the later hybrid study disables its optional temporal component. The Microsoft dataset has also appeared in a broader benchmark; this paper's small fixed-rule analysis is a descriptive component check, not a new benchmark contribution. The AIOps event study uses injected failures and only events with explicit KPI annotations; it does not claim performance on natural production outages.
 
 ## Main results
 
@@ -40,6 +41,10 @@ The sensitivity result JSON records the retained, lost, and gained event IDs for
 A separate **post-hoc onset audit** reanalyzes the same fresh cohort without changing policies or thresholds. It counts a labeled fault region as detected only when a new alert transition begins inside it; an alert already active before the event is not credited again. CUSUM, the calibrated hybrid, and EWMA detected 42/60, 43/60, and 40/60 labeled regions, respectively. EWMA averaged 1.00 negative-label alert onset per trace, compared with 47.70 for CUSUM and 89.10 for the calibrated hybrid. This is an exploratory, label-relative alerting measure, not an operator-page count or independent workload validation.
 
 On NAB AWS, rolling z produced new alert onsets in 25/27 complete scored windows and the rolling-z/forest union in 24/27. Outside-window alert-point shares were 1.23% and 12.67% over 48,147 points. These are window-relative activity measures, not measured false-positive rates or operator alerts. Three windows overlap fitting and 22 duplicate-timestamp rows are retained. The protocol was amended after an initial partial run exposed duplicates; this analysis is post-hoc. See `reproduction/nab_aws_fixed_policy_PROTOCOL.md` and `reproduction/nab_aws_fixed_policy_results.json`.
+
+## Alternate-generator synthetic stress test
+
+`reproduction/alternate_generator_stress.py` evaluates the same six frozen policies on a separately written autoregressive generator with burst, ramp and demand-drop fault families, 20 fresh seeds per family. It was designed after inspecting the prior generator, so it is an exploratory stress test and does not establish generalization. On bursts, EWMA mean recall/FPR/F1 was 98.83%/1.69%/95.98%, versus 76.02%/27.98%/53.03% for the calibrated hybrid. On demand drops, EWMA recall was 0%; hybrid recall/FPR was 84.50%/29.08%. The upper-only control charts are structurally poorly suited to decreases. The first partial run was discarded after a feature-order mistake was found and corrected before results were written. The saved output records realized events and hashes; the optimized z-score calculation was checked against the original detector on three scenarios after the run. The runner refuses to overwrite the existing result; use a fresh checkout to repeat. See `reproduction/alternate_generator_stress_PROTOCOL.md` and `reproduction/alternate_generator_stress_results.json`.
 
 ## NAB threshold sensitivity (post-hoc)
 
