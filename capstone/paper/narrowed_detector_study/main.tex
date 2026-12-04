@@ -6,16 +6,16 @@
 \usepackage{url}
 
 \begin{document}
-\title{Calibration and Baseline Comparisons for Simulated Microservice Telemetry}
+\title{Validation-Only Calibration and Public-Telemetry Component Evaluation for Microservice Anomaly Detection}
 
 \author{\IEEEauthorblockN{Mohit Raj Deo, Akash Choudhary, Ujjwal Kumar, Shyam Baranwal, Priyanshu Sharma, Saif Siddique}
 \IEEEauthorblockA{School of Computer Science and Engineering, Lovely Professional University, Punjab, India\\
-\{mohitrajdeo, akash.choudhary, ujjwal.kumar, suda.banrawal, priyanshu.sharma, saif.siddique\}@lpu.in}}
+\{mohitrajdeo, akash.choudhary, ujjwal.kumar, shyam.sundar, priyanshu.sharma, saif.siddique\}@lpu.in}}
 
 \maketitle
 
 \begin{abstract}
-Service-telemetry detectors trade missed anomalies against false alerts. We evaluate an existing hybrid of prior-only rolling z-scores, Isolation Forest (IF), and fixed critical rules. Validation-only calibration under a 90\% recall floor reduced label-relative false-positive ticks by 32.24\% on 20 held-out traces, while recall declined by 1.85 percentage points; the calibrated hybrid retained a 36.04\% false-positive rate. In a fresh-seed comparison, validation-calibrated exponentially weighted moving average (EWMA) achieved 98.83\% recall and 9.26\% false-positive rate; cumulative sum (CUSUM) achieved 93.21\% recall and 6.68\% false-positive rate. A separate standalone IF comparison had 89.27\% recall and 32.40\% false-positive rate, below the 90\% target. Paired tests favored EWMA and CUSUM over the calibrated hybrid on their shared evaluation traces. All traces share one synthetic generator and fixed fault shapes, and the labels begin after the injected memory ramp starts; results do not establish workload generalization.
+Telemetry anomaly detection trades missed anomalies against false positives, and settings selected on simulated traces may not transfer to public data. We evaluate validation-only calibration of an existing hybrid and a six-policy matched comparison on one synthetic microservice generator. Separate public-data analyses apply fixed detector components to four telemetry sources; they do not test transfer of the calibrated hybrid. On the primary synthetic holdout, calibration reduced false-positive ticks from 526.55 to 356.80 per 1,250-point trace (32.24\%), while recall fell from 95.06\% to 93.21\%; FPR remained 36.04\%. In a 100-seed matched replication, CUSUM achieved 91.57\% recall, 5.29\% FPR, and 86.51\% F1; EWMA achieved 91.85\%, 6.94\%, and 84.15\%. On 59 Microsoft series, a post-hoc threshold sensitivity reduced pooled FPR from 16.76\% to 15.22\%, while mean per-series FPR rose from 7.47\% to 15.22\%. On the AIOps Challenge 2020 injected-fault set, rolling z detected 26/33 eligible events using annotated target KPIs. On 28 multivariate server machines, fixed baselines reached at most 21.70\% pooled F1, with FPR of at least 8.71\%. These separate results do not test transfer, operational alert reduction, or workload generalization.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -25,41 +25,58 @@ Anomaly detection, microservice telemetry, threshold calibration, false alarms, 
 \section{Introduction}
 Operational monitoring must balance missed anomalies against excessive alerts. Static thresholds are transparent and can have a low alert burden, but may miss faults whose values remain below fixed bounds. Learned or adaptive detectors can raise recall while generating many false positives. This tension is relevant to microservice operations, where telemetry is noisy and service behavior changes over time~\cite{microservices_faults,cloudwatch_anomaly}.
 
-This paper asks how validation-selected detector settings trade recall against false-positive burden on fresh traces from one fixed telemetry generator. We examine an existing hybrid detector that combines rolling z-scores, Isolation Forest~\cite{isolation_forest}, and fixed critical-value rules, and compare it with standard control-chart and standalone Isolation Forest baselines.
+This paper asks how validation-selected settings trade recall against false-positive burden on fresh traces from one fixed telemetry generator, and how fixed detector components behave on public telemetry. The synthetic experiment evaluates an existing hybrid of rolling z-scores, Isolation Forest~\cite{isolation_forest}, and fixed critical-value rules. Public-data analyses evaluate univariate Microsoft cloud metrics, event hits on AIOps Challenge 2020 injected-fault telemetry, multivariate pointwise baselines on SMD server telemetry, and window outcomes on NAB AWS streams~\cite{aiops_challenge_paper,aiops_challenge_data,su2019omnianomaly,ahmad_nab}; none evaluates the full application or its actions.
 
-The study reports validation-only calibration of an existing hybrid detector, then compares that selected setting with EWMA and CUSUM control-chart baselines on a separate set of new noise seeds. It does not propose a new detector; all results are confined to one synthetic generator.
+We propose no new detector. We study calibration trade-offs and whether pooled and per-series false-positive rates tell the same story, comparing fixed components on shared data. The Microsoft dataset also appears in a broader comparison~\cite{islam_miranskyy_2026}; our study is not a new benchmark. Results from different datasets and seed cohorts are not ranked against one another.
 
 \section{Related Work}
-Streaming anomaly-detection benchmarks treat false alarms and detection timing as core operating concerns; the Numenta Anomaly Benchmark evaluates detectors on labelled real-world streams~\cite{ahmad_nab}. Broader benchmark studies emphasize dataset quality, metric choice, and consistent model selection across diverse time series~\cite{liu_tsb_ad}. Kim et al. show that point adjustment can inflate anomaly scores and distort comparisons~\cite{kim_rigorous_tad}; we therefore report unadjusted pointwise metrics. EWMA and CUSUM are established control-chart methods for monitoring process shifts~\cite{roberts_ewma,page_cusum}.
+Streaming anomaly-detection benchmarks treat false alarms and detection timing as core operating concerns; the Numenta Anomaly Benchmark evaluates detectors on labelled real-world streams~\cite{ahmad_nab}. The AIOps Challenge dataset collection supplies telemetry and documented injected-failure ground truth for several AIOps tasks~\cite{aiops_challenge_paper}. TimeSeriesBench evaluates methods over industrial time-series settings~\cite{si2024timeseriesbench}, while TSB-AD examines dataset and metric reliability across a larger collection of methods and series~\cite{liu_tsb_ad}. Recent work also compares classical and deep detectors across four cloud telemetry datasets, including the Microsoft dataset used here~\cite{islam_miranskyy_2026}. These studies make clear that a small fixed-rule comparison is not a broad benchmark contribution. Kim et al. show that point adjustment can inflate anomaly scores and distort comparisons~\cite{kim_rigorous_tad}; we therefore report unadjusted pointwise metrics. EWMA and CUSUM are established control-chart methods for monitoring process shifts~\cite{roberts_ewma,page_cusum}.
 
 Recent microservice-specific detectors use richer system context than pointwise metrics. ServiceAnomaly combines distributed traces with six profiling metrics and evaluates on TeaStore and TrainTicket~\cite{service_anomaly}; GTrace groups invocation traces and evaluates trace anomaly detection on an eBay microservices cluster~\cite{gtrace_fse23}. These methods are not direct baselines for our fixed synthetic metric traces, but they make clear that this work is a calibration and baseline comparison rather than a new detector. Recent LLM-based failure-analysis work evaluates tool-augmented root-cause analysis and environment interaction~\cite{cornacchia_apsys25}; diagnosis and remediation are outside our metric-only evaluation.
 
-Our study therefore provides a limited comparison of established methods on a single synthetic generator, not a broad detector benchmark.
 
 \section{Study Design}
 \subsection{Telemetry and data split}
 Each trace contains 1,500 one-second samples of request rate, CPU, memory, latency, and error rate. The generator adds three fixed labelled fault regions: CPU throttling (samples 300--379), a memory leak (720--799 labelled anomalous, with the ramp starting earlier), and an error/latency storm (1050--1149). The traces differ by random noise seed; fault shapes, fault locations, and labels are shared. The first 250 rows are normal and are used to fit the forest and warm the rolling detector. Metrics are scored only on the remaining 1,250 rows.
 
-Seeds 42--61 form the calibration set. The predeclared protocol reserves seeds 102--121 for one frozen evaluation. Earlier work also used seeds 62--81 in preliminary calibration runs and seeds 82--101 in an exploratory run; these seeds are excluded from the present selection and primary evaluation. A fixed-configuration analysis for seeds 42--81 is retained as a historical artifact, but is not used for the claims here. Per-seed results from the exploratory 62--101 calibration runs are unavailable and are not reported. The protocol specifies a 90\% mean-recall floor on seeds 42--61, then chooses the qualifying candidate with the fewest mean false-positive ticks. Only the selected policy and two unchanged baselines are scored on frozen seeds 102--121.
+Seeds 42--61 calibrate the detector: among candidates with mean recall at least 90\%, the fewest false-positive ticks is selected. Seeds 102--121 evaluate the selected policy and two baselines. Preliminary seeds 62--101 and the earlier 162--181 cohort are excluded from these claims; the latter used different EWMA/CUSUM settings (5.0/20.0). The 42--81 fixed-configuration artifact is historical, and per-seed results from the exploratory 62--101 calibration runs are unavailable.
 
-The plan, candidate grid, selection rule, timestamps, and SHA-256 digests are stored with the results. The record is local to the project and was not deposited in an external preregistration registry; we therefore describe it as a predeclared, hash-recorded protocol rather than independently timestamped preregistration.
+The local protocol records the candidate grid, selection rule, timestamps, and SHA-256 digests; it was not externally preregistered.
 
-After the primary calibration results were available, we specified a separate exploratory baseline extension before generating or scoring seeds 122--141. EWMA and one-sided CUSUM use per-feature z-scores standardized by each trace's first 250 rows, then OR their feature alarms. EWMA uses $\alpha=0.20$; CUSUM uses allowance $k=0.5$ and resets a feature's state after an alarm. Thresholds are selected from fixed grids on seeds 42--61 using the same 90\% mean-recall floor and minimum mean false-positive ticks rule. The selected thresholds (EWMA 5.0; CUSUM 20.0) are then evaluated with the static, uncalibrated hybrid, and previously selected calibrated hybrid on the new seeds. The extension protocol and source hashes are included in the bundle; it is local and exploratory, not an externally registered study.
+After inspecting earlier cohorts, we compared six fixed policies on matched seeds 182--201, then froze a protocol for seeds 202--301. Each policy shares a trace and labels within a seed. EWMA and CUSUM thresholds 10.0 and 25.0 were selected on seeds 42--61 using expanded grids and a 90\% recall floor. The 100-seed replication is exploratory: earlier outcomes informed its design, but no settings were selected on these seeds. Its local protocol was not externally registered.
 
-We specified a second exploratory extension for a standalone Isolation Forest baseline before generating or scoring seeds 142--161. The forest is fit on the first 250 normal rows of each trace; contamination is selected on seeds 42--61 under the same recall-floor rule. The contamination grid is {0.01, 0.05, 0.10} and the score-threshold grid is {0.55, 0.65, 0.75, 0.85}. The selected settings and validation results are summarized in Table~\ref{tab:validation-selection}. The alert rule is \texttt{predict == -1 OR score > threshold}, where $\mathrm{score}=\mathrm{clip}(0.5-\mathrm{decision\_function},0,1)$. For thresholds above 0.5, a score-threshold alert implies $\mathrm{decision\_function}<0$ and hence \texttt{predict == -1}; it is the score condition that is a subset of the predict condition. The OR therefore equals standard \texttt{predict == -1}. A post-hoc verifier checks this equivalence against the stored per-seed results. Evaluation recall was 89.27\%, below the 90\% selection target. This is a per-trace unsupervised comparator, not an externally registered experiment.
+\subsection{Public telemetry component evaluation}
+We use the Microsoft Cloud Monitoring Dataset, whose documentation describes production-derived service/client metrics with expert-assigned point labels~\cite{microsoft_cloud_monitoring}. The pinned repository snapshot (commit \texttt{6a07a53}) contains 60 univariate CSV series in nine directories; the repository README describes 67 series in eight domains. We report the downloaded snapshot as provided and do not infer or reconstruct the seven unlisted series. It contains 225,445 rows and 4,555 positive labels; six series have no positive labels. The first 20\% of raw rows in each series form a chronological fit/warm-up prefix and the remaining suffix is scored. Labels are not used for fitting, threshold selection, or predictions, and no series are removed based on labels. A post-hoc audit found 752 positive-labeled points in these prefixes across 37 of 60 series. Prefix-fitted methods therefore see values from intervals labeled anomalous, which can contaminate their fit.
+
+Source row order is preserved, including 241 duplicate-timestamp rows across 20 series; duplicates are not aggregated. The 42 rows with missing metric values across three series are excluded from model fitting and scoring without imputation. This leaves 180,337 finite test points, including 3,803 positive labels. For each series we evaluate fixed static 3-sigma, prior-only rolling z-score ($w=30$, minimum history 10, threshold 4), two-sided EWMA ($\alpha=0.20$, threshold 5), two-sided CUSUM ($k=0.5$, threshold 20), one-dimensional Isolation Forest (100 trees, contamination 0.01, random state 42), and the rolling-z/IF union. The latter is a component-only univariate rule; it omits the full system's multivariate forest inputs and critical rules. Settings are fixed from the existing study or specified as conventional control limits; no Microsoft labels are used for tuning. Outcomes are descriptive pointwise metrics. We report macro means across series and pooled point counts, without significance tests or cross-dataset ranking.
+
+In a separate post-hoc operating-point sensitivity, 59 series with at least 50 finite prefix points use the first 80\% of that prefix for fitting and the remainder for threshold calibration. We compare fixed rolling-z/forest components with thresholds set at the 99th percentile of their respective calibration scores. Test labels are not used for selection; 543 positive-labeled fit points and 207 calibration points indicate contamination. The shorter fit split makes these results separate from Table~\ref{tab:microsoft}.
+
+In a post-hoc Microsoft sensitivity analysis, 750 finite positive-labeled prefix points were removed before fitting; two other positive points were already excluded as missing. The suffix and settings were unchanged; rolling history used the last 30 remaining normal prefix points. This label-informed filter is an optimistic sensitivity bound, not a deployable method. A separate onset audit counts new alert transitions within labeled regions.
+
+We also use the Server Machine Dataset (SMD), released with OmniAnomaly~\cite{su2019omnianomaly}: 28 server machines with 38 metrics each. For every entity, the official training split is divided chronologically into an 80\% fit prefix and 20\% unlabeled calibration/warm-up tail; the official test split remains untouched until scoring. Fixed baselines are per-channel 3-sigma OR and prior rolling-z OR, full-vector Isolation Forest (100 trees, contamination 0.01), and PCA reconstruction (95\% training variance, thresholded at the calibration-tail 99th percentile). Standardization, model fitting, and thresholds use only the official training split; test labels are used only for unadjusted pointwise metrics. We do not use the repository's test-set best-F1 selection procedure. After inspecting these results, we also evaluated a rolling-z/forest OR union with the same fixed components and splits; it omits domain-specific critical rules and is not the complete hybrid.
+
+\subsection{AIOps Challenge event evaluation}
+We additionally evaluate fixed univariate components on the Stage One AIOps Challenge 2020 telemetry, whose maintainers provide daily KPI/metric data and documented fault events~\cite{aiops_challenge_paper,aiops_challenge_data}. The source describes controlled injected failures; we do not treat them as natural production incidents. We join the 70 event-table IDs to the event workbook, retaining only the 45 events with explicit target-KPI annotations. The frozen protocol interprets event times as Asia/Shanghai, concatenates each component/KPI series across ten days in stable timestamp order, and fits or warms each detector on the first 20\% of finite observations. The scored suffix contains 33 eligible events: ten fell in training and two had no target-KPI samples in their five-minute window. One event with two listed KPIs is evaluated on its one available target series. The other 25 events without KPI annotations are not assigned targets.
+
+Detector settings are copied unchanged from the Microsoft component evaluation; no AIOps labels or event times are used for fitting, feature selection, or threshold choice. The primary event outcome requires a new false-to-true alert transition during the documented five-minute fault window on an annotation-specified target KPI. An alert active before injection receives no new-onset credit and is counted separately. Since labels are incomplete outside the documented target events, alert-point share is reported only as descriptive activity, not as FPR or operator notification burden. The local protocol, source files, script, and dataset archives are hash-recorded; the data remain outside the paper bundle under the maintainers' non-commercial research terms~\cite{aiops_challenge_data}.
+
+The primary fit contains 48 documented target-fault samples; labels were not used to remove them. A separate oracle-clean sensitivity removes these window-labeled samples from fitting prefixes while keeping the suffix, event set, and settings fixed. This label-informed diagnostic is not deployable.
+
+A post-hoc analysis applies the six fixed Microsoft component rules to all 17 NAB AWS streams~\cite{ahmad_nab}, using the first 20\% of rows for fitting and the suffix for evaluation. Source order and 22 duplicate-timestamp rows in two streams are preserved; three labeled windows overlap fitting. We count alert transitions within the 27 complete scored anomaly windows, as well as alert-point share outside all labeled windows. Outside-window samples are not verified normal; this measure is not FPR. These outcomes are not official NAB scores. The local protocol was amended after a partial run exposed duplicates; settings were unchanged. A separate post-hoc sensitivity applies the Microsoft fit/calibration-tail rules to these streams; three labeled windows overlap the calibration tails.
 
 \subsection{Policies}
-The static baseline raises an alert if CPU exceeds 85\%, memory exceeds 88\%, latency exceeds 500 ms, or error rate exceeds 5\%; request rate has no static bound. The critical rules in the hybrid are error rate above 5\%, memory above 88\%, CPU above 90\%, or latency above 1,000 ms. The uncalibrated hybrid raises an alert when any component fires: a rolling z-score, an Isolation Forest anomaly, or a critical rule. For each of five metrics, the rolling detector computes $z_t=|x_t-\mu(W_t)|/\max(s(W_t),10^{-4})$ from the strictly preceding 30 observations, uses sample standard deviation, requires at least 10 prior observations, and flags $z_t$ above its threshold. The uncalibrated threshold is 2.75; the selected hybrid uses 4.0. Isolation Forest uses 100 trees and random state 42, fits the first 250 rows, and applies contamination 0.05 in the uncalibrated hybrid and 0.01 in the selected hybrid. Its normalized score is clipped $0.5-\mathrm{decision\_function}$; the hybrid flags either \texttt{predict == -1} or score above 0.65. Other settings are unchanged.
+The static baseline raises an alert if CPU exceeds 85\%, memory exceeds 88\%, latency exceeds 500 ms, or error rate exceeds 5\%; request rate has no static bound. The critical rules in the hybrid are error rate above 5\%, memory above 88\%, CPU above 90\%, or latency above 1,000 ms. The uncalibrated hybrid raises an alert when any component fires: a rolling z-score, an Isolation Forest anomaly, or a critical rule. For each of five metrics, the rolling detector computes $z_t=|x_t-\mu(W_t)|/\max(s(W_t),10^{-4})$ from the strictly preceding 30 observations, uses sample standard deviation, requires at least 10 prior observations, and flags $z_t$ above its threshold. The uncalibrated threshold is 2.75; the selected hybrid uses 4.0. Isolation Forest uses 100 trees and random state 42, fits the first 250 rows, and applies contamination 0.05 in the uncalibrated hybrid and 0.01 in the selected hybrid. Its normalized score is clipped $0.5-\mathrm{decision\_function}$; the hybrid flags either \texttt{predict == -1} or score above 0.65. Because this score cutoff is stricter than the forest's zero decision boundary, the score branch is a subset of \texttt{predict == -1} and adds no predictions under this OR rule. Other settings are unchanged.
 
-The analysis implementation flags a tick when any one feature's rolling z-score crosses its bound. The separate application-level scorer in \path{kuberevive/anomaly_detection/metrics_detector.py} differs: its rule combines forest, temporal, critical, and z-score components, with the z-score component requiring at least two high-z metrics at the same tick. That scorer and the rest of the application pipeline are not evaluated here; results describe only the benchmark implementation defined above.
+The analysis implementation flags a tick when any one feature's rolling z-score crosses its bound. The application scorer in \path{kuberevive/anomaly_detection/metrics_detector.py} instead requires two high-z metrics and combines forest, optional temporal and critical rules. It is distinct from the synthetic benchmark and is tested separately in the Kubernetes pilot with its optional temporal component disabled.
 
-The recorded grid contains 31 candidate settings plus the two unchanged baselines (33 policy rows total). Candidate settings include z thresholds {2.00, 2.25, 2.75, 3.00, 3.50, 4.00, 5.00, 6.00}; forest score thresholds {0.55, 0.70, 0.75, 0.80, 0.90}; contamination {0.01, 0.02, 0.10, 0.20}; and the fusion, persistence, and combined candidates listed in the protocol. The selected primary configuration was z=4.0 and contamination=0.01. No selection decision uses frozen-seed outcomes. The static and uncalibrated policies are retained as baselines, not tuned against the frozen data. Table~\ref{tab:validation-selection} summarizes the selected settings and validation outcomes.
+The protocol records 31 candidates plus two unchanged baselines. The selected hybrid uses z=4.0 and contamination=0.01; frozen-seed outcomes were not used for selection. Table~\ref{tab:validation-selection} reports selected settings and validation outcomes.
 
 
 
 \begin{table*}[t]
 \centering
-\caption{Selected settings and mean validation outcomes on seeds 42--61. Primary hybrid values include sample SD; FP denotes negative-label ticks with alerts. EWMA/CUSUM and standalone IF are exploratory extensions.}
+\caption{Selected settings and mean validation outcomes on seeds 42--61. Primary hybrid values include sample SD; FP denotes negative-label ticks with alerts. Expanded-grid EWMA/CUSUM settings are exploratory.}
 \label{tab:validation-selection}
 \scriptsize
 \setlength{\tabcolsep}{7pt}
@@ -68,24 +85,21 @@ The recorded grid contains 31 candidate settings plus the two unchanged baseline
 Policy & Selected setting & Mean recall (\%) & Mean FP ticks \\
 \midrule
 Hybrid calibration & $z=4.0$, IF contamination $=0.01$ & $92.42\pm2.21$ & $320.30\pm61.94$ \\
-EWMA & $\alpha=0.20$, threshold $=5.0$ & 98.94 & 91.35 \\
-CUSUM & $k=0.5$, threshold $=20.0$ & 93.06 & 67.25 \\
-Standalone IF & contamination $=0.01$, score threshold $=0.55^{*}$ & 91.06 & 307.20 \\
+EWMA & $\alpha=0.20$, threshold $=10.0$ & 91.65 & 68.40 \\
+CUSUM & $k=0.5$, threshold $=25.0$ & 91.38 & 53.35 \\
 \bottomrule
 \end{tabular}
 \end{table*}
-\vspace{-1mm}
-\noindent $^{*}$The IF score-threshold branch is redundant under the OR rule and does not change predictions.
 
 \subsection{Metrics}
-For each seed we compute precision, recall, F1, and false-positive rate from the confusion matrix. Each scored trace has 260 positive and 990 negative labels. We report false-positive ticks as individual negative-labelled samples with an alert, not distinct operator notifications. Importantly, the generator injects a memory ramp during samples 650--799 but labels only 720--799 anomalous. Thus samples 650--719 are counted as negative labels in the reported confusion metrics despite containing the early injected ramp; an alarm there is a false positive relative to the provided labels, but may be an early detection relative to the injected change. We include a post-hoc alternate-onset sensitivity analysis below, but no independent onset annotation is available. Summary values are means and sample standard deviations across each 20-seed evaluation. We apply two-sided paired Wilcoxon signed-rank tests to false-positive ticks for EWMA and CUSUM versus the calibrated hybrid on seeds 122--141, with Holm correction for these two contrasts; a separate paired test compares standalone IF with the calibrated hybrid on seeds 142--161. These tests quantify differences across noise seeds from this generator only. Detection delay and response time are not primary outcomes because the study targets classification operating points, not recovery.
+For each seed we compute precision, recall, F1, and false-positive rate from the confusion matrix. Each scored trace has 260 positive and 990 negative labels. False-positive ticks are individual negative-labelled samples with an alert, not distinct operator notifications. The generator injects a memory ramp from sample 650 but labels it anomalous only from 720; alarms in samples 650--719 count as false positives relative to supplied labels, although they may detect the injected change early. A post-hoc alternate-onset sensitivity check on the primary cohort is reported below; the alternate onset is not independent ground truth. We report mean and sample SD over seeds. For the 100-seed replication, two-sided paired Wilcoxon signed-rank tests compare each of five other policies with the calibrated hybrid on false-positive ticks; Holm correction is applied across five contrasts. We also count, per trace, a fault region only when a new false-to-true alert transition occurs inside its labelled interval; alerts already active before a region receive no event-detection credit. False-to-true transitions on negative-labelled samples are counted separately. These outcomes are label-relative, not operator notifications. Bootstrap intervals resample seeds, not ticks. The public-dataset comparisons have no inferential tests. The synthetic detection study does not evaluate recovery or response time.
 
-After the original analyses, we ran a post-hoc label-onset sensitivity analysis using the same evaluation seed ranges and frozen detector settings. It changes only the memory label onset from sample 720 to the ramp-injection start at 650. This alternative annotation is not independently validated ground truth; the analysis tests sensitivity to the label convention, not a new detector or workload. We regenerate predictions from the frozen settings and recompute pointwise metrics, reporting means and sample standard deviations without hypothesis tests.
+A post-hoc sensitivity analysis moves only the memory label onset from sample 720 to the ramp start at 650. Predictions are fixed, and the alternate annotation is not independent ground truth; bootstrap intervals are descriptive.
 
 \section{Results}
 Table~\ref{tab:results} reports the frozen-seed results. The calibrated hybrid met the predeclared mean-recall target (93.21\%) and reduced false-positive ticks from 526.55 to 356.80 per seed, a 32.24\% reduction. Recall decreased by 1.85 percentage points; the false-positive rate decreased by 17.15 percentage points, from 53.19\% to 36.04\%.
 
-The remaining alert burden is substantial. The calibrated policy produces about 357 false-positive ticks in each 1,250-row holdout on average, and its mean precision is 40.87\%. It is not uniformly better than static thresholding: the static baseline has no false-positive ticks in this test, lower recall (57.06\%), and higher F1 (72.66\% versus 56.68\%). The result supports a constrained operating-point trade-off, not overall detector superiority.
+The remaining alert burden is substantial. The calibrated policy produces about 357 false-positive ticks in each 1,250-row holdout on average, and its mean precision is 40.87\%. Across paired seeds, calibration reduced false-positive ticks by 169.75 per trace (95\% percentile-bootstrap interval 151.45--189.70) and reduced recall by 1.84 percentage points (interval 1.42--2.32 points lower). It is not uniformly better than static thresholding: the static baseline has no false-positive ticks in this test, lower recall (57.06\%), and higher F1 (72.66\% versus 56.68\%). The result supports a constrained operating-point trade-off, not overall detector superiority.
 
 \begin{table}[t]
 \centering
@@ -108,7 +122,7 @@ Calibrated & $40.87\pm4.37$ & $93.21\pm1.06$ & $36.04\pm6.08$ & $356.80\pm60.22$
 
 
 
-Figure~\ref{fig:tradeoff} displays the recall--FPR operating points. The horizontal and vertical bars show between-seed sample standard deviations; they are descriptive and not confidence intervals. The calibrated point moves toward a lower false-positive rate while retaining a high mean recall, but substantial variability and high residual FPR remain.
+Figure~\ref{fig:tradeoff} shows mean recall and FPR; bars are between-seed sample SD, not confidence intervals.
 
 \begin{figure}[t]
 \centering
@@ -117,130 +131,124 @@ Figure~\ref{fig:tradeoff} displays the recall--FPR operating points. The horizon
 \label{fig:tradeoff}
 \end{figure}
 
-\subsection{EWMA/CUSUM comparator extension}
-Table~\ref{tab:comparators} reports the separate evaluation on seeds 122--141. EWMA uses $E_t=0.20z_t+0.80E_{t-1}$, initialized at zero; CUSUM uses $C_t=\max(0,C_{t-1}+z_t-0.5)$ and resets a feature's state after it exceeds threshold. Both OR feature alarms and use first-250-row standardization. Threshold grids were EWMA {1, 1.25, 1.5, 1.75, 2, 2.5, 3, 4, 5} and CUSUM {2, 3, 4, 5, 6, 8, 10, 12, 16, 20}; both selected the upper endpoint. The validation-selected thresholds and their outcomes are summarized in Table~\ref{tab:validation-selection}. On evaluation seeds, both retained mean recall above 90\%. CUSUM averaged 66.15 false-positive ticks per trace, compared with 348.50 for the calibrated hybrid; EWMA averaged 91.70. Their mean F1 scores were also higher than the calibrated hybrid's and the static baseline's. Paired differences favored both EWMA and CUSUM over the calibrated hybrid for false-positive ticks (Holm-adjusted $p=3.81\times10^{-6}$ for each comparison). Fig.~\ref{fig:comparator-tradeoff} shows their operating points on this cohort. These results apply only to noise variation in this generator.
+\subsection{Public telemetry component results}
+Table~\ref{tab:microsoft} compares all six fixed rules on the same 60 Microsoft series. The rolling-z/IF union had the highest macro and pooled recall, but its pooled precision was 9.34\% and its false-positive rate was 14.48\%. Static 3-sigma had lower pooled recall (59.43\%) and lower false-positive rate (7.47\%). The rolling z-score alone had the lowest pooled false-positive rate (0.84\%) but only 9.18\% pooled recall. These pointwise results demonstrate a trade-off on this dataset; they do not measure the full hybrid application or operator alert burden.
+
+Across domains, union macro recall ranged from 35.99\% to 77.47\% where scored positives existed; macro FPR ranged from 0.02\% to 25.89\%.
 
 \begin{table*}[t]
 \centering
-\caption{Comparator extension on seeds 122--141; mean $\pm$ sample SD across 20 traces. EWMA/CUSUM thresholds were selected on seeds 42--61.}
-\label{tab:comparators}
+\caption{Fixed univariate component evaluation on the Microsoft Cloud Monitoring snapshot. Macro recall is averaged over the 46 series with positive labels in the scored suffix; macro FPR averages all 60 series. Pooled metrics sum point counts across 180,337 finite test points.}
+\label{tab:microsoft}
 \scriptsize
 \setlength{\tabcolsep}{5pt}
-\begin{tabular}{@{}lrrrrr@{}}
+\begin{tabular}{@{}lrrrrrr@{}}
 \toprule
-Policy & Precision (\%) & Recall (\%) & FPR (\%) & FP ticks & F1 (\%) \\
+Rule & Macro recall (\%) & Macro FPR (\%) & Pooled precision (\%) & Pooled recall (\%) & Pooled F1 (\%) & Pooled FPR (\%) \\
 \midrule
-Static & $100.00\pm0.00$ & $57.65\pm1.01$ & $0.00\pm0.00$ & $0.00\pm0.00$ & $73.14\pm0.81$ \\
-Hybrid & $32.15\pm1.44$ & $95.10\pm0.58$ & $52.86\pm3.44$ & $523.30\pm34.08$ & $48.03\pm1.59$ \\
-Calibrated hybrid & $41.02\pm3.60$ & $92.08\pm2.85$ & $35.20\pm5.25$ & $348.50\pm51.94$ & $56.65\pm3.33$ \\
-EWMA & $73.70\pm0.36$ & $98.83\pm0.20$ & $9.26\pm0.16$ & $91.70\pm1.63$ & $84.43\pm0.27$ \\
-CUSUM & $78.57\pm1.14$ & $93.21\pm1.02$ & $6.68\pm0.42$ & $66.15\pm4.17$ & $85.26\pm0.97$ \\
+Static 3-sigma & 41.40 & 3.53 & 14.63 & 59.43 & 23.47 & 7.47 \\
+Prior rolling z=4 & 20.42 & 0.93 & 18.99 & 9.18 & 12.37 & 0.84 \\
+Two-sided EWMA & 32.38 & 2.93 & 14.45 & 44.89 & 21.86 & 5.72 \\
+Two-sided CUSUM & 21.76 & 2.45 & 6.99 & 21.38 & 10.53 & 6.13 \\
+Isolation Forest & 37.37 & 5.49 & 9.32 & 65.87 & 16.33 & 13.80 \\
+Rolling z OR IF & 45.18 & 6.20 & 9.34 & 69.29 & 16.47 & 14.48 \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.98\columnwidth]{figures/ewma_cusum_tradeoff.png}
-\caption{Recall versus false-positive rate on comparator-extension seeds 122--141. Points are means; bars show sample SD across 20 traces.}
-\label{fig:comparator-tradeoff}
-\end{figure}
+For the separate 59-series sensitivity, the fixed union has pooled recall/FPR of 70.21/16.76\%; calibration changes these to 58.85/15.22\%. Mean per-series FPR rises from 7.47\% to 15.22\%, with more false-positive ticks in 39/59 series, fewer in 18 and equal in two. The pooled decrease therefore masks worse behavior on many streams. Prefix contamination and the post-hoc setup limit this finding to a sensitivity analysis.
 
-\subsection{Standalone Isolation Forest extension}
-On the independent seeds 142--161, standalone IF had 89.27\% recall, 42.12\% precision, and 320.75 false-positive ticks per trace, compared with 91.18\%, 41.76\%, and 332.65 for the calibrated hybrid. The mean reduction was only 11.90 ticks (3.58\%); the paired test detected a difference across these seeds ($p=8.67\times10^{-5}$), but the modest effect and lower recall limit its practical interpretation. The EWMA/CUSUM extension used a different seed cohort and is not ranked against IF here. All selected extension settings and comparisons remain specific to this generator.
+An oracle-clean refit changed union recall/FPR from 69.29/14.48\% to 77.36/15.80\%. It used labels and is not deployable. New onsets in positive-label regions changed from 182/218 to 194/218, while negative-label onsets rose from 39.53 to 47.28 per series; these are not operator pages.
+
+\subsection{AIOps Challenge documented-event outcomes}
+On 33 eligible events, static/rolling-z/EWMA/CUSUM/Isolation-Forest/union produced 14/26/2/6/12/25 new onsets; 2/2/3/1/2/4 events already had an active alert. Median onset delay was 183 s for rolling z and 184 s for the union. Their alert-point shares were 1.56\% and 3.90\%, respectively, not FPR because negative labels are incomplete. Any-alert presence counted 28/33 for both but includes carry-over. Rolling z detected 9/10 network-delay and 2/5 network-loss events (static detected 3/5); smaller fault-type groups are descriptive. These are annotation-conditioned injected-fault outcomes, not automatic target selection~\cite{aiops_challenge_paper}.
+
+After oracle-clean fitting, onset counts were 14/26/3/7/13/26. Union alert-point share rose from 3.90\% to 9.70\%. This label-informed sensitivity is not deployable.
+
+On NAB AWS, rolling z and the union produced new onsets in 25/27 and 24/27 windows; outside-window alert shares were 1.23\% and 12.67\%. In the separate tail sensitivity, union onsets fell from 24/27 to 22/27 and pooled outside-window activity rose from 13.97\% to 14.65\%, despite falling on 10/17 streams. These exploratory window-relative counts are neither FPR nor official NAB scores.
+
+\subsection{SMD multivariate server outcomes}
+Table~\ref{tab:smd} reports pooled, unadjusted pointwise results on 708,420 test rows (4.16\% positive). Multivariate Isolation Forest had the highest pooled F1 (21.70\%) and lowest FPR (8.71\%). Across machines, it had the highest F1 on 17/28 and the lowest FPR on 16/28; PCA led these metrics on 7 and 8 machines, respectively, while static thresholding led F1 on 4. Isolation Forest's macro F1 was 22.29$\pm$16.81\%, so pooled rankings did not hold uniformly. The post-hoc rolling-z/forest union raised recall to 48.23\% but also raised FPR to 21.68\%, yielding 14.89\% F1. All component counts matched the original SMD artifacts for every machine; results remain separate from other cohorts.
 
 \begin{table}[t]
 \centering
-\caption{Standalone IF extension on seeds 142--161; mean $\pm$ sample SD across 20 traces.}
-\label{tab:iforest}
+\caption{SMD test results; pooled pointwise metrics over 28 machines, without point adjustment. $^*$Post-hoc component union.}
+\label{tab:smd}
 \scriptsize
-\setlength{\tabcolsep}{2.5pt}
-\resizebox{\columnwidth}{!}{%
-\begin{tabular}{@{}lrrrrr@{}}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrr@{}}
 \toprule
-Policy & Precision & Recall & FPR & FP ticks & F1 \\
- & (\%) & (\%) & (\%) & & (\%) \\
+Rule & Prec. (\%) & Recall (\%) & FPR (\%) & F1 (\%) \\
 \midrule
-Calibrated hybrid & $41.76\pm2.33$ & $91.18\pm3.92$ & $33.60\pm3.79$ & $332.65\pm37.49$ & $57.20\pm2.15$ \\
-Standalone IF & $42.12\pm2.36$ & $89.27\pm5.79$ & $32.40\pm3.89$ & $320.75\pm38.48$ & $57.14\pm2.44$ \\
+Static 3-sigma OR & 6.51 & 79.49 & 49.49 & 12.04 \\
+Rolling-z4 OR & 5.43 & 19.97 & 15.08 & 8.54 \\
+Multivariate IF & 15.42 & 36.61 & 8.71 & 21.70 \\
+Rolling z OR IF$^*$ & 8.80 & 48.23 & 21.68 & 14.89 \\
+PCA reconstruction & 8.96 & 59.68 & 26.29 & 15.58 \\
 \bottomrule
 \end{tabular}
-}%
 \end{table}
 
+\subsection{Shared-cohort baseline comparison}
+The separately retained seeds 182--201 informed the later exploratory replication.
+
+Table~\ref{tab:shared-cohort} reports the 100-seed replication (202--301). CUSUM had the highest mean F1 (86.51\%) and lowest adaptive-policy FPR (5.29\%), at 91.57\% recall; EWMA had 91.85\% recall and 6.94\% FPR. Both had substantially lower FPR than the calibrated hybrid (33.61\%). Paired false-positive-tick counts were lower for static, EWMA, CUSUM, and standalone Isolation Forest than for the calibrated hybrid (Holm-adjusted $p<2\times10^{-17}$ for each). This supports the trade-off within one generator, not cross-workload superiority.
+
+Across 300 labelled-region opportunities, new onsets occurred in 300 static, 212 calibrated-hybrid, 186 uncalibrated-hybrid, 200 EWMA, 210 CUSUM, and 218 standalone-forest regions. Mean negative-label onsets per trace were 1.00 for EWMA, 47.49 for CUSUM, and 88.85 for the calibrated hybrid. These label-relative counts are not operator pages and do not identify the cause of policy differences.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\columnwidth]{figures/shared_cohort_tradeoff.png}
+\caption{Recall versus false-positive rate on the extended synthetic cohort (seeds 202--301). Points show means; bars show sample SD across 100 traces.}
+\label{fig:shared-cohort-tradeoff}
+\end{figure}
+
+\begin{table*}[t]
+\centering
+\caption{Matched replication on seeds 202--301; mean $\pm$ sample SD over 100 traces. FP ticks are negative-label samples with an alert, not operator notifications. Holm $p$ is for the paired FP-tick contrast with calibrated hybrid.}
+\label{tab:shared-cohort}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Policy & Precision (\%) & Recall (\%) & FPR (\%) & FP ticks & F1 (\%) & Holm $p$ \\
+\midrule
+Static & $100.00\pm0.00$ & $57.33\pm1.30$ & $0.00\pm0.00$ & $0.00\pm0.00$ & $72.87\pm1.05$ & $<2\times10^{-17}$ \\
+Uncalibrated hybrid & $32.41\pm1.09$ & $95.42\pm0.93$ & $52.34\pm2.72$ & $518.21\pm26.95$ & $48.38\pm1.20$ & $<2\times10^{-17}$ \\
+Calibrated hybrid & $42.32\pm4.82$ & $91.90\pm3.26$ & $33.61\pm6.29$ & $332.72\pm62.27$ & $57.76\pm4.27$ & --- \\
+EWMA & $77.65\pm0.54$ & $91.85\pm1.38$ & $6.94\pm0.18$ & $68.72\pm1.83$ & $84.15\pm0.79$ & $<2\times10^{-17}$ \\
+CUSUM & $81.99\pm1.13$ & $91.57\pm0.58$ & $5.29\pm0.41$ & $52.35\pm4.02$ & $86.51\pm0.68$ & $<2\times10^{-17}$ \\
+Standalone Isolation Forest & $42.93\pm5.29$ & $90.32\pm4.81$ & $32.30\pm6.50$ & $319.76\pm64.38$ & $57.97\pm4.65$ & $<2\times10^{-17}$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
 \subsection{Sensitivity to memory-ramp onset labels}
-Table~\ref{tab:onset-sensitivity} reports results when the 70 ramp samples labelled normal under the original convention are instead labelled anomalous. On primary seeds 102--121, the calibrated hybrid flagged 69.75 of these samples per trace on average; its false-positive count consequently fell from 356.80 to 287.05, while recall rose from 93.21\% to 94.58\%. The effect is not uniform across methods: on the EWMA/CUSUM cohort, CUSUM flagged only 36.35 ramp samples on average, and its recall under the alternative onset fell to 84.46\%. On seeds 142--161, standalone IF recall rose from 89.27\% to 91.50\%. These changes show that operating-point conclusions depend in part on the synthetic label onset. Because the alternative onset is defined by injection code rather than independent annotation, it is a sensitivity bound and does not replace the original-label results. Cohort rows are reported separately; they are not cross-cohort comparisons.
+On seeds 102--121, moving the memory-ramp label from sample 720 to injection at 650 changed calibrated mean false-positive ticks from 356.80 to 287.05 and recall from 93.21\% to 94.58\%; labels remain generator-defined.
 
-\begin{table*}[t]
-\centering
-\caption{Post-hoc memory-onset sensitivity on the same evaluation traces. Values use alternative labels with onset at sample 650; mean $\pm$ sample SD over 20 seeds. Ramp alerts count predictions in samples 650--719 that were negative labels originally. Cohorts are not compared with each other.}
-\label{tab:onset-sensitivity}
-\scriptsize
-\setlength{\tabcolsep}{5pt}
-\begin{tabular}{@{}llrrrr@{}}
-\toprule
-Evaluation seeds & Policy & Recall (\%) & FPR (\%) & FP ticks & Ramp alerts \\
-\midrule
-102--121 & Calibrated hybrid & $94.58\pm0.88$ & $31.20\pm6.50$ & $287.05\pm59.80$ & $69.75\pm0.64$ \\
-122--141 & Calibrated hybrid & $93.65\pm2.24$ & $30.31\pm5.59$ & $278.85\pm51.45$ & $69.65\pm0.59$ \\
-122--141 & EWMA & $94.46\pm0.26$ & $4.01\pm0.13$ & $36.95\pm1.19$ & $54.75\pm2.86$ \\
-122--141 & CUSUM & $84.46\pm0.87$ & $3.24\pm0.37$ & $29.80\pm3.38$ & $36.35\pm2.87$ \\
-142--161 & Calibrated hybrid & $93.00\pm3.13$ & $28.56\pm4.06$ & $262.80\pm37.35$ & $69.85\pm0.37$ \\
-142--161 & Standalone IF & $91.50\pm4.60$ & $27.27\pm4.17$ & $250.90\pm38.34$ & $69.85\pm0.37$ \\
-\bottomrule
-\end{tabular}
-\end{table*}
-
-\subsection{Recall by injected fault region}
-Table~\ref{tab:fault-region-recall} breaks recall down by the three fixed fault windows using the original labels. This is descriptive analysis on the same traces, not an additional independent test. In the primary cohort, calibration reduced CPU-throttling recall from 83.94\% to 78.06\%, while recall remained near 100\% for the labelled memory-leak and error/latency windows. On the separate EWMA/CUSUM cohort, EWMA recall for the CPU window was 96.19\%, compared with 74.38\% for the calibrated hybrid; all reported methods detected nearly all samples in the latter two windows. On the IF cohort, standalone IF had lower mean CPU-window recall than its paired calibrated hybrid (65.69\% versus 71.56\%). These patterns describe only the injected fault shapes and fixed time windows.
-
-\begin{table*}[t]
-\centering
-\caption{Per-region pointwise recall on original labels; mean $\pm$ sample SD across 20 seeds within each listed cohort. Cohorts are shown separately.}
-\label{tab:fault-region-recall}
-\scriptsize
-\setlength{\tabcolsep}{6pt}
-\begin{tabular}{@{}llrrr@{}}
-\toprule
-Evaluation seeds & Policy & CPU (300--379) & Memory (720--799) & Error/latency (1050--1149) \\
-\midrule
-102--121 & Static & $40.88\pm1.73$ & $19.56\pm1.48$ & $100.00\pm0.00$ \\
-102--121 & Hybrid & $83.94\pm2.90$ & $100.00\pm0.00$ & $100.00\pm0.00$ \\
-102--121 & Calibrated hybrid & $78.06\pm3.21$ & $99.88\pm0.38$ & $100.00\pm0.00$ \\
-122--141 & Calibrated hybrid & $74.38\pm9.18$ & $99.88\pm0.38$ & $100.00\pm0.00$ \\
-122--141 & EWMA & $96.19\pm0.64$ & $100.00\pm0.00$ & $100.00\pm0.00$ \\
-122--141 & CUSUM & $77.94\pm3.33$ & $100.00\pm0.00$ & $100.00\pm0.00$ \\
-142--161 & Calibrated hybrid & $71.56\pm12.31$ & $99.75\pm0.87$ & $100.00\pm0.00$ \\
-142--161 & Standalone IF & $65.69\pm17.93$ & $99.62\pm1.15$ & $99.85\pm0.67$ \\
-\bottomrule
-\end{tabular}
-\end{table*}
+\subsection{Detector-driven Kubernetes pilot}
+An exploratory k3d study injected persistent HTTP 503 and 1.3 s latency faults into a one-replica service, while its health probe deliberately remained healthy. Two trials per fault compared static thresholds, native recovery, and the application hybrid with its optional temporal component disabled. The hybrid's forest was fitted on 30 observed healthy samples; CPU, memory, latency, error and controller probe rate were observed. Actions were armed after injection and restart was fixed, not selected by RCA; all hybrid fault alerts included the corresponding critical rule. Across all 12 trial baselines, the hybrid flagged 35/144 healthy samples versus 0/144 for static; no baseline actions were taken. Eight interventions reached distinct ready replacements. Time from first client failure (non-200 or above 500 ms) to the first of three consecutive successes was 3.83--6.92 s for static and 3.83--5.62 s for hybrid; four native controls remained failed for 12 s. These short, constructed trials do not establish production performance.
 
 \section{Discussion}
-The primary calibration experiment shows that threshold selection reduced false-positive ticks relative to the uncalibrated hybrid, but the static policy retained higher F1 and the calibrated hybrid's false-positive rate remained high. The separate comparator extension changes the interpretation: on new seeds from the same generator, validation-calibrated EWMA and CUSUM achieved higher F1 and substantially fewer false-positive ticks than the selected hybrid. Thus, calibration improved the hybrid's operating point against its uncalibrated version, but did not make that hybrid the strongest evaluated policy. Both control-chart thresholds were selected at the upper boundary of their tested grids, so their results should be read as comparisons of these selected settings, not globally optimal thresholds.
 
-The statistical unit in each inferential comparison is a trace seed, not an individual telemetry tick. In the EWMA/CUSUM cohort, paired signed-rank tests compare 20 seed-level false-positive counts against the calibrated hybrid, with Holm correction for those two contrasts. The standalone IF test belongs to its separately specified extension and different evaluation seeds; it is not part of that correction family and cannot be pooled with the control-chart tests. These p-values describe consistency across noise seeds under this generator and fixed fault geometry; they do not establish superiority on unseen services. The small number of seeds and repeated use of one validation cohort across extensions also limit the strength of any broader statistical interpretation.
+In matched synthetic cohorts, EWMA and CUSUM improved F1 over the calibrated hybrid at similar recall. On AIOps, carry-over alerts explain why the union has fewer new onsets than rolling z alone.
 
-False-positive ticks are a proxy for detector output, not operational alert burden. Successive ticks could be grouped into one incident, while an isolated tick may still page an operator. Although the JSON artifacts also record false-positive episodes, the calibration objective minimizes tick counts; alert grouping, routing, and human response costs were not evaluated. Accordingly, the measured reduction should not be read as a corresponding reduction in pages or on-call work. Finally, because the EWMA and CUSUM thresholds were selected at the top of their tested grids, wider searches could produce different operating points. Any such retuning would require evaluation on new held-out traces.
-
-The per-region analysis shows that aggregate recall conceals fault-specific differences. In the shared EWMA/CUSUM evaluation cohort, EWMA detected a larger fraction of CPU-throttling samples than the calibrated hybrid, while the memory and error/latency windows were almost entirely detected by both. In the primary cohort, calibration slightly reduced recall for the CPU window while preserving detection in the other two. These observations are tied to three fixed, synthetic fault windows and do not establish robustness to other fault types. The onset sensitivity analysis also changed the measured false-positive burden and, for CUSUM, brought recall below 90\%; consequently, the headline rates should be read with the synthetic label convention in view.
 
 \section{Threats to Validity}
-\textbf{Construct validity:} Fault labels are generated by the same code that creates fixed fault shapes. The memory ramp is injected from sample 650, but labels mark it anomalous only from 720; the 70 ramp samples scored as negative labels can therefore contribute to false-positive counts despite a changing signal. The post-hoc alternate-onset sensitivity analysis quantifies this dependence, but no independent onset annotation is available; false-positive metrics remain relative to the chosen label convention. False-positive ticks are sample-level counts and do not directly measure pages, triage effort, or user impact.
 
-\textbf{Internal validity:} The primary calibration examines 31 candidate settings on 20 validation seeds, plus two unchanged baselines, which can overfit that generator despite the separate frozen seeds. EWMA/CUSUM and standalone IF thresholds were selected using the same validation seeds, with separate evaluation cohorts (122--141 and 142--161). Results for EWMA/CUSUM and standalone IF come from different noise-seed cohorts and should not be treated as a direct ranking across those extension groups. Paired tests quantify variation across seeds from this generator and do not establish cross-workload significance. The selected EWMA and CUSUM thresholds are at the top of their candidate grids, so a wider search could yield different operating points.
+\textbf{Construct validity:} Synthetic labels and fault shapes share one generator; the memory ramp begins at 650 but is labeled anomalous from 720, and the reported sensitivity analysis shows this affects metrics. Event hits require a new alert onset inside the labeled window. Public labels are not independently validated incidents, and sample alerts do not measure operator workload.
 
-\textbf{External validity:} All 80 traces across validation and evaluation cohorts share one generator, three fault regions, fixed fault locations, and fixed labels. Only random noise varies. The findings do not establish performance on other services, fault shapes, public datasets, Kubernetes clusters, or production telemetry.
+\textbf{Internal validity:} Primary and control-chart settings are selected on validation seeds, then evaluated on frozen seeds. Earlier results informed the 100-seed design, so that replication is exploratory despite its frozen protocol. Statistical inference is seed-level and limited to this generator. The AIOps primary fit retains 48 documented target-fault samples; its oracle-clean sensitivity uses labels and is not a deployable procedure.
+
+\textbf{External validity:} Only noise seeds vary in the synthetic study. Microsoft uses a 60-series univariate snapshot (the README lists 67) with missing values, duplicate times, and positive labels in prefixes. AIOps covers 33/70 events, with 25 lacking targets, ten in training, and two without target samples. SMD is server telemetry from one internet company, not microservice telemetry; its 28 entities do not represent independent organizations. Dataset labels do not establish end-to-end performance. NAB AWS outcomes cover 17 streams and window labels, not verified normal intervals. The Kubernetes study uses two constructed faults, a probe blind to both, and an oracle-assigned restart; the full application remains unevaluated.
 
 \section{Reproducibility and Availability}
-The frozen results, local protocols, source scripts, detector code, and telemetry generator are included in the accompanying reproduction bundle. The README lists commands for the primary calibration, both comparator extensions, and the post-hoc label-onset/fault-region analysis. The sensitivity analysis writes a separate artifact and does not overwrite frozen result files. Each result artifact records software versions, platform, dataset and source hashes, split, selected configuration, and per-seed metrics; confirmatory extensions include paired-test outputs.
+
+Code, protocols and results are available at the fixed snapshot \url{https://github.com/mohitrajdeo/lpu-projects/tree/a31a8f147f48115fcf0e04c37c030560514ddf45/capstone}. Microsoft is commit-pinned; AIOps and SMD are not redistributed. SMD is pinned to the OmniAnomaly repository~\cite{omnianomaly_repo}; protocols are local records, not external registrations.
 
 \section{Conclusion}
-On the primary holdout, validation-only calibration reduced the hybrid's false-positive ticks by 32.24\% while mean recall declined by 1.85 percentage points. On separate fresh-seed cohorts, EWMA and CUSUM improved the measured false-positive/recall trade-off over the calibrated hybrid, while standalone IF produced only a small false-positive reduction alongside lower recall. Post-hoc fault-region and label-onset analyses show that these outcomes depend on the fixed synthetic scenarios and annotation convention. The findings motivate broader cross-workload evaluation rather than claims of general detector superiority.
 
-\clearpage
-\subsection{Implications for follow-up evaluation}
-The results suggest a practical order for extending this study. First, repeat the frozen comparison on independent telemetry generators or public traces, preserving a validation/test split and reporting alert episodes alongside sample-level errors. Second, expand the EWMA and CUSUM threshold grids because their selected values reached the tested upper bounds. Finally, compare methods on identical traces and fault annotations before making cross-method claims. These steps would test whether the observed operating points persist beyond noise variation in the current simulator; the present results alone do not answer that question.
+Calibration reduced synthetic false-positive ticks but left high FPR. On Microsoft, pooled FPR fell despite increases on most series, highlighting operating-point heterogeneity. Control charts had better F1 than the hybrid in the extended matched cohort. Public component results are dataset-specific. A small Kubernetes pilot observes component-triggered replacement and healthy alerts for two constructed faults; the full pipeline remains untested.
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}
