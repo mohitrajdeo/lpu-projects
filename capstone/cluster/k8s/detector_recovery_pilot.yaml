@@ -1,0 +1,95 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: krevive-research-pilot
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-code
+  namespace: krevive-research-pilot
+data:
+  server.py: |
+    import json, os
+    from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+    failed = False
+    class H(BaseHTTPRequestHandler):
+        def log_message(self,*args): pass
+        def do_GET(self):
+            global failed
+            if self.path == '/inject':
+                failed=True; status=200; body=b'injected'
+            elif self.path == '/healthz':
+                status=200; body=b'ok'
+            elif self.path == '/work':
+                status=503 if failed else 200
+                body=json.dumps({'uid':os.environ.get('POD_UID'),'fault':failed}).encode()
+            else: status=404; body=b'unknown'
+            self.send_response(status); self.send_header('Content-Length',str(len(body))); self.end_headers(); self.wfile.write(body)
+    ThreadingHTTPServer(('0.0.0.0',8080),H).serve_forever()
+  client.py: |
+    import json, time, urllib.request, urllib.error
+    while True:
+        start=time.time(); status=0; uid=None
+        try:
+            with urllib.request.urlopen('http://pilot-service:8080/work',timeout=1) as resp:
+                status=resp.status; uid=json.loads(resp.read()).get('uid')
+        except urllib.error.HTTPError as e: status=e.code
+        except Exception: pass
+        print(json.dumps({'t':start,'status':status,'uid':uid,'latency_ms':(time.time()-start)*1000}),flush=True)
+        time.sleep(.2)
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pilot-app
+  namespace: krevive-research-pilot
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: pilot-app}
+  template:
+    metadata:
+      labels: {app: pilot-app}
+    spec:
+      containers:
+      - name: app
+        image: python:3.12-alpine
+        command: ["python", "-u", "/code/server.py"]
+        env:
+        - name: POD_UID
+          valueFrom: {fieldRef: {fieldPath: metadata.uid}}
+        readinessProbe: {httpGet: {path: /healthz, port: 8080}, periodSeconds: 1}
+        livenessProbe: {httpGet: {path: /healthz, port: 8080}, periodSeconds: 5}
+        resources:
+          requests: {cpu: 10m, memory: 24Mi}
+          limits: {cpu: 250m, memory: 96Mi}
+        volumeMounts: [{name: code, mountPath: /code}]
+      volumes: [{name: code, configMap: {name: app-code}}]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: pilot-service
+  namespace: krevive-research-pilot
+spec:
+  selector: {app: pilot-app}
+  ports: [{port: 8080, targetPort: 8080}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pilot-client
+  namespace: krevive-research-pilot
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: pilot-client}}
+  template:
+    metadata: {labels: {app: pilot-client}}
+    spec:
+      containers:
+      - name: client
+        image: python:3.12-alpine
+        command: ["python", "-u", "/code/client.py"]
+        volumeMounts: [{name: code, mountPath: /code}]
+      volumes: [{name: code, configMap: {name: app-code}}]

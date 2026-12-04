@@ -1,0 +1,524 @@
+{
+  "scope": "Post-hoc component union; 38-channel rolling-z plus multivariate Isolation Forest. Not the full hybrid or a transfer test.",
+  "protocol_sha256": "512078E6E13373858800AC6685BFB300DA3D25B6D9B6A55AB7AFDD2CDD24B98E",
+  "analysis_sha256": "E99049EFF5EE2B982415F1074051253C04854D98741592D4A0A67B216F529520",
+  "baseline_artifact_sha256": "1718E4F1B5603CC7C71E0FCA6295947725226FACD5DBDBC254D9460FEFBB8553",
+  "dataset_hashes": {
+    "train/machine-1-1.txt": "D2287E8CCDB011A207F43953798302CEEA699C10802B1C22847F4C98E92DC48F",
+    "test/machine-1-1.txt": "B5BF73B6E8C8BC6420F07ABC5BF3A54FF69F019D709F27C3D0FC0A9AAB629DBF",
+    "test_label/machine-1-1.txt": "DB69E2A0D97E90BDC49E9455CEF3048BC150F0A093F20A82D78FAE60BBCEB3F3",
+    "train/machine-1-2.txt": "01ED6CC280CC091DD4E93BBA3382CAD8E859F0D574FF5113C644F931DB0C14F2",
+    "test/machine-1-2.txt": "CF6BCE247077F74F872A8F744DFA019E1CCB97B3E64324037E278375CDD9B8E8",
+    "test_label/machine-1-2.txt": "6C2EB84E774A8E1465CD869EE0621AA7F8B12A7C59C0289350EC70E33D74536E",
+    "train/machine-1-3.txt": "DBD782DE68DA1490F9E74084B89E6F0388D6D341E215B2D089330C0B24D082AE",
+    "test/machine-1-3.txt": "E98231B2D9899F6D1B83BA70232BB8F197EC7CF2731F986EFB2D2F3F3E2F5FA5",
+    "test_label/machine-1-3.txt": "97A055345BC1F47F7B31005E575450DD23EF8A4D15C5998A7BFF2D1436599E1E",
+    "train/machine-1-4.txt": "12D012634F9056A42F1293CE357D11798D3E6612587CE55DE2B8064E6B241A92",
+    "test/machine-1-4.txt": "071015E83DBBA7BD1543F569DFD0CB7B8D0663B35661530EBF2346DD5A199F23",
+    "test_label/machine-1-4.txt": "696EBD5DFABF34E3EB7AF60334F7FE177007CCCCC497EBA7BF0646F5E43D46FB",
+    "train/machine-1-5.txt": "AF93500E259DF9ED9AFA721CCDC3932278F5032F6B55979B73081A694B44D88A",
+    "test/machine-1-5.txt": "04646F8DCB2E23435028D550103F484872E13B3253D6C4C2C0A0E168F28FDFDB",
+    "test_label/machine-1-5.txt": "EC45617BC723985960EDC34520FF119B1D8080D6657ED2F945B26DBF8FD927EC",
+    "train/machine-1-6.txt": "0C11B82468561F9E311377CEFA35F883E709675A157347EE9464A572C7E66359",
+    "test/machine-1-6.txt": "FDF481A2EA10CECB9F59A08E130581D5E9DD0D7CDADE7ACEC8028A17E6994D25",
+    "test_label/machine-1-6.txt": "2BE91DF7B3CFA8661A58F61EE6B1CF888D29D9896BED062E9994F87402DC3C0C",
+    "train/machine-1-7.txt": "48E145CAC6BFF3D9C21693D812B9CF50B51CA4568F982C8A7110B72427063700",
+    "test/machine-1-7.txt": "4734357FE716E4D719B10BECD0F7F9C5FFBCC3166E71CF336B53B999A1E8F35F",
+    "test_label/machine-1-7.txt": "D53AA269D89E88327E57892936CABC7D86026AD7512BE3861FBB6E431E9A6587",
+    "train/machine-1-8.txt": "7B0A5478E0C46FA73A01E9190C77CC7D31C27413C0116B3D39C86C77AE7016F6",
+    "test/machine-1-8.txt": "CCF11139FEA8FC7A374A3E4868DAB2B67AC1A9B04D9C03825384DF1539EF7ED6",
+    "test_label/machine-1-8.txt": "2F9F68CC664A166A0D4D8FA6EC2A1C0327F138EC034250F05F98C7AFDF9DAC91",
+    "train/machine-2-1.txt": "D1F7E761D2A150088274730FB3576F1646704D9829EDC67A0A0752269B219241",
+    "test/machine-2-1.txt": "C08B9846A0B1569AE10ED82E711FA16CB7A8DB5210CD348B7CFC370D9693987F",
+    "test_label/machine-2-1.txt": "32E68D735D399CE0662F9B8E90A865E25FEC271A08DB8717D66A8F71E032B621",
+    "train/machine-2-2.txt": "CFAAE4D4A119D23D068B85256B27C8B11AD2864517EA979B72B83405285F14E6",
+    "test/machine-2-2.txt": "FFC2707F915C9B08AF0F0F955F79EBE19C13FC66A76166886140E84AD91F0727",
+    "test_label/machine-2-2.txt": "3CA3985D05EF5DE257194FFB12E3DE7B4E23BEE0A4C8CE181B35782FA693E7DC",
+    "train/machine-2-3.txt": "202B7EF3EFBE8634F90C6CCCD989B3BECAA538459ECB2767D2132D2B2A8A2096",
+    "test/machine-2-3.txt": "C2C04BF3BB9811FAA855179814E8522471E58105591E658A85883EAEFE059609",
+    "test_label/machine-2-3.txt": "A0E45A10E670AAC1BAA4C4E25B1ECD794F1C8D71DB4488983E39875A9BEA8AA5",
+    "train/machine-2-4.txt": "BA60EB2DE7EB6CC0C5C3A593F22ECE3D4B1EEB645E151EA1DE7ABAC776FBB70A",
+    "test/machine-2-4.txt": "83559F31A8248E6A2AB2BEFC078FB78650E678356EAD23210BCC126EDB5C8C2E",
+    "test_label/machine-2-4.txt": "37C074A31AE94D06834EEF8356815C6A4FAC4D5479AAB102FAF24C65B2DF6135",
+    "train/machine-2-5.txt": "CBA4A339B262ED6CF9DDD2FECCDDBF1E92B4132DA76D5AAB8369DADFDF929E8B",
+    "test/machine-2-5.txt": "A5F613515D69D1CFA3A391FD79C2C231314BF7061A4DEF17082F1ADE4577A6B2",
+    "test_label/machine-2-5.txt": "02AABA31BA6BA9584BC7B05A41A5BEC874E924C53C03AF82A5BF34977AD3CBDC",
+    "train/machine-2-6.txt": "C1009CE028041925A509BAEBA57FAEEE70C13DB8AEB21D03DDD06F8F0A13263F",
+    "test/machine-2-6.txt": "45AAB5306C610D342E6305F8D68E0EC60023898B1E70C6F5794CF0661C33EA81",
+    "test_label/machine-2-6.txt": "3292B5E78CAB4C7D0291A252F62DC6F8554776FC93D3F19F265F361182084230",
+    "train/machine-2-7.txt": "4443B0E29DE9E7FBFD57DCD1EDC67878F4D25369E8D394473C31A216DE732BED",
+    "test/machine-2-7.txt": "22D538215ABAA43E66BF3F09485ECE4A220F929ADC59AADB354D79995DEBF793",
+    "test_label/machine-2-7.txt": "62AB2A70417A4C46383872A843A39845C7A5146E3247E3DEAF2D200AE406FCE3",
+    "train/machine-2-8.txt": "FBB80D380856BC3C56E8D603B2311AFFE52F198835D40054E3A7E610E0FE7DE5",
+    "test/machine-2-8.txt": "D30626E7B06ECF95DD85DF73F11A2881D9955B5A64630B2D745CC4BF3FFF2282",
+    "test_label/machine-2-8.txt": "1B973DBFFBE5A3CB615A7673724E3C9A836FAA6A0E5878B76CB3A4A61ECD1B19",
+    "train/machine-2-9.txt": "C4211A1DB87F5235C9FFF7AE104D6D3317C803BCC6410497747C8252DECD46ED",
+    "test/machine-2-9.txt": "2E574B94C8CC30D35AB5DABEC969F24FE72AF97FB138050FA0FCFFF5B441265A",
+    "test_label/machine-2-9.txt": "73BEC627FEE3936DFF1F07FB1764AEB4C0DF88C9E22CA99829346CDB11BC3851",
+    "train/machine-3-1.txt": "EC8C2267CDE877FCDF8C8FDC8F90D745AEFC2EF7171E6007D6D0CEB507001D01",
+    "test/machine-3-1.txt": "BE5164A80BE647387787411CE67791D3BC4AE32A62F1C712F5ABC67418B77B0F",
+    "test_label/machine-3-1.txt": "3D4644AA4570D872616B357235EC8649AE6137FC47293A17A23396DC38951F89",
+    "train/machine-3-10.txt": "E62681ED1F9F6C1D2F26E1200D42244BDC4CD47DDD9E67F1E2E0C4B5D833FB8D",
+    "test/machine-3-10.txt": "6694516880E37ED67E8F83C073417A19255F9D0E575095472B0DD1724D5BD399",
+    "test_label/machine-3-10.txt": "108151981DF72283451CA91244636AD2C24B97EDD9FC3DDA390D0D260EBBDF25",
+    "train/machine-3-11.txt": "B2F80A5AF9AE3CF20DCE42038AB887FD36838F729FB027D5F8629654E57980F5",
+    "test/machine-3-11.txt": "3F697211DF3772B67607D2D9B595A9FFDA10B866FCC74037069A54F771BE8D74",
+    "test_label/machine-3-11.txt": "E4CF522245BDD23C4F883C131A90CE9511B193446C32641240E293F4621937CD",
+    "train/machine-3-2.txt": "4FDFB85281F8D15BB9747A1E69A27956D8D47E8745FCCA5662C98CBDBC68227F",
+    "test/machine-3-2.txt": "1B25ED97CF185632DEEAC52B77DF6E31A7952341058A0BDB7A0D9627118A2701",
+    "test_label/machine-3-2.txt": "9F5C9EE89D2B1EB27E5104B44EC9FF979FF693E0689DF4B710D2E4422B33CDC2",
+    "train/machine-3-3.txt": "767DCD3113C07BCFEDD74AC757574B05F238955AD8F60A13A733FE05238E5299",
+    "test/machine-3-3.txt": "4A05114AE542D5AED469454B1276D0460663957176A9BE9AA32332442325C101",
+    "test_label/machine-3-3.txt": "E908BE4CCBD717A78E13769C8CB00617B9E46538CC38A7E1516813C61ED60C9B",
+    "train/machine-3-4.txt": "C08D01F5EA8E4D57BC28CACD7DA9974CBEEF25FDAE3F75E9C27A0741AD6DCBE9",
+    "test/machine-3-4.txt": "636EB8202612769EBFBD2B4E28C445998C4A4DA87F891843EA4BCA58DAB5630E",
+    "test_label/machine-3-4.txt": "4C79210618EEA29E4856970EEB47C14EDB653B3D31BC74344F8B5BBD2E954C9E",
+    "train/machine-3-5.txt": "2D4BB4D786B0EC79AB3013977BC44F5BDC08813D777F82D5B3D1ED7CE63BA426",
+    "test/machine-3-5.txt": "78BACE3C6C038B9C729B0272E55E822FE8B7409BFDAD17C9768B92F7140A1653",
+    "test_label/machine-3-5.txt": "341008943EAA21F86DF40A6AE8C7BF747D44D2FDD78BB480A11E73E46412763E",
+    "train/machine-3-6.txt": "0E28DA68C5676D1DEA75DB5DAE8BF14138D89F5022B2A93343A5DF10CE3317CB",
+    "test/machine-3-6.txt": "247B25BCC74A345ED6B7DAB1F71BA0FB02EBFA360AE021B292060B0770C4C94B",
+    "test_label/machine-3-6.txt": "888395E92460E4DD3F9B66B54075C55F56E58DC3C656A364AD34F88BFE79F1AB",
+    "train/machine-3-7.txt": "D20788C78D13466A72DCFC8217BD1653560CB93C8D6D8AA031F0D474AE3AE30A",
+    "test/machine-3-7.txt": "F988C5355B82C0DAEEC6DC9F9517BC57ABA10160FC859CA17CF35D055C845C79",
+    "test_label/machine-3-7.txt": "F0F8BB8D975BE3A963D4D3CF850B80CF08965EDF08D7AADD8E61B79282242257",
+    "train/machine-3-8.txt": "EBB27C417FA7A8A24EE061CA6B671EBD56B7FC5B3BED9A4C2A3F6A53F454AF51",
+    "test/machine-3-8.txt": "F6D1ACC4467C5E41202A67E8A8CDAE4BE79D478718ED652BB6615963E8876CFD",
+    "test_label/machine-3-8.txt": "221BFE8D793B4689AF66BF154E53F24F7784F51348BDCEE83D1E0EF8F20AE842",
+    "train/machine-3-9.txt": "29AABFFFA0EAFC0838FCEDABB24F6FCD1621B8192FF49D69F7F51A8B7EF9F661",
+    "test/machine-3-9.txt": "140E11CEE4A9B6DB6E3631E1D62D0E6F84A466D233D4CE2F11F3926297D10C60",
+    "test_label/machine-3-9.txt": "A4FAD57543812C12129807E4EA6D394AA7A08B42358DD89E0A4F4589E566472B"
+  },
+  "python": "3.13.1",
+  "numpy": "2.5.5",
+  "scikit_learn": "1.9.1",
+  "baseline_confusion_counts_matched_all_machines": true,
+  "machines": 28,
+  "pooled": {
+    "counts": {
+      "tp": 14202,
+      "fp": 147174,
+      "fn": 15242,
+      "tn": 531802
+    },
+    "metrics": {
+      "precision_pct": 8.80056513979774,
+      "recall_pct": 48.233935606575194,
+      "f1_pct": 14.885232155958494,
+      "fpr_pct": 21.675876614195495
+    }
+  },
+  "macro": {
+    "precision_pct": {
+      "mean": 8.32836762669361,
+      "sample_sd": 5.795944555484087
+    },
+    "recall_pct": {
+      "mean": 48.94468422404152,
+      "sample_sd": 22.92551212628258
+    },
+    "f1_pct": {
+      "mean": 13.197277809864863,
+      "sample_sd": 8.554659990004405
+    },
+    "fpr_pct": {
+      "mean": 21.79904348547293,
+      "sample_sd": 13.17829208835911
+    }
+  },
+  "per_machine": {
+    "machine-1-1": {
+      "counts": {
+        "tp": 1395,
+        "fp": 6327,
+        "fn": 1299,
+        "tn": 19458
+      },
+      "metrics": {
+        "precision_pct": 18.065268065268064,
+        "recall_pct": 51.78173719376392,
+        "f1_pct": 26.785714285714285,
+        "fpr_pct": 24.537521815008727
+      }
+    },
+    "machine-1-2": {
+      "counts": {
+        "tp": 282,
+        "fp": 4828,
+        "fn": 260,
+        "tn": 18324
+      },
+      "metrics": {
+        "precision_pct": 5.518590998043053,
+        "recall_pct": 52.02952029520295,
+        "f1_pct": 9.978768577494693,
+        "fpr_pct": 20.85348997926745
+      }
+    },
+    "machine-1-3": {
+      "counts": {
+        "tp": 287,
+        "fp": 2929,
+        "fn": 530,
+        "tn": 19957
+      },
+      "metrics": {
+        "precision_pct": 8.92412935323383,
+        "recall_pct": 35.12851897184822,
+        "f1_pct": 14.232581205058269,
+        "fpr_pct": 12.798217250720965
+      }
+    },
+    "machine-1-4": {
+      "counts": {
+        "tp": 238,
+        "fp": 2945,
+        "fn": 482,
+        "tn": 20042
+      },
+      "metrics": {
+        "precision_pct": 7.477222745837261,
+        "recall_pct": 33.05555555555556,
+        "f1_pct": 12.195746861388676,
+        "fpr_pct": 12.81158915908992
+      }
+    },
+    "machine-1-5": {
+      "counts": {
+        "tp": 53,
+        "fp": 3483,
+        "fn": 47,
+        "tn": 20123
+      },
+      "metrics": {
+        "precision_pct": 1.498868778280543,
+        "recall_pct": 53.0,
+        "f1_pct": 2.915291529152915,
+        "fpr_pct": 14.75472337541303
+      }
+    },
+    "machine-1-6": {
+      "counts": {
+        "tp": 3640,
+        "fp": 14672,
+        "fn": 68,
+        "tn": 5309
+      },
+      "metrics": {
+        "precision_pct": 19.877675840978593,
+        "recall_pct": 98.16612729234089,
+        "f1_pct": 33.060853769300635,
+        "fpr_pct": 73.42975827035684
+      }
+    },
+    "machine-1-7": {
+      "counts": {
+        "tp": 493,
+        "fp": 2940,
+        "fn": 1905,
+        "tn": 18359
+      },
+      "metrics": {
+        "precision_pct": 14.360617535683076,
+        "recall_pct": 20.558798999165973,
+        "f1_pct": 16.909620991253643,
+        "fpr_pct": 13.80346495140617
+      }
+    },
+    "machine-1-8": {
+      "counts": {
+        "tp": 267,
+        "fp": 3913,
+        "fn": 496,
+        "tn": 19023
+      },
+      "metrics": {
+        "precision_pct": 6.3875598086124405,
+        "recall_pct": 34.99344692005243,
+        "f1_pct": 10.80315597815092,
+        "fpr_pct": 17.0605162190443
+      }
+    },
+    "machine-2-1": {
+      "counts": {
+        "tp": 347,
+        "fp": 4484,
+        "fn": 823,
+        "tn": 18040
+      },
+      "metrics": {
+        "precision_pct": 7.182777892775823,
+        "recall_pct": 29.65811965811966,
+        "f1_pct": 11.564739210131645,
+        "fpr_pct": 19.9076540578938
+      }
+    },
+    "machine-2-2": {
+      "counts": {
+        "tp": 651,
+        "fp": 4276,
+        "fn": 2182,
+        "tn": 16591
+      },
+      "metrics": {
+        "precision_pct": 13.212908463568095,
+        "recall_pct": 22.979174020472996,
+        "f1_pct": 16.778350515463917,
+        "fpr_pct": 20.491685436334883
+      }
+    },
+    "machine-2-3": {
+      "counts": {
+        "tp": 182,
+        "fp": 3194,
+        "fn": 87,
+        "tn": 20226
+      },
+      "metrics": {
+        "precision_pct": 5.390995260663507,
+        "recall_pct": 67.65799256505576,
+        "f1_pct": 9.986282578875171,
+        "fpr_pct": 13.637916310845432
+      }
+    },
+    "machine-2-4": {
+      "counts": {
+        "tp": 513,
+        "fp": 2756,
+        "fn": 1181,
+        "tn": 19239
+      },
+      "metrics": {
+        "precision_pct": 15.69287243805445,
+        "recall_pct": 30.28335301062574,
+        "f1_pct": 20.67298005238767,
+        "fpr_pct": 12.53012048192771
+      }
+    },
+    "machine-2-5": {
+      "counts": {
+        "tp": 406,
+        "fp": 3884,
+        "fn": 574,
+        "tn": 18825
+      },
+      "metrics": {
+        "precision_pct": 9.463869463869464,
+        "recall_pct": 41.42857142857143,
+        "f1_pct": 15.407969639468691,
+        "fpr_pct": 17.1033510942798
+      }
+    },
+    "machine-2-6": {
+      "counts": {
+        "tp": 174,
+        "fp": 4585,
+        "fn": 250,
+        "tn": 23734
+      },
+      "metrics": {
+        "precision_pct": 3.656230300483295,
+        "recall_pct": 41.0377358490566,
+        "f1_pct": 6.714258151649624,
+        "fpr_pct": 16.190543451393058
+      }
+    },
+    "machine-2-7": {
+      "counts": {
+        "tp": 345,
+        "fp": 4052,
+        "fn": 72,
+        "tn": 19227
+      },
+      "metrics": {
+        "precision_pct": 7.846258812826927,
+        "recall_pct": 82.73381294964028,
+        "f1_pct": 14.333194848358954,
+        "fpr_pct": 17.406245972765152
+      }
+    },
+    "machine-2-8": {
+      "counts": {
+        "tp": 160,
+        "fp": 7548,
+        "fn": 1,
+        "tn": 15994
+      },
+      "metrics": {
+        "precision_pct": 2.075765438505449,
+        "recall_pct": 99.37888198757764,
+        "f1_pct": 4.066590418096327,
+        "fpr_pct": 32.06184691190213
+      }
+    },
+    "machine-2-9": {
+      "counts": {
+        "tp": 688,
+        "fp": 5917,
+        "fn": 1067,
+        "tn": 21050
+      },
+      "metrics": {
+        "precision_pct": 10.416351249053747,
+        "recall_pct": 39.2022792022792,
+        "f1_pct": 16.45933014354067,
+        "fpr_pct": 21.941632365483738
+      }
+    },
+    "machine-3-1": {
+      "counts": {
+        "tp": 188,
+        "fp": 12399,
+        "fn": 120,
+        "tn": 15993
+      },
+      "metrics": {
+        "precision_pct": 1.4936045125923572,
+        "recall_pct": 61.03896103896104,
+        "f1_pct": 2.9158588600232647,
+        "fpr_pct": 43.67075232459848
+      }
+    },
+    "machine-3-10": {
+      "counts": {
+        "tp": 729,
+        "fp": 2896,
+        "fn": 318,
+        "tn": 19750
+      },
+      "metrics": {
+        "precision_pct": 20.110344827586207,
+        "recall_pct": 69.62750716332378,
+        "f1_pct": 31.20719178082192,
+        "fpr_pct": 12.788130354146428
+      }
+    },
+    "machine-3-11": {
+      "counts": {
+        "tp": 68,
+        "fp": 4668,
+        "fn": 130,
+        "tn": 23830
+      },
+      "metrics": {
+        "precision_pct": 1.4358108108108107,
+        "recall_pct": 34.343434343434346,
+        "f1_pct": 2.7563842723956222,
+        "fpr_pct": 16.380096848901676
+      }
+    },
+    "machine-3-2": {
+      "counts": {
+        "tp": 209,
+        "fp": 3850,
+        "fn": 900,
+        "tn": 18744
+      },
+      "metrics": {
+        "precision_pct": 5.149051490514905,
+        "recall_pct": 18.84580703336339,
+        "f1_pct": 8.088235294117647,
+        "fpr_pct": 17.039922103213243
+      }
+    },
+    "machine-3-3": {
+      "counts": {
+        "tp": 155,
+        "fp": 3924,
+        "fn": 477,
+        "tn": 19147
+      },
+      "metrics": {
+        "precision_pct": 3.799950968374602,
+        "recall_pct": 24.525316455696203,
+        "f1_pct": 6.580343876034812,
+        "fpr_pct": 17.008365480473323
+      }
+    },
+    "machine-3-4": {
+      "counts": {
+        "tp": 229,
+        "fp": 3767,
+        "fn": 748,
+        "tn": 18943
+      },
+      "metrics": {
+        "precision_pct": 5.7307307307307305,
+        "recall_pct": 23.43909928352098,
+        "f1_pct": 9.209732555801327,
+        "fpr_pct": 16.587406428885952
+      }
+    },
+    "machine-3-5": {
+      "counts": {
+        "tp": 284,
+        "fp": 10470,
+        "fn": 142,
+        "tn": 12795
+      },
+      "metrics": {
+        "precision_pct": 2.6408778129068256,
+        "recall_pct": 66.66666666666667,
+        "f1_pct": 5.080500894454383,
+        "fpr_pct": 45.00322372662798
+      }
+    },
+    "machine-3-6": {
+      "counts": {
+        "tp": 866,
+        "fp": 4918,
+        "fn": 328,
+        "tn": 22614
+      },
+      "metrics": {
+        "precision_pct": 14.972337482710927,
+        "recall_pct": 72.52931323283082,
+        "f1_pct": 24.82086557752938,
+        "fpr_pct": 17.862850501234927
+      }
+    },
+    "machine-3-7": {
+      "counts": {
+        "tp": 162,
+        "fp": 3075,
+        "fn": 272,
+        "tn": 25196
+      },
+      "metrics": {
+        "precision_pct": 5.004633920296571,
+        "recall_pct": 37.327188940092164,
+        "f1_pct": 8.82593298828657,
+        "fpr_pct": 10.876870291111032
+      }
+    },
+    "machine-3-8": {
+      "counts": {
+        "tp": 1027,
+        "fp": 6406,
+        "fn": 344,
+        "tn": 20927
+      },
+      "metrics": {
+        "precision_pct": 13.816763083546347,
+        "recall_pct": 74.90882567469001,
+        "f1_pct": 23.330304407087688,
+        "fpr_pct": 23.43687118135587
+      }
+    },
+    "machine-3-9": {
+      "counts": {
+        "tp": 164,
+        "fp": 8068,
+        "fn": 139,
+        "tn": 20342
+      },
+      "metrics": {
+        "precision_pct": 1.9922254616132167,
+        "recall_pct": 54.12541254125413,
+        "f1_pct": 3.8429994141769184,
+        "fpr_pct": 28.398451249560015
+      }
+    }
+  },
+  "command": "python reproduction/smd_union_posthoc.py --data-root <ServerMachineDataset>"
+}

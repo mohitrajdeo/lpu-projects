@@ -1,0 +1,100 @@
+apiVersion: v1
+kind: Namespace
+metadata: {name: krevive-hybrid-eval}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: hybrid-code, namespace: krevive-hybrid-eval}
+data:
+  server.py: |
+    import json, os, time, threading
+    from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+    state={'fault':'none','last_cpu':None,'last_time':None}; lock=threading.Lock()
+    def telemetry():
+        now=time.monotonic()
+        with open('/sys/fs/cgroup/cpu.stat') as f:
+            cpu=int(next(line.split()[1] for line in f if line.startswith('usage_usec ')))
+        with open('/sys/fs/cgroup/cpu.max') as f: q,p=f.read().split()
+        with open('/sys/fs/cgroup/memory.current') as f: mem=int(f.read())
+        with open('/sys/fs/cgroup/memory.max') as f: limit=int(f.read())
+        if q=='max': raise RuntimeError('CPU limit required')
+        with lock:
+            if state['last_cpu'] is None: pct=0.0
+            else: pct=100.0*((cpu-state['last_cpu'])/1e6)/(now-state['last_time'])/(int(q)/int(p))
+            state['last_cpu']=cpu;state['last_time']=now
+        return {'cpu_usage_pct':pct,'memory_usage_pct':100.0*mem/limit,'uid':os.environ['POD_UID']}
+    class H(BaseHTTPRequestHandler):
+        def log_message(self,*args): pass
+        def do_GET(self):
+            if self.path.startswith('/inject?kind='):
+                kind=self.path.split('=',1)[1]
+                if kind not in ('error','latency'): self.send_error(400);return
+                state['fault']=kind;status=200;body=b'injected'
+            elif self.path=='/healthz': status=200;body=b'ok'
+            elif self.path=='/telemetry': status=200;body=json.dumps(telemetry()).encode()
+            elif self.path=='/work':
+                kind=state['fault']
+                if kind=='latency':time.sleep(1.3)
+                status=503 if kind=='error' else 200;body=json.dumps({'uid':os.environ['POD_UID']}).encode()
+            else:status=404;body=b'unknown'
+            try:self.send_response(status);self.send_header('Content-Length',str(len(body)));self.end_headers();self.wfile.write(body)
+            except (BrokenPipeError,ConnectionResetError):pass
+    ThreadingHTTPServer(('0.0.0.0',8080),H).serve_forever()
+  client.py: |
+    import json,time,urllib.request,urllib.error
+    while True:
+        t=time.time();m=time.monotonic();status=0;uid=None
+        try:
+            with urllib.request.urlopen('http://hybrid-service:8080/work',timeout=2.5) as r:
+                status=r.status;uid=json.loads(r.read()).get('uid')
+        except urllib.error.HTTPError as e:status=e.code
+        except Exception:pass
+        print(json.dumps({'t':t,'status':status,'uid':uid,'latency_ms':1000*(time.monotonic()-m)}),flush=True)
+        time.sleep(.2)
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: hybrid-app, namespace: krevive-hybrid-eval}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: hybrid-app}}
+  template:
+    metadata: {labels: {app: hybrid-app}}
+    spec:
+      containers:
+      - name: app
+        image: python:3.12-alpine
+        command: ["python", "-u", "/code/server.py"]
+        env:
+        - name: POD_UID
+          valueFrom: {fieldRef: {fieldPath: metadata.uid}}
+        readinessProbe: {httpGet: {path: /healthz, port: 8080}, periodSeconds: 1}
+        livenessProbe: {httpGet: {path: /healthz, port: 8080}, periodSeconds: 5}
+        resources:
+          requests: {cpu: 10m, memory: 24Mi}
+          limits: {cpu: 250m, memory: 96Mi}
+        volumeMounts: [{name: code, mountPath: /code}]
+      volumes: [{name: code, configMap: {name: hybrid-code}}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: hybrid-service, namespace: krevive-hybrid-eval}
+spec:
+  selector: {app: hybrid-app}
+  ports: [{port: 8080, targetPort: 8080}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: hybrid-client, namespace: krevive-hybrid-eval}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: hybrid-client}}
+  template:
+    metadata: {labels: {app: hybrid-client}}
+    spec:
+      containers:
+      - name: client
+        image: python:3.12-alpine
+        command: ["python", "-u", "/code/client.py"]
+        volumeMounts: [{name: code, mountPath: /code}]
+      volumes: [{name: code, configMap: {name: hybrid-code}}]
