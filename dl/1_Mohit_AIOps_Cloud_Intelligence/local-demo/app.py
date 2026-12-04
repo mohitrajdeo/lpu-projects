@@ -14,7 +14,7 @@ from aiops_agent import AIOpsMultiAgentSystem
 def main():
     print("=" * 70)
     print(" INT422 AIOps CLOUD INTELLIGENCE DEMONSTRATION")
-    print(" Student: Mohit Raj Deo (12323329) | Lovely Professional University")
+    print(" Team: Mohit Raj Deo (12323329), Akash Choudhary (12301625), Saif Siddique (12308813) | LPU")
     print("=" * 70)
     
     model_file = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'models', 'telemetry_anomaly_detector.pkl'))

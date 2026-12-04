@@ -1,6 +1,6 @@
 """
 Autonomous Cloud Operations Intelligence (AIOps) Multi-Agent Engine v2.0
-INT422 Capstone Project - Mohit Raj Deo (12323329 | Roll: 62)
+INT422 Group Capstone Project - Mohit Raj Deo (12323329 | Roll: 62), Akash Choudhary (12301625 | Roll: 11), Saif Siddique (12308813 | Roll: 44)
 Integrates:
   1. ML/DL: Deep Isolation Forest & Z-Score Telemetry Outlier Engine
   2. RAG: Multi-Tier SRE Runbook Vector Knowledge Base with Cosine Ranking
@@ -143,6 +143,24 @@ class AIOpsMultiAgentSystem:
     # Agent 2: Incident Investigation & Vector RAG Agent
     # -------------------------------------------------------------
     def investigate_incident(self, telemetry_data):
+        if not telemetry_data.get("is_anomaly", False):
+            return {
+                "incident_type": "NOMINAL",
+                "severity": "OK",
+                "rag_confidence": 1.0,
+                "retrieved_runbook": {
+                    "title": "None (System Healthy)",
+                    "category": "Nominal Baseline",
+                    "symptoms": "All telemetry metrics within normal operating thresholds",
+                    "root_cause": "No fault detected",
+                    "action_command": "None (Monitoring Active)",
+                    "mitigation_steps": ["1. Continue passive telemetry ingestion"],
+                    "estimated_recovery_time_sec": 0,
+                    "sla_impact_risk": "NONE",
+                    "fallback_strategy": "N/A"
+                }
+            }
+
         tel = telemetry_data["telemetry"]
         cpu, mem, lat, sock = tel["cpu"], tel["memory"], tel["latency"], tel["sockets"]
         
@@ -176,6 +194,17 @@ class AIOpsMultiAgentSystem:
     # -------------------------------------------------------------
     def execute_remediation(self, investigation_data):
         rb = investigation_data["retrieved_runbook"]
+        if investigation_data.get("incident_type") == "NOMINAL":
+            return {
+                "remediation_status": "NO_ACTION_REQUIRED",
+                "dispatched_command": rb["action_command"],
+                "steps_followed": rb["mitigation_steps"],
+                "verification_status": "SYSTEM_HEALTH_OPTIMAL",
+                "estimated_recovery_time_sec": 0,
+                "sla_impact_risk": "NONE",
+                "fallback_strategy": "N/A"
+            }
+
         cmd = rb["action_command"]
         
         # Simulate autonomous orchestration execution
@@ -230,7 +259,8 @@ SLA Fallback Plan     : {remediation['fallback_strategy']}
         return report
 
 if __name__ == '__main__':
-    aiops = AIOpsMultiAgentSystem("c:/MOHIT/dl/1_Mohit_AIOps_Cloud_Intelligence/models/telemetry_anomaly_detector.pkl")
+    default_model = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "models", "telemetry_anomaly_detector.pkl"))
+    aiops = AIOpsMultiAgentSystem(default_model)
     mon = aiops.monitor_telemetry(cpu=95.2, mem=91.4, latency=240.0, sockets=430)
     inv = aiops.investigate_incident(mon)
     rem = aiops.execute_remediation(inv)

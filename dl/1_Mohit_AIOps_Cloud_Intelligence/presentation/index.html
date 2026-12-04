@@ -3,141 +3,525 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>INT422 Capstone Presentation - Mohit Raj Deo</title>
+    <title>INT422 Group Capstone Presentation - Mohit, Akash &amp; Saif</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
         :root {
-            --bg-dark: #090d16;
-            --bg-card: rgba(18, 24, 38, 0.85);
-            --border-card: rgba(255, 255, 255, 0.1);
-            --accent-blue: #38bdf8;
-            --accent-purple: #818cf8;
-            --accent-emerald: #34d399;
-            --text-light: #f8fafc;
-            --text-muted: #94a3b8;
+            --bg-page: #f8fafc;
+            --bg-card: #ffffff;
+            --border-card: #cbd5e1;
+            --accent-blue: #0284c7;
+            --accent-purple: #4f46e5;
+            --accent-emerald: #059669;
+            --accent-amber: #d97706;
+            --accent-red: #dc2626;
+            --text-dark: #0f172a;
+            --text-muted: #475569;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: var(--bg-dark);
-            color: var(--text-light);
-            overflow: hidden; height: 100vh; width: 100vw;
+            background-color: var(--bg-page);
+            color: var(--text-dark);
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
         }
         .slide {
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            display: flex; flex-direction: column; justify-content: center; align-items: center;
-            padding: 60px 100px; opacity: 0; pointer-events: none; transform: translateX(60px);
-            transition: all 0.4s ease;
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 64px 84px;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateX(48px);
+            transition: all 0.35s ease;
         }
-        .slide.active { opacity: 1; pointer-events: auto; transform: translateX(0); }
-        .slide-content { width: 100%; max-width: 1150px; }
-        .slide-title { font-size: 32px; font-weight: 800; margin-bottom: 20px; background: linear-gradient(135deg, #ffffff, #94a3b8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-        .card { background: var(--bg-card); border: 1px solid var(--border-card); border-radius: 12px; padding: 22px; }
-        .card-title { font-size: 16px; font-weight: 700; margin-bottom: 6px; color: #fff; }
-        .card-text { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
-        pre { background: #030712; padding: 14px; border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #38bdf8; line-height: 1.45; }
+        .slide.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateX(0);
+        }
+        .slide-content {
+            width: 100%;
+            max-width: 1320px;
+        }
+        .slide-kicker {
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--accent-blue);
+            margin-bottom: 8px;
+        }
+        .slide-title {
+            font-size: 38px;
+            font-weight: 800;
+            margin-bottom: 26px;
+            color: var(--text-dark);
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 12px;
+        }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: 14px;
+            padding: 26px;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+        }
+        .card-title {
+            font-size: 19px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+        .card-text {
+            font-size: 16px;
+            color: var(--text-muted);
+            line-height: 1.65;
+        }
+        .card-text ul {
+            padding-left: 20px;
+            margin-top: 8px;
+        }
+        .card-text li {
+            margin-bottom: 8px;
+        }
+        pre {
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            padding: 18px;
+            border-radius: 10px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            color: #0369a1;
+            line-height: 1.55;
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 15.5px;
+        }
+        th, td {
+            text-align: left;
+            padding: 12px 14px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        th {
+            background: #f1f5f9;
+            color: var(--text-dark);
+            font-weight: 700;
+            font-size: 13.5px;
+            text-transform: uppercase;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 12.5px;
+            font-weight: 700;
+            background: #e0f2fe;
+            color: #0369a1;
+        }
+        .badge-green { background: #dcfce7; color: #15803d; }
+        .badge-red { background: #fee2e2; color: #b91c1c; }
+        .badge-amber { background: #fef3c7; color: #b45309; }
+        .img-frame {
+            background: #ffffff;
+            border: 1px solid var(--border-card);
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+        }
+        .img-frame img {
+            max-width: 100%;
+            max-height: 410px;
+            object-fit: contain;
+            border-radius: 6px;
+        }
         .deck-controls {
-            position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
-            display: flex; align-items: center; gap: 16px; background: rgba(15, 23, 42, 0.9);
-            border: 1px solid rgba(255,255,255,0.15); padding: 8px 20px; border-radius: 30px; z-index: 1000;
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            background: rgba(255, 255, 255, 0.96);
+            border: 1px solid #cbd5e1;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+            padding: 8px 22px;
+            border-radius: 30px;
+            z-index: 1000;
         }
-        .control-btn { background: transparent; border: none; color: #94a3b8; font-size: 16px; cursor: pointer; padding: 4px 8px; }
-        .control-btn:hover { color: #fff; }
-        @media print {
-            body { overflow: visible; height: auto; background: #090d16 !important; }
-            .deck-controls { display: none !important; }
-            .slide { position: relative !important; opacity: 1 !important; transform: none !important; page-break-after: always !important; height: 100vh !important; }
+        .control-btn {
+            background: transparent;
+            border: none;
+            color: #475569;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 6px 14px;
+            border-radius: 6px;
+        }
+        .control-btn:hover {
+            color: #0f172a;
+            background: #f1f5f9;
         }
     </style>
 </head>
 <body>
 
-    <!-- Slide 1 -->
+    <!-- Slide 1: Title -->
     <div class="slide active" data-slide="1" style="text-align: center;">
         <div class="slide-content" style="align-items: center;">
-            <div style="font-size: 12px; letter-spacing: 2px; color: #fbbf24; font-weight: 700;">LOVELY PROFESSIONAL UNIVERSITY &bull; INT422</div>
-            <h1 style="font-size: 38px; font-weight: 800; margin: 20px 0; max-width: 950px;">Autonomous Cloud Operations Intelligence with Predictive Deep Learning Anomaly Detection &amp; RAG-Driven Self-Healing</h1>
-            <div style="background: rgba(255,255,255,0.05); padding: 16px 30px; border-radius: 10px; display: inline-flex; gap: 40px; text-align: left; border: 1px solid rgba(255,255,255,0.1);">
+            <div style="font-size: 14px; letter-spacing: 2px; color: var(--accent-amber); font-weight: 800;">LOVELY PROFESSIONAL UNIVERSITY &bull; INT422 GROUP CAPSTONE</div>
+            <h1 style="font-size: 44px; font-weight: 800; margin: 22px auto; max-width: 1080px; color: var(--text-dark); line-height: 1.25;">
+                Autonomous Cloud Operations Intelligence (AIOps v2.0)<br>
+                <span style="font-size: 28px; font-weight: 700; color: var(--accent-blue);">PyTorch Temporal Autoencoder, Isolation Forest &amp; Runbook Automation</span>
+            </h1>
+            <div style="background: #ffffff; padding: 26px 42px; border-radius: 14px; display: inline-flex; gap: 56px; text-align: left; border: 1px solid #cbd5e1; box-shadow: 0 4px 16px rgba(15,23,42,0.06); margin-top: 14px;">
                 <div>
-                    <div style="font-size: 11px; color: #38bdf8; font-weight: 700;">SUBMITTED BY:</div>
-                    <strong>Mohit Raj Deo</strong><br>
-                    Reg No: 12323329 | Roll: 62
+                    <div style="font-size: 13px; color: var(--accent-blue); font-weight: 800; margin-bottom: 8px;">SUBMITTED BY (GROUP):</div>
+                    <div style="font-size: 17px; line-height: 1.75;">
+                        <strong>Mohit Raj Deo</strong> &mdash; Reg: 12323329 | Roll: 62<br>
+                        <strong>Akash Choudhary</strong> &mdash; Reg: 12301625 | Roll: 11<br>
+                        <strong>Saif Siddique</strong> &mdash; Reg: 12308813 | Roll: 44
+                    </div>
                 </div>
-                <div>
-                    <div style="font-size: 11px; color: #38bdf8; font-weight: 700;">GUIDED BY:</div>
-                    <strong>Ms. Manpreet Kaur</strong><br>
-                    Assistant Professor, CSE
+                <div style="border-left: 1px solid #e2e8f0; padding-left: 42px;">
+                    <div style="font-size: 13px; color: var(--accent-blue); font-weight: 800; margin-bottom: 8px;">GUIDED BY:</div>
+                    <div style="font-size: 17px; line-height: 1.75;">
+                        <strong>Anzar Hussain Lone</strong><br>
+                        Assistant Professor, CSE<br>
+                        Lovely Professional University
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Slide 2: 4 Mandatory Technologies -->
+    <!-- Slide 2: Problem Statement & Motivation -->
     <div class="slide" data-slide="2">
         <div class="slide-content">
-            <h2 class="slide-title">Four Core Pillars (INT422 Mandatory Integration)</h2>
-            <div class="grid-4">
+            <div class="slide-kicker">01 / Motivation</div>
+            <h2 class="slide-title">Problem Statement: Why Cloud Operations Need Deep Learning</h2>
+            <div class="grid-3">
                 <div class="card">
-                    <h3 class="card-title" style="color: #38bdf8;">1. Deep Learning / ML</h3>
-                    <p class="card-text">Trained <strong>Isolation Forest &amp; Reconstruction Autoencoder</strong> on time-series telemetry (CPU, RAM, latency, socket count) detecting anomalies before service outages.</p>
+                    <h3 class="card-title" style="color: var(--accent-red);">1. Static Threshold Blindness</h3>
+                    <p class="card-text">Traditional monitoring triggers alerts only after hard thresholds (e.g., CPU &gt; 90%), missing multi-variate correlations such as gradual memory leaks paired with rising socket counts.</p>
                 </div>
                 <div class="card">
-                    <h3 class="card-title" style="color: #34d399;">2. Vector RAG</h3>
-                    <p class="card-text">Vector database indexing enterprise SRE runbooks, post-mortem incident logs, and architectural mitigation procedures with semantic top-k retrieval.</p>
+                    <h3 class="card-title" style="color: var(--accent-amber);">2. Alert Fatigue &amp; High MTTR</h3>
+                    <p class="card-text">On-call SREs face noisy alerts without root-cause context, leading to slow manual triage and high Mean Time to Recovery (MTTR) during production incidents.</p>
                 </div>
                 <div class="card">
-                    <h3 class="card-title" style="color: #818cf8;">3. AI Multi-Agents</h3>
-                    <p class="card-text">LangGraph state machine coordinating <strong>Telemetry Monitor Agent</strong>, <strong>Incident Investigator Agent</strong>, and <strong>Remediation Agent</strong>.</p>
-                </div>
-                <div class="card">
-                    <h3 class="card-title" style="color: #fbbf24;">4. LLM Synthesis</h3>
-                    <p class="card-text">Produces executive plain-English Root Cause Analysis (RCA) briefs, blast-radius estimations, and long-term remediation recommendations.</p>
+                    <h3 class="card-title" style="color: var(--accent-blue);">3. Temporal Drift in Telemetry</h3>
+                    <p class="card-text">Point-in-time checks ignore sequence dynamics. A 12-step sliding window captures temporal patterns across CPU, RAM, latency, and active sockets before outages cascade.</p>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Slide 3: Architecture -->
+    <!-- Slide 3: Objectives & Scope -->
     <div class="slide" data-slide="3">
         <div class="slide-content">
-            <h2 class="slide-title">End-to-End AIOps Architecture</h2>
-            <div class="card">
-                <pre>
-+--------------------------------------------------------------------------------------------------+
-|                            AUTONOMOUS CLOUD OPERATIONS INTELLIGENCE                              |
-+--------------------------------------------------------------------------------------------------+
-|  [TELEMETRY STREAM]      [ANOMALY DETECTION]      [INCIDENT INVESTIGATOR]     [REMEDIATION & RCA]|
-|   • CPU / RAM Stream  ->  • Trained ML Model   ->  • Vector RAG Match      ->  • Auto-Restart Cmd|
-|   • Socket Latency        • Reconstruction Err     • Runbook Lookup            • Self-Healing Ver|
-|   • Active Channels       • Threshold Outlier      • Post-Mortem Context       • Executive RCA   |
-+--------------------------------------------------------------------------------------------------+</pre>
+            <div class="slide-kicker">02 / Scope</div>
+            <h2 class="slide-title">Project Objectives &amp; Deliverables</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <h3 class="card-title" style="color: var(--accent-blue);">Technical Objectives</h3>
+                    <div class="card-text">
+                        <ul>
+                            <li><strong>Dual-Engine Anomaly Detection:</strong> Combine a PyTorch 1D-CNN Temporal Autoencoder (v2.0) with a scikit-learn Isolation Forest (v1.0) baseline.</li>
+                            <li><strong>Feature-Level Attribution:</strong> Break down reconstruction MSE by metric (`cpu_mse`, `memory_mse`, `latency_mse`, `sockets_mse`) to identify the primary fault driver.</li>
+                            <li><strong>Automated Runbook Mapping:</strong> Match abnormal telemetry signatures to structured SRE Standard Operating Procedures (SOPs).</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3 class="card-title" style="color: var(--accent-emerald);">Platform Deliverables</h3>
+                    <div class="card-text">
+                        <ul>
+                            <li><strong>FastAPI Microservice:</strong> REST APIs on port `5001` with `/health`, `/metrics` (Prometheus), and v1/v2 inference endpoints.</li>
+                            <li><strong>Interactive React Dashboard:</strong> Live sliders, 12-step rolling window evaluation, Chart.js trend graph, and chaos fault injection presets.</li>
+                            <li><strong>Container &amp; CLI Support:</strong> Portable `run_aiops.ps1`, `Dockerfile`, `requirements.txt`, and `local-demo/app.py`.</li>
+                        </ul>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- Slide 4: Results -->
+    <!-- Slide 4: Four Core Pillars -->
     <div class="slide" data-slide="4">
         <div class="slide-content">
-            <h2 class="slide-title">Experimental Results &amp; Incident Verification</h2>
-            <div class="grid-2">
+            <div class="slide-kicker">03 / Core Pillars</div>
+            <h2 class="slide-title">Four Core Architecture Pillars</h2>
+            <div class="grid-4">
                 <div class="card">
-                    <h3 class="card-title">ML Anomaly Detection Benchmark</h3>
-                    <p class="card-text">
-                        • Training Dataset: 1,500 telemetry time-series points<br>
-                        • Contamination Parameter: 0.015<br>
-                        • Detection Latency: &lt; 12ms per metric window<br>
-                        • Outlier Recall Rate: 100% on injected memory/CPU anomalies
-                    </p>
+                    <h3 class="card-title" style="color: var(--accent-blue);">1. PyTorch Deep Learning</h3>
+                    <p class="card-text">1D-CNN <strong>Temporal Autoencoder</strong> (`temporal_autoencoder_v2.pt`) evaluating 12-step sequences via reconstruction MSE.</p>
                 </div>
                 <div class="card">
-                    <h3 class="card-title">Live Self-Healing Validation</h3>
-                    <p class="card-text">
-                        • Automated RCA generation: Under 1.8 seconds<br>
-                        • Mean Time to Detection (MTTD): Reduced from 15m to 5s<br>
-                        • Mean Time to Recovery (MTTR): Sub-second command execution
-                    </p>
+                    <h3 class="card-title" style="color: var(--accent-emerald);">2. Classical ML Baseline</h3>
+                    <p class="card-text">Scikit-learn <strong>Isolation Forest</strong> (`telemetry_anomaly_detector.pkl`) scoring instantaneous 4-feature telemetry points.</p>
+                </div>
+                <div class="card">
+                    <h3 class="card-title" style="color: var(--accent-purple);">3. SRE Runbook Engine</h3>
+                    <p class="card-text">Multi-factor symptom scoring over 4 enterprise runbooks (`RB-104`, `RB-108`, `RB-212`, `RB-305`) with nominal-state gating.</p>
+                </div>
+                <div class="card">
+                    <h3 class="card-title" style="color: var(--accent-amber);">4. RCA &amp; Telemetry UI</h3>
+                    <p class="card-text">Structured Root Cause Analysis briefs, eBPF kernel probe correlation, and live React + Chart.js observability.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 5: End-to-End Architecture -->
+    <div class="slide" data-slide="5">
+        <div class="slide-content">
+            <div class="slide-kicker">04 / Architecture</div>
+            <h2 class="slide-title">End-to-End AIOps System Architecture</h2>
+            <div class="grid-2" style="align-items: center;">
+                <div class="img-frame">
+                    <img src="../final_report/diagram_aiops_architecture.png" alt="AIOps System Architecture Diagram">
+                </div>
+                <div class="card">
+                    <h3 class="card-title">Request &amp; Inference Flow</h3>
+                    <div class="card-text">
+                        <ul>
+                            <li><strong>Frontend (`ui/dist`):</strong> React + Vite app maintains a 12-step rolling window and dispatches parallel requests to v1 and v2 APIs.</li>
+                            <li><strong>v1 Pipeline (`/api/aiops/telemetry`):</strong> Isolation Forest &rarr; Health Index &amp; Gradients &rarr; Runbook Matcher &rarr; RCA Report.</li>
+                            <li><strong>v2 Pipeline (`/api/v2/telemetry/temporal-anomaly`):</strong> PyTorch 1D-CNN Autoencoder &rarr; Feature MSE Attribution &rarr; eBPF Correlation &rarr; CoT RCA.</li>
+                            <li><strong>Observability (`/metrics`):</strong> Exposes live Prometheus gauges for requests, health index, anomaly state, and temporal MSE.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 6: Dataset & Feature Engineering -->
+    <div class="slide" data-slide="6">
+        <div class="slide-content">
+            <div class="slide-kicker">05 / Data &amp; Preprocessing</div>
+            <h2 class="slide-title">Telemetry Dataset &amp; Feature Normalization</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <h3 class="card-title">Dataset (`data/telemetry_dataset.csv`)</h3>
+                    <p class="card-text" style="margin-bottom: 10px;">Contains <strong>1,500 timestamped telemetry records</strong> sampled at 5-minute intervals across 4 infrastructure dimensions.</p>
+                    <table>
+                        <thead>
+                            <tr><th>Feature</th><th>Range / Bounds</th><th>Role</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>`cpu_usage_pct`</td><td>0 &ndash; 100 %</td><td>Compute saturation</td></tr>
+                            <tr><td>`memory_usage_pct`</td><td>0 &ndash; 100 %</td><td>Heap / leak pressure</td></tr>
+                            <tr><td>`socket_latency_ms`</td><td>0 &ndash; 1000 ms</td><td>Network / DB delay</td></tr>
+                            <tr><td>`active_sockets`</td><td>0 &ndash; 2000</td><td>Connection / SYN load</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="card">
+                    <h3 class="card-title">Windowing &amp; Normalization</h3>
+                    <div class="card-text">
+                        <ul>
+                            <li><strong>Min-Max Scaling:</strong> Each metric is clipped and scaled to `[0.0, 1.0]` using domain bounds before entering the PyTorch network.</li>
+                            <li><strong>Tensor Shape:</strong> `(batch_size, 4, 12)` representing 4 channels across 12 consecutive time steps.</li>
+                            <li><strong>Padding Guard:</strong> Shorter windows are left-padded with the earliest observation to guarantee fixed-length 12-step inference.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 7: PyTorch 1D-CNN Temporal Autoencoder -->
+    <div class="slide" data-slide="7">
+        <div class="slide-content">
+            <div class="slide-kicker">06 / Deep Learning Model</div>
+            <h2 class="slide-title">PyTorch 1D-CNN Temporal Autoencoder (`v2_temporal_engine.py`)</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <h3 class="card-title">Network Architecture</h3>
+                    <pre>
+TemporalAutoencoder(
+  (encoder): Sequential(
+    Conv1d(4 -> 16, kernel_size=3, padding=1)
+    BatchNorm1d(16), ReLU(), MaxPool1d(2)  # 12 -> 6
+    Conv1d(16 -> 8, kernel_size=3, padding=1)
+    BatchNorm1d(8), ReLU()                 # latent_dim=8
+  )
+  (decoder): Sequential(
+    ConvTranspose1d(8 -> 16, kernel_size=2, stride=2) # 6 -> 12
+    BatchNorm1d(16), ReLU()
+    Conv1d(16 -> 4, kernel_size=3, padding=1)
+    Sigmoid()                              # [0, 1] output
+  )
+)</pre>
+                </div>
+                <div class="card">
+                    <h3 class="card-title">Unsupervised Anomaly Scoring</h3>
+                    <div class="card-text">
+                        <ul>
+                            <li><strong>Training Objective:</strong> Trained with Adam (`lr=0.01`) and `MSELoss` on normal baseline sequences so normal patterns reconstruct with near-zero error.</li>
+                            <li><strong>Decision Threshold:</strong> Total reconstruction MSE `&gt; 0.018` flags a temporal anomaly.</li>
+                            <li><strong>Per-Feature Attribution:</strong> Computes MSE per channel (`dim=2`) to pinpoint whether CPU, memory, latency, or sockets caused the spike.</li>
+                            <li><strong>Saved Weights:</strong> `models/temporal_autoencoder_v2.pt` loaded with `weights_only=True`.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 8: Classical ML Baseline & Health Index -->
+    <div class="slide" data-slide="8">
+        <div class="slide-content">
+            <div class="slide-kicker">07 / Classical ML Baseline</div>
+            <h2 class="slide-title">Isolation Forest &amp; Telemetry Gradient Tracking</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <h3 class="card-title">Isolation Forest (`telemetry_anomaly_detector.pkl`)</h3>
+                    <div class="card-text">
+                        <ul>
+                            <li><strong>Model Type:</strong> Scikit-learn `IsolationForest` (4 input features, ~971 KB serialized).</li>
+                            <li><strong>Instantaneous Scoring:</strong> Outputs `predict(X)` (`1` = normal, `-1` = anomaly) and continuous `decision_function(X)` score.</li>
+                            <li><strong>Trend Gradients:</strong> Maintains a `deque(maxlen=20)` buffer to compute real-time `d(CPU)/dt` and `d(RAM)/dt` deltas.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3 class="card-title">System Health Index &amp; Nominal Gating</h3>
+                    <div class="card-text">
+                        <ul>
+                            <li><strong>Health Formula:</strong> Penalizes CPU &gt; 50%, RAM &gt; 50%, and Latency &gt; 50ms, bounded between `5.0%` and `100.0%`.</li>
+                            <li><strong>Nominal Gating Fix:</strong> When `is_anomaly == False`, the investigator returns `NOMINAL` (`NO_ACTION_REQUIRED`, `MTTR = 0s`) instead of falsely matching a fault runbook.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 9: SRE Runbook Engine & eBPF Correlation -->
+    <div class="slide" data-slide="9">
+        <div class="slide-content">
+            <div class="slide-kicker">08 / Incident Investigation</div>
+            <h2 class="slide-title">SRE Runbook Knowledge Base &amp; eBPF Correlation</h2>
+            <div class="card" style="margin-bottom: 18px;">
+                <table>
+                    <thead>
+                        <tr><th>Incident Class</th><th>Runbook</th><th>Primary Symptom Signature</th><th>SLA Risk</th><th>Est. MTTR</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>`MEMORY_LEAK`</td><td>RB-104</td><td>Memory &gt; 85%, escalating socket count</td><td><span class="badge badge-red">HIGH</span></td><td>12s</td></tr>
+                        <tr><td>`CPU_SPIKE`</td><td>RB-108</td><td>CPU &gt; 90%, latency &gt; 200ms</td><td><span class="badge badge-amber">MEDIUM</span></td><td>8s</td></tr>
+                        <tr><td>`NETWORK_SATURATION`</td><td>RB-212</td><td>Latency &gt; 350ms, sockets &gt; 600</td><td><span class="badge badge-red">CRITICAL</span></td><td>15s</td></tr>
+                        <tr><td>`DATABASE_DEADLOCK`</td><td>RB-305</td><td>Latency &gt; 400ms, CPU &gt; 80%, DB locks</td><td><span class="badge badge-red">HIGH</span></td><td>20s</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="card">
+                <h3 class="card-title">Auto-Correlated eBPF Probe Simulation</h3>
+                <p class="card-text">When `scenario="auto"` is sent to `/api/v2/telemetry/temporal-anomaly`, the backend automatically maps high memory+CPU to `memory_leak` (`kmem/mm_page_alloc`), high sockets/latency to `tcp_syn_flood` (`sock:inet_csk_accept`), and high CPU to `cpu_infinite_loop` (`sched/sched_switch`).</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 10: API & React Dashboard -->
+    <div class="slide" data-slide="10">
+        <div class="slide-content">
+            <div class="slide-kicker">09 / Full-Stack Platform</div>
+            <h2 class="slide-title">FastAPI Microservice &amp; Live React Dashboard</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <h3 class="card-title">REST &amp; Observability Endpoints (Port 5001)</h3>
+                    <div class="card-text">
+                        <ul>
+                            <li>`GET /health` &mdash; Service status, model loaded flag, and group team metadata.</li>
+                            <li>`GET /metrics` &mdash; Live Prometheus metrics (`aiops_total_requests`, `aiops_last_health_index`, `aiops_last_temporal_mse`).</li>
+                            <li>`POST /api/aiops/telemetry` &mdash; v1 Isolation Forest + Runbook + RCA pipeline.</li>
+                            <li>`POST /api/v2/telemetry/temporal-anomaly` &mdash; v2 PyTorch 1D-CNN Autoencoder + eBPF + CoT RCA.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3 class="card-title">React + Chart.js Frontend (`ui/src/App.jsx`)</h3>
+                    <div class="card-text">
+                        <ul>
+                            <li><strong>Live Ingestion Sliders:</strong> Adjust CPU, Memory, Latency, and Sockets in real time.</li>
+                            <li><strong>Chaos Fault Presets:</strong> One-click injection for Normal Baseline, Memory Leak, CPU Choke, and Socket Storm.</li>
+                            <li><strong>v2 Deep Learning Panel:</strong> Displays live Reconstruction MSE vs `0.018` threshold, per-feature MSE attribution, eBPF verdict, and Chain-of-Thought steps.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 11: Experimental Results & Verified Benchmarks -->
+    <div class="slide" data-slide="11">
+        <div class="slide-content">
+            <div class="slide-kicker">10 / Verification</div>
+            <h2 class="slide-title">Experimental Results &amp; Verified API Benchmarks</h2>
+            <div class="grid-2" style="align-items: center;">
+                <div class="img-frame">
+                    <img src="../final_report/chart_telemetry_anomaly.png" alt="Telemetry Anomaly Detection Chart">
+                </div>
+                <div class="card">
+                    <h3 class="card-title">Verified End-to-End Test Results</h3>
+                    <table style="margin-top: 8px;">
+                        <thead>
+                            <tr><th>Test Case</th><th>Model / Endpoint</th><th>Observed Output</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Normal Baseline</td><td>Isolation Forest (v1)</td><td><span class="badge badge-green">NOMINAL</span> (`is_anomaly=False`)</td></tr>
+                            <tr><td>Injected Spike</td><td>Isolation Forest (v1)</td><td><span class="badge badge-red">CPU_SPIKE</span> (`is_anomaly=True`)</td></tr>
+                            <tr><td>Normal Window</td><td>PyTorch Autoencoder (v2)</td><td><span class="badge badge-green">MSE = 0.000809</span> (&lt; 0.018)</td></tr>
+                            <tr><td>Anomaly Window</td><td>PyTorch Autoencoder (v2)</td><td><span class="badge badge-red">MSE = 0.299106</span> (&gt; 0.018)</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 12: Conclusion, Limitations & Future Work -->
+    <div class="slide" data-slide="12">
+        <div class="slide-content">
+            <div class="slide-kicker">11 / Summary &amp; Roadmap</div>
+            <h2 class="slide-title">Conclusion, Current Limitations &amp; Future Work</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <h3 class="card-title" style="color: var(--accent-emerald);">Key Achievements</h3>
+                    <div class="card-text">
+                        <ul>
+                            <li>Built and verified a full-stack AIOps platform combining <strong>PyTorch 1D-CNN Autoencoder</strong> and <strong>Isolation Forest</strong> inference.</li>
+                            <li>Delivered live Prometheus metrics, interactive React + Chart.js visualization, and portable startup scripts.</li>
+                            <li>Validated both normal and injected fault scenarios end-to-end via FastAPI `TestClient`.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3 class="card-title" style="color: var(--accent-blue);">Honest Limitations &amp; Future Scope</h3>
+                    <div class="card-text">
+                        <ul>
+                            <li><strong>Real Kernel Telemetry:</strong> Replace simulated eBPF streams with live BCC/libbpf probes on Linux hosts.</li>
+                            <li><strong>True LLM &amp; Vector DB:</strong> Upgrade template-based RCA and dict runbooks to a local quantized SLM (Ollama) + FAISS/Qdrant embeddings.</li>
+                            <li><strong>Safe Production Remediation:</strong> Connect remediation actions to dry-run/approval-gated Kubernetes &amp; systemd webhooks.</li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </div>
@@ -145,27 +529,26 @@
 
     <div class="deck-controls">
         <button class="control-btn" id="prevBtn">&larr;</button>
-        <span id="counter" style="color: #38bdf8; font-family: monospace; font-size: 13px;">1 / 4</span>
+        <span id="counter" style="color: #0284c7; font-family: monospace; font-size: 15px; font-weight: 700;">1 / 12</span>
         <button class="control-btn" id="nextBtn">&rarr;</button>
-        <button class="control-btn" onclick="window.print()">🖨️ PDF</button>
     </div>
 
     <script>
         const slides = document.querySelectorAll('.slide');
         let cur = 0;
         function show(i) {
-            if (i < 0) i = 0; if (i >= slides.length) i = slides.length - 1;
+            if (i < 0) i = 0;
+            if (i >= slides.length) i = slides.length - 1;
             slides.forEach((s, idx) => s.classList.toggle('active', idx === i));
-            cur = i; document.getElementById('counter').textContent = `${cur + 1} / ${slides.length}`;
+            cur = i;
+            document.getElementById('counter').textContent = `${cur + 1} / ${slides.length}`;
         }
         document.getElementById('prevBtn').onclick = () => show(cur - 1);
         document.getElementById('nextBtn').onclick = () => show(cur + 1);
         document.addEventListener('keydown', (e) => {
             if (e.key === 'ArrowRight' || e.key === ' ') show(cur + 1);
             if (e.key === 'ArrowLeft') show(cur - 1);
-            if (e.key.toLowerCase() === 'f') document.documentElement.requestFullscreen();
         });
     </script>
 </body>
 </html>
-

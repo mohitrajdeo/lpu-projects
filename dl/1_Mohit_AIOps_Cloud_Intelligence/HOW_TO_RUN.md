@@ -1,9 +1,11 @@
-# INT422: Deep Learning & Applied AI — Capstone Project Guide v2.0
-# Project 1: Autonomous Cloud Operations Intelligence (AIOps)
+# INT422: Deep Learning & Applied AI — Group Capstone Project Guide v2.0
+# Autonomous Cloud Operations Intelligence (AIOps)
 
-**Student Name:** Mohit Raj Deo  
-**Registration Number:** 12323329 | **Roll Number:** 62  
-**Faculty Guide:** Ms. Manpreet Kaur, Assistant Professor, Department of CSE, Lovely Professional University  
+**Team Members:**
+- **Mohit Raj Deo** — Reg No: `12323329` | Roll No: `62`
+- **Akash Choudhary** — Reg No: `12301625` | Roll No: `11`
+- **Saif Siddique** — Reg No: `12308813` | Roll No: `44`
+**Faculty Guide:** Anzar Hussain Lone, Assistant Professor, Department of CSE, Lovely Professional University  
 
 ---
 

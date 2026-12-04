@@ -1,7 +1,7 @@
 """
 Mohit AIOps Cloud Intelligence v2.0 - Temporal Deep Learning & eBPF Engine
 INT422 Applied Deep Learning & Cloud Infrastructure
-Author: Mohit Raj Deo (Reg No: 12323329 | Roll No: 62)
+Authors: Mohit Raj Deo (12323329 | Roll: 62), Akash Choudhary (12301625 | Roll: 11), Saif Siddique (12308813 | Roll: 44)
 
 Key Innovations:
 1. PyTorch Temporal Convolutional Autoencoder (TCAE) for multi-variate time-series anomaly detection.
@@ -87,7 +87,7 @@ class AIOpsTemporalEngineV2:
         """Train or load pre-trained weights."""
         if os.path.exists(self.model_path):
             try:
-                self.model.load_state_dict(torch.load(self.model_path, map_location=self.device))
+                self.model.load_state_dict(torch.load(self.model_path, map_location=self.device, weights_only=True))
                 self.model.eval()
                 return
             except Exception:
@@ -140,6 +140,8 @@ class AIOpsTemporalEngineV2:
         Evaluates a sliding window of historical telemetry points using Temporal Convolutional Autoencoder.
         Reconstruction Error (MSE) > threshold indicates temporal structural anomaly.
         """
+        if not sequence_metrics:
+            sequence_metrics = [{"cpu": 30.0, "memory": 45.0, "latency": 15.0, "sockets": 150.0}]
         if len(sequence_metrics) < self.seq_len:
             # Pad with earliest available if window not full
             padding = [sequence_metrics[0]] * (self.seq_len - len(sequence_metrics))

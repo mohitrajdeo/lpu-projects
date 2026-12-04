@@ -16,6 +16,13 @@ export default function App() {
   const [latencyMs, setLatencyMs] = useState(3.4);
   const [copied, setCopied] = useState(false);
 
+  const [temporalResult, setTemporalResult] = useState(null);
+  const [ebpfResult, setEbpfResult] = useState(null);
+  const [slmResult, setSlmResult] = useState(null);
+
+  const windowRef = useRef(
+    Array.from({ length: 12 }, () => ({ cpu: 22, memory: 41, latency: 18, sockets: 120 }))
+  );
   const chartRef = useRef(null);
   const chartInstance = useRef(null);
 
@@ -74,13 +81,24 @@ export default function App() {
 
   const sendTelemetry = async (cVal = cpu, mVal = mem, lVal = lat, sVal = sock) => {
     const t0 = performance.now();
+    const nextPoint = { cpu: cVal, memory: mVal, latency: lVal, sockets: sVal };
+    windowRef.current = [...windowRef.current.slice(-11), nextPoint];
+
     try {
-      const res = await fetch('/api/aiops/telemetry', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ cpu: cVal, memory: mVal, latency: lVal, sockets: sVal })
-      });
-      const data = await res.json();
+      const [resV1, resV2] = await Promise.all([
+        fetch('/api/aiops/telemetry', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(nextPoint)
+        }),
+        fetch('/api/v2/telemetry/temporal-anomaly', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ window: windowRef.current, scenario: 'auto' })
+        })
+      ]);
+      const data = await resV1.json();
+      const dataV2 = await resV2.json();
       setLatencyMs(Math.round(performance.now() - t0));
 
       setHealthIndex(data.monitoring.system_health_index || 95.0);
@@ -88,8 +106,14 @@ export default function App() {
       setAnomalyScore(data.monitoring.anomaly_score);
       setMatchedRunbook(data.investigation.retrieved_runbook.title);
       setRagConfidence(Math.round((data.investigation.rag_confidence || 0.9) * 100));
-      setMttr(data.remediation.estimated_recovery_time_sec || 12);
+      setMttr(data.remediation.estimated_recovery_time_sec ?? 0);
       setRcaReport(data.rca_report);
+
+      if (dataV2 && dataV2.temporal_anomaly_detection) {
+        setTemporalResult(dataV2.temporal_anomaly_detection);
+        setEbpfResult(dataV2.ebpf_kernel_probe);
+        setSlmResult(dataV2.slm_chain_of_thought_rca);
+      }
     } catch (err) {
       setRcaReport('AIOps Microservice API Error: ' + err.message);
     }
@@ -118,7 +142,7 @@ export default function App() {
                 HARD SOLID v2.0
               </span>
             </div>
-            <p style={{ fontSize: '11px', color: 'var(--text-muted)' }}>Student: Mohit Raj Deo (12323329 | Roll: 62) | INT422 Capstone</p>
+            <p style={{ fontSize: '11px', color: 'var(--text-muted)' }}>Team: Mohit Raj Deo (12323329 | Roll: 62) • Akash Choudhary (12301625 | Roll: 11) • Saif Siddique (12308813 | Roll: 44) | INT422 Group Capstone</p>
           </div>
         </div>
 
@@ -160,22 +184,22 @@ export default function App() {
 
         {/* Deep Learning Model Architecture Card */}
         <div style={{ backgroundColor: '#0f182c', border: '2px solid #2563eb', padding: '14px 20px', borderRadius: '8px', marginBottom: '20px', boxShadow: '0 4px 0 #000', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <div style={{ display: 'flex', gap: '24px', alignItems: 'center' }}>
+          <div style={{ display: 'flex', gap: '24px', alignItems: 'center', flexWrap: 'wrap' }}>
             <div>
-              <span style={{ fontSize: '10px', color: 'var(--text-muted)', fontWeight: 800, textTransform: 'uppercase' }}>Core ML Model</span>
-              <div style={{ fontSize: '13px', fontWeight: 800, color: '#60a5fa' }}>Isolation Forest (100 Trees)</div>
+              <span style={{ fontSize: '10px', color: 'var(--text-muted)', fontWeight: 800, textTransform: 'uppercase' }}>Deep Learning Engine</span>
+              <div style={{ fontSize: '13px', fontWeight: 800, color: '#60a5fa' }}>PyTorch 1D-CNN Autoencoder (v2.0)</div>
             </div>
             <div>
-              <span style={{ fontSize: '10px', color: 'var(--text-muted)', fontWeight: 800, textTransform: 'uppercase' }}>Sub-Sample Size</span>
-              <div style={{ fontSize: '13px', fontWeight: 800, color: '#fff' }}>256 Instances</div>
+              <span style={{ fontSize: '10px', color: 'var(--text-muted)', fontWeight: 800, textTransform: 'uppercase' }}>Classical ML Baseline</span>
+              <div style={{ fontSize: '13px', fontWeight: 800, color: '#fff' }}>Isolation Forest (100 Trees)</div>
             </div>
             <div>
-              <span style={{ fontSize: '10px', color: 'var(--text-muted)', fontWeight: 800, textTransform: 'uppercase' }}>Contamination</span>
-              <div style={{ fontSize: '13px', fontWeight: 800, color: '#34d399' }}>5.0% (0.05)</div>
+              <span style={{ fontSize: '10px', color: 'var(--text-muted)', fontWeight: 800, textTransform: 'uppercase' }}>Temporal Window</span>
+              <div style={{ fontSize: '13px', fontWeight: 800, color: '#34d399' }}>12 Steps × 4 Features</div>
             </div>
             <div>
               <span style={{ fontSize: '10px', color: 'var(--text-muted)', fontWeight: 800, textTransform: 'uppercase' }}>Knowledge Base</span>
-              <div style={{ fontSize: '13px', fontWeight: 800, color: '#c084fc' }}>Vectorized RAG (8 SOPs)</div>
+              <div style={{ fontSize: '13px', fontWeight: 800, color: '#c084fc' }}>SRE Runbook Matcher (4 SOPs)</div>
             </div>
           </div>
           <span style={{ backgroundColor: '#2563eb', color: '#fff', padding: '4px 12px', borderRadius: '4px', fontWeight: 800, fontSize: '11px' }}>
@@ -217,6 +241,53 @@ export default function App() {
             <div className="stat-sub">Autonomous Self-Healing Loop</div>
           </div>
         </div>
+
+        {/* PyTorch v2.0 Temporal Autoencoder & eBPF Panel */}
+        {temporalResult && (
+          <div className="card" style={{ marginBottom: '20px', borderColor: temporalResult.is_anomaly ? 'var(--solid-red)' : '#2563eb' }}>
+            <div className="card-header">
+              <span className="card-title">PyTorch 1D-CNN Temporal Autoencoder (v2.0) &amp; eBPF Correlation</span>
+              <span style={{ backgroundColor: temporalResult.is_anomaly ? 'var(--solid-red)' : 'var(--solid-green)', color: '#fff', fontSize: '10px', padding: '2px 10px', borderRadius: '4px', fontWeight: 800 }}>
+                {temporalResult.is_anomaly ? 'TEMPORAL ANOMALY' : 'TEMPORAL NOMINAL'}
+              </span>
+            </div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '12px', marginBottom: '12px' }}>
+              <div style={{ background: '#0b1220', padding: '10px', borderRadius: '6px' }}>
+                <div style={{ fontSize: '10px', color: 'var(--text-muted)', fontWeight: 700 }}>RECONSTRUCTION MSE</div>
+                <div style={{ fontSize: '16px', fontWeight: 800, color: temporalResult.is_anomaly ? 'var(--solid-red)' : '#34d399' }}>
+                  {temporalResult.reconstruction_loss_mse}
+                </div>
+                <div style={{ fontSize: '10px', color: 'var(--text-muted)' }}>Threshold: {temporalResult.threshold}</div>
+              </div>
+              <div style={{ background: '#0b1220', padding: '10px', borderRadius: '6px' }}>
+                <div style={{ fontSize: '10px', color: 'var(--text-muted)', fontWeight: 700 }}>FEATURE MSE ATTRIBUTION</div>
+                <div style={{ fontSize: '11px', color: '#cbd5e1', lineHeight: 1.5 }}>
+                  CPU: <strong>{temporalResult.feature_loss_attribution?.cpu_mse}</strong> | RAM: <strong>{temporalResult.feature_loss_attribution?.memory_mse}</strong><br />
+                  LAT: <strong>{temporalResult.feature_loss_attribution?.latency_mse}</strong> | SOCK: <strong>{temporalResult.feature_loss_attribution?.sockets_mse}</strong>
+                </div>
+              </div>
+              <div style={{ background: '#0b1220', padding: '10px', borderRadius: '6px' }}>
+                <div style={{ fontSize: '10px', color: 'var(--text-muted)', fontWeight: 700 }}>eBPF KERNEL VERDICT</div>
+                <div style={{ fontSize: '12px', fontWeight: 800, color: '#38bdf8' }}>{ebpfResult?.kernel_verdict}</div>
+                <div style={{ fontSize: '10px', color: 'var(--text-muted)' }}>{ebpfResult?.ebpf_probe}</div>
+              </div>
+              <div style={{ background: '#0b1220', padding: '10px', borderRadius: '6px' }}>
+                <div style={{ fontSize: '10px', color: 'var(--text-muted)', fontWeight: 700 }}>DL CONFIDENCE</div>
+                <div style={{ fontSize: '16px', fontWeight: 800, color: '#c084fc' }}>
+                  {Math.round((temporalResult.anomaly_confidence_score || 0) * 100)}%
+                </div>
+                <div style={{ fontSize: '10px', color: 'var(--text-muted)' }}>{slmResult?.status}</div>
+              </div>
+            </div>
+            {slmResult?.chain_of_thought && (
+              <div style={{ background: '#0b1220', padding: '10px 12px', borderRadius: '6px', fontSize: '11px', color: '#94a3b8', lineHeight: 1.5 }}>
+                {slmResult.chain_of_thought.map((step, i) => (
+                  <div key={i}>{step}</div>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
 
         {/* 2-Column Main Content */}
         <div className="grid-2">
