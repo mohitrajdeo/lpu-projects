@@ -227,6 +227,14 @@ class AIOpsMultiAgentSystem:
         rb = investigation["retrieved_runbook"]
         now_str = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S UTC")
         
+        status_line = (
+            "At the monitored telemetry cycle, the Telemetry Agent detected abnormal variance.\n"
+            f"The Machine Learning Isolation Forest detected an anomaly (Decision Score: {monitoring['anomaly_score']})."
+            if monitoring["is_anomaly"]
+            else "At the monitored telemetry cycle, all telemetry metrics are within nominal operating bounds.\n"
+            f"The Machine Learning Isolation Forest classified the state as NORMAL (Decision Score: {monitoring['anomaly_score']})."
+        )
+
         report = f"""================================================================================
            AUTONOMOUS CLOUD OPERATIONS INTELLIGENCE (AIOps v2.0)
                      EXECUTIVE ROOT CAUSE ANALYSIS (RCA)
@@ -237,8 +245,7 @@ System Health Index     : {monitoring.get('system_health_index', 85.0)}% | Anoma
 Monitored Telemetry     : CPU: {tel['cpu']}% | RAM: {tel['memory']}% | Latency: {tel['latency']}ms | Sockets: {tel['sockets']}
 
 1. EXECUTIVE SUMMARY & ANOMALY DETECTION:
-At the monitored telemetry cycle, the Telemetry Agent detected abnormal variance.
-The Machine Learning Isolation Forest detected an anomaly (Decision Score: {monitoring['anomaly_score']}).
+{status_line}
 Real-time gradients: d(CPU)/dt = {monitoring['trend_gradients']['cpu_gradient']}% | d(RAM)/dt = {monitoring['trend_gradients']['mem_gradient']}%.
 
 2. VECTOR RAG RETRIEVAL & KNOWLEDGE MATCHING:

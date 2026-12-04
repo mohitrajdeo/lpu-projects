@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from aiops_agent import AIOpsMultiAgentSystem
 from v2_temporal_engine import AIOpsTemporalEngineV2
 
-app = FastAPI(title="Mohit AIOps Cloud Intelligence Microservice v2.0", version="2.0.0")
+app = FastAPI(title="PulseWatch Telemetry & Anomaly Service", version="2.0.0")
 
 app.add_middleware(
     CORSMiddleware,
@@ -57,7 +57,7 @@ class TelemetryRequest(BaseModel):
 async def health_check():
     return JSONResponse(content={
         "status": "UP",
-        "service": "AIOps Cloud Intelligence Group Microservice",
+        "service": "PulseWatch Telemetry & Anomaly Service",
         "port": 5001,
         "model_loaded": os.path.exists(model_path),
         "team": [
