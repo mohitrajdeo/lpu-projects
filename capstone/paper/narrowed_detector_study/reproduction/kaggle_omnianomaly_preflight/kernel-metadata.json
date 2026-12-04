@@ -1,0 +1,18 @@
+{
+  "id": "mohitrajdeo/omnianomaly-smd-gpu-preflight",
+  "title": "OmniAnomaly SMD Full Evaluation on Kaggle GPU",
+  "code_file": "omnianomaly_gpu_preflight.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "machine_shape": "",
+  "dataset_sources": [
+    "mohitrajdeo/omnianomaly-smd-run-bundle"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

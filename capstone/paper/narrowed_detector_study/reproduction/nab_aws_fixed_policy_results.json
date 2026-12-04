@@ -1,0 +1,882 @@
+{
+  "status": "complete",
+  "scope": "Exploratory fixed univariate component comparison; NAB windows and outside-window activity are not official NAB scores or operational FPR.",
+  "source_commit": "ea702d75cc2258d9d7dd35ca8e5e2539d71f3140",
+  "protocol_sha256": "e8d923d9f6c2505fddbc1d445073c9c69da3944976dc18c6a1f922021f301523",
+  "script_sha256": "fdb9f09c3cf1c6c87a4eb5571428bbaba4d37b91c6edf2b9067d53b6bf4a2469",
+  "detector_sha256": "638b5d209211d8070c27d314dc6a66175ece2d2d7530b9ce21f79e8428afba33",
+  "labels_sha256": "1e1fbc4601321aad8d0f8b3784c8134299379f68f6c1f7777565f8ffd57ab6b1",
+  "python": "3.13.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "sklearn": "1.9.1",
+  "totals": {
+    "eligible_windows": 27,
+    "test_rows": 54198,
+    "outside_window_test_rows": 48147,
+    "windows_overlapping_fit": 3
+  },
+  "summary": {
+    "static_3sigma": {
+      "windows_hit_any": 24,
+      "windows_hit_new_onset": 22,
+      "outside_window_alert_points": 5336,
+      "alert_points": 6474,
+      "outside_window_alert_point_share_pct": 11.08272581884645
+    },
+    "prior_rolling_z4": {
+      "windows_hit_any": 25,
+      "windows_hit_new_onset": 25,
+      "outside_window_alert_points": 593,
+      "alert_points": 704,
+      "outside_window_alert_point_share_pct": 1.2316447546056868
+    },
+    "two_sided_ewma_a0.20_h5": {
+      "windows_hit_any": 11,
+      "windows_hit_new_onset": 9,
+      "outside_window_alert_points": 4293,
+      "alert_points": 5105,
+      "outside_window_alert_point_share_pct": 8.916443392111658
+    },
+    "two_sided_cusum_k0.5_h20": {
+      "windows_hit_any": 21,
+      "windows_hit_new_onset": 21,
+      "outside_window_alert_points": 3148,
+      "alert_points": 3849,
+      "outside_window_alert_point_share_pct": 6.538309759694269
+    },
+    "isolation_forest_c0.01": {
+      "windows_hit_any": 24,
+      "windows_hit_new_onset": 22,
+      "outside_window_alert_points": 5733,
+      "alert_points": 6890,
+      "outside_window_alert_point_share_pct": 11.907283942924792
+    },
+    "rolling_z4_or_iforest": {
+      "windows_hit_any": 26,
+      "windows_hit_new_onset": 24,
+      "outside_window_alert_points": 6099,
+      "alert_points": 7301,
+      "outside_window_alert_point_share_pct": 12.667455916256465
+    }
+  },
+  "per_series": {
+    "ec2_cpu_utilization_24ae8d.csv": {
+      "source_sha256": "ab446fbd8b9f37507eb2fdb06315826d8daeef02e241133ce06e0ee571ba53d9",
+      "rows": 4032,
+      "duplicate_timestamp_rows": 0,
+      "fit_rows": 806,
+      "test_rows": 3226,
+      "eligible_windows": 2,
+      "windows_overlapping_fit": 0,
+      "outside_window_test_rows": 2824,
+      "metrics": {
+        "static_3sigma": {
+          "windows_hit_any": 2,
+          "windows_hit_new_onset": 2,
+          "outside_window_alert_points": 10,
+          "alert_points": 13
+        },
+        "prior_rolling_z4": {
+          "windows_hit_any": 2,
+          "windows_hit_new_onset": 2,
+          "outside_window_alert_points": 12,
+          "alert_points": 16
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "windows_hit_any": 1,
+          "windows_hit_new_onset": 1,
+          "outside_window_alert_points": 0,
+          "alert_points": 1
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "windows_hit_any": 1,
+          "windows_hit_new_onset": 1,
+          "outside_window_alert_points": 0,
+          "alert_points": 1
+        },
+        "isolation_forest_c0.01": {
+          "windows_hit_any": 2,
+          "windows_hit_new_onset": 2,
+          "outside_window_alert_points": 75,
+          "alert_points": 91
+        },
+        "rolling_z4_or_iforest": {
+          "windows_hit_any": 2,
+          "windows_hit_new_onset": 2,
+          "outside_window_alert_points": 76,
+          "alert_points": 92
+        }
+      }
+    },
+    "ec2_cpu_utilization_53ea38.csv": {
+      "source_sha256": "8942e498de7b40f1b4a6d802755592c09b8fb73ce8f658763a09cb9ea1ea94ac",
+      "rows": 4032,
+      "duplicate_timestamp_rows": 0,
+      "fit_rows": 806,
+      "test_rows": 3226,
+      "eligible_windows": 2,
+      "windows_overlapping_fit": 0,
+      "outside_window_test_rows": 2824,
+      "metrics": {
+        "static_3sigma": {
+          "windows_hit_any": 2,
+          "windows_hit_new_onset": 2,
+          "outside_window_alert_points": 25,
+          "alert_points": 36
+        },
+        "prior_rolling_z4": {
+          "windows_hit_any": 2,
+          "windows_hit_new_onset": 2,
+          "outside_window_alert_points": 13,
+          "alert_points": 15
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "windows_hit_any": 0,
+          "windows_hit_new_onset": 0,
+          "outside_window_alert_points": 0,
+          "alert_points": 0
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "windows_hit_any": 2,
+          "windows_hit_new_onset": 2,
+          "outside_window_alert_points": 0,
+          "alert_points": 3
+        },
+        "isolation_forest_c0.01": {
+          "windows_hit_any": 2,
+          "windows_hit_new_onset": 2,
+          "outside_window_alert_points": 33,
+          "alert_points": 49
+        },
+        "rolling_z4_or_iforest": {
+          "windows_hit_any": 2,
+          "windows_hit_new_onset": 2,
+          "outside_window_alert_points": 34,
+          "alert_points": 50
+        }
+      }
+    },
+    "ec2_cpu_utilization_5f5533.csv": {
+      "source_sha256": "01613e6f632d067f11a5dfd40a188b0789752b388d9bc77a398bd06333878a76",
+      "rows": 4032,
+      "duplicate_timestamp_rows": 0,
+      "fit_rows": 806,
+      "test_rows": 3226,
+      "eligible_windows": 2,
+      "windows_overlapping_fit": 0,
+      "outside_window_test_rows": 2824,
+      "metrics": {
+        "static_3sigma": {
+          "windows_hit_any": 2,
+          "windows_hit_new_onset": 2,
+          "outside_window_alert_points": 1,
+          "alert_points": 8
+        },
+        "prior_rolling_z4": {
+          "windows_hit_any": 1,
+          "windows_hit_new_onset": 1,
+          "outside_window_alert_points": 0,
+          "alert_points": 1
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "windows_hit_any": 0,
+          "windows_hit_new_onset": 0,
+          "outside_window_alert_points": 0,
+          "alert_points": 0
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "windows_hit_any": 1,
+          "windows_hit_new_onset": 1,
+          "outside_window_alert_points": 101,
+          "alert_points": 110
+        },
+        "isolation_forest_c0.01": {
+          "windows_hit_any": 2,
+          "windows_hit_new_onset": 2,
+          "outside_window_alert_points": 1012,
+          "alert_points": 1102
+        },
+        "rolling_z4_or_iforest": {
+          "windows_hit_any": 2,
+          "windows_hit_new_onset": 2,
+          "outside_window_alert_points": 1012,
+          "alert_points": 1102
+        }
+      }
+    },
+    "ec2_cpu_utilization_77c1ca.csv": {
+      "source_sha256": "90ceabd570b449241ee24ff8a116a793979b7671ce4490707311bfea0e0aae1f",
+      "rows": 4032,
+      "duplicate_timestamp_rows": 0,
+      "fit_rows": 806,
+      "test_rows": 3226,
+      "eligible_windows": 1,
+      "windows_overlapping_fit": 0,
+      "outside_window_test_rows": 2823,
+      "metrics": {
+        "static_3sigma": {
+          "windows_hit_any": 1,
+          "windows_hit_new_onset": 1,
+          "outside_window_alert_points": 88,
+          "alert_points": 104
+        },
+        "prior_rolling_z4": {
+          "windows_hit_any": 1,
+          "windows_hit_new_onset": 1,
+          "outside_window_alert_points": 76,
+          "alert_points": 92
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "windows_hit_any": 0,
+          "windows_hit_new_onset": 0,
+          "outside_window_alert_points": 0,
+          "alert_points": 0
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "windows_hit_any": 1,
+          "windows_hit_new_onset": 1,
+          "outside_window_alert_points": 10,
+          "alert_points": 14
+        },
+        "isolation_forest_c0.01": {
+          "windows_hit_any": 1,
+          "windows_hit_new_onset": 1,
+          "outside_window_alert_points": 133,
+          "alert_points": 156
+        },
+        "rolling_z4_or_iforest": {
+          "windows_hit_any": 1,
+          "windows_hit_new_onset": 1,
+          "outside_window_alert_points": 191,
+          "alert_points": 227
+        }
+      }
+    },
+    "ec2_cpu_utilization_825cc2.csv": {
+      "source_sha256": "d768419037c9db269343822957314f57ee21a7d9a4d41df2add0d1ba45ba84de",
+      "rows": 4032,
+      "duplicate_timestamp_rows": 0,
+      "fit_rows": 806,
+      "test_rows": 3226,
+      "eligible_windows": 1,
+      "windows_overlapping_fit": 0,
+      "outside_window_test_rows": 2883,
+      "metrics": {
+        "static_3sigma": {
+          "windows_hit_any": 1,
+          "windows_hit_new_onset": 1,
+          "outside_window_alert_points": 256,
+          "alert_points": 370
+        },
+        "prior_rolling_z4": {
+          "windows_hit_any": 1,
+          "windows_hit_new_onset": 1,
+          "outside_window_alert_points": 10,
+          "alert_points": 17
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "windows_hit_any": 1,
+          "windows_hit_new_onset": 1,
+          "outside_window_alert_points": 36,
+          "alert_points": 139
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "windows_hit_any": 1,
+          "windows_hit_new_onset": 1,
+          "outside_window_alert_points": 130,
+          "alert_points": 237
+        },
+        "isolation_forest_c0.01": {
+          "windows_hit_any": 1,
+          "windows_hit_new_onset": 1,
+          "outside_window_alert_points": 433,
+          "alert_points": 549
+        },
+        "rolling_z4_or_iforest": {
+          "windows_hit_any": 1,
+          "windows_hit_new_onset": 1,
+          "outside_window_alert_points": 438,
+          "alert_points": 554
+        }
+      }
+    },
+    "ec2_cpu_utilization_ac20cd.csv": {
+      "source_sha256": "749a15c2e1a4543c21fee9cbf3338cd8a7ed5f5f8a1308b9b099b06c2c66e66b",
+      "rows": 4032,
+      "duplicate_timestamp_rows": 0,
+      "fit_rows": 806,
+      "test_rows": 3226,
+      "eligible_windows": 1,
+      "windows_overlapping_fit": 0,
+      "outside_window_test_rows": 2823,
+      "metrics": {
+        "static_3sigma": {
+          "windows_hit_any": 1,
+          "windows_hit_new_onset": 1,
+          "outside_window_alert_points": 255,
+          "alert_points": 457
+        },
+        "prior_rolling_z4": {
+          "windows_hit_any": 1,
+          "windows_hit_new_onset": 1,
+          "outside_window_alert_points": 3,
+          "alert_points": 7
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "windows_hit_any": 0,
+          "windows_hit_new_onset": 0,
+          "outside_window_alert_points": 0,
+          "alert_points": 0
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "windows_hit_any": 1,
+          "windows_hit_new_onset": 1,
+          "outside_window_alert_points": 51,
+          "alert_points": 91
+        },
+        "isolation_forest_c0.01": {
+          "windows_hit_any": 1,
+          "windows_hit_new_onset": 1,
+          "outside_window_alert_points": 257,
+          "alert_points": 461
+        },
+        "rolling_z4_or_iforest": {
+          "windows_hit_any": 1,
+          "windows_hit_new_onset": 1,
+          "outside_window_alert_points": 258,
+          "alert_points": 462
+        }
+      }
+    },
+    "ec2_cpu_utilization_c6585a.csv": {
+      "source_sha256": "d936cea74682ed43ac96b778352d7de294c0b0c168f4a7e6817162346cdb28c1",
+      "rows": 4032,
+      "duplicate_timestamp_rows": 0,
+      "fit_rows": 806,
+      "test_rows": 3226,
+      "eligible_windows": 0,
+      "windows_overlapping_fit": 0,
+      "outside_window_test_rows": 3226,
+      "metrics": {
+        "static_3sigma": {
+          "windows_hit_any": 0,
+          "windows_hit_new_onset": 0,
+          "outside_window_alert_points": 11,
+          "alert_points": 11
+        },
+        "prior_rolling_z4": {
+          "windows_hit_any": 0,
+          "windows_hit_new_onset": 0,
+          "outside_window_alert_points": 24,
+          "alert_points": 24
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "windows_hit_any": 0,
+          "windows_hit_new_onset": 0,
+          "outside_window_alert_points": 0,
+          "alert_points": 0
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "windows_hit_any": 0,
+          "windows_hit_new_onset": 0,
+          "outside_window_alert_points": 0,
+          "alert_points": 0
+        },
+        "isolation_forest_c0.01": {
+          "windows_hit_any": 0,
+          "windows_hit_new_onset": 0,
+          "outside_window_alert_points": 28,
+          "alert_points": 28
+        },
+        "rolling_z4_or_iforest": {
+          "windows_hit_any": 0,
+          "windows_hit_new_onset": 0,
+          "outside_window_alert_points": 28,
+          "alert_points": 28
+        }
+      }
+    },
+    "ec2_cpu_utilization_fe7f93.csv": {
+      "source_sha256": "f3433f8171f4dcea86c0c7af9996d0f166f812fa0f4567f1d5cd85d2d2cd69b4",
+      "rows": 4032,
+      "duplicate_timestamp_rows": 0,
+      "fit_rows": 806,
+      "test_rows": 3226,
+      "eligible_windows": 2,
+      "windows_overlapping_fit": 1,
+      "outside_window_test_rows": 2929,
+      "metrics": {
+        "static_3sigma": {
+          "windows_hit_any": 1,
+          "windows_hit_new_onset": 1,
+          "outside_window_alert_points": 145,
+          "alert_points": 161
+        },
+        "prior_rolling_z4": {
+          "windows_hit_any": 2,
+          "windows_hit_new_onset": 2,
+          "outside_window_alert_points": 82,
+          "alert_points": 89
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "windows_hit_any": 1,
+          "windows_hit_new_onset": 1,
+          "outside_window_alert_points": 0,
+          "alert_points": 1
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "windows_hit_any": 1,
+          "windows_hit_new_onset": 1,
+          "outside_window_alert_points": 10,
+          "alert_points": 13
+        },
+        "isolation_forest_c0.01": {
+          "windows_hit_any": 1,
+          "windows_hit_new_onset": 1,
+          "outside_window_alert_points": 51,
+          "alert_points": 63
+        },
+        "rolling_z4_or_iforest": {
+          "windows_hit_any": 2,
+          "windows_hit_new_onset": 2,
+          "outside_window_alert_points": 117,
+          "alert_points": 133
+        }
+      }
+    },
+    "ec2_disk_write_bytes_1ef3de.csv": {
+      "source_sha256": "ce3d6c6a652ed7c31a6dd3727a36e128fcac6fb2381c63267ad0fbc02eccd9df",
+      "rows": 4730,
+      "duplicate_timestamp_rows": 11,
+      "fit_rows": 946,
+      "test_rows": 3784,
+      "eligible_windows": 1,
+      "windows_overlapping_fit": 0,
+      "outside_window_test_rows": 3311,
+      "metrics": {
+        "static_3sigma": {
+          "windows_hit_any": 1,
+          "windows_hit_new_onset": 1,
+          "outside_window_alert_points": 69,
+          "alert_points": 89
+        },
+        "prior_rolling_z4": {
+          "windows_hit_any": 1,
+          "windows_hit_new_onset": 1,
+          "outside_window_alert_points": 79,
+          "alert_points": 91
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "windows_hit_any": 1,
+          "windows_hit_new_onset": 1,
+          "outside_window_alert_points": 23,
+          "alert_points": 33
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "windows_hit_any": 1,
+          "windows_hit_new_onset": 1,
+          "outside_window_alert_points": 36,
+          "alert_points": 44
+        },
+        "isolation_forest_c0.01": {
+          "windows_hit_any": 1,
+          "windows_hit_new_onset": 1,
+          "outside_window_alert_points": 62,
+          "alert_points": 80
+        },
+        "rolling_z4_or_iforest": {
+          "windows_hit_any": 1,
+          "windows_hit_new_onset": 1,
+          "outside_window_alert_points": 101,
+          "alert_points": 124
+        }
+      }
+    },
+    "ec2_disk_write_bytes_c0d644.csv": {
+      "source_sha256": "a0e734a66098bb81833835f0839dadafbc8ae829c51494670ee8849e46eb5b63",
+      "rows": 4032,
+      "duplicate_timestamp_rows": 0,
+      "fit_rows": 806,
+      "test_rows": 3226,
+      "eligible_windows": 3,
+      "windows_overlapping_fit": 0,
+      "outside_window_test_rows": 2821,
+      "metrics": {
+        "static_3sigma": {
+          "windows_hit_any": 2,
+          "windows_hit_new_onset": 2,
+          "outside_window_alert_points": 61,
+          "alert_points": 79
+        },
+        "prior_rolling_z4": {
+          "windows_hit_any": 2,
+          "windows_hit_new_onset": 2,
+          "outside_window_alert_points": 102,
+          "alert_points": 118
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "windows_hit_any": 0,
+          "windows_hit_new_onset": 0,
+          "outside_window_alert_points": 10,
+          "alert_points": 10
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "windows_hit_any": 2,
+          "windows_hit_new_onset": 2,
+          "outside_window_alert_points": 5,
+          "alert_points": 7
+        },
+        "isolation_forest_c0.01": {
+          "windows_hit_any": 2,
+          "windows_hit_new_onset": 2,
+          "outside_window_alert_points": 46,
+          "alert_points": 58
+        },
+        "rolling_z4_or_iforest": {
+          "windows_hit_any": 2,
+          "windows_hit_new_onset": 2,
+          "outside_window_alert_points": 121,
+          "alert_points": 141
+        }
+      }
+    },
+    "ec2_network_in_257a54.csv": {
+      "source_sha256": "39104b08f2e0a673b5137eb7681897fcadf0955fedf565740a6a94edc63a81a4",
+      "rows": 4032,
+      "duplicate_timestamp_rows": 0,
+      "fit_rows": 806,
+      "test_rows": 3226,
+      "eligible_windows": 1,
+      "windows_overlapping_fit": 0,
+      "outside_window_test_rows": 2823,
+      "metrics": {
+        "static_3sigma": {
+          "windows_hit_any": 1,
+          "windows_hit_new_onset": 1,
+          "outside_window_alert_points": 0,
+          "alert_points": 6
+        },
+        "prior_rolling_z4": {
+          "windows_hit_any": 1,
+          "windows_hit_new_onset": 1,
+          "outside_window_alert_points": 20,
+          "alert_points": 27
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "windows_hit_any": 1,
+          "windows_hit_new_onset": 1,
+          "outside_window_alert_points": 0,
+          "alert_points": 15
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "windows_hit_any": 1,
+          "windows_hit_new_onset": 1,
+          "outside_window_alert_points": 0,
+          "alert_points": 3
+        },
+        "isolation_forest_c0.01": {
+          "windows_hit_any": 1,
+          "windows_hit_new_onset": 1,
+          "outside_window_alert_points": 8,
+          "alert_points": 16
+        },
+        "rolling_z4_or_iforest": {
+          "windows_hit_any": 1,
+          "windows_hit_new_onset": 1,
+          "outside_window_alert_points": 23,
+          "alert_points": 34
+        }
+      }
+    },
+    "ec2_network_in_5abac7.csv": {
+      "source_sha256": "c27ef93f582af63bf42e80d804764cbe64ae987620f3cfab5477d6ebb3c6157e",
+      "rows": 4730,
+      "duplicate_timestamp_rows": 11,
+      "fit_rows": 946,
+      "test_rows": 3784,
+      "eligible_windows": 2,
+      "windows_overlapping_fit": 0,
+      "outside_window_test_rows": 3310,
+      "metrics": {
+        "static_3sigma": {
+          "windows_hit_any": 2,
+          "windows_hit_new_onset": 2,
+          "outside_window_alert_points": 49,
+          "alert_points": 72
+        },
+        "prior_rolling_z4": {
+          "windows_hit_any": 2,
+          "windows_hit_new_onset": 2,
+          "outside_window_alert_points": 70,
+          "alert_points": 85
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "windows_hit_any": 1,
+          "windows_hit_new_onset": 1,
+          "outside_window_alert_points": 0,
+          "alert_points": 1
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "windows_hit_any": 2,
+          "windows_hit_new_onset": 2,
+          "outside_window_alert_points": 5,
+          "alert_points": 9
+        },
+        "isolation_forest_c0.01": {
+          "windows_hit_any": 2,
+          "windows_hit_new_onset": 2,
+          "outside_window_alert_points": 47,
+          "alert_points": 70
+        },
+        "rolling_z4_or_iforest": {
+          "windows_hit_any": 2,
+          "windows_hit_new_onset": 2,
+          "outside_window_alert_points": 84,
+          "alert_points": 111
+        }
+      }
+    },
+    "elb_request_count_8c0756.csv": {
+      "source_sha256": "74c26574a01ca9fb89dddb5021e2e13c3a93eb25dc640438a9acb1ceb00f1021",
+      "rows": 4032,
+      "duplicate_timestamp_rows": 0,
+      "fit_rows": 806,
+      "test_rows": 3226,
+      "eligible_windows": 1,
+      "windows_overlapping_fit": 1,
+      "outside_window_test_rows": 2947,
+      "metrics": {
+        "static_3sigma": {
+          "windows_hit_any": 1,
+          "windows_hit_new_onset": 1,
+          "outside_window_alert_points": 25,
+          "alert_points": 30
+        },
+        "prior_rolling_z4": {
+          "windows_hit_any": 1,
+          "windows_hit_new_onset": 1,
+          "outside_window_alert_points": 28,
+          "alert_points": 31
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "windows_hit_any": 0,
+          "windows_hit_new_onset": 0,
+          "outside_window_alert_points": 0,
+          "alert_points": 0
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "windows_hit_any": 1,
+          "windows_hit_new_onset": 1,
+          "outside_window_alert_points": 0,
+          "alert_points": 1
+        },
+        "isolation_forest_c0.01": {
+          "windows_hit_any": 1,
+          "windows_hit_new_onset": 1,
+          "outside_window_alert_points": 10,
+          "alert_points": 14
+        },
+        "rolling_z4_or_iforest": {
+          "windows_hit_any": 1,
+          "windows_hit_new_onset": 1,
+          "outside_window_alert_points": 30,
+          "alert_points": 34
+        }
+      }
+    },
+    "grok_asg_anomaly.csv": {
+      "source_sha256": "86a0abe9d58e376858d2fd4f4a438f1997e24c64a09e5af03accd4e1b372ac47",
+      "rows": 4621,
+      "duplicate_timestamp_rows": 0,
+      "fit_rows": 924,
+      "test_rows": 3697,
+      "eligible_windows": 3,
+      "windows_overlapping_fit": 0,
+      "outside_window_test_rows": 3232,
+      "metrics": {
+        "static_3sigma": {
+          "windows_hit_any": 3,
+          "windows_hit_new_onset": 3,
+          "outside_window_alert_points": 889,
+          "alert_points": 980
+        },
+        "prior_rolling_z4": {
+          "windows_hit_any": 3,
+          "windows_hit_new_onset": 3,
+          "outside_window_alert_points": 32,
+          "alert_points": 39
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "windows_hit_any": 1,
+          "windows_hit_new_onset": 1,
+          "outside_window_alert_points": 790,
+          "alert_points": 867
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "windows_hit_any": 2,
+          "windows_hit_new_onset": 2,
+          "outside_window_alert_points": 815,
+          "alert_points": 895
+        },
+        "isolation_forest_c0.01": {
+          "windows_hit_any": 3,
+          "windows_hit_new_onset": 3,
+          "outside_window_alert_points": 91,
+          "alert_points": 102
+        },
+        "rolling_z4_or_iforest": {
+          "windows_hit_any": 3,
+          "windows_hit_new_onset": 3,
+          "outside_window_alert_points": 116,
+          "alert_points": 133
+        }
+      }
+    },
+    "iio_us-east-1_i-a2eb1cd9_NetworkIn.csv": {
+      "source_sha256": "f115fbe6542159eed5612445bfa620708a28ab6b41349d1432bb15c3a3b8414d",
+      "rows": 1243,
+      "duplicate_timestamp_rows": 0,
+      "fit_rows": 248,
+      "test_rows": 995,
+      "eligible_windows": 1,
+      "windows_overlapping_fit": 1,
+      "outside_window_test_rows": 899,
+      "metrics": {
+        "static_3sigma": {
+          "windows_hit_any": 0,
+          "windows_hit_new_onset": 0,
+          "outside_window_alert_points": 0,
+          "alert_points": 0
+        },
+        "prior_rolling_z4": {
+          "windows_hit_any": 1,
+          "windows_hit_new_onset": 1,
+          "outside_window_alert_points": 10,
+          "alert_points": 12
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "windows_hit_any": 0,
+          "windows_hit_new_onset": 0,
+          "outside_window_alert_points": 0,
+          "alert_points": 0
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "windows_hit_any": 0,
+          "windows_hit_new_onset": 0,
+          "outside_window_alert_points": 0,
+          "alert_points": 0
+        },
+        "isolation_forest_c0.01": {
+          "windows_hit_any": 0,
+          "windows_hit_new_onset": 0,
+          "outside_window_alert_points": 0,
+          "alert_points": 0
+        },
+        "rolling_z4_or_iforest": {
+          "windows_hit_any": 1,
+          "windows_hit_new_onset": 1,
+          "outside_window_alert_points": 10,
+          "alert_points": 12
+        }
+      }
+    },
+    "rds_cpu_utilization_cc0c53.csv": {
+      "source_sha256": "d5df979ef85928769a016cd0f935919d8c2a113926e21e1eb3a5001d688760e2",
+      "rows": 4032,
+      "duplicate_timestamp_rows": 0,
+      "fit_rows": 806,
+      "test_rows": 3226,
+      "eligible_windows": 2,
+      "windows_overlapping_fit": 0,
+      "outside_window_test_rows": 2824,
+      "metrics": {
+        "static_3sigma": {
+          "windows_hit_any": 2,
+          "windows_hit_new_onset": 1,
+          "outside_window_alert_points": 667,
+          "alert_points": 971
+        },
+        "prior_rolling_z4": {
+          "windows_hit_any": 2,
+          "windows_hit_new_onset": 2,
+          "outside_window_alert_points": 18,
+          "alert_points": 21
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "windows_hit_any": 2,
+          "windows_hit_new_onset": 1,
+          "outside_window_alert_points": 650,
+          "alert_points": 952
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "windows_hit_any": 2,
+          "windows_hit_new_onset": 2,
+          "outside_window_alert_points": 597,
+          "alert_points": 879
+        },
+        "isolation_forest_c0.01": {
+          "windows_hit_any": 2,
+          "windows_hit_new_onset": 1,
+          "outside_window_alert_points": 662,
+          "alert_points": 964
+        },
+        "rolling_z4_or_iforest": {
+          "windows_hit_any": 2,
+          "windows_hit_new_onset": 1,
+          "outside_window_alert_points": 675,
+          "alert_points": 977
+        }
+      }
+    },
+    "rds_cpu_utilization_e47b3b.csv": {
+      "source_sha256": "6b712b922ab3b3404c5a629d64a570c390c99471ee8b9b0ff7665f553fda92c1",
+      "rows": 4032,
+      "duplicate_timestamp_rows": 0,
+      "fit_rows": 806,
+      "test_rows": 3226,
+      "eligible_windows": 2,
+      "windows_overlapping_fit": 0,
+      "outside_window_test_rows": 2824,
+      "metrics": {
+        "static_3sigma": {
+          "windows_hit_any": 2,
+          "windows_hit_new_onset": 1,
+          "outside_window_alert_points": 2785,
+          "alert_points": 3087
+        },
+        "prior_rolling_z4": {
+          "windows_hit_any": 2,
+          "windows_hit_new_onset": 2,
+          "outside_window_alert_points": 14,
+          "alert_points": 19
+        },
+        "two_sided_ewma_a0.20_h5": {
+          "windows_hit_any": 2,
+          "windows_hit_new_onset": 1,
+          "outside_window_alert_points": 2784,
+          "alert_points": 3086
+        },
+        "two_sided_cusum_k0.5_h20": {
+          "windows_hit_any": 2,
+          "windows_hit_new_onset": 2,
+          "outside_window_alert_points": 1388,
+          "alert_points": 1542
+        },
+        "isolation_forest_c0.01": {
+          "windows_hit_any": 2,
+          "windows_hit_new_onset": 1,
+          "outside_window_alert_points": 2785,
+          "alert_points": 3087
+        },
+        "rolling_z4_or_iforest": {
+          "windows_hit_any": 2,
+          "windows_hit_new_onset": 1,
+          "outside_window_alert_points": 2785,
+          "alert_points": 3087
+        }
+      }
+    }
+  },
+  "command": "python reproduction/nab_aws_fixed_policy.py --data-root <nab_cloud_snapshot>"
+}

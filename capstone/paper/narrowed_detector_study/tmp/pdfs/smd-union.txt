@@ -1,0 +1,402 @@
+   Validation-Only Calibration and Public-Telemetry
+   Component Evaluation for Microservice Anomaly
+                      Detection
+      Mohit Raj Deo, Akash Choudhary, Ujjwal Kumar, Shyam Baranwal, Priyanshu Sharma, Saif Siddique
+                School of Computer Science and Engineering, Lovely Professional University, Punjab, India
+             {mohitrajdeo, akash.choudhary, ujjwal.kumar, shyam.sundar, priyanshu.sharma, saif.siddique}@lpu.in
+
+
+   Abstract—Telemetry anomaly detection trades missed anoma-          agree with alert-onset outcomes under the generator’s event
+lies against false positives, and settings selected on simulated      labels. A separate fixed-rule component analysis uses public
+traces may not transfer to public data. We evaluate validation-       telemetry. The Microsoft dataset has also appeared in a broader
+only calibration of an existing hybrid and a six-policy matched
+comparison on one synthetic microservice generator. Separate          four-dataset comparison that included Isolation Forest and
+public-data analyses apply fixed detector components to three         deep models [7]; our smaller analysis is not presented as
+telemetry sources; they do not test transfer of the calibrated        a new benchmark or as the first evaluation of that dataset.
+hybrid. On the primary synthetic holdout, calibration reduced         Results from different datasets and synthetic seed cohorts are
+false-positive ticks from 526.55 to 356.80 per 1,250-point trace      not ranked against one another.
+(32.24%), while recall fell from 95.06% to 93.21%; FPR remained
+36.04%. In a 100-seed matched replication, CUSUM achieved
+91.57% recall, 5.29% FPR, and 86.51% F1; EWMA achieved
+91.85%, 6.94%, and 84.15%. On 60 Microsoft univariate series,
+a rolling-z/Isolation-Forest union reached 69.29% pooled recall                            II. R ELATED W ORK
+at 14.48% FPR. On the AIOps Challenge 2020 injected-fault
+set, rolling z detected 26/33 eligible events using annotated
+target KPIs. On 28 multivariate server machines, fixed baselines
+                                                                         Streaming anomaly-detection benchmarks treat false alarms
+reached at most 21.70% pooled F1, with FPR of at least 8.71%.
+These separate results do not test transfer, operational alert        and detection timing as core operating concerns; the Numenta
+reduction, or workload generalization.                                Anomaly Benchmark evaluates detectors on labelled real-
+   Index Terms—Anomaly detection, microservice telemetry,             world streams [8]. The AIOps Challenge dataset collection
+threshold calibration, false alarms, reproducibility.                 supplies telemetry and documented injected-failure ground
+                                                                      truth for several AIOps tasks [4]. TimeSeriesBench evaluates
+                       I. I NTRODUCTION                               methods over industrial time-series settings [9], while TSB-
+   Operational monitoring must balance missed anomalies               AD examines dataset and metric reliability across a larger
+against excessive alerts. Static thresholds are transparent and       collection of methods and series [10]. Recent work also com-
+can have a low alert burden, but may miss faults whose values         pares classical and deep detectors across four cloud telemetry
+remain below fixed bounds. Learned or adaptive detectors can          datasets, including the Microsoft dataset used here [7]. These
+raise recall while generating many false positives. This tension      studies make clear that a small fixed-rule comparison is not
+is relevant to microservice operations, where telemetry is noisy      a broad benchmark contribution. Kim et al. show that point
+and service behavior changes over time [1], [2].                      adjustment can inflate anomaly scores and distort compar-
+   This paper asks how validation-selected settings trade recall      isons [11]; we therefore report unadjusted pointwise metrics.
+against false-positive burden on fresh traces from one fixed          EWMA and CUSUM are established control-chart methods
+telemetry generator, and how fixed detector components be-            for monitoring process shifts [12], [13].
+have on public telemetry. The synthetic experiment evaluates             Recent microservice-specific detectors use richer system
+an existing hybrid of rolling z-scores, Isolation Forest [3],         context than pointwise metrics. ServiceAnomaly combines
+and fixed critical-value rules. Public-data analyses evaluate         distributed traces with six profiling metrics and evaluates
+univariate Microsoft cloud metrics, event hits on AIOps Chal-         on TeaStore and TrainTicket [14]; GTrace groups invocation
+lenge 2020 injected-fault telemetry, and multivariate pointwise       traces and evaluates trace anomaly detection on an eBay mi-
+baselines on SMD server telemetry [4], [5], [6]; none evaluates       croservices cluster [15]. These methods are not direct baselines
+the full application or its actions.                                  for our fixed synthetic metric traces, but they make clear
+   The study does not propose a new detector. Its contribution        that this work is a calibration and baseline comparison rather
+is an evidence-bounded operating-point analysis: it quantifies        than a new detector. Recent LLM-based failure-analysis work
+a validation-selected recall/false-positive trade-off, tests estab-   evaluates tool-augmented root-cause analysis and environment
+lished control charts against the hybrid on a separate matched        interaction [16]; diagnosis and remediation are outside our
+exploratory cohort, and checks whether pointwise outcomes             metric-only evaluation.
+                       III. S TUDY D ESIGN                            snapshot as provided and do not infer or reconstruct the seven
+A. Telemetry and data split                                           unlisted series. It contains 225,445 rows and 4,555 positive
+                                                                      labels; six series have no positive labels. The first 20% of
+   Each trace contains 1,500 one-second samples of request
+                                                                      raw rows in each series form a chronological fit/warm-up
+rate, CPU, memory, latency, and error rate. The generator
+                                                                      prefix and the remaining suffix is scored. Labels are not
+adds three fixed labelled fault regions: CPU throttling (samples
+                                                                      used for fitting, threshold selection, or predictions, and no
+300–379), a memory leak (720–799 labelled anomalous, with
+                                                                      series are removed based on labels. A post-hoc audit found
+the ramp starting earlier), and an error/latency storm (1050–
+                                                                      752 positive-labeled points in these prefixes across 37 of 60
+1149). The traces differ by random noise seed; fault shapes,
+                                                                      series. Prefix-fitted methods therefore see values from intervals
+fault locations, and labels are shared. The first 250 rows are
+                                                                      labeled anomalous, which can contaminate their fit.
+normal and are used to fit the forest and warm the rolling
+                                                                         Source row order is preserved, including 241 duplicate-
+detector. Metrics are scored only on the remaining 1,250 rows.
+                                                                      timestamp rows across 20 series; duplicates are not aggre-
+   Seeds 42–61 form the calibration set. The predeclared
+                                                                      gated. The 42 rows with missing metric values across three
+protocol reserves seeds 102–121 for one frozen evaluation.
+                                                                      series are excluded from model fitting and scoring without
+Earlier work also used seeds 62–81 in preliminary calibration
+                                                                      imputation. This leaves 180,337 finite test points, including
+runs and seeds 82–101 in an exploratory run; these seeds
+                                                                      3,803 positive labels. For each series we evaluate fixed static
+are excluded from the present selection and primary eval-
+                                                                      3-sigma, prior-only rolling z-score (w = 30, minimum history
+uation. An earlier exploratory cohort (seeds 162–181) used
+                                                                      10, threshold 4), two-sided EWMA (α = 0.20, threshold 5),
+EWMA=5.0 and CUSUM=20.0 from a narrower grid; it is
+                                                                      two-sided CUSUM (k = 0.5, threshold 20), one-dimensional
+retained as a historical artifact but excluded from later-cohort
+                                                                      Isolation Forest (100 trees, contamination 0.01, random state
+comparisons and configuration selection. A fixed-configuration
+                                                                      42), and the rolling-z/IF union. The latter is a component-only
+analysis for seeds 42–81 is also retained as a historical artifact,
+                                                                      univariate rule; it omits the full system’s multivariate forest
+but is not used for the claims here. Per-seed results from the
+                                                                      inputs and critical rules. Settings are fixed from the existing
+exploratory 62–101 calibration runs are unavailable and are
+                                                                      study or specified as conventional control limits; no Microsoft
+not reported. The protocol specifies a 90% mean-recall floor
+                                                                      labels are used for tuning. Outcomes are descriptive pointwise
+on seeds 42–61, then chooses the qualifying candidate with the
+                                                                      metrics. We report macro means across series and pooled point
+fewest mean false-positive ticks. Only the selected policy and
+                                                                      counts, without significance tests or cross-dataset ranking.
+two unchanged baselines are scored on frozen seeds 102–121.
+   The plan, candidate grid, selection rule, timestamps, and             We also use the Server Machine Dataset (SMD), released
+SHA-256 digests are stored with the results. The record is            with OmniAnomaly [6]: 28 server machines with 38 metrics
+local to the project and was not deposited in an external pre-        each. For every entity, the official training split is divided
+registration registry; we therefore describe it as a predeclared,     chronologically into an 80% fit prefix and 20% unlabeled
+hash-recorded protocol rather than independently timestamped          calibration/warm-up tail; the official test split remains un-
+preregistration.                                                      touched until scoring. Fixed baselines are per-channel 3-
+   After earlier cohorts had been inspected, we evaluated six         sigma OR and prior rolling-z OR, full-vector Isolation For-
+fixed policies (static thresholding, uncalibrated and calibrated      est (100 trees, contamination 0.01), and PCA reconstruction
+hybrids, EWMA, one-sided CUSUM, and standalone Isolation              (95% training variance, thresholded at the calibration-tail 99th
+Forest) on a matched cohort of seeds 182–201. We then froze a         percentile). Standardization, model fitting, and thresholds use
+second protocol before generating 100 additional seeds (202–          only the official training split; test labels are used only for
+301) to test whether the operating-point trade-offs persisted.        unadjusted pointwise metrics. We do not use the repository’s
+Both cohorts use the same generated traces, labels, and scored        test-set best-F1 selection procedure. After inspecting these
+rows within each seed. EWMA and CUSUM settings were                   results, we also evaluated a rolling-z/forest OR union with the
+selected only on seeds 42–61 using expanded threshold grids           same fixed components and splits; it omits domain-specific
+and a 90% mean-recall floor; thresholds 10.0 and 25.0 were            critical rules and is not the complete hybrid.
+held fixed along with the other policies. The 202–301 cohort             After inspecting the original prefix labels, we ran a post-
+is an exploratory replication because earlier results informed        hoc oracle-clean sensitivity analysis. Within each fitting prefix,
+its design, but no setting was selected on its data. Its local        finite samples labeled anomalous were excluded before fitting
+protocol and source hashes are recorded in the result artifact;       or warm-up; the scored suffix, its labels, detector settings, and
+it was not externally preregistered.                                  thresholds were unchanged. The rolling z-score history was
+                                                                      initialized from the last 30 remaining normal prefix obser-
+B. Public telemetry component evaluation                              vations. Of 752 positive-labeled prefix points, 750 had finite
+   We use the Microsoft Cloud Monitoring Dataset, whose               metric values and were removed; two were already excluded
+documentation describes production-derived service/client             by the original missing-value rule. This label-informed filter
+metrics with expert-assigned point labels [17]. The pinned            is an optimistic sensitivity bound, not a deployable label-free
+repository snapshot (commit 6a07a53) contains 60 univariate           method, and it was not used to tune settings. A separate post-
+CSV series in nine directories; the repository README de-             hoc event audit counts a labeled region only when a new alert
+scribes 67 series in eight domains. We report the downloaded          transition begins inside it; false starts are label-relative counts,
+not operator notifications.                                           decision boundary, the score branch is a subset of predict
+                                                                      == -1 and adds no predictions under this OR rule. Other
+C. AIOps Challenge event evaluation                                   settings are unchanged.
+    We additionally evaluate fixed univariate components on              The analysis implementation flags a tick when any
+the Stage One AIOps Challenge 2020 telemetry, whose main-             one feature’s rolling z-score crosses its bound. The sepa-
+tainers provide daily KPI/metric data and documented fault            rate application-level scorer in kuberevive/anomaly_
+events [4], [5]. The source describes controlled injected fail-       detection/metrics_detector.py differs: its rule
+ures; we do not treat them as natural production incidents.           combines forest, temporal, critical, and z-score components,
+We join the 70 event-table IDs to the event workbook, retain-         with the z-score component requiring at least two high-z
+ing only the 45 events with explicit target-KPI annotations.          metrics at the same tick. That scorer and the rest of the
+The frozen protocol interprets event times as Asia/Shanghai,          application pipeline are not evaluated here; results describe
+concatenates each component/KPI series across ten days in             only the benchmark implementation defined above.
+stable timestamp order, and fits or warms each detector on the           The recorded grid contains 31 candidate settings plus the
+first 20% of finite observations. The scored suffix contains 33       two unchanged baselines (33 policy rows total). Candidate
+eligible events: ten fell in training and two had no target-KPI       settings include z thresholds 2.00, 2.25, 2.75, 3.00, 3.50,
+samples in their five-minute window. One event with two listed        4.00, 5.00, 6.00; forest score thresholds 0.55, 0.70, 0.75, 0.80,
+KPIs is evaluated on its one available target series. The other       0.90; contamination 0.01, 0.02, 0.10, 0.20; and the fusion,
+25 events without KPI annotations are not assigned targets.           persistence, and combined candidates listed in the protocol.
+    Detector settings are copied unchanged from the Microsoft         The selected primary configuration was z=4.0 and contamina-
+component evaluation; no AIOps labels or event times are              tion=0.01. No selection decision uses frozen-seed outcomes.
+used for fitting, feature selection, or threshold choice. The         The static and uncalibrated policies are retained as baselines,
+primary event outcome requires a new false-to-true alert tran-        not tuned against the frozen data. Table I summarizes the
+sition during the documented five-minute fault window on an           selected settings and validation outcomes.
+annotation-specified target KPI. An alert active before injec-
+tion receives no new-onset credit and is counted separately.          E. Metrics
+Since labels are incomplete outside the documented target                For each seed we compute precision, recall, F1, and false-
+events, alert-point share is reported only as descriptive activity,   positive rate from the confusion matrix. Each scored trace
+not as FPR or operator notification burden. The local protocol,       has 260 positive and 990 negative labels. False-positive ticks
+source files, script, and dataset archives are hash-recorded; the     are individual negative-labelled samples with an alert, not
+data remain outside the paper bundle under the maintainers’           distinct operator notifications. The generator injects a memory
+non-commercial research terms [5].                                    ramp from sample 650 but labels it anomalous only from
+    The primary fit contains 48 documented target-fault sam-          720; alarms in samples 650–719 count as false positives
+ples; labels were not used to remove them. A separate oracle-         relative to supplied labels, although they may detect the
+clean sensitivity removes these window-labeled samples from           injected change early. A post-hoc alternate-onset sensitivity
+fitting prefixes while keeping the suffix, event set, and settings    check on the primary cohort is reported below; the alternate
+fixed. This label-informed diagnostic is not deployable.              onset is not independent ground truth. We report mean and
+                                                                      sample SD over seeds. For the 100-seed replication, two-
+D. Policies                                                           sided paired Wilcoxon signed-rank tests compare each of five
+   The static baseline raises an alert if CPU exceeds 85%,            other policies with the calibrated hybrid on false-positive ticks;
+memory exceeds 88%, latency exceeds 500 ms, or error rate             Holm correction is applied across five contrasts. We also count,
+exceeds 5%; request rate has no static bound. The critical            per trace, a fault region only when a new false-to-true alert
+rules in the hybrid are error rate above 5%, memory above             transition occurs inside its labelled interval; alerts already
+88%, CPU above 90%, or latency above 1,000 ms. The                    active before a region receive no event-detection credit. False-
+uncalibrated hybrid raises an alert when any component fires:         to-true transitions on negative-labelled samples are counted
+a rolling z-score, an Isolation Forest anomaly, or a critical         separately. These outcomes are label-relative, not operator
+rule. For each of five metrics, the rolling detector computes         notifications. Bootstrap intervals resample seeds, not ticks. The
+zt = |xt − µ(Wt )|/ max(s(Wt ), 10−4 ) from the strictly              public-dataset comparison has no inferential tests. Recovery
+preceding 30 observations, uses sample standard deviation,            and response time are not evaluated.
+requires at least 10 prior observations, and flags zt above              After the original analyses, we ran a post-hoc label-onset
+its threshold. The uncalibrated threshold is 2.75; the selected       sensitivity analysis on the primary and fresh matched cohorts
+hybrid uses 4.0. Isolation Forest uses 100 trees and random           using frozen detector settings. It changes only the memory
+state 42, fits the first 250 rows, and applies contamination 0.05     label onset from sample 720 to the ramp-injection start at
+in the uncalibrated hybrid and 0.01 in the selected hybrid.           650. This alternative annotation is not independently validated
+Its normalized score is clipped 0.5 − decision function; the          ground truth; the analysis tests sensitivity to the label con-
+hybrid flags either predict == -1 or score above 0.65.                vention, not a new detector or workload. Predictions remain
+Because this score cutoff is stricter than the forest’s zero          fixed, and pointwise metrics are recomputed under both la-
+                                                                   TABLE I
+         S ELECTED SETTINGS AND MEAN VALIDATION OUTCOMES ON SEEDS 42–61. P RIMARY HYBRID VALUES INCLUDE SAMPLE SD; FP DENOTES
+                       NEGATIVE - LABEL TICKS WITH ALERTS . E XPANDED - GRID EWMA/CUSUM SETTINGS ARE EXPLORATORY.
+
+
+                                    Policy               Selected setting                     Mean recall (%)      Mean FP ticks
+                                    Hybrid calibration   z = 4.0, IF contamination = 0.01      92.42 ± 2.21      320.30 ± 61.94
+                                    EWMA                 α = 0.20, threshold = 10.0                   91.65                68.40
+                                    CUSUM                k = 0.5, threshold = 25.0                    91.38                53.35
+
+
+
+
+                           TABLE II
+ F ROZEN EVALUATION ON SEEDS 102–121; MEAN ± SAMPLE SD ACROSS
+                           20 SEEDS .
+
+Policy      Precision (%)   Recall (%)       FPR (%)        FP ticks        F1 (%)
+Static     100.00 ± 0.00 57.06 ± 0.64 0.00 ± 0.00     0.00 ± 0.00 72.66 ± 0.52
+Hybrid      31.98 ± 1.10 95.06 ± 0.89 53.19 ± 2.63 526.55 ± 26.06 47.85 ± 1.22
+Calibrated 40.87 ± 4.37 93.21 ± 1.06 36.04 ± 6.08 356.80 ± 60.22 56.68 ± 3.98
+
+
+
+
+belings; paired seed-bootstrap intervals are descriptive and no
+hypothesis tests are applied.
+                          IV. R ESULTS
+   Table II reports the frozen-seed results. The calibrated
+hybrid met the predeclared mean-recall target (93.21%) and
+reduced false-positive ticks from 526.55 to 356.80 per seed, a
+32.24% reduction. Recall decreased by 1.85 percentage points;
+the false-positive rate decreased by 17.15 percentage points,
+                                                                                     Fig. 1. Recall versus false-positive rate on the frozen seeds. Points are per-
+from 53.19% to 36.04%.                                                               policy means; bars show sample SD across 20 seeds.
+   The remaining alert burden is substantial. The calibrated
+policy produces about 357 false-positive ticks in each 1,250-
+row holdout on average, and its mean precision is 40.87%.                            domains with positive scored labels, while domain-macro
+Across paired seeds, calibration reduced false-positive ticks                        FPR ranged from 0.02% to 25.89% across all nine domains.
+by 169.75 per trace (95% percentile-bootstrap interval 151.45–                       The service-unavailable domain had no positive scored labels.
+189.70) and reduced recall by 1.84 percentage points (interval                       These descriptive summaries show that the pooled result does
+1.42–2.32 points lower). It is not uniformly better than static                      not represent a uniform operating point across metric families.
+thresholding: the static baseline has no false-positive ticks in                        A post-hoc oracle-clean refit changed rolling-z/IF union re-
+this test, lower recall (57.06%), and higher F1 (72.66% versus                       call/FPR from 69.29/14.48% to 77.36/15.80% after removing
+56.68%). The result supports a constrained operating-point                           750 of 752 finite positive-labeled prefix points. This label-
+trade-off, not overall detector superiority.                                         informed sensitivity is not deployable and was not tuned;
+   Figure 1 displays the recall–FPR operating points. The hor-                       no significance tests were run. A separate onset audit found
+izontal and vertical bars show between-seed sample standard                          182/218 positive-label regions with a new union alert before
+deviations; they are descriptive and not confidence intervals.                       cleaning and 194/218 afterward, while negative-label onsets
+The calibrated point moves toward a lower false-positive rate                        rose from 39.53 to 47.28 per series. These region counts are
+while retaining a high mean recall, but substantial variability                      not operator pages.
+and high residual FPR remain.
+                                                                                     B. AIOps Challenge documented-event outcomes
+A. Public telemetry component results                                                   On        33       eligible     events,      static/rolling-
+   Table III compares all six fixed rules on the same 60                             z/EWMA/CUSUM/Isolation-Forest/union                  produced
+Microsoft series. The rolling-z/IF union had the highest macro                       14/26/2/6/12/25 new onsets; 2/2/3/1/2/4 events already
+and pooled recall, but its pooled precision was 9.34% and                            had an active alert. Median onset delay was 183 s for rolling
+its false-positive rate was 14.48%. Static 3-sigma had lower                         z and 184 s for the union. Their alert-point shares were
+pooled recall (59.43%) and lower false-positive rate (7.47%).                        1.56% and 3.90%, respectively, not FPR because negative
+The rolling z-score alone had the lowest pooled false-positive                       labels are incomplete. Any-alert presence counted 28/33
+rate (0.84%) but only 9.18% pooled recall. These pointwise                           for both but includes carry-over. Rolling z detected 9/10
+results demonstrate a trade-off on this dataset; they do not                         network-delay and 2/5 network-loss events (static detected
+measure the full hybrid application or operator alert burden.                        3/5); smaller fault-type groups are descriptive. These are
+   Performance varied across domains: the union’s domain-                            annotation-conditioned injected-fault outcomes, not automatic
+macro recall ranged from 35.99% to 77.47% among eight                                target selection [4].
+                                                              TABLE III
+  F IXED UNIVARIATE COMPONENT EVALUATION ON THE M ICROSOFT C LOUD M ONITORING SNAPSHOT. M ACRO RECALL IS AVERAGED OVER THE 46
+   SERIES WITH POSITIVE LABELS IN THE SCORED SUFFIX ; MACRO FPR AVERAGES ALL 60 SERIES . P OOLED METRICS SUM POINT COUNTS ACROSS
+                                                      180,337 FINITE TEST POINTS .
+
+               Rule                Macro recall (%)   Macro FPR (%)    Pooled precision (%)   Pooled recall (%)    Pooled F1 (%)   Pooled FPR (%)
+               Static 3-sigma                41.40              3.53                 14.63               59.43             23.47             7.47
+               Prior rolling z=4             20.42              0.93                 18.99                9.18             12.37             0.84
+               Two-sided EWMA                32.38              2.93                 14.45               44.89             21.86             5.72
+               Two-sided CUSUM               21.76              2.45                  6.99               21.38             10.53             6.13
+               Isolation Forest              37.37              5.49                  9.32               65.87             16.33            13.80
+               Rolling z OR IF               45.18              6.20                  9.34               69.29             16.47            14.48
+
+
+
+
+                          TABLE IV
+SMD TEST RESULTS ; POOLED POINTWISE METRICS OVER 28 MACHINES ,
+  WITHOUT POINT ADJUSTMENT. ∗ P OST- HOC COMPONENT UNION .
+
+
+        Rule                 Prec. (%) Recall (%) FPR (%) F1 (%)
+        Static 3-sigma OR        6.51      79.49      49.49   12.04
+        Rolling-z4 OR            5.43      19.97      15.08    8.54
+        Multivariate IF         15.42      36.61       8.71   21.70
+        Rolling z OR IF∗         8.80      48.23      21.68   14.89
+        PCA reconstruction       8.96      59.68      26.29   15.58
+
+
+
+
+   Oracle-clean   onset     counts    were     14/26/3/7/13/26
+(static/z/EWMA/CUSUM/Isolation Forest/union); no primary
+hit was lost, and EWMA, CUSUM, Isolation Forest, and
+union each gained one event. Alert-point share rose from
+2.55% to 8.53% for Isolation Forest and 3.90% to 9.70% for
+the union, so stable event hits mask increased alert activity.
+This label-informed sensitivity is secondary, not deployable.
+                                                                                Fig. 2. Recall versus false-positive rate on the extended synthetic cohort
+                                                                                (seeds 202–301). Points show means; bars show sample SD across 100 traces.
+C. SMD multivariate server outcomes
+   Table IV reports pooled, unadjusted pointwise results on
+708,420 test rows (4.16% positive). Multivariate Isolation                      (Holm-adjusted p < 2 × 10−17 for each). This supports the
+Forest had the highest pooled F1 (21.70%) and lowest FPR                        trade-off within one generator, not cross-workload superiority.
+(8.71%). Across machines, it had the highest F1 on 17/28                           Across 300 labelled-region opportunities, new onsets oc-
+and the lowest FPR on 16/28; PCA led these metrics on 7                         curred in 300 static, 212 calibrated-hybrid, 186 uncalibrated-
+and 8 machines, respectively, while static thresholding led                     hybrid, 200 EWMA, 210 CUSUM, and 218 standalone-forest
+F1 on 4. Isolation Forest’s macro F1 was 22.29±16.81%, so                       regions. Mean negative-label onsets per trace were 1.00 for
+pooled rankings did not hold uniformly. The post-hoc rolling-                   EWMA, 47.49 for CUSUM, and 88.85 for the calibrated
+z/forest union raised recall to 48.23% but also raised FPR to                   hybrid. These label-relative counts are not operator pages and
+21.68%, yielding 14.89% F1. All component counts matched                        do not identify the cause of policy differences.
+the original SMD artifacts for every machine; results remain
+separate from other cohorts.                                                    E. Sensitivity to memory-ramp onset labels
+                                                                                   On seeds 102–121, moving the memory-ramp label from
+D. Shared-cohort baseline comparison                                            sample 720 to injection at 650 changed calibrated mean false-
+   The earlier cohort (seeds 182–201; reported separately be-                   positive ticks from 356.80 to 287.05 and recall from 93.21%
+cause its results informed later design) had mean F1/FPR                        to 94.58%; labels remain generator-defined.
+(%) of static 72.90/0.00, uncalibrated hybrid 48.20/52.48,
+calibrated hybrid 57.50/33.71, EWMA 83.95/6.92, CUSUM                                                             V. D ISCUSSION
+86.25/5.34, and Isolation Forest 57.87/32.35.                                     In matched synthetic cohorts, EWMA and CUSUM im-
+   Table V reports the 100-seed replication (202–301).                          proved F1 over the calibrated hybrid at similar recall. On
+CUSUM had the highest mean F1 (86.51%) and lowest                               AIOps, carry-over alerts explain why the union has fewer new
+adaptive-policy FPR (5.29%), at 91.57% recall; EWMA had                         onsets than rolling z alone.
+91.85% recall and 6.94% FPR. Both had substantially lower
+FPR than the calibrated hybrid (33.61%). Paired false-positive-                                        VI. T HREATS TO VALIDITY
+tick counts were lower for static, EWMA, CUSUM, and                               Construct validity: Synthetic labels and fault shapes share
+standalone Isolation Forest than for the calibrated hybrid                      one generator; the memory ramp begins at 650 but is labeled
+                                                              TABLE V
+M ATCHED REPLICATION ON SEEDS 202–301; MEAN ± SAMPLE SD OVER 100 TRACES . FP TICKS ARE NEGATIVE - LABEL SAMPLES WITH AN ALERT, NOT
+                   OPERATOR NOTIFICATIONS . H OLM p IS FOR THE PAIRED FP- TICK CONTRAST WITH CALIBRATED HYBRID .
+
+
+                 Policy                          Precision (%)      Recall (%)       FPR (%)            FP ticks         F1 (%)         Holm p
+                 Static                        100.00 ± 0.00     57.33 ± 1.30     0.00 ± 0.00      0.00 ± 0.00     72.87 ± 1.05   < 2 × 10−17
+                 Uncalibrated hybrid            32.41 ± 1.09     95.42 ± 0.93    52.34 ± 2.72   518.21 ± 26.95     48.38 ± 1.20   < 2 × 10−17
+                 Calibrated hybrid              42.32 ± 4.82     91.90 ± 3.26    33.61 ± 6.29   332.72 ± 62.27     57.76 ± 4.27            —
+                 EWMA                           77.65 ± 0.54     91.85 ± 1.38     6.94 ± 0.18     68.72 ± 1.83     84.15 ± 0.79   < 2 × 10−17
+                                                                                                                                          −17
+                 CUSUM                          81.99 ± 1.13     91.57 ± 0.58     5.29 ± 0.41     52.35 ± 4.02     86.51 ± 0.68   < 2 × 10
+                 Standalone Isolation Forest    42.93 ± 5.29     90.32 ± 4.81    32.30 ± 6.50   319.76 ± 64.38     57.97 ± 4.65   < 2 × 10−17
+
+
+
+
+anomalous from 720, and the reported sensitivity analysis                            [3] F. T. Liu, K. M. Ting, and Z.-H. Zhou, “Isolation forest,” in Proceedings
+shows this affects metrics. Event hits require a new alert onset                         of the Eighth IEEE International Conference on Data Mining. IEEE,
+                                                                                         2008, pp. 413–422.
+inside the labeled window. Public labels are not independently                       [4] Z. Li, N. Zhao, S. Zhang, Y. Sun, P. Chen, X. Wen, M. Ma, and D. Pei,
+validated incidents, and sample alerts do not measure operator                           “Constructing large-scale real-world benchmark datasets for AIOps,”
+workload.                                                                                2022, preprint; describes the AIOps Challenge datasets and injected-
+                                                                                         failure data. [Online]. Available: https://arxiv.org/abs/2208.03938
+    Internal validity: Primary and control-chart settings are                        [5] NetManAIOps, “AIOps Challenge 2020 stage one data,” GitHub reposi-
+selected on validation seeds, then evaluated on frozen seeds.                            tory, repository revision 5dcea9688794f3787a9b7e4a8931c6e70fa0ec78;
+Earlier results informed the 100-seed design, so that replication                        dataset restricted to non-commercial research and teaching
+                                                                                         by maintainers; accessed December 2026. [Online]. Available:
+is exploratory despite its frozen protocol. Statistical inference                        https://github.com/NetManAIOps/AIOps-Challenge-2020-Data
+is seed-level and limited to this generator. The AIOps primary                       [6] Y. Su, Y. Zhao, C. Niu, R. Liu, W. Sun, and D. Pei, “Robust anomaly
+fit retains 48 documented target-fault samples; its oracle-clean                         detection for multivariate time series through stochastic recurrent neural
+                                                                                         network,” in Proceedings of the 25th ACM SIGKDD International
+sensitivity uses labels and is not a deployable procedure.                               Conference on Knowledge Discovery & Data Mining, 2019, pp. 2828–
+    External validity: Only noise seeds vary in the synthetic                            2837. [Online]. Available: https://doi.org/10.1145/3292500.3330672
+study. Microsoft uses a 60-series univariate snapshot (the                           [7] M. S. Islam and A. Miranskyy, “Benchmarking anomaly detection
+                                                                                         across heterogeneous cloud telemetry datasets,” 2026, preprint. [Online].
+README lists 67) with missing values, duplicate times, and                               Available: https://arxiv.org/abs/2602.13288
+positive labels in prefixes. AIOps covers 33/70 events, with                         [8] S. Ahmad, A. Lavin, S. Purdy, and Z. Agha, “Unsupervised real-time
+25 lacking targets, ten in training, and two without target                              anomaly detection for streaming data,” Neurocomputing, vol. 262, pp.
+                                                                                         134–147, 2017.
+samples. SMD is server telemetry from one internet company,                          [9] H. Si, J. Li, C. Pei, H. Cui, J. Yang, Y. Sun, S. Zhang, J. Li,
+not microservice telemetry; its 28 entities do not represent                             H. Zhang, J. Han, D. Pei, and G. Xie, “TimeSeriesBench: An industrial-
+independent organizations. Dataset labels do not establish                               grade benchmark for time series anomaly detection models,” in 2024
+                                                                                         IEEE 35th International Symposium on Software Reliability Engineering
+end-to-end performance. No full application or Kubernetes                                (ISSRE). IEEE, 2024, pp. 61–72.
+recovery is evaluated.                                                              [10] Q. Liu and J. Paparrizos, “The elephant in the room: Towards a reli-
+                                                                                         able time-series anomaly detection benchmark,” in Advances in Neural
+         VII. R EPRODUCIBILITY AND AVAILABILITY                                          Information Processing Systems, vol. 37, 2024.
+                                                                                    [11] S. Kim, K. Choi, H.-S. Choi, B. Lee, and S. Yoon, “Towards a rigorous
+   The bundle provides sources, protocols, data manifests,                               evaluation of time-series anomaly detection,” in Proceedings of the AAAI
+and hashed per-seed/per-series results. Microsoft is commit-                             Conference on Artificial Intelligence, vol. 36, 2022, pp. 7194–7201.
+                                                                                    [12] S. W. Roberts, “Control chart tests based on geometric moving aver-
+pinned; AIOps and SMD data are not redistributed. Their                                  ages,” Technometrics, vol. 1, no. 3, pp. 239–250, 1959.
+scripts record dataset and source hashes; SMD is pinned                             [13] E. S. Page, “Continuous inspection schemes,” Biometrika, vol. 41, no.
+to the OmniAnomaly repository commit [18]. Reproduction                                  1–2, pp. 100–115, 1954.
+                                                                                    [14] M. Panahandeh, A. Hamou-Lhadj, M. Hamdaqa, and J. Miller, “Ser-
+commands are in the README; protocols are local records,                                 viceAnomaly: An anomaly detection approach in microservices using
+not external registrations.                                                              distributed traces and profiling metrics,” Journal of Systems and Soft-
+                                                                                         ware, vol. 209, p. 111917, 2024.
+                          VIII. C ONCLUSION                                         [15] Z. Xie, C. Pei, W. Li, H. Jiang, L. Su, J. Li, G. Xie, and D. Pei,
+                                                                                         “From point-wise to group-wise: A fast and accurate microservice trace
+   Calibration reduced synthetic false-positive ticks but left                           anomaly detection approach,” in Proceedings of the 31st ACM Joint
+high FPR. Control charts had better F1 than the hybrid in                                European Software Engineering Conference and Symposium on the
+                                                                                         Foundations of Software Engineering. ACM, 2023, pp. 1739–1749.
+the extended matched cohort. Public component results are                           [16] A. Cornacchia, I. Alabdulaal, I. Saghier, A. Mirdad, O. Fayoumi, and
+dataset-specific; no full pipeline or recovery was tested.                               M. Canini, “Between promise and pain: The reality of automating failure
+                                                                                         analysis in microservices with LLMs,” in Proceedings of the 16th ACM
+                             R EFERENCES                                                 SIGOPS Asia-Pacific Workshop on Systems. ACM, 2025, pp. 155–167.
+                                                                                    [17] Microsoft, “Cloud Monitoring Dataset,” GitHub repository. [Online].
+ [1] X. Zhou, X. Peng, T. Xie, J. Sun, C. Ji, W. Li, and D. Ding, “Fault                 Available: https://github.com/microsoft/cloud-monitoring-dataset
+     analysis and debugging of microservice systems: Industrial survey,             [18] NetManAIOps, “OmniAnomaly and Server Machine Dataset,” GitHub
+     benchmark system, and empirical study,” IEEE Transactions on Software               repository. [Online]. Available: https://github.com/NetManAIOps/
+     Engineering, vol. 47, no. 2, pp. 243–260, 2021.                                     OmniAnomaly
+ [2] Amazon Web Services, “Using Amazon CloudWatch anomaly
+     detection,” AWS CloudWatch User Guide, accessed November 2026.
+     [Online]. Available: https://docs.aws.amazon.com/AmazonCloudWatch/
+     latest/monitoring/CloudWatch Anomaly Detection.html
+

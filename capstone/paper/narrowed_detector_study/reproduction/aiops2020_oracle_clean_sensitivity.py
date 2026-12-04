@@ -30,9 +30,47 @@ def sha256(path: Path) -> str:
 def run(data_root: Path, output: Path) -> dict:
     primary_path = HERE / "aiops2020_event_eval_results.json"
     original = json.loads(primary_path.read_text(encoding="utf-8"))
-    events, _, _ = primary.load_events(data_root)
+    archive = data_root.parent / "aiops2020_stage1.zip"
+    if not archive.is_file():
+        raise FileNotFoundError(f"Missing source archive: {archive}")
+    archive_md5 = primary.digest(archive, "md5").lower()
+    archive_sha256 = primary.digest(archive, "sha256").upper()
+    if archive_md5 != original["dataset"]["actual_archive_md5"]:
+        raise ValueError("Source archive MD5 differs from the primary evaluation")
+    if archive_sha256 != original["dataset"]["actual_archive_sha256"]:
+        raise ValueError("Source archive SHA-256 differs from the primary evaluation")
+
+    protocol_path = HERE / "aiops2020_event_eval_PROTOCOL.md"
+    protocol_sha256 = primary.digest(protocol_path, "sha256").upper()
+    if protocol_sha256 != original["protocol_sha256"]:
+        raise ValueError("AIOps primary protocol differs from the frozen result")
+    daily_dir = data_root / "AIOps挑战赛数据"
+    daily_hashes = {
+        f"{day}.zip": primary.digest(daily_dir / f"{day}.zip", "sha256").upper()
+        for day in primary.EXPECTED_DAYS
+    }
+    if {
+        name: value.lower() for name, value in daily_hashes.items()
+    } != {
+        name: value.lower()
+        for name, value in original["dataset"]["daily_archive_sha256"].items()
+    }:
+        raise ValueError("Extracted daily archives differ from the primary evaluation")
+
+    events, event_csv, workbook_path = primary.load_events(data_root)
     series, target_keys = primary.read_target_series(data_root, events)
     detector_fn, detector_path = primary.load_detector_function()
+    checked_sources = {
+        "event_csv_sha256": primary.digest(event_csv, "sha256").upper(),
+        "fault_workbook_sha256": primary.digest(workbook_path, "sha256").upper(),
+        "source_evaluator_sha256": sha256(detector_path),
+        "analysis_script_sha256": sha256(HERE / "aiops2020_event_eval.py"),
+        "protocol_sha256": protocol_sha256,
+        "protocol_sha256_at_evaluation_end": protocol_sha256,
+    }
+    for name, value in checked_sources.items():
+        if value.upper() != original["provenance"][name].upper():
+            raise ValueError(f"Frozen primary provenance mismatch: {name}")
 
     intervals: dict[tuple[str, str], list[tuple[int, int]]] = {}
     for event in events:
@@ -82,6 +120,15 @@ def run(data_root: Path, output: Path) -> dict:
     primary_events = original["per_event"]
     if len(primary_events) != 33:
         raise ValueError("Expected the frozen primary cohort of 33 eligible events")
+    expected_eligible_series = {
+        name for name, row in original["series_audit"].items() if row.get("eligible")
+    }
+    if set(audit) != expected_eligible_series:
+        raise ValueError("Oracle-clean and primary runs do not contain the same eligible series")
+    for name, row in audit.items():
+        ref = original["series_audit"][name]
+        if row["original_training_rows"] != ref["training_rows"] or row["test_rows_unchanged"] != ref["test_rows"]:
+            raise ValueError(f"Primary split mismatch for series {name}")
     per_event = []
     for event in events:
         reference = next((e for e in primary_events if e["event_id"] == event["event_id"]), None)
@@ -125,6 +172,8 @@ def run(data_root: Path, output: Path) -> dict:
         per_event.append(outcome)
     if len(per_event) != 33:
         raise ValueError(f"Sensitivity denominator changed: {len(per_event)}")
+    if [e["event_id"] for e in per_event] != [e["event_id"] for e in primary_events]:
+        raise ValueError("Oracle-clean and primary event cohorts differ")
 
     methods = list(per_event[0]["methods"])
     summary = {}
@@ -151,6 +200,27 @@ def run(data_root: Path, output: Path) -> dict:
             "new_transitions": transitions,
         }
 
+    primary_by_id = {e["event_id"]: e for e in primary_events}
+    clean_by_id = {e["event_id"]: e for e in per_event}
+    paired_hit_changes = {}
+    for method in methods:
+        primary_hits = {
+            event_id for event_id, row in primary_by_id.items()
+            if row["methods"][method]["new_onset_hit"]
+        }
+        clean_hits = {
+            event_id for event_id, row in clean_by_id.items()
+            if row["methods"][method]["new_onset_hit"]
+        }
+        lost = sorted(primary_hits - clean_hits)
+        if lost:
+            raise ValueError(f"Oracle-clean refit lost primary hits for {method}: {lost}")
+        paired_hit_changes[method] = {
+            "retained_primary_hit_event_ids": sorted(primary_hits & clean_hits),
+            "lost_primary_hit_event_ids": lost,
+            "gained_event_ids": sorted(clean_hits - primary_hits),
+        }
+
     removed_total = sum(row["removed_documented_fault_rows"] for row in audit.values())
     if removed_total != original["split"]["training_prefix_target_fault_points"]:
         raise ValueError(
@@ -170,6 +240,7 @@ def run(data_root: Path, output: Path) -> dict:
         },
         "removed_documented_fault_rows": removed_total,
         "primary_event_counts": {k: v["events_with_new_onset"] for k, v in original["summary"].items()},
+        "paired_hit_changes": paired_hit_changes,
         "summary": summary,
         "per_event": per_event,
         "series_audit": audit,
@@ -177,7 +248,11 @@ def run(data_root: Path, output: Path) -> dict:
             "primary_results_sha256": sha256(primary_path),
             "primary_script_sha256": sha256(HERE / "aiops2020_event_eval.py"),
             "detector_script_sha256": sha256(detector_path),
-            "dataset_archive_sha256": original["dataset"]["actual_archive_sha256"],
+            "protocol_sha256": protocol_sha256,
+            "dataset_archive_md5": archive_md5,
+            "dataset_archive_sha256": archive_sha256,
+            "daily_archive_sha256": daily_hashes,
+            **checked_sources,
             "analysis_script_sha256": sha256(Path(__file__)),
             "python": platform.python_version(),
             "numpy": np.__version__,

@@ -1,0 +1,77 @@
+{
+  "completed_machine_count": 0,
+  "dataset": {
+    "feature_count": 38,
+    "label_policy": "labels are not opened until every machine score, threshold, and prediction has been persisted",
+    "machine_count": 28,
+    "repository": "https://github.com/NetManAIOps/OmniAnomaly",
+    "revision": "7fb0e0acf89ea49908896bcc9f9e80fcfff6baf4",
+    "subdirectory": "ServerMachineDataset"
+  },
+  "experiment": "omnianomaly_smd_learned_baseline",
+  "failed_or_pending_machine_count": 28,
+  "labels_opened": false,
+  "metric_definition": "unadjusted pointwise binary metrics; threshold is the 99th percentile of negative reconstruction log probability over the unlabeled calibration tail",
+  "model": {
+    "batch_size": 50,
+    "dense_dim": 500,
+    "early_stop": true,
+    "initial_lr": 0.001,
+    "max_epoch": 10,
+    "nf_layers": 20,
+    "posterior_flow_type": "nf",
+    "rnn_cell": "GRU",
+    "rnn_num_hidden": 500,
+    "seed_per_machine": 42,
+    "test_n_z": 1,
+    "valid_step_freq": 100,
+    "window_length": 100,
+    "z_dim": 3
+  },
+  "per_machine": {
+    "machine-1-1": {
+      "error": "RuntimeError('upstream process exit=1; see /reproduction/omnianomaly_smd_extension/logs/machine-1-1.log',)",
+      "status": "failed",
+      "test_labels_opened": false,
+      "traceback": "Traceback (most recent call last):\n  File \"/reproduction/omnianomaly_smd_extension_runner.py\", line 457, in main\n    environment)\n  File \"/reproduction/omnianomaly_smd_extension_runner.py\", line 279, in write_scores\n    raise RuntimeError(\"upstream process exit=\" + str(completed.returncode) + \"; see \" + log_path)\nRuntimeError: upstream process exit=1; see /reproduction/omnianomaly_smd_extension/logs/machine-1-1.log\n"
+    }
+  },
+  "protocol": {
+    "protocol_file": "omnianomaly_smd_extension_PROTOCOL.md",
+    "sha256": "40b44f70704cec1cf28d1959a1e38e0a85ef7deae2442fa8507d998ea59a0495",
+    "test_labels_opened": false
+  },
+  "provenance": {
+    "fixed_config": {
+      "batch_size": 50,
+      "dense_dim": 500,
+      "early_stop": true,
+      "initial_lr": 0.001,
+      "max_epoch": 10,
+      "nf_layers": 20,
+      "posterior_flow_type": "nf",
+      "rnn_cell": "GRU",
+      "rnn_num_hidden": 500,
+      "seed_per_machine": 42,
+      "test_n_z": 1,
+      "valid_step_freq": 100,
+      "window_length": 100,
+      "z_dim": 3
+    },
+    "patched_code_sha256": "27171b791ccd117eb04bdea1ac452addd58de66a714c1163375638c1457fab62",
+    "protocol_sha256": "40b44f70704cec1cf28d1959a1e38e0a85ef7deae2442fa8507d998ea59a0495",
+    "runner_sha256": "bee4bb66bd568f2fe46a42d4989e02b2b4893cc2a376f57c459b74437be20be9",
+    "upstream_code_sha256": "060f3347d8d3bbbbe28add0bf8320cfc379badc100522d8f42fd095fe95e8e4e",
+    "upstream_source_revision": "7fb0e0acf89ea49908896bcc9f9e80fcfff6baf4"
+  },
+  "runtime": {
+    "command": "python omnianomaly_smd_extension_runner.py --data-root ... --upstream-root ... --protocol ... --baseline-results ... --output ...",
+    "device_policy": "CPU only (CUDA_VISIBLE_DEVICES=-1)",
+    "numpy": "1.15.4",
+    "platform": "linux",
+    "python": "3.5.2 (default, Nov 23 2017, 16:37:01) \n[GCC 5.4.0 20160609]",
+    "tensorflow": "1.12.0"
+  },
+  "scope": "Exploratory pointwise component evaluation on SMD server telemetry; not microservice validation.",
+  "status": "partial_scores_only"
+}

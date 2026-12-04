@@ -84,3 +84,11 @@ The following contain pre-correction claims and are retained only as records of 
 - `team_division/WORK_BREAKDOWN_STRUCTURE.md`
 
 The following were corrected and are current: `README.md`, `final_report/generate_capstone_report.py`, `presentation/generate_presentation.py`, `presentation/Slide_Deck_Script_and_Notes.md`, and the IEEE paper `.tex`.
+
+## Detector-driven Kubernetes pilot (exploratory)
+
+`benchmark/detector_recovery_pilot_results.json` and `benchmark/detector_recovery_pilot_repeat_results.json` each record two trials per policy on one deliberately injected HTTP 503 fault in a separate k3d namespace. The repeat followed inspection of the first run. Eight detector-triggered fixed restart actions led to distinct Ready replacements and observed client recovery; four native trials were censored after the observation window and reset afterward. This is a rolling-z component plus remediation-engine adapter pilot, not evaluation of the full hybrid, RCA, automatic action selection, production reliability, or generalized Kubernetes recovery. Protocol, code, manifest, and component hashes are recorded in the artifact.
+
+## Hybrid-without-temporal Kubernetes study
+
+`benchmark/hybrid_recovery_evaluation_results.json` contains 12 trials, two per arm for each constructed HTTP error and latency fault. Both hybrid and static intervention arms recorded four client recoveries; the four native cases were censored. The hybrid flagged 35 of 144 healthy samples across all trial baselines; static flagged zero. Baseline actions were suppressed, the action was armed after injection, the probe was deliberately blind, the action was fixed, and the optional temporal engine was disabled. Do not describe this as an autonomous full-pipeline or production comparison. The source, manifest, protocol and per-sample data are hash-recorded.

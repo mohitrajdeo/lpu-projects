@@ -1,0 +1,35 @@
+{
+  "scope": "Post-hoc per-series aggregation of the validation-tail sensitivity result; not independently rerun.",
+  "parent_sha256": "1e0dcf62f1e72a35cbe0115fd3925ecf8dd55d81ef610aea96cfa8874204cd8a",
+  "analysis_sha256": "c373b3b031eb6a36b901e386a9ad047bd536ff0fd5f3499b6b7b6261ab393412",
+  "n_series": 59,
+  "summary": {
+    "z": {
+      "fixed_macro_fpr_pct": 0.9322502921666347,
+      "calibrated_macro_fpr_pct": 4.70910151067873,
+      "fixed_median_fpr_pct": 0.7352941176470589,
+      "calibrated_median_fpr_pct": 1.0657193605683837,
+      "series_with_fewer_fp_ticks": 23,
+      "series_with_more_fp_ticks": 33,
+      "series_with_equal_fp_ticks": 3
+    },
+    "if": {
+      "fixed_macro_fpr_pct": 6.848229572689667,
+      "calibrated_macro_fpr_pct": 12.012354361731308,
+      "fixed_median_fpr_pct": 0.5745947055202134,
+      "calibrated_median_fpr_pct": 3.0303030303030303,
+      "series_with_fewer_fp_ticks": 16,
+      "series_with_more_fp_ticks": 34,
+      "series_with_equal_fp_ticks": 9
+    },
+    "union": {
+      "fixed_macro_fpr_pct": 7.474538853729048,
+      "calibrated_macro_fpr_pct": 15.21707368834438,
+      "fixed_median_fpr_pct": 1.4767932489451476,
+      "calibrated_median_fpr_pct": 3.6144578313253013,
+      "series_with_fewer_fp_ticks": 18,
+      "series_with_more_fp_ticks": 39,
+      "series_with_equal_fp_ticks": 2
+    }
+  }
+}

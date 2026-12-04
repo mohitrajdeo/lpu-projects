@@ -52,6 +52,137 @@
     "isolation_forest_c0.01": 12,
     "rolling_z4_or_iforest": 25
   },
+  "paired_hit_changes": {
+    "static_3sigma": {
+      "retained_primary_hit_event_ids": [
+        120,
+        123,
+        124,
+        126,
+        128,
+        129,
+        131,
+        134,
+        135,
+        138,
+        146,
+        149,
+        165,
+        166
+      ],
+      "lost_primary_hit_event_ids": [],
+      "gained_event_ids": []
+    },
+    "prior_rolling_z4": {
+      "retained_primary_hit_event_ids": [
+        117,
+        119,
+        120,
+        122,
+        123,
+        124,
+        126,
+        128,
+        131,
+        132,
+        133,
+        135,
+        136,
+        137,
+        138,
+        142,
+        146,
+        148,
+        149,
+        150,
+        155,
+        156,
+        157,
+        164,
+        165,
+        166
+      ],
+      "lost_primary_hit_event_ids": [],
+      "gained_event_ids": []
+    },
+    "two_sided_ewma_a0.20_h5": {
+      "retained_primary_hit_event_ids": [
+        123,
+        166
+      ],
+      "lost_primary_hit_event_ids": [],
+      "gained_event_ids": [
+        124
+      ]
+    },
+    "two_sided_cusum_k0.5_h20": {
+      "retained_primary_hit_event_ids": [
+        123,
+        126,
+        134,
+        148,
+        158,
+        166
+      ],
+      "lost_primary_hit_event_ids": [],
+      "gained_event_ids": [
+        124
+      ]
+    },
+    "isolation_forest_c0.01": {
+      "retained_primary_hit_event_ids": [
+        120,
+        122,
+        124,
+        128,
+        131,
+        132,
+        135,
+        142,
+        149,
+        156,
+        157,
+        166
+      ],
+      "lost_primary_hit_event_ids": [],
+      "gained_event_ids": [
+        148
+      ]
+    },
+    "rolling_z4_or_iforest": {
+      "retained_primary_hit_event_ids": [
+        117,
+        119,
+        120,
+        122,
+        123,
+        124,
+        126,
+        128,
+        131,
+        132,
+        133,
+        135,
+        136,
+        137,
+        138,
+        142,
+        146,
+        148,
+        149,
+        150,
+        156,
+        157,
+        164,
+        165,
+        166
+      ],
+      "lost_primary_hit_event_ids": [],
+      "gained_event_ids": [
+        155
+      ]
+    }
+  },
   "summary": {
     "static_3sigma": {
       "n_events": 33,
@@ -1667,8 +1798,26 @@
     "primary_results_sha256": "C6219D7B0299CCD5F8C79AFFD1041F1FBE75C3238C1BD7C4291772B2C0089974",
     "primary_script_sha256": "37DF990227199DA4E03561FDB29D7A3F43481B7F66460F7D80D6212CC0833606",
     "detector_script_sha256": "638B5D209211D8070C27D314DC6A66175ECE2D2D7530B9CE21F79E8428AFBA33",
+    "protocol_sha256": "1304937BC9A2A50135554F21EAD98A5229807FF5105E32624E618E8E7E0F8F15",
+    "dataset_archive_md5": "fac7fe1b4e048c81ef88874334b73534",
     "dataset_archive_sha256": "0B50D8A68101AF534EE5E3BE1730ABAEF6F04B059F0E9E0904B10FEE95162DCE",
-    "analysis_script_sha256": "24CEA7719866842890E38A0DD77C534865D1B96437A53F739E78DCBB32AD67F8",
+    "daily_archive_sha256": {
+      "2020_05_22.zip": "F0889E287EEE44F7EEEB88ECA85B3540D49C563F4C96D827611B7BB47A6716F0",
+      "2020_05_23.zip": "C60DDB8EBB1994A6FC5A184C5775F3E5981C1A73369F5E1870F12182689833D1",
+      "2020_05_24.zip": "9E2689297E8191AEE693F14A6F9CB0546373DC6FBEBD5FC2E512A453D48A23E5",
+      "2020_05_25.zip": "CF353E240CB1D990A4580E5453EF59216ECF484FE5891059BF8E9E44B159413A",
+      "2020_05_26.zip": "BBAC3C9B6C05C45B8DDD7B5850EC903987B1BDE93942DEFCCD4215E9C386CE86",
+      "2020_05_27.zip": "506B4E8BF274F223DEFCF280F36EE5A97FAC3ECFDCB580B99BC44267FD1413BA",
+      "2020_05_28.zip": "01A1B54088CD2ECB36288707ABD0ADBB6FAC459C47A39E617623E84ACAC9C430",
+      "2020_05_29.zip": "A386E0C4BCE7C2584E812C59D854BDB16D0690EB79E327E744645E2092C39E67",
+      "2020_05_30.zip": "A8C1BD8E6FFC06ADF0DBE774C2C285904B461F8490CC4A4D1FBA4E88AAFFD6CB",
+      "2020_05_31.zip": "241C2D592DD328522E60DF39F31FF14199819E96319D2A4F1538FCEC29E9F302"
+    },
+    "event_csv_sha256": "C5523994CDD3F53142B311206A4564C7DB88B9CF9F9EF4F394A59DB643BDEFAC",
+    "fault_workbook_sha256": "01894C712E2F30222B62571CB3A26A5B90093D1A1C5BDFA7D43999D89EE99DB8",
+    "source_evaluator_sha256": "638B5D209211D8070C27D314DC6A66175ECE2D2D7530B9CE21F79E8428AFBA33",
+    "analysis_script_sha256": "16D98101790983FE75F06441AFA07E48BDCE7D4ED1AE409666266836117EE623",
+    "protocol_sha256_at_evaluation_end": "1304937BC9A2A50135554F21EAD98A5229807FF5105E32624E618E8E7E0F8F15",
     "python": "3.13.1",
     "numpy": "2.5.5",
     "command": "python reproduction/aiops2020_oracle_clean_sensitivity.py --data-root <stage1_extracted>"
