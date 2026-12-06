@@ -1,0 +1,94 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cloud Telemetry Anomaly Detection Using Deep Learning · Speaking guide</title><style>*{box-sizing:border-box}body{font:18px/1.7 system-ui,-apple-system,sans-serif;color:#172536;background:#f5f7fa;margin:0}main{max-width:900px;margin:32px auto;padding:40px;background:#fff}h1{font-size:34px;line-height:1.2;letter-spacing:-.025em}h2{font-size:25px;line-height:1.3;margin:36px 0 14px;color:#1948a7}h3{font-size:19px;margin-bottom:8px}p{margin:0 0 16px}li{margin:8px 0}header{border-bottom:1px solid #dce3ed;padding-bottom:20px}.subtitle,.duration{color:#4e6074}.cue{padding:14px 18px;background:#edf3ff;color:#264b87;border-radius:8px;font-size:15px}.speak{font-size:18px}.controls{margin:20px 0}button{font:inherit;background:#2058c9;color:white;border:0;border-radius:6px;padding:10px 16px;cursor:pointer}button:focus-visible{outline:3px solid #172536;outline-offset:4px}table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;vertical-align:top;border-bottom:1px solid #dce3ed;padding:12px}th{width:35%}.source{font-size:13px;color:#4e6074;overflow-wrap:anywhere}section{margin-bottom:28px}@media(max-width:650px){main{margin:0;padding:24px 18px}h1{font-size:28px}h2{font-size:23px}}@media print{@page{size:A4;margin:18mm}body{font-size:11pt;background:white}main{padding:0;margin:0;max-width:none}h1{font-size:23pt}h2{font-size:16pt;break-after:avoid}h3{font-size:12pt;break-after:avoid}.speak{font-size:11pt}.cue{font-size:10pt;border:1px solid #dce3ed;background:white;break-inside:avoid}p,li{orphans:3;widows:3}table{font-size:10pt}tr{break-inside:avoid}.controls{display:none}.reference{break-before:page}}</style></head><body><main>
+<header><h1>Cloud Telemetry Anomaly Detection Using Deep Learning</h1><p class="subtitle">Presentation speaking guide · Controlled faults, extended training, and public AWS data</p><p>Suggested duration: <strong>7–9 minutes</strong>, plus questions. Screen cues are for you; read or adapt the speaking paragraphs.</p></header>
+<div class="controls"><button type="button" onclick="window.print()">Print / save as PDF</button></div><section><h2>Before you present</h2><ol>
+<li>Double-click Restart_Demo.command in the project folder. Keep its Terminal window open.</li>
+<li>Open http://127.0.0.1:5001 and press Command+Shift+R. Check that the API is connected.</li>
+<li>Open Guided demonstration. Use Present full screen if helpful. Keep this guide on a second device or print it.</li>
+<li>Enable Show speaker notes only if you want the on-screen prompts visible to the audience.</li>
+<li>If live inference is unavailable, clearly say that you are showing saved measured outputs. Do not describe them as a live request.</li>
+<li>This guide follows the current website’s five chapters. The older 28-slide deck and paper describe the frozen earlier study; introduce later training and public-data results as extensions.</li>
+</ol></section>
+<section><h2>1. Introduction <span class="duration">· 40 seconds</span></h2>
+<p class="cue"><strong>SHOW:</strong> Open Guided demonstration → The problem.</p>
+<p class="speak">Good morning, sir. My project investigates how deep learning can detect unusual behavior in cloud telemetry.</p>
+<p class="speak">Instead of examining only one reading, the system examines a sequence of readings. This matters because problems such as memory leaks develop over time.</p>
+<p class="speak">My project includes trained neural networks, comparisons with traditional machine learning methods, an interactive demonstration, and reproducible evaluation.</p>
+</section>
+<section><h2>2. Explain the data <span class="duration">· 1 minute</span></h2>
+<p class="cue"><strong>SHOW:</strong> Point to the three data sources on the opening screen.</p>
+<p class="speak">I use three types of data, and I keep their results separate.</p>
+<p class="speak">First, an educational CSV contains 1,500 readings of CPU utilization, memory usage, latency, and active sockets. It does not contain verified incident labels, so I use controlled fault injections to evaluate detection.</p>
+<p class="speak">Second, a generated dataset contains 6,000 readings with known temporal relationships. Three additional generated streams provide 7,200 evaluation-only readings.</p>
+<p class="speak">Third, I added three public AWS CPU recordings from the Numenta Anomaly Benchmark. These contain 12,096 readings with published anomaly windows.</p>
+<p class="speak">The public recordings contain only CPU values, so I train separate one-feature models for that benchmark.</p>
+</section>
+<section><h2>3. Demonstrate the deep learning model <span class="duration">· 90 seconds</span></h2>
+<p class="cue"><strong>SHOW:</strong> Open Live experiment. Select Gradual memory leak and Memory usage. Click Run live comparison. Then show the contribution bars.</p>
+<p class="speak">The main demonstration uses a convolutional autoencoder implemented in PyTorch.</p>
+<p class="speak">Each input contains 12 consecutive readings of four telemetry features. The encoder compresses the sequence, and the decoder reconstructs it.</p>
+<p class="speak">The network learns through training: its weights are updated to reduce reconstruction error on reference behavior.</p>
+<p class="speak">Here, the gray curve shows the original reference, the blue curve shows the controlled fault, and the dashed curve shows the model’s reconstruction.</p>
+<p class="speak">I calculate the difference between the input and reconstruction, then compare that error with a fixed threshold. An error-to-threshold ratio above one triggers an alert. This ratio is an anomaly score, not a probability.</p>
+<p class="speak">For this example, the reference ratio is [READ THE DISPLAYED VALUE], and the fault ratio is [READ THE DISPLAYED VALUE].</p>
+<p class="speak">These bars show which features contribute most to reconstruction error. They help investigation, but they do not prove the underlying cause.</p>
+</section>
+<section><h2>4. Explain deep learning versus machine learning <span class="duration">· 50 seconds</span></h2>
+<p class="cue"><strong>SHOW:</strong> Briefly open Model comparison &amp; tour. Return to Guided demonstration afterward.</p>
+<p class="speak">The deep learning part includes the CNN autoencoder, GRU predictors, and causal temporal convolutional predictors.</p>
+<p class="speak">The autoencoder reconstructs a sequence. The GRU and TCN predict upcoming readings using preceding readings.</p>
+<p class="speak">Isolation Forest and One-Class SVM provide traditional machine learning comparisons. Persistence—predicting that the next value equals the previous value—is a simple non-learning baseline.</p>
+<p class="speak">The static autoencoder is also a neural model. It provides a comparison that does not model temporal order.</p>
+<p class="speak">These comparisons help answer an important question: does the neural network provide value beyond a simpler approach?</p>
+</section>
+<section><h2>5. Show the additional training <span class="duration">· 1 minute</span></h2>
+<p class="cue"><strong>SHOW:</strong> Open Guided demonstration → Training evidence. Show a selected checkpoint, loss curve, false alerts, and the fresh synthetic evaluation.</p>
+<p class="speak">I extended the training rather than assuming that a larger network or more epochs would automatically improve results.</p>
+<p class="speak">This study trained 18 new candidates across two datasets and three training seeds, with a maximum of 300 epochs per fit. Early stopping resulted in 2,352 total epochs.</p>
+<p class="speak">I added adaptive learning rates and a two-layer GRU candidate. Model selection uses validation prediction loss. Threshold calibration happens separately, and test accuracy does not select the checkpoint.</p>
+<p class="speak">The original checkpoint can remain selected if additional training does not improve validation loss. This curve shows training and validation loss, and the best validation checkpoint is restored.</p>
+<p class="speak">The measured gains were small and mixed. On fresh synthetic streams, selected checkpoints achieved approximately 80.44% balanced accuracy compared with 80.28% for the original GRU. That is a small difference, not evidence of a major breakthrough.</p>
+</section>
+<section><h2>6. Demonstrate the public-data benchmark <span class="duration">· 90 seconds</span></h2>
+<p class="cue"><strong>SHOW:</strong> Open Public AWS benchmark. Show the results table first. Select a recording and GRU or TCN, inspect an annotated window, and click Verify selected point with live inference.</p>
+<p class="speak">To move beyond injected faults, I added a separate benchmark using public AWS CPU recordings and published NAB annotations.</p>
+<p class="speak">I trained another 18 neural fits, totaling 1,558 epochs, and compared GRU, TCN, Isolation Forest, and persistence.</p>
+<p class="speak">The shaded areas show published anomaly windows. The chart lets us inspect recorded CPU values, forecasts, and alert scores.</p>
+<p class="speak">This button runs the saved neural checkpoint again on the preceding readings. It lets me compare fresh inference with the recorded evaluation output.</p>
+<p class="speak">The public-data results are much weaker than the controlled demonstrations. GRU’s mean raw point-level F1 is approximately 0.130, and false alerts are substantial.</p>
+<p class="speak">Although every method alerts somewhere inside each evaluated event window, that does not mean high accuracy. A broad window can contain an alert by chance.</p>
+<p class="speak">I therefore report point-level errors and false alerts alongside event detection, without expanding one correct alert into an entire correctly detected window.</p>
+</section>
+<section><h2>7. Conclusion <span class="duration">· 40 seconds</span></h2>
+<p class="cue"><strong>SHOW:</strong> Open Explain the result.</p>
+<p class="speak">The project demonstrates a complete experimental workflow: preparing telemetry, training neural models, comparing baselines, calibrating thresholds, explaining outputs, and evaluating limitations.</p>
+<p class="speak">Its strongest contribution is the implemented and reproducible investigation, rather than a claim of a new neural architecture.</p>
+<p class="speak">The public-data benchmark shows that the models still need improvement. My next research steps would be broader multivariate incident data, better control of false alerts, and prospective evaluation.</p>
+<p class="speak">The operations assistant provides investigation recommendations, but remediation remains a dry run. Thank you.</p>
+</section>
+<section class="reference"><h2>Quick facts to remember</h2><table><tbody>
+<tr><th scope="row">Educational CSV</th><td>1,500 readings · four features · no verified incident labels</td></tr>
+<tr><th scope="row">Generated training-study dataset</th><td>6,000 synthetic readings</td></tr>
+<tr><th scope="row">Fresh synthetic evaluation</th><td>Three streams × 2,400 = 7,200 readings; evaluation only</td></tr>
+<tr><th scope="row">Extended-training study</th><td>18 new fits · up to 300 epochs each · 2,352 epochs executed</td></tr>
+<tr><th scope="row">Public AWS study</th><td>Three CPU recordings · 12,096 readings · published NAB windows</td></tr>
+<tr><th scope="row">Public neural training</th><td>18 new fits · up to 200 epochs each · 1,558 epochs executed</td></tr>
+<tr><th scope="row">Fresh synthetic balanced accuracy</th><td>Original GRU 80.28%; validation-selected checkpoints 80.44%</td></tr>
+<tr><th scope="row">Public GRU mean raw F1</th><td>Approximately 0.130; substantial false alerts</td></tr>
+</tbody></table></section><section><h2>Likely questions and short answers</h2>
+<h3>Why is this a deep learning project?</h3><p>Neural networks learn weights through backpropagation to reconstruct or predict telemetry sequences. The website makes their behavior inspectable.</p>
+<h3>Why not just use a CPU threshold?</h3><p>A fixed threshold detects obvious limits. Sequence models can potentially detect changes in relationships or temporal behavior, which must be demonstrated against simple baselines.</p>
+<h3>Does more training improve accuracy?</h3><p>Not necessarily. It can reduce prediction loss without improving anomaly detection, which is why I report both.</p>
+<h3>What is the main weakness?</h3><p>Public-data point-level performance and false-alert control remain weak. The current results do not establish production readiness.</p>
+<h3>Is the operations assistant an LLM?</h3><p>The diagnostic text uses rules and runbook retrieval. It is separate from the trained anomaly-detection networks.</p>
+<h3>What is the difference between reconstruction and prediction?</h3><p>Reconstruction rebuilds an input sequence. Causal prediction estimates a reading from earlier readings, before seeing the current target.</p>
+<h3>Why is the event hit rate high while F1 is low?</h3><p>An event hit needs only one alert in a broad published window. Point-level F1 also exposes missed labelled points and false alerts. I do not expand one hit into correct predictions for the whole window.</p>
+<h3>Is the architecture novel?</h3><p>No. The contribution is the implemented experiment, baseline comparisons, reproducible artifacts, and explainable demonstration.</p>
+</section><section><h2>Speaking reminders</h2><ul>
+<li>Read the actual values on screen; replace the bracketed prompts while speaking.</li>
+<li>Do not call an anomaly score a probability or calibrated confidence.</li>
+<li>Do not call the unlabelled educational CSV verified production data.</li>
+<li>Do not present event hit rate as overall accuracy or hide the weak public-data results.</li>
+<li>Do not claim automatic remediation, a new neural architecture, or production readiness.</li>
+<li>Speak naturally, pause at the charts, and explain what changed before describing the score.</li>
+</ul></section><p class="source">Source material: project results in research/extended_training/results.json and research/public_benchmark/results.json; public data attribution in data/public_nab/manifest.json.</p></main></body></html>

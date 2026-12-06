@@ -1,0 +1,3 @@
+-r requirements.txt
+# Optional. Downloads an embedding model on first use; not needed for the demo.
+sentence-transformers==5.1.2

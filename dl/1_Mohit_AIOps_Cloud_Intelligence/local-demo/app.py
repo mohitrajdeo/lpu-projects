@@ -36,19 +36,19 @@ def main():
     print("\n[STEP 3] Agent 2 (Investigation Agent) querying Vector RAG...")
     inv = aiops.investigate_incident(anom_check)
     print(f"  RAG Matched Runbook: {inv['retrieved_runbook']['title']}")
-    print(f"  Root Cause Identified: {inv['retrieved_runbook']['root_cause']}")
+    print(f"  Suggested Root Cause: {inv['retrieved_runbook']['root_cause']}")
     time.sleep(1)
 
-    print("\n[STEP 4] Agent 3 (Remediation Agent) executing self-healing action...")
+    print("\n[STEP 4] Agent 3 preparing a dry-run remediation plan...")
     rem = aiops.execute_remediation(inv)
     print(f"  Dispatched Command: {rem['dispatched_command']}")
     print(f"  Remediation State: {rem['remediation_status']}")
     time.sleep(1)
 
-    print("\n[STEP 5] Agent 4 (LLM Synthesizer) compiling executive RCA report...")
+    print("\n[STEP 5] Agent 4 (Template Report Formatter) compiling executive RCA report...")
     rca = aiops.synthesize_rca_report(anom_check, inv, rem)
     print(rca)
-    print("\n[SUCCESS] End-to-end AIOps self-healing pipeline verified!")
+    print("\n[SUCCESS] Demonstration complete. No commands executed; no recovery measured.")
 
 if __name__ == '__main__':
     main()

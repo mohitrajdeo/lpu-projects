@@ -1,0 +1,14 @@
+{
+  "dataset_rows": 1500,
+  "normal_windows_trained": 707,
+  "isolation_forest": {
+    "estimators": 150,
+    "contamination": 0.05,
+    "detected_outlier_rate": 0.05
+  },
+  "temporal_autoencoder": {
+    "architecture": "1D-CNN Autoencoder (4->16->8->16->4)",
+    "final_train_mse": 0.000889,
+    "p95_anomaly_threshold": 0.005585
+  }
+}

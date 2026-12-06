@@ -1,0 +1,97 @@
+"""
+Expanded SRE Runbook Knowledge Base for Dense Vector RAG.
+"""
+
+RUNBOOK_KNOWLEDGE_BASE = {
+    "MEMORY_LEAK": {
+        "title": "Runbook-104: High Memory & Socket Thrashing Remediation",
+        "category": "Compute & Resource Management",
+        "symptoms": "High RAM memory usage (>85%), escalating active sockets, OOM risk, HTTP 502/504 errors",
+        "root_cause": "Unhandled promise closures, unclosed file/socket descriptors, or circular object references",
+        "action_command": "systemctl restart web-portal.service && systemctl reload nginx",
+        "mitigation_steps": [
+            "1. Isolate target compute instance from load balancer",
+            "2. Capture heap profile and drain active connections",
+            "3. Restart worker daemon and clear socket buffers",
+            "4. Verify /health returns HTTP 200",
+        ],
+        "estimated_recovery_time_sec": 12,
+        "sla_impact_risk": "HIGH",
+        "fallback_strategy": "Auto-scale target group and replace tainted instance",
+    },
+    "CPU_SPIKE": {
+        "title": "Runbook-108: Runaway Process & CPU Saturation",
+        "category": "Compute Virtualization",
+        "symptoms": "CPU utilization spike (>90%), elevated request latency, worker thread starvation",
+        "root_cause": "Infinite loop, regex backtracking, or unthrottled compute-bound task",
+        "action_command": "pkill -f worker_runner.py && systemctl start worker-runner.service",
+        "mitigation_steps": [
+            "1. Identify top CPU PIDs and send SIGTERM to runaway worker",
+            "2. Restart execution daemon with cgroup CPU quota",
+            "3. Enforce request timeout and concurrency limits",
+        ],
+        "estimated_recovery_time_sec": 8,
+        "sla_impact_risk": "MEDIUM",
+        "fallback_strategy": "Throttle ingress API rate limit to 20 req/sec per tenant",
+    },
+    "NETWORK_SATURATION": {
+        "title": "Runbook-212: TCP Buffer Exhaustion & Latency Spikes",
+        "category": "Network Infrastructure",
+        "symptoms": "High network latency (>350ms), socket descriptor exhaustion (>600), TCP SYN backlog drops",
+        "root_cause": "TCP SYN queue congestion, keep-alive leakage, or upstream DDoS burst",
+        "action_command": "sysctl -w net.ipv4.tcp_max_syn_backlog=4096 && sysctl -w net.core.somaxconn=1024",
+        "mitigation_steps": [
+            "1. Inspect socket states (TIME_WAIT / SYN_RECV)",
+            "2. Increase socket backlog and file descriptor limits",
+            "3. Shift traffic to secondary availability zone",
+        ],
+        "estimated_recovery_time_sec": 15,
+        "sla_impact_risk": "CRITICAL",
+        "fallback_strategy": "BGP Anycast failover to secondary cloud region",
+    },
+    "DATABASE_DEADLOCK": {
+        "title": "Runbook-305: PostgreSQL Transaction Pool Lockup",
+        "category": "Persistence Layer",
+        "symptoms": "Elevated query latency (>400ms), high CPU, exhausted database connection pool",
+        "root_cause": "Long-running unindexed query holding exclusive row/table locks",
+        "action_command": "SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE state = 'active' AND query_start < now() - interval '30 seconds';",
+        "mitigation_steps": [
+            "1. Query pg_stat_activity for blocked transactions",
+            "2. Terminate rogue blocking queries",
+            "3. Route read-only queries to read replica",
+        ],
+        "estimated_recovery_time_sec": 20,
+        "sla_impact_risk": "HIGH",
+        "fallback_strategy": "Promote read replica and recycle PgBouncer connection pool",
+    },
+    "DISK_IO_BOTTLENECK": {
+        "title": "Runbook-401: Disk I/O Queue Saturation & WAL Stall",
+        "category": "Storage & Persistence",
+        "symptoms": "High latency with moderate CPU, stalled log writes, blocked I/O wait threads",
+        "root_cause": "Unbounded debug logging or synchronous checkpoint storm on EBS volume",
+        "action_command": "ionice -c2 -n7 logrotate -f /etc/logrotate.conf",
+        "mitigation_steps": [
+            "1. Throttle log verbosity and flush rotated logs",
+            "2. Check iostat queue depth and disk utilization",
+            "3. Increase provisioned IOPS or move temp files to tmpfs",
+        ],
+        "estimated_recovery_time_sec": 18,
+        "sla_impact_risk": "MEDIUM",
+        "fallback_strategy": "Attach high-IOPS volume and drain node",
+    },
+    "TLS_CERT_EXPIRY": {
+        "title": "Runbook-502: TLS Handshake Failures & Certificate Expiry",
+        "category": "Edge Security & Ingress",
+        "symptoms": "Spike in 5xx/TLS handshake errors, elevated ingress latency, failed health checks",
+        "root_cause": "Expired edge TLS certificate or misconfigured OCSP stapling",
+        "action_command": "certbot renew --nginx --non-interactive && systemctl reload nginx",
+        "mitigation_steps": [
+            "1. Verify certificate expiration via openssl s_client",
+            "2. Renew certificate via ACME/certbot",
+            "3. Reload ingress proxy and verify TLS handshake",
+        ],
+        "estimated_recovery_time_sec": 10,
+        "sla_impact_risk": "CRITICAL",
+        "fallback_strategy": "Switch DNS to backup CDN edge endpoint",
+    },
+}

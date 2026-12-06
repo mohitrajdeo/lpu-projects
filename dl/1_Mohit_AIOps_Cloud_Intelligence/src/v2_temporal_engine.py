@@ -6,12 +6,11 @@ Author: Mohit Raj Deo (Reg No: 12323329 | Roll No: 62)
 Key Innovations:
 1. PyTorch Temporal Convolutional Autoencoder (TCAE) for multi-variate time-series anomaly detection.
 2. eBPF Linux Kernel Event Streamer Simulator (socket throughput, syscall count, page faults).
-3. Local SLM (Small Language Model) Chain-of-Thought RCA Synthesizer with deterministic reasoning.
+3. Transparent rule-based diagnostic summary (no language model).
 """
 
 import os
 import time
-import math
 import torch
 import torch.nn as nn
 import numpy as np
@@ -63,89 +62,53 @@ class AIOpsTemporalEngineV2:
             os.path.dirname(__file__), "..", "models", "temporal_autoencoder_v2.pt"
         )
         
-        # Min-Max Normalization bounds for cloud metrics
-        self.bounds = {
-            "cpu": (0.0, 100.0),
-            "memory": (0.0, 100.0),
-            "latency": (0.0, 1000.0),
-            "sockets": (0.0, 2000.0)
-        }
-        
         self._initialize_or_load_weights()
-        self.sliding_window: List[List[float]] = []
 
-    def _normalize(self, raw_vec: List[float]) -> List[float]:
-        c, m, l, s = raw_vec
-        return [
-            np.clip((c - self.bounds["cpu"][0]) / (self.bounds["cpu"][1] - self.bounds["cpu"][0]), 0.0, 1.0),
-            np.clip((m - self.bounds["memory"][0]) / (self.bounds["memory"][1] - self.bounds["memory"][0]), 0.0, 1.0),
-            np.clip((l - self.bounds["latency"][0]) / (self.bounds["latency"][1] - self.bounds["latency"][0]), 0.0, 1.0),
-            np.clip((s - self.bounds["sockets"][0]) / (self.bounds["sockets"][1] - self.bounds["sockets"][0]), 0.0, 1.0)
-        ]
+    def _normalize(self, raw_vec):
+        return np.asarray(raw_vec, dtype=np.float32) / self.scales
 
     def _initialize_or_load_weights(self):
-        """Train or load pre-trained weights."""
-        if os.path.exists(self.model_path):
-            try:
-                self.model.load_state_dict(torch.load(self.model_path, map_location=self.device))
-                self.model.eval()
-                return
-            except Exception:
-                pass
-        
-        # Self-train on synthetic normal operating baseline
-        self._train_baseline_synthetic()
-
-    def _train_baseline_synthetic(self):
-        """Quickly fits baseline normal patterns (sub-second on CPU)."""
-        torch.manual_seed(42)
-        np.random.seed(42)
-        
-        # Generate 200 normal operational sequences of length 12
-        # Normal baseline: CPU ~25-45%, Mem ~40-60%, Latency ~10-35ms, Sockets ~100-300
-        normal_batches = []
-        for _ in range(120):
-            seq = []
-            c_base = np.random.uniform(25, 45)
-            m_base = np.random.uniform(40, 55)
-            l_base = np.random.uniform(10, 30)
-            s_base = np.random.uniform(100, 250)
-            for t in range(self.seq_len):
-                c = c_base + 3.0 * np.sin(t * 0.5) + np.random.normal(0, 1.5)
-                m = m_base + 0.1 * t + np.random.normal(0, 0.5)
-                l = l_base + np.random.normal(0, 2.0)
-                s = s_base + np.random.normal(0, 10.0)
-                seq.append(self._normalize([c, m, l, s]))
-            # shape (num_features, seq_len)
-            normal_batches.append(np.array(seq).T)
-            
-        x_train = torch.tensor(np.array(normal_batches), dtype=torch.float32)
-        optimizer = torch.optim.Adam(self.model.parameters(), lr=0.01)
-        criterion = nn.MSELoss()
-
-        self.model.train()
-        for epoch in range(35):
-            optimizer.zero_grad()
-            rec, _ = self.model(x_train)
-            loss = criterion(rec, x_train)
-            loss.backward()
-            optimizer.step()
-
+        """Inference never trains or silently replaces a missing checkpoint."""
+        self.loaded = False
+        self.threshold = None
+        self.provenance = {}
+        if not os.path.exists(self.model_path):
+            raise FileNotFoundError("Temporal checkpoint missing. Run python src/train_models.py first.")
+        checkpoint = torch.load(self.model_path, map_location=self.device, weights_only=True)
+        if isinstance(checkpoint, dict) and "state_dict" in checkpoint:
+            if checkpoint.get("schema_version") != 3 or checkpoint.get("seq_len") != self.seq_len:
+                raise ValueError("Unsupported temporal checkpoint schema.")
+            self.model.load_state_dict(checkpoint["state_dict"])
+            self.threshold = float(checkpoint["threshold"])
+            self.provenance = checkpoint.get("provenance", {})
+            scales = checkpoint["scales"]
+            if len(scales) != 4 or not np.isfinite(scales).all() or min(scales) <= 0:
+                raise ValueError("Invalid checkpoint normalization scales.")
+            self.scales = np.array(scales)
+        else:
+            self.model.load_state_dict(checkpoint)
+            import json
+            metrics_path = os.path.join(os.path.dirname(self.model_path), "model_metrics.json")
+            with open(metrics_path) as handle:
+                metadata = json.load(handle)
+            self.threshold = float(metadata["temporal_autoencoder"]["p95_anomaly_threshold"])
+            self.scales = np.array([100., 100., 1000., 2000.])
+            self.provenance = {"warning": "Legacy checkpoint: retrain for held-out calibration."}
+        if not np.isfinite(self.threshold) or self.threshold <= 0:
+            raise ValueError("Anomaly threshold must be finite and positive.")
         self.model.eval()
-        os.makedirs(os.path.dirname(self.model_path), exist_ok=True)
-        torch.save(self.model.state_dict(), self.model_path)
+        self.loaded = True
 
     def evaluate_temporal_window(self, sequence_metrics: List[Dict[str, float]]) -> Dict[str, Any]:
         """
         Evaluates a sliding window of historical telemetry points using Temporal Convolutional Autoencoder.
         Reconstruction Error (MSE) > threshold indicates temporal structural anomaly.
         """
-        if len(sequence_metrics) < self.seq_len:
-            # Pad with earliest available if window not full
-            padding = [sequence_metrics[0]] * (self.seq_len - len(sequence_metrics))
-            sequence_metrics = padding + sequence_metrics
-        
-        sequence_metrics = sequence_metrics[-self.seq_len:]
+        if len(sequence_metrics) != self.seq_len:
+            raise ValueError("Exactly 12 chronological telemetry samples are required.")
+        raw = np.array([[pt[k] for k in ("cpu", "memory", "latency", "sockets")] for pt in sequence_metrics])
+        if not np.isfinite(raw).all() or (raw < 0).any() or (raw[:, :2] > 100).any():
+            raise ValueError("Telemetry contains invalid values.")
         norm_seq = [
             self._normalize([pt["cpu"], pt["memory"], pt["latency"], pt["sockets"]])
             for pt in sequence_metrics
@@ -159,22 +122,26 @@ class AIOpsTemporalEngineV2:
             mse_per_feature = torch.mean((rec_tensor - x_tensor) ** 2, dim=2).squeeze(0).numpy()
             total_mse = float(torch.mean((rec_tensor - x_tensor) ** 2).item())
 
-        # Anomaly threshold: 0.015 MSE
-        threshold = 0.018
+        # Threshold is calibrated on validation data and stored with the weights.
+        threshold = self.threshold
         is_anomaly = total_mse > threshold
-        confidence = min(1.0, max(0.0, (total_mse / threshold) * 0.75 if is_anomaly else (1.0 - (total_mse / threshold) * 0.5)))
 
         return {
-            "model_version": "v2.0-TemporalCNN-Autoencoder",
+            "model_version": "v3.0-TemporalCNN-Autoencoder",
             "is_anomaly": bool(is_anomaly),
-            "reconstruction_loss_mse": round(total_mse, 6),
+            "reconstruction_loss_mse": total_mse,
             "threshold": threshold,
-            "anomaly_confidence_score": round(confidence, 4),
+            "threshold_ratio": round(total_mse / threshold, 4),
+            "score_note": "Error / validation threshold; this is not a probability.",
+            "input_series": raw.tolist(),
+            "reconstructed_series": (rec_tensor.squeeze(0).numpy().T * self.scales).tolist(),
+            "sample_error": ((rec_tensor-x_tensor)**2).mean(dim=1).squeeze(0).tolist(),
+            "provenance": self.provenance,
             "feature_loss_attribution": {
-                "cpu_mse": round(float(mse_per_feature[0]), 6),
-                "memory_mse": round(float(mse_per_feature[1]), 6),
-                "latency_mse": round(float(mse_per_feature[2]), 6),
-                "sockets_mse": round(float(mse_per_feature[3]), 6)
+                "cpu_mse": float(mse_per_feature[0]),
+                "memory_mse": float(mse_per_feature[1]),
+                "latency_mse": float(mse_per_feature[2]),
+                "sockets_mse": float(mse_per_feature[3])
             },
             "latent_vector_sample": [round(float(v), 4) for v in latent.squeeze(0).mean(dim=1).tolist()]
         }
@@ -237,56 +204,24 @@ class AIOpsTemporalEngineV2:
                 "kernel_verdict": "NOMINAL_HEALTHY"
             }
 
-    # -------------------------------------------------------------------------
-    # 4. Local SLM (Small Language Model) Chain-of-Thought RCA Synthesizer
-    # -------------------------------------------------------------------------
     @staticmethod
-    def generate_slm_rca(anomaly_data: Dict[str, Any], ebpf_data: Dict[str, Any]) -> Dict[str, Any]:
-        """
-        Executes zero-latency Chain-of-Thought (CoT) root cause analysis.
-        Mimics local SLM (e.g. Qwen-2.5-Coder / Phi-3) structured execution without cloud tokens.
-        """
-        is_anom = anomaly_data.get("is_anomaly", False)
+    def generate_slm_rca(anomaly_data, ebpf_data):
+        """Compatibility method: transparent rules, no language model inference."""
+        anomaly = anomaly_data.get("is_anomaly", False)
+        verdict = ebpf_data.get("kernel_verdict", "UNKNOWN")
+        simulated_alert = verdict not in ("NOMINAL_HEALTHY", "UNKNOWN")
         attribution = anomaly_data.get("feature_loss_attribution", {})
-        ebpf_verdict = ebpf_data.get("kernel_verdict", "NOMINAL_HEALTHY")
-
-        if not is_anom:
-            return {
-                "slm_model": "Local-SLM-Engine-v2.0 (Quantized)",
-                "status": "CLEAR",
-                "chain_of_thought": [
-                    "Step 1: Analyzed 12-step temporal reconstruction loss. MSE is below 0.018 threshold.",
-                    "Step 2: Inspected eBPF scheduler context switch rate. Kernel reports NOMINAL_HEALTHY.",
-                    "Step 3: All SLO boundaries (latency < 100ms, CPU < 75%) are satisfied."
-                ],
-                "recommended_action": "Maintain current workload allocation; continue proactive telemetry ingestion."
-            }
-
-        # Rank primary offending metric
-        sorted_attribs = sorted(attribution.items(), key=lambda x: x[1], reverse=True)
-        top_driver = sorted_attribs[0][0] if sorted_attribs else "cpu_mse"
-
-        cot_steps = [
-            f"Step 1: Temporal Autoencoder flagged anomaly with MSE {anomaly_data.get('reconstruction_loss_mse')}.",
-            f"Step 2: Primary driver identified as '{top_driver}' with loss weight {attribution.get(top_driver, 0.0)}.",
-            f"Step 3: Correlated with eBPF kernel tracepoint [{ebpf_data.get('ebpf_probe')}]. Detected state: '{ebpf_verdict}'.",
-            f"Step 4: Formulated closed-loop self-healing action plan to restore sub-second P99 SLOs."
-        ]
-
-        actions = {
-            "memory_mse": "Trigger graceful SIGTERM on leaking worker PID, flush resident heap, and reload web balancer.",
-            "cpu_mse": "Enforce cgroup v2 CPU quota throttling at 70% and restart code execution microVM runner.",
-            "latency_mse": "Flush socket backlog buffer (somaxconn) and route inbound HTTP to secondary replica AZ.",
-            "sockets_mse": "Clear half-open TCP SYN queue and expand socket descriptor pool limits."
-        }
-
+        driver = max(attribution, key=attribution.get) if attribution else None
         return {
-            "slm_model": "Local-SLM-Engine-v2.0 (Quantized)",
-            "status": "INCIDENT_ACTIVE",
-            "chain_of_thought": cot_steps,
-            "top_driver": top_driver,
-            "kernel_correlation": ebpf_verdict,
-            "recommended_action": actions.get(top_driver, "Auto-scale replica and execute rolling service restart."),
-            "estimated_remediation_latency_ms": 350
+            "method": "Rule-based diagnostic summary (no LLM)",
+            "status": "INCIDENT_ACTIVE" if anomaly else ("SIGNALS_DISAGREE" if simulated_alert else "CLEAR"),
+            "evidence": [
+                f"Temporal MSE {anomaly_data.get('reconstruction_loss_mse')} versus calibrated threshold {anomaly_data.get('threshold')}.",
+                f"Largest reconstruction error: {driver}; attribution is not proof of root cause.",
+                f"Independent simulated kernel scenario reports {verdict}; no real kernel probe was run."
+            ],
+            "top_driver": driver,
+            "recommended_action": "Inspect the affected metric and retrieved runbook; remediation is dry-run only." if anomaly or simulated_alert else "Continue monitoring.",
+            "simulation": True,
+            "execution_performed": False
         }
-

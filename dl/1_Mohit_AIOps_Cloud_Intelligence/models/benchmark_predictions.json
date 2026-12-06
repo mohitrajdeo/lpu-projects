@@ -1,0 +1,5054 @@
+{
+  "records": [
+    {
+      "reference_group": 0,
+      "scenario": "normal",
+      "strength": 1.0,
+      "onset_index": null
+    },
+    {
+      "reference_group": 0,
+      "scenario": "memory_leak",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 0,
+      "scenario": "memory_leak",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 0,
+      "scenario": "memory_leak",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 0,
+      "scenario": "memory_leak",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 0,
+      "scenario": "memory_leak",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 0,
+      "scenario": "cpu_spike",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 0,
+      "scenario": "cpu_spike",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 0,
+      "scenario": "cpu_spike",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 0,
+      "scenario": "cpu_spike",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 0,
+      "scenario": "cpu_spike",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 0,
+      "scenario": "network_saturation",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 0,
+      "scenario": "network_saturation",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 0,
+      "scenario": "network_saturation",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 0,
+      "scenario": "network_saturation",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 0,
+      "scenario": "network_saturation",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 0,
+      "scenario": "mixed_resource",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 0,
+      "scenario": "mixed_resource",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 0,
+      "scenario": "mixed_resource",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 0,
+      "scenario": "mixed_resource",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 0,
+      "scenario": "mixed_resource",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 1,
+      "scenario": "normal",
+      "strength": 1.0,
+      "onset_index": null
+    },
+    {
+      "reference_group": 1,
+      "scenario": "memory_leak",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 1,
+      "scenario": "memory_leak",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 1,
+      "scenario": "memory_leak",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 1,
+      "scenario": "memory_leak",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 1,
+      "scenario": "memory_leak",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 1,
+      "scenario": "cpu_spike",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 1,
+      "scenario": "cpu_spike",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 1,
+      "scenario": "cpu_spike",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 1,
+      "scenario": "cpu_spike",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 1,
+      "scenario": "cpu_spike",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 1,
+      "scenario": "network_saturation",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 1,
+      "scenario": "network_saturation",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 1,
+      "scenario": "network_saturation",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 1,
+      "scenario": "network_saturation",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 1,
+      "scenario": "network_saturation",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 1,
+      "scenario": "mixed_resource",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 1,
+      "scenario": "mixed_resource",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 1,
+      "scenario": "mixed_resource",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 1,
+      "scenario": "mixed_resource",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 1,
+      "scenario": "mixed_resource",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 2,
+      "scenario": "normal",
+      "strength": 1.0,
+      "onset_index": null
+    },
+    {
+      "reference_group": 2,
+      "scenario": "memory_leak",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 2,
+      "scenario": "memory_leak",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 2,
+      "scenario": "memory_leak",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 2,
+      "scenario": "memory_leak",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 2,
+      "scenario": "memory_leak",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 2,
+      "scenario": "cpu_spike",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 2,
+      "scenario": "cpu_spike",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 2,
+      "scenario": "cpu_spike",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 2,
+      "scenario": "cpu_spike",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 2,
+      "scenario": "cpu_spike",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 2,
+      "scenario": "network_saturation",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 2,
+      "scenario": "network_saturation",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 2,
+      "scenario": "network_saturation",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 2,
+      "scenario": "network_saturation",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 2,
+      "scenario": "network_saturation",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 2,
+      "scenario": "mixed_resource",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 2,
+      "scenario": "mixed_resource",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 2,
+      "scenario": "mixed_resource",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 2,
+      "scenario": "mixed_resource",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 2,
+      "scenario": "mixed_resource",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 3,
+      "scenario": "normal",
+      "strength": 1.0,
+      "onset_index": null
+    },
+    {
+      "reference_group": 3,
+      "scenario": "memory_leak",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 3,
+      "scenario": "memory_leak",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 3,
+      "scenario": "memory_leak",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 3,
+      "scenario": "memory_leak",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 3,
+      "scenario": "memory_leak",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 3,
+      "scenario": "cpu_spike",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 3,
+      "scenario": "cpu_spike",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 3,
+      "scenario": "cpu_spike",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 3,
+      "scenario": "cpu_spike",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 3,
+      "scenario": "cpu_spike",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 3,
+      "scenario": "network_saturation",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 3,
+      "scenario": "network_saturation",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 3,
+      "scenario": "network_saturation",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 3,
+      "scenario": "network_saturation",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 3,
+      "scenario": "network_saturation",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 3,
+      "scenario": "mixed_resource",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 3,
+      "scenario": "mixed_resource",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 3,
+      "scenario": "mixed_resource",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 3,
+      "scenario": "mixed_resource",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 3,
+      "scenario": "mixed_resource",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 4,
+      "scenario": "normal",
+      "strength": 1.0,
+      "onset_index": null
+    },
+    {
+      "reference_group": 4,
+      "scenario": "memory_leak",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 4,
+      "scenario": "memory_leak",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 4,
+      "scenario": "memory_leak",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 4,
+      "scenario": "memory_leak",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 4,
+      "scenario": "memory_leak",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 4,
+      "scenario": "cpu_spike",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 4,
+      "scenario": "cpu_spike",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 4,
+      "scenario": "cpu_spike",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 4,
+      "scenario": "cpu_spike",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 4,
+      "scenario": "cpu_spike",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 4,
+      "scenario": "network_saturation",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 4,
+      "scenario": "network_saturation",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 4,
+      "scenario": "network_saturation",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 4,
+      "scenario": "network_saturation",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 4,
+      "scenario": "network_saturation",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 4,
+      "scenario": "mixed_resource",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 4,
+      "scenario": "mixed_resource",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 4,
+      "scenario": "mixed_resource",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 4,
+      "scenario": "mixed_resource",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 4,
+      "scenario": "mixed_resource",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 5,
+      "scenario": "normal",
+      "strength": 1.0,
+      "onset_index": null
+    },
+    {
+      "reference_group": 5,
+      "scenario": "memory_leak",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 5,
+      "scenario": "memory_leak",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 5,
+      "scenario": "memory_leak",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 5,
+      "scenario": "memory_leak",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 5,
+      "scenario": "memory_leak",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 5,
+      "scenario": "cpu_spike",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 5,
+      "scenario": "cpu_spike",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 5,
+      "scenario": "cpu_spike",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 5,
+      "scenario": "cpu_spike",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 5,
+      "scenario": "cpu_spike",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 5,
+      "scenario": "network_saturation",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 5,
+      "scenario": "network_saturation",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 5,
+      "scenario": "network_saturation",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 5,
+      "scenario": "network_saturation",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 5,
+      "scenario": "network_saturation",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 5,
+      "scenario": "mixed_resource",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 5,
+      "scenario": "mixed_resource",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 5,
+      "scenario": "mixed_resource",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 5,
+      "scenario": "mixed_resource",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 5,
+      "scenario": "mixed_resource",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 6,
+      "scenario": "normal",
+      "strength": 1.0,
+      "onset_index": null
+    },
+    {
+      "reference_group": 6,
+      "scenario": "memory_leak",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 6,
+      "scenario": "memory_leak",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 6,
+      "scenario": "memory_leak",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 6,
+      "scenario": "memory_leak",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 6,
+      "scenario": "memory_leak",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 6,
+      "scenario": "cpu_spike",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 6,
+      "scenario": "cpu_spike",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 6,
+      "scenario": "cpu_spike",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 6,
+      "scenario": "cpu_spike",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 6,
+      "scenario": "cpu_spike",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 6,
+      "scenario": "network_saturation",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 6,
+      "scenario": "network_saturation",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 6,
+      "scenario": "network_saturation",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 6,
+      "scenario": "network_saturation",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 6,
+      "scenario": "network_saturation",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 6,
+      "scenario": "mixed_resource",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 6,
+      "scenario": "mixed_resource",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 6,
+      "scenario": "mixed_resource",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 6,
+      "scenario": "mixed_resource",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 6,
+      "scenario": "mixed_resource",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 7,
+      "scenario": "normal",
+      "strength": 1.0,
+      "onset_index": null
+    },
+    {
+      "reference_group": 7,
+      "scenario": "memory_leak",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 7,
+      "scenario": "memory_leak",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 7,
+      "scenario": "memory_leak",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 7,
+      "scenario": "memory_leak",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 7,
+      "scenario": "memory_leak",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 7,
+      "scenario": "cpu_spike",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 7,
+      "scenario": "cpu_spike",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 7,
+      "scenario": "cpu_spike",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 7,
+      "scenario": "cpu_spike",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 7,
+      "scenario": "cpu_spike",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 7,
+      "scenario": "network_saturation",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 7,
+      "scenario": "network_saturation",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 7,
+      "scenario": "network_saturation",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 7,
+      "scenario": "network_saturation",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 7,
+      "scenario": "network_saturation",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 7,
+      "scenario": "mixed_resource",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 7,
+      "scenario": "mixed_resource",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 7,
+      "scenario": "mixed_resource",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 7,
+      "scenario": "mixed_resource",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 7,
+      "scenario": "mixed_resource",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 8,
+      "scenario": "normal",
+      "strength": 1.0,
+      "onset_index": null
+    },
+    {
+      "reference_group": 8,
+      "scenario": "memory_leak",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 8,
+      "scenario": "memory_leak",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 8,
+      "scenario": "memory_leak",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 8,
+      "scenario": "memory_leak",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 8,
+      "scenario": "memory_leak",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 8,
+      "scenario": "cpu_spike",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 8,
+      "scenario": "cpu_spike",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 8,
+      "scenario": "cpu_spike",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 8,
+      "scenario": "cpu_spike",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 8,
+      "scenario": "cpu_spike",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 8,
+      "scenario": "network_saturation",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 8,
+      "scenario": "network_saturation",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 8,
+      "scenario": "network_saturation",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 8,
+      "scenario": "network_saturation",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 8,
+      "scenario": "network_saturation",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 8,
+      "scenario": "mixed_resource",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 8,
+      "scenario": "mixed_resource",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 8,
+      "scenario": "mixed_resource",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 8,
+      "scenario": "mixed_resource",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 8,
+      "scenario": "mixed_resource",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 9,
+      "scenario": "normal",
+      "strength": 1.0,
+      "onset_index": null
+    },
+    {
+      "reference_group": 9,
+      "scenario": "memory_leak",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 9,
+      "scenario": "memory_leak",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 9,
+      "scenario": "memory_leak",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 9,
+      "scenario": "memory_leak",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 9,
+      "scenario": "memory_leak",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 9,
+      "scenario": "cpu_spike",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 9,
+      "scenario": "cpu_spike",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 9,
+      "scenario": "cpu_spike",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 9,
+      "scenario": "cpu_spike",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 9,
+      "scenario": "cpu_spike",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 9,
+      "scenario": "network_saturation",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 9,
+      "scenario": "network_saturation",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 9,
+      "scenario": "network_saturation",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 9,
+      "scenario": "network_saturation",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 9,
+      "scenario": "network_saturation",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 9,
+      "scenario": "mixed_resource",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 9,
+      "scenario": "mixed_resource",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 9,
+      "scenario": "mixed_resource",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 9,
+      "scenario": "mixed_resource",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 9,
+      "scenario": "mixed_resource",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 10,
+      "scenario": "normal",
+      "strength": 1.0,
+      "onset_index": null
+    },
+    {
+      "reference_group": 10,
+      "scenario": "memory_leak",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 10,
+      "scenario": "memory_leak",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 10,
+      "scenario": "memory_leak",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 10,
+      "scenario": "memory_leak",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 10,
+      "scenario": "memory_leak",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 10,
+      "scenario": "cpu_spike",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 10,
+      "scenario": "cpu_spike",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 10,
+      "scenario": "cpu_spike",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 10,
+      "scenario": "cpu_spike",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 10,
+      "scenario": "cpu_spike",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 10,
+      "scenario": "network_saturation",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 10,
+      "scenario": "network_saturation",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 10,
+      "scenario": "network_saturation",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 10,
+      "scenario": "network_saturation",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 10,
+      "scenario": "network_saturation",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 10,
+      "scenario": "mixed_resource",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 10,
+      "scenario": "mixed_resource",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 10,
+      "scenario": "mixed_resource",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 10,
+      "scenario": "mixed_resource",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 10,
+      "scenario": "mixed_resource",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 11,
+      "scenario": "normal",
+      "strength": 1.0,
+      "onset_index": null
+    },
+    {
+      "reference_group": 11,
+      "scenario": "memory_leak",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 11,
+      "scenario": "memory_leak",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 11,
+      "scenario": "memory_leak",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 11,
+      "scenario": "memory_leak",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 11,
+      "scenario": "memory_leak",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 11,
+      "scenario": "cpu_spike",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 11,
+      "scenario": "cpu_spike",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 11,
+      "scenario": "cpu_spike",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 11,
+      "scenario": "cpu_spike",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 11,
+      "scenario": "cpu_spike",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 11,
+      "scenario": "network_saturation",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 11,
+      "scenario": "network_saturation",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 11,
+      "scenario": "network_saturation",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 11,
+      "scenario": "network_saturation",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 11,
+      "scenario": "network_saturation",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 11,
+      "scenario": "mixed_resource",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 11,
+      "scenario": "mixed_resource",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 11,
+      "scenario": "mixed_resource",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 11,
+      "scenario": "mixed_resource",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 11,
+      "scenario": "mixed_resource",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 12,
+      "scenario": "normal",
+      "strength": 1.0,
+      "onset_index": null
+    },
+    {
+      "reference_group": 12,
+      "scenario": "memory_leak",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 12,
+      "scenario": "memory_leak",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 12,
+      "scenario": "memory_leak",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 12,
+      "scenario": "memory_leak",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 12,
+      "scenario": "memory_leak",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 12,
+      "scenario": "cpu_spike",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 12,
+      "scenario": "cpu_spike",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 12,
+      "scenario": "cpu_spike",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 12,
+      "scenario": "cpu_spike",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 12,
+      "scenario": "cpu_spike",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 12,
+      "scenario": "network_saturation",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 12,
+      "scenario": "network_saturation",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 12,
+      "scenario": "network_saturation",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 12,
+      "scenario": "network_saturation",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 12,
+      "scenario": "network_saturation",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 12,
+      "scenario": "mixed_resource",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 12,
+      "scenario": "mixed_resource",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 12,
+      "scenario": "mixed_resource",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 12,
+      "scenario": "mixed_resource",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 12,
+      "scenario": "mixed_resource",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 13,
+      "scenario": "normal",
+      "strength": 1.0,
+      "onset_index": null
+    },
+    {
+      "reference_group": 13,
+      "scenario": "memory_leak",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 13,
+      "scenario": "memory_leak",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 13,
+      "scenario": "memory_leak",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 13,
+      "scenario": "memory_leak",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 13,
+      "scenario": "memory_leak",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 13,
+      "scenario": "cpu_spike",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 13,
+      "scenario": "cpu_spike",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 13,
+      "scenario": "cpu_spike",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 13,
+      "scenario": "cpu_spike",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 13,
+      "scenario": "cpu_spike",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 13,
+      "scenario": "network_saturation",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 13,
+      "scenario": "network_saturation",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 13,
+      "scenario": "network_saturation",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 13,
+      "scenario": "network_saturation",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 13,
+      "scenario": "network_saturation",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 13,
+      "scenario": "mixed_resource",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 13,
+      "scenario": "mixed_resource",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 13,
+      "scenario": "mixed_resource",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 13,
+      "scenario": "mixed_resource",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 13,
+      "scenario": "mixed_resource",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 14,
+      "scenario": "normal",
+      "strength": 1.0,
+      "onset_index": null
+    },
+    {
+      "reference_group": 14,
+      "scenario": "memory_leak",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 14,
+      "scenario": "memory_leak",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 14,
+      "scenario": "memory_leak",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 14,
+      "scenario": "memory_leak",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 14,
+      "scenario": "memory_leak",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 14,
+      "scenario": "cpu_spike",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 14,
+      "scenario": "cpu_spike",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 14,
+      "scenario": "cpu_spike",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 14,
+      "scenario": "cpu_spike",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 14,
+      "scenario": "cpu_spike",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 14,
+      "scenario": "network_saturation",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 14,
+      "scenario": "network_saturation",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 14,
+      "scenario": "network_saturation",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 14,
+      "scenario": "network_saturation",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 14,
+      "scenario": "network_saturation",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 14,
+      "scenario": "mixed_resource",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 14,
+      "scenario": "mixed_resource",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 14,
+      "scenario": "mixed_resource",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 14,
+      "scenario": "mixed_resource",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 14,
+      "scenario": "mixed_resource",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 15,
+      "scenario": "normal",
+      "strength": 1.0,
+      "onset_index": null
+    },
+    {
+      "reference_group": 15,
+      "scenario": "memory_leak",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 15,
+      "scenario": "memory_leak",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 15,
+      "scenario": "memory_leak",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 15,
+      "scenario": "memory_leak",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 15,
+      "scenario": "memory_leak",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 15,
+      "scenario": "cpu_spike",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 15,
+      "scenario": "cpu_spike",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 15,
+      "scenario": "cpu_spike",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 15,
+      "scenario": "cpu_spike",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 15,
+      "scenario": "cpu_spike",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 15,
+      "scenario": "network_saturation",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 15,
+      "scenario": "network_saturation",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 15,
+      "scenario": "network_saturation",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 15,
+      "scenario": "network_saturation",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 15,
+      "scenario": "network_saturation",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 15,
+      "scenario": "mixed_resource",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 15,
+      "scenario": "mixed_resource",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 15,
+      "scenario": "mixed_resource",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 15,
+      "scenario": "mixed_resource",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 15,
+      "scenario": "mixed_resource",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 16,
+      "scenario": "normal",
+      "strength": 1.0,
+      "onset_index": null
+    },
+    {
+      "reference_group": 16,
+      "scenario": "memory_leak",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 16,
+      "scenario": "memory_leak",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 16,
+      "scenario": "memory_leak",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 16,
+      "scenario": "memory_leak",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 16,
+      "scenario": "memory_leak",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 16,
+      "scenario": "cpu_spike",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 16,
+      "scenario": "cpu_spike",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 16,
+      "scenario": "cpu_spike",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 16,
+      "scenario": "cpu_spike",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 16,
+      "scenario": "cpu_spike",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 16,
+      "scenario": "network_saturation",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 16,
+      "scenario": "network_saturation",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 16,
+      "scenario": "network_saturation",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 16,
+      "scenario": "network_saturation",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 16,
+      "scenario": "network_saturation",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 16,
+      "scenario": "mixed_resource",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 16,
+      "scenario": "mixed_resource",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 16,
+      "scenario": "mixed_resource",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 16,
+      "scenario": "mixed_resource",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 16,
+      "scenario": "mixed_resource",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 17,
+      "scenario": "normal",
+      "strength": 1.0,
+      "onset_index": null
+    },
+    {
+      "reference_group": 17,
+      "scenario": "memory_leak",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 17,
+      "scenario": "memory_leak",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 17,
+      "scenario": "memory_leak",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 17,
+      "scenario": "memory_leak",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 17,
+      "scenario": "memory_leak",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 17,
+      "scenario": "cpu_spike",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 17,
+      "scenario": "cpu_spike",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 17,
+      "scenario": "cpu_spike",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 17,
+      "scenario": "cpu_spike",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 17,
+      "scenario": "cpu_spike",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 17,
+      "scenario": "network_saturation",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 17,
+      "scenario": "network_saturation",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 17,
+      "scenario": "network_saturation",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 17,
+      "scenario": "network_saturation",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 17,
+      "scenario": "network_saturation",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 17,
+      "scenario": "mixed_resource",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 17,
+      "scenario": "mixed_resource",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 17,
+      "scenario": "mixed_resource",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 17,
+      "scenario": "mixed_resource",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 17,
+      "scenario": "mixed_resource",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 18,
+      "scenario": "normal",
+      "strength": 1.0,
+      "onset_index": null
+    },
+    {
+      "reference_group": 18,
+      "scenario": "memory_leak",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 18,
+      "scenario": "memory_leak",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 18,
+      "scenario": "memory_leak",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 18,
+      "scenario": "memory_leak",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 18,
+      "scenario": "memory_leak",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 18,
+      "scenario": "cpu_spike",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 18,
+      "scenario": "cpu_spike",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 18,
+      "scenario": "cpu_spike",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 18,
+      "scenario": "cpu_spike",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 18,
+      "scenario": "cpu_spike",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 18,
+      "scenario": "network_saturation",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 18,
+      "scenario": "network_saturation",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 18,
+      "scenario": "network_saturation",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 18,
+      "scenario": "network_saturation",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 18,
+      "scenario": "network_saturation",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 18,
+      "scenario": "mixed_resource",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 18,
+      "scenario": "mixed_resource",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 18,
+      "scenario": "mixed_resource",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 18,
+      "scenario": "mixed_resource",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 18,
+      "scenario": "mixed_resource",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 19,
+      "scenario": "normal",
+      "strength": 1.0,
+      "onset_index": null
+    },
+    {
+      "reference_group": 19,
+      "scenario": "memory_leak",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 19,
+      "scenario": "memory_leak",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 19,
+      "scenario": "memory_leak",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 19,
+      "scenario": "memory_leak",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 19,
+      "scenario": "memory_leak",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 19,
+      "scenario": "cpu_spike",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 19,
+      "scenario": "cpu_spike",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 19,
+      "scenario": "cpu_spike",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 19,
+      "scenario": "cpu_spike",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 19,
+      "scenario": "cpu_spike",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 19,
+      "scenario": "network_saturation",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 19,
+      "scenario": "network_saturation",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 19,
+      "scenario": "network_saturation",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 19,
+      "scenario": "network_saturation",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 19,
+      "scenario": "network_saturation",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 19,
+      "scenario": "mixed_resource",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 19,
+      "scenario": "mixed_resource",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 19,
+      "scenario": "mixed_resource",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 19,
+      "scenario": "mixed_resource",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 19,
+      "scenario": "mixed_resource",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 20,
+      "scenario": "normal",
+      "strength": 1.0,
+      "onset_index": null
+    },
+    {
+      "reference_group": 20,
+      "scenario": "memory_leak",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 20,
+      "scenario": "memory_leak",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 20,
+      "scenario": "memory_leak",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 20,
+      "scenario": "memory_leak",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 20,
+      "scenario": "memory_leak",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 20,
+      "scenario": "cpu_spike",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 20,
+      "scenario": "cpu_spike",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 20,
+      "scenario": "cpu_spike",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 20,
+      "scenario": "cpu_spike",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 20,
+      "scenario": "cpu_spike",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 20,
+      "scenario": "network_saturation",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 20,
+      "scenario": "network_saturation",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 20,
+      "scenario": "network_saturation",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 20,
+      "scenario": "network_saturation",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 20,
+      "scenario": "network_saturation",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 20,
+      "scenario": "mixed_resource",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 20,
+      "scenario": "mixed_resource",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 20,
+      "scenario": "mixed_resource",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 20,
+      "scenario": "mixed_resource",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 20,
+      "scenario": "mixed_resource",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 21,
+      "scenario": "normal",
+      "strength": 1.0,
+      "onset_index": null
+    },
+    {
+      "reference_group": 21,
+      "scenario": "memory_leak",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 21,
+      "scenario": "memory_leak",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 21,
+      "scenario": "memory_leak",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 21,
+      "scenario": "memory_leak",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 21,
+      "scenario": "memory_leak",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 21,
+      "scenario": "cpu_spike",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 21,
+      "scenario": "cpu_spike",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 21,
+      "scenario": "cpu_spike",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 21,
+      "scenario": "cpu_spike",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 21,
+      "scenario": "cpu_spike",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 21,
+      "scenario": "network_saturation",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 21,
+      "scenario": "network_saturation",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 21,
+      "scenario": "network_saturation",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 21,
+      "scenario": "network_saturation",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 21,
+      "scenario": "network_saturation",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 21,
+      "scenario": "mixed_resource",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 21,
+      "scenario": "mixed_resource",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 21,
+      "scenario": "mixed_resource",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 21,
+      "scenario": "mixed_resource",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 21,
+      "scenario": "mixed_resource",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 22,
+      "scenario": "normal",
+      "strength": 1.0,
+      "onset_index": null
+    },
+    {
+      "reference_group": 22,
+      "scenario": "memory_leak",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 22,
+      "scenario": "memory_leak",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 22,
+      "scenario": "memory_leak",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 22,
+      "scenario": "memory_leak",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 22,
+      "scenario": "memory_leak",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 22,
+      "scenario": "cpu_spike",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 22,
+      "scenario": "cpu_spike",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 22,
+      "scenario": "cpu_spike",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 22,
+      "scenario": "cpu_spike",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 22,
+      "scenario": "cpu_spike",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 22,
+      "scenario": "network_saturation",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 22,
+      "scenario": "network_saturation",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 22,
+      "scenario": "network_saturation",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 22,
+      "scenario": "network_saturation",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 22,
+      "scenario": "network_saturation",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 22,
+      "scenario": "mixed_resource",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 22,
+      "scenario": "mixed_resource",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 22,
+      "scenario": "mixed_resource",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 22,
+      "scenario": "mixed_resource",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 22,
+      "scenario": "mixed_resource",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 23,
+      "scenario": "normal",
+      "strength": 1.0,
+      "onset_index": null
+    },
+    {
+      "reference_group": 23,
+      "scenario": "memory_leak",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 23,
+      "scenario": "memory_leak",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 23,
+      "scenario": "memory_leak",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 23,
+      "scenario": "memory_leak",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 23,
+      "scenario": "memory_leak",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 23,
+      "scenario": "cpu_spike",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 23,
+      "scenario": "cpu_spike",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 23,
+      "scenario": "cpu_spike",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 23,
+      "scenario": "cpu_spike",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 23,
+      "scenario": "cpu_spike",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 23,
+      "scenario": "network_saturation",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 23,
+      "scenario": "network_saturation",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 23,
+      "scenario": "network_saturation",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 23,
+      "scenario": "network_saturation",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 23,
+      "scenario": "network_saturation",
+      "strength": 1.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 23,
+      "scenario": "mixed_resource",
+      "strength": 0.1,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 23,
+      "scenario": "mixed_resource",
+      "strength": 0.25,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 23,
+      "scenario": "mixed_resource",
+      "strength": 0.5,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 23,
+      "scenario": "mixed_resource",
+      "strength": 1.0,
+      "onset_index": 6
+    },
+    {
+      "reference_group": 23,
+      "scenario": "mixed_resource",
+      "strength": 1.5,
+      "onset_index": 6
+    }
+  ],
+  "labels": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "scores": {
+    "temporal_autoencoder": [
+      0.00012129099923186004,
+      0.00023398220946546644,
+      0.0005941929994150996,
+      0.0019756213296204805,
+      0.007364086341112852,
+      0.013580222614109516,
+      0.0001832182751968503,
+      0.00031764854793436825,
+      0.0022755505051463842,
+      0.020376691594719887,
+      0.04836743697524071,
+      0.00035868908162228763,
+      0.001924138399772346,
+      0.007652894128113985,
+      0.02662372589111328,
+      0.057726725935935974,
+      0.0002992702939081937,
+      0.00098373182117939,
+      0.003671027719974518,
+      0.017952024936676025,
+      0.04443288967013359,
+      0.00017397530609741807,
+      0.0003192124131601304,
+      0.0007504744571633637,
+      0.0018702452071011066,
+      0.006411085370928049,
+      0.012081537395715714,
+      0.000144874575198628,
+      0.0003459085419308394,
+      0.003127418225631118,
+      0.022719917818903923,
+      0.04821862280368805,
+      0.0004324448818806559,
+      0.0020006780978292227,
+      0.007279608398675919,
+      0.025959378108382225,
+      0.05776911973953247,
+      0.00030577144934795797,
+      0.0009702350944280624,
+      0.003952586557716131,
+      0.018890196457505226,
+      0.04666469618678093,
+      0.0002804150281008333,
+      0.0003146636299788952,
+      0.0005420653033070266,
+      0.0016778166173025966,
+      0.006995090749114752,
+      0.014716842211782932,
+      0.00028613145695999265,
+      0.000754358246922493,
+      0.004097412806004286,
+      0.024814054369926453,
+      0.049422528594732285,
+      0.0005622223834507167,
+      0.002187214093282819,
+      0.007842489518225193,
+      0.026605648919939995,
+      0.05900101363658905,
+      0.00038117473013699055,
+      0.0011097159003838897,
+      0.00435243733227253,
+      0.01989288441836834,
+      0.04865501821041107,
+      0.00012704197433777153,
+      0.0001043446536641568,
+      0.00027684037922881544,
+      0.00106236117426306,
+      0.005178089719265699,
+      0.01227028388530016,
+      0.00011784908565459773,
+      0.00031171171576716006,
+      0.002260006032884121,
+      0.019422994926571846,
+      0.04782477021217346,
+      0.00040770144551061094,
+      0.0020256247371435165,
+      0.007590694818645716,
+      0.025823324918746948,
+      0.056691307574510574,
+      0.00017160631250590086,
+      0.0007635120418854058,
+      0.0033403171692043543,
+      0.017096756026148796,
+      0.04360140487551689,
+      5.6277713156305254e-05,
+      0.0001269485946977511,
+      0.00041067844722419977,
+      0.0014736739685758948,
+      0.006188174244016409,
+      0.012985296547412872,
+      0.00014414821635000408,
+      0.0004410688707139343,
+      0.0037320051342248917,
+      0.025097057223320007,
+      0.04889707639813423,
+      0.00033961483859457076,
+      0.0019525783136487007,
+      0.007652177009731531,
+      0.027322450652718544,
+      0.05883575603365898,
+      0.00021970989473629743,
+      0.0009001087746582925,
+      0.003750566393136978,
+      0.019396133720874786,
+      0.0474390983581543,
+      7.926114631118253e-05,
+      8.049171447055414e-05,
+      0.00027021579444408417,
+      0.0011925423750653863,
+      0.005708520766347647,
+      0.01314199436455965,
+      0.00015117564180400223,
+      0.0005441541434265673,
+      0.003496058052405715,
+      0.023260051384568214,
+      0.04777982458472252,
+      0.00038639051490463316,
+      0.002100293757393956,
+      0.007496683392673731,
+      0.025685017928481102,
+      0.05736885964870453,
+      0.00017279056191910058,
+      0.0008829087601043284,
+      0.0037876341957598925,
+      0.019134867936372757,
+      0.04739397391676903,
+      6.807843601563945e-05,
+      4.607727169059217e-05,
+      0.00021878538245800883,
+      0.0010000094771385193,
+      0.005048069171607494,
+      0.012159367091953754,
+      0.00011527768947416916,
+      0.0005163611494936049,
+      0.003426385810598731,
+      0.023468151688575745,
+      0.04795175790786743,
+      0.00042613092227838933,
+      0.002160485368221998,
+      0.0077386475168168545,
+      0.02655525505542755,
+      0.05835701525211334,
+      0.00018812115013133734,
+      0.000920033548027277,
+      0.00408141827210784,
+      0.01989772729575634,
+      0.04795987531542778,
+      8.953944779932499e-05,
+      8.984943997347727e-05,
+      0.000276833277894184,
+      0.001166431000456214,
+      0.005524478852748871,
+      0.012635673396289349,
+      0.00014387622650247067,
+      0.0004735008114948869,
+      0.003705349052324891,
+      0.024437448009848595,
+      0.04734228551387787,
+      0.000416068360209465,
+      0.0020669642835855484,
+      0.00753687834367156,
+      0.02574986405670643,
+      0.05699753388762474,
+      0.00017876214405987412,
+      0.0008007183787412941,
+      0.0033874784130603075,
+      0.017622346058487892,
+      0.04521667957305908,
+      0.00013436295557767153,
+      0.00013232784112915397,
+      0.00032315345015376806,
+      0.001121260691434145,
+      0.004954382311552763,
+      0.011720857582986355,
+      0.0001519461948191747,
+      0.0004927594563923776,
+      0.003177580190822482,
+      0.021838011220097542,
+      0.0478835366666317,
+      0.00043595556053332984,
+      0.00209813448600471,
+      0.007673090323805809,
+      0.02683337591588497,
+      0.05815434083342552,
+      0.00021001178538426757,
+      0.0008396214689128101,
+      0.003681239439174533,
+      0.018642833456397057,
+      0.04576704278588295,
+      0.0001364513300359249,
+      7.839028694434091e-05,
+      0.00021506233315449208,
+      0.0010460340417921543,
+      0.005439519416540861,
+      0.013651658780872822,
+      0.00014097992971073836,
+      0.000439762749010697,
+      0.002341251587495208,
+      0.01973770745098591,
+      0.04760165885090828,
+      0.00046902697067707777,
+      0.0021700693760067225,
+      0.007949506863951683,
+      0.026635726913809776,
+      0.05739983916282654,
+      0.00017656358249951154,
+      0.0007995763444341719,
+      0.003431743010878563,
+      0.017421506345272064,
+      0.04458988085389137,
+      0.00013518217019736767,
+      0.0001037006513797678,
+      0.00025213847402483225,
+      0.0011510164476931095,
+      0.005031812470406294,
+      0.011804714798927307,
+      0.00023228151258081198,
+      0.0007261051214300096,
+      0.0036202582996338606,
+      0.023304441943764687,
+      0.0476217083632946,
+      0.0004587354196701199,
+      0.0021556077990680933,
+      0.007386892568320036,
+      0.025757158175110817,
+      0.05728166177868843,
+      0.00022378542053047568,
+      0.0009088942897506058,
+      0.003728809067979455,
+      0.01905187964439392,
+      0.04737212881445885,
+      0.0001632117055123672,
+      0.0001615729124750942,
+      0.00034776757820509374,
+      0.0011897797230631113,
+      0.005335401277989149,
+      0.012431827373802662,
+      0.0002899685059674084,
+      0.0008329553529620171,
+      0.0038372220005840063,
+      0.023258039727807045,
+      0.04737796261906624,
+      0.00044128799345344305,
+      0.002117329277098179,
+      0.007406794931739569,
+      0.026274770498275757,
+      0.0583060048520565,
+      0.0002573271922301501,
+      0.0009909794898703694,
+      0.004146856721490622,
+      0.019618630409240723,
+      0.048028502613306046,
+      0.0002925143635366112,
+      0.0003097867302130908,
+      0.0005547261680476367,
+      0.0016319932183250785,
+      0.006701595615595579,
+      0.013993926346302032,
+      0.0002069182082777843,
+      0.00015710786101408303,
+      0.0017422763630747795,
+      0.019238753244280815,
+      0.04653741791844368,
+      0.0005250232061371207,
+      0.001999030588194728,
+      0.007497219368815422,
+      0.025683315470814705,
+      0.05720192566514015,
+      0.00030491675715893507,
+      0.0008242769981734455,
+      0.0033741446677595377,
+      0.017385106533765793,
+      0.0438198447227478,
+      8.880678069544956e-05,
+      8.415894262725487e-05,
+      0.00024808524176478386,
+      0.0011253239354118705,
+      0.0055572823621332645,
+      0.01282355934381485,
+      0.00010675467638066038,
+      0.0004252799553796649,
+      0.0031188223510980606,
+      0.022544831037521362,
+      0.04796810448169708,
+      0.0003450588556006551,
+      0.0019208937883377075,
+      0.007660501170903444,
+      0.026412546634674072,
+      0.05730397626757622,
+      0.00015252662706188858,
+      0.000747352372854948,
+      0.003482285188511014,
+      0.01853359490633011,
+      0.04552547261118889,
+      0.00019727542530745268,
+      0.00022454431746155024,
+      0.0004331614763941616,
+      0.0013902854407206178,
+      0.005960268434137106,
+      0.01309365313500166,
+      0.0002518614346627146,
+      0.0007157306536100805,
+      0.003970172721892595,
+      0.025452621281147003,
+      0.04922104254364967,
+      0.0005137553089298308,
+      0.0021750691812485456,
+      0.007963230833411217,
+      0.02632896602153778,
+      0.05799633637070656,
+      0.00032657329575158656,
+      0.001021188567392528,
+      0.003966738935559988,
+      0.018870769068598747,
+      0.04693785309791565,
+      0.0003167696122545749,
+      0.0002611413365229964,
+      0.0003904220648109913,
+      0.0011722439667209983,
+      0.005169210955500603,
+      0.013119320385158062,
+      0.0003712996549438685,
+      0.0009388586622662842,
+      0.004194310400635004,
+      0.02489503286778927,
+      0.05031667649745941,
+      0.0005926353624090552,
+      0.002211666665971279,
+      0.007535992655903101,
+      0.02624744176864624,
+      0.05670945346355438,
+      0.0003528582165017724,
+      0.0009802134009078145,
+      0.003509629750624299,
+      0.017508061602711678,
+      0.044706929475069046,
+      0.000166007099323906,
+      0.00031385000329464674,
+      0.0007486262475140393,
+      0.0022654265630990267,
+      0.008004904724657536,
+      0.014614465646445751,
+      0.00027349096490070224,
+      0.0006204312667250633,
+      0.004131731111556292,
+      0.0255803931504488,
+      0.047866448760032654,
+      0.0003952094411943108,
+      0.001928826211951673,
+      0.007712253835052252,
+      0.026121029630303383,
+      0.058037176728248596,
+      0.00036136899143457413,
+      0.0010710523929446936,
+      0.004402840975672007,
+      0.020050322636961937,
+      0.04825550690293312,
+      0.0002488774771336466,
+      0.00029303666087798774,
+      0.0005801391671411693,
+      0.0015579507453367114,
+      0.006171634886413813,
+      0.012555641122162342,
+      0.0002477622765582055,
+      0.0004279227287042886,
+      0.0024196056183427572,
+      0.020525792613625526,
+      0.04827992618083954,
+      0.0005519115948118269,
+      0.002049108035862446,
+      0.007314456161111593,
+      0.02630176581442356,
+      0.05822789669036865,
+      0.0003491032402962446,
+      0.001022119540721178,
+      0.004058260470628738,
+      0.01878027617931366,
+      0.04605640843510628,
+      0.00011174753308296204,
+      0.00012064582551829517,
+      0.0003171958669554442,
+      0.0012474363902583718,
+      0.005577791016548872,
+      0.012643709778785706,
+      0.00017195282271131873,
+      0.00047962937969714403,
+      0.0037268484011292458,
+      0.024071015417575836,
+      0.04772312566637993,
+      0.0004429883265402168,
+      0.002129082102328539,
+      0.007468739990144968,
+      0.025701375678181648,
+      0.05727645754814148,
+      0.0002371459995629266,
+      0.0009100520983338356,
+      0.003745912341400981,
+      0.01889115944504738,
+      0.04735257849097252,
+      0.00034157137270085514,
+      0.00037184974644333124,
+      0.0006840576534159482,
+      0.001684277318418026,
+      0.006396433804184198,
+      0.012361216358840466,
+      0.0005848082364536822,
+      0.0011729927500709891,
+      0.004374029580503702,
+      0.02570372074842453,
+      0.04881982132792473,
+      0.000732725893612951,
+      0.0024018080439418554,
+      0.007474421989172697,
+      0.026784205809235573,
+      0.05906582996249199,
+      0.0004985707928426564,
+      0.0013464210787788033,
+      0.004890623036772013,
+      0.02095114253461361,
+      0.0500190295279026,
+      0.0002438805968267843,
+      0.00021551565441768616,
+      0.0003595900197979063,
+      0.0011526626767590642,
+      0.005058344453573227,
+      0.011977866291999817,
+      0.00029845559038221836,
+      0.0005852067843079567,
+      0.002730456879362464,
+      0.02149774320423603,
+      0.04779675602912903,
+      0.0006508682854473591,
+      0.002342832740396261,
+      0.008154093287885189,
+      0.026562226936221123,
+      0.057373419404029846,
+      0.00036259356420487165,
+      0.0010085758985951543,
+      0.003517902223393321,
+      0.017318008467555046,
+      0.04417039453983307,
+      0.00016929912089835852,
+      0.00022952648578211665,
+      0.000568891002330929,
+      0.0016993643948808312,
+      0.00673351576551795,
+      0.014080632477998734,
+      0.00025648350128903985,
+      0.0006804836448282003,
+      0.003582008881494403,
+      0.024078572168946266,
+      0.050246868282556534,
+      0.0004632235795725137,
+      0.0020499173551797867,
+      0.007834521122276783,
+      0.02625083178281784,
+      0.057304468005895615,
+      0.0003213641175534576,
+      0.0010563774267211556,
+      0.004114646930247545,
+      0.018879184499382973,
+      0.04643285274505615,
+      0.00010322390153305605,
+      0.00016463641077280045,
+      0.00042009621392935514,
+      0.0014639017172157764,
+      0.0058916793204844,
+      0.012627447955310345,
+      7.540892693214118e-05,
+      0.0002652268740348518,
+      0.0026094450149685144,
+      0.0214258823543787,
+      0.047304704785346985,
+      0.0004137652867939323,
+      0.001967925578355789,
+      0.007551832124590874,
+      0.026018688455224037,
+      0.057620469480752945,
+      0.0001975439372472465,
+      0.0008434068877249956,
+      0.0032849472481757402,
+      0.016791049391031265,
+      0.04349881410598755,
+      0.00010167443542741239,
+      0.0001594699133420363,
+      0.00040466219070367515,
+      0.0014262957265600562,
+      0.006015721708536148,
+      0.01330316811800003,
+      0.00018216103489976376,
+      0.0007739784778095782,
+      0.00532251363620162,
+      0.02828499674797058,
+      0.04815575107932091,
+      0.00034529939875938,
+      0.0019386429339647293,
+      0.007114578504115343,
+      0.025821292772889137,
+      0.0576232485473156,
+      0.00017782143549993634,
+      0.0008692429983057082,
+      0.004195658955723047,
+      0.02019779570400715,
+      0.04949721693992615
+    ],
+    "isolation_forest": [
+      0.5574615980851662,
+      0.6071997850156705,
+      0.6297727302865282,
+      0.6297727302865282,
+      0.6388294698627887,
+      0.6388294698627887,
+      0.6100416170444234,
+      0.6192004193163907,
+      0.6347807653384422,
+      0.6347807653384422,
+      0.6347807653384422,
+      0.6704981501798678,
+      0.6704981501798678,
+      0.6704981501798678,
+      0.6704981501798678,
+      0.6704981501798678,
+      0.7097433454662792,
+      0.7412011651513745,
+      0.7462330340749393,
+      0.7462330340749393,
+      0.7462330340749393,
+      0.5885443379444237,
+      0.6175646725556343,
+      0.6381326121590477,
+      0.6534721287796769,
+      0.672716847424082,
+      0.672716847424082,
+      0.6195365900430466,
+      0.6338537842343392,
+      0.6596783832654348,
+      0.6596783832654348,
+      0.6596783832654348,
+      0.6737552837191768,
+      0.6737552837191768,
+      0.6737552837191768,
+      0.6737552837191768,
+      0.6737552837191768,
+      0.7059123904140348,
+      0.7375327053090712,
+      0.7462330340749393,
+      0.7462330340749393,
+      0.7462330340749393,
+      0.5589046361661405,
+      0.586339686465694,
+      0.6009734227764251,
+      0.6088677238376333,
+      0.6088677238376333,
+      0.6088677238376333,
+      0.5589046361661405,
+      0.6126254877659462,
+      0.6319723008222327,
+      0.6319723008222327,
+      0.6319723008222327,
+      0.6905920397770702,
+      0.6905920397770702,
+      0.6905920397770702,
+      0.6905920397770702,
+      0.6905920397770702,
+      0.7080942111102181,
+      0.7288848872143255,
+      0.7469065258911084,
+      0.7462330340749393,
+      0.7462330340749393,
+      0.5523185294846972,
+      0.5086075445692235,
+      0.5874763098289897,
+      0.6243117641911212,
+      0.6243117641911212,
+      0.6243117641911212,
+      0.5491497728598876,
+      0.6281415753860282,
+      0.6486012859421597,
+      0.6486012859421597,
+      0.6486012859421597,
+      0.6814594948632525,
+      0.6851653381477516,
+      0.6851653381477516,
+      0.6851653381477516,
+      0.6851653381477516,
+      0.6348231887835638,
+      0.7171258296520738,
+      0.7462330340749393,
+      0.7462330340749393,
+      0.7462330340749393,
+      0.4980538848108234,
+      0.4980538848108234,
+      0.5579639445916478,
+      0.5921638644858666,
+      0.6015688248607367,
+      0.6015688248607367,
+      0.5400319198621806,
+      0.5703509093104902,
+      0.5780906426776933,
+      0.5780906426776933,
+      0.5780906426776933,
+      0.649276905589831,
+      0.649276905589831,
+      0.649276905589831,
+      0.649276905589831,
+      0.649276905589831,
+      0.6597415338005176,
+      0.7315688938449872,
+      0.7469065258911084,
+      0.7462330340749393,
+      0.7462330340749393,
+      0.4961822195087749,
+      0.4995593397892246,
+      0.5719744996964975,
+      0.6049576442254091,
+      0.6102639469420591,
+      0.6102639469420591,
+      0.5665510243899079,
+      0.595970002666071,
+      0.5980406456086816,
+      0.5980406456086816,
+      0.5980406456086816,
+      0.6405834761995264,
+      0.6405834761995264,
+      0.6405834761995264,
+      0.6405834761995264,
+      0.6405834761995264,
+      0.6545268345024318,
+      0.7157850889891134,
+      0.7462330340749393,
+      0.7462330340749393,
+      0.7462330340749393,
+      0.5209537920515274,
+      0.5442922070626546,
+      0.6045381980276405,
+      0.6326618392694066,
+      0.6326618392694066,
+      0.6326618392694066,
+      0.594120478816604,
+      0.6374429093230412,
+      0.6374429093230412,
+      0.6374429093230412,
+      0.6374429093230412,
+      0.6489581683752826,
+      0.6489581683752826,
+      0.6489581683752826,
+      0.6489581683752826,
+      0.6489581683752826,
+      0.6563712461395556,
+      0.7091780221471348,
+      0.7462330340749393,
+      0.7462330340749393,
+      0.7462330340749393,
+      0.5911146186434945,
+      0.5885102218066852,
+      0.6055147510745021,
+      0.633211083832114,
+      0.6802633758247978,
+      0.6802633758247978,
+      0.6248906803123174,
+      0.6248906803123174,
+      0.6248906803123174,
+      0.6248906803123174,
+      0.6248906803123174,
+      0.643663671121313,
+      0.6767359099605733,
+      0.6767359099605733,
+      0.6767359099605733,
+      0.6767359099605733,
+      0.6466372272269263,
+      0.7078251317723236,
+      0.7462330340749393,
+      0.7462330340749393,
+      0.7462330340749393,
+      0.5689539602542851,
+      0.5689539602542851,
+      0.6197730411177671,
+      0.6281432252611854,
+      0.6281432252611854,
+      0.6281432252611854,
+      0.5689539602542851,
+      0.6135601854474103,
+      0.6195022383800213,
+      0.6195022383800213,
+      0.6195022383800213,
+      0.6538969219118549,
+      0.6538969219118549,
+      0.6538969219118549,
+      0.6538969219118549,
+      0.6538969219118549,
+      0.6439133919285291,
+      0.7048915846771301,
+      0.7462330340749393,
+      0.7462330340749393,
+      0.7462330340749393,
+      0.5765139447456155,
+      0.5822633250818563,
+      0.6001967237172482,
+      0.6221205863164398,
+      0.6273119777085477,
+      0.6273119777085477,
+      0.5950465731472825,
+      0.657454273541918,
+      0.6616191056877473,
+      0.6616191056877473,
+      0.6616191056877473,
+      0.6629082151451322,
+      0.6629082151451322,
+      0.6629082151451322,
+      0.6629082151451322,
+      0.6629082151451322,
+      0.635086336400223,
+      0.7107046907868471,
+      0.7462330340749393,
+      0.7462330340749393,
+      0.7462330340749393,
+      0.5883974296123958,
+      0.5883974296123958,
+      0.5883974296123958,
+      0.6132789157683766,
+      0.6132789157683766,
+      0.6132789157683766,
+      0.5883974296123958,
+      0.5883974296123958,
+      0.5883974296123958,
+      0.5883974296123958,
+      0.5883974296123958,
+      0.6669549274200982,
+      0.6669549274200982,
+      0.6669549274200982,
+      0.6669549274200982,
+      0.6669549274200982,
+      0.6763294863934769,
+      0.7174012120344716,
+      0.7462330340749393,
+      0.7462330340749393,
+      0.7462330340749393,
+      0.5964392156868972,
+      0.6129189008187803,
+      0.6349702177477293,
+      0.6368632841003667,
+      0.6368632841003667,
+      0.6368632841003667,
+      0.6095031530878312,
+      0.6705987052108804,
+      0.6769356386486406,
+      0.6769356386486406,
+      0.6769356386486406,
+      0.6557746347702612,
+      0.6557746347702612,
+      0.6717442821851012,
+      0.6717442821851012,
+      0.6717442821851012,
+      0.6970875933848976,
+      0.732559502930597,
+      0.7462330340749393,
+      0.7462330340749393,
+      0.7462330340749393,
+      0.6016332626063456,
+      0.6016332626063456,
+      0.6602335015527523,
+      0.6599357654045996,
+      0.6599357654045996,
+      0.6599357654045996,
+      0.6016332626063456,
+      0.6016332626063456,
+      0.6059856828519228,
+      0.6059856828519228,
+      0.6059856828519228,
+      0.6815731845104551,
+      0.6815731845104551,
+      0.6815731845104551,
+      0.6815731845104551,
+      0.6815731845104551,
+      0.6718389580740969,
+      0.7204833836165543,
+      0.7462330340749393,
+      0.7462330340749393,
+      0.7462330340749393,
+      0.5092961607186927,
+      0.515067619892338,
+      0.562076475963902,
+      0.6222732884947066,
+      0.626260951880922,
+      0.626260951880922,
+      0.5207364216753985,
+      0.5960481360457908,
+      0.6049745199739368,
+      0.6049745199739368,
+      0.6049745199739368,
+      0.6436921088884044,
+      0.6436921088884044,
+      0.6436921088884044,
+      0.6436921088884044,
+      0.6436921088884044,
+      0.6388357246056517,
+      0.6935735286551488,
+      0.7462330340749393,
+      0.7462330340749393,
+      0.7462330340749393,
+      0.5662319409828279,
+      0.5512720320211444,
+      0.5939280464468715,
+      0.6385734398313888,
+      0.6583952206082001,
+      0.6583952206082001,
+      0.5722523648847423,
+      0.6467828597612514,
+      0.6623346046236188,
+      0.6623346046236188,
+      0.6623346046236188,
+      0.6510226641946502,
+      0.6510226641946502,
+      0.6510226641946502,
+      0.6510226641946502,
+      0.6510226641946502,
+      0.6813239638344862,
+      0.7395314268457331,
+      0.7462330340749393,
+      0.7462330340749393,
+      0.7462330340749393,
+      0.5696621637757471,
+      0.5696621637757471,
+      0.5866688691609568,
+      0.623306094523385,
+      0.6242084955951637,
+      0.6242084955951637,
+      0.5843583529614642,
+      0.6140193304008265,
+      0.6284642877953879,
+      0.6284642877953879,
+      0.6284642877953879,
+      0.670930052652202,
+      0.670930052652202,
+      0.670930052652202,
+      0.670930052652202,
+      0.670930052652202,
+      0.6492181739208546,
+      0.7194609625713133,
+      0.7462330340749393,
+      0.7462330340749393,
+      0.7462330340749393,
+      0.5995700920018727,
+      0.629587258197454,
+      0.6745862693228881,
+      0.674282060710401,
+      0.674282060710401,
+      0.674282060710401,
+      0.6253907458612747,
+      0.6273684769594713,
+      0.6273684769594713,
+      0.6273684769594713,
+      0.6273684769594713,
+      0.6597415338005176,
+      0.6597415338005176,
+      0.6597415338005176,
+      0.6597415338005176,
+      0.6597415338005176,
+      0.7247205272932038,
+      0.7412011651513745,
+      0.7462330340749393,
+      0.7462330340749393,
+      0.7462330340749393,
+      0.5476820737393436,
+      0.5476820737393436,
+      0.5922481614700478,
+      0.6098689670709077,
+      0.6098689670709077,
+      0.6098689670709077,
+      0.5476820737393436,
+      0.5586037592424555,
+      0.5900978601704697,
+      0.5900978601704697,
+      0.5900978601704697,
+      0.6604118264508706,
+      0.6604118264508706,
+      0.6604118264508706,
+      0.6604118264508706,
+      0.6604118264508706,
+      0.6791458013219626,
+      0.7265871334039403,
+      0.7462330340749393,
+      0.7462330340749393,
+      0.7462330340749393,
+      0.523191534402055,
+      0.523191534402055,
+      0.6006822014046626,
+      0.6103624457458613,
+      0.6103624457458613,
+      0.6103624457458613,
+      0.5591570942313404,
+      0.6116547563501077,
+      0.6116547563501077,
+      0.6116547563501077,
+      0.6116547563501077,
+      0.6523260332270208,
+      0.6523260332270208,
+      0.6523260332270208,
+      0.6523260332270208,
+      0.6523260332270208,
+      0.6488649912887536,
+      0.7299208546044942,
+      0.7462330340749393,
+      0.7462330340749393,
+      0.7462330340749393,
+      0.5518842284266878,
+      0.5370224036291079,
+      0.5799509653677816,
+      0.6040785106431534,
+      0.6063674158957983,
+      0.6063674158957983,
+      0.5972434717793316,
+      0.6487035527933979,
+      0.6487035527933979,
+      0.6487035527933979,
+      0.6487035527933979,
+      0.6966267632813806,
+      0.6966267632813806,
+      0.6966267632813806,
+      0.6966267632813806,
+      0.6966267632813806,
+      0.7009171992603923,
+      0.7462330340749393,
+      0.7462330340749393,
+      0.7462330340749393,
+      0.7462330340749393,
+      0.5728928577635582,
+      0.5719692151821089,
+      0.6088944765837279,
+      0.6714041778792925,
+      0.6714041778792925,
+      0.6714041778792925,
+      0.5658779593871816,
+      0.6307824411162758,
+      0.6430772586924964,
+      0.6430772586924964,
+      0.6430772586924964,
+      0.6473521020070171,
+      0.6497305089585199,
+      0.6497305089585199,
+      0.6497305089585199,
+      0.6497305089585199,
+      0.640486692398708,
+      0.6836585816262059,
+      0.7462330340749393,
+      0.7462330340749393,
+      0.7462330340749393,
+      0.5656555738966931,
+      0.6138731953292874,
+      0.6167060584148122,
+      0.6167060584148122,
+      0.6167060584148122,
+      0.6167060584148122,
+      0.5883376352486024,
+      0.6514607157974729,
+      0.655587580037447,
+      0.655587580037447,
+      0.655587580037447,
+      0.6597298251398692,
+      0.6714677065045397,
+      0.6714677065045397,
+      0.6714677065045397,
+      0.6714677065045397,
+      0.6556636830656878,
+      0.7408669161631007,
+      0.7462330340749393,
+      0.7462330340749393,
+      0.7462330340749393,
+      0.5225125799122257,
+      0.5243767895907265,
+      0.5852868862554116,
+      0.5911141914553332,
+      0.615767187534567,
+      0.6287055490847472,
+      0.5814427920344231,
+      0.601812950611723,
+      0.6051947970854609,
+      0.6051947970854609,
+      0.6051947970854609,
+      0.6532975879781561,
+      0.6532975879781561,
+      0.6532975879781561,
+      0.6532975879781561,
+      0.6532975879781561,
+      0.6455025536954162,
+      0.7073093092472377,
+      0.7448878717744886,
+      0.7462330340749393,
+      0.7462330340749393,
+      0.5294145542306222,
+      0.5342753914931291,
+      0.6103356411907562,
+      0.6134621948770322,
+      0.6168536953247812,
+      0.6168536953247812,
+      0.5804267984865825,
+      0.6045806162126534,
+      0.6045806162126534,
+      0.6045806162126534,
+      0.6045806162126534,
+      0.6588056398749755,
+      0.6631314659480118,
+      0.6631314659480118,
+      0.6631314659480118,
+      0.6631314659480118,
+      0.6712276424069196,
+      0.7315688938449872,
+      0.7462330340749393,
+      0.7462330340749393,
+      0.7462330340749393
+    ],
+    "constant_window_ablation": [
+      9.656871407059953e-05,
+      0.00016008870443329215,
+      0.00039908886537887156,
+      0.001338502042926848,
+      0.005990826990455389,
+      0.012243294157087803,
+      0.0001380553439958021,
+      0.00041416927706450224,
+      0.00304126157425344,
+      0.021720847114920616,
+      0.04982757940888405,
+      0.0003675133048091084,
+      0.0017577380640432239,
+      0.006561312358826399,
+      0.025495970621705055,
+      0.05873928591609001,
+      0.00024164786736946553,
+      0.0009617038886062801,
+      0.0037804425228387117,
+      0.017385924234986305,
+      0.04353535175323486,
+      0.00011188278585905209,
+      0.0001677667605690658,
+      0.00039206063956953585,
+      0.0012995884753763676,
+      0.005868380423635244,
+      0.012064645998179913,
+      0.00019231448823120445,
+      0.0006850934587419033,
+      0.004158019553869963,
+      0.02479790337383747,
+      0.04976198449730873,
+      0.00037447246722877026,
+      0.0017566768219694495,
+      0.006610430311411619,
+      0.02571764402091503,
+      0.05855700373649597,
+      0.00024742374080233276,
+      0.0009730481542646885,
+      0.003818935714662075,
+      0.018528198823332787,
+      0.04555341228842735,
+      0.00013152079191058874,
+      0.00017701147589832544,
+      0.00041802829946391284,
+      0.001362942741252482,
+      0.00597827835008502,
+      0.013017482124269009,
+      0.00023958313977345824,
+      0.0008007814758457243,
+      0.004323520231992006,
+      0.02499174140393734,
+      0.05005330964922905,
+      0.0003767130838241428,
+      0.001756970421411097,
+      0.006559681612998247,
+      0.02580125629901886,
+      0.05865104869008064,
+      0.0002741258358582854,
+      0.0010172645561397076,
+      0.0042613595724105835,
+      0.019393442198634148,
+      0.04737865924835205,
+      0.00013213670172262937,
+      8.245225035352632e-05,
+      0.00015677556802984327,
+      0.0007446032832376659,
+      0.004496377427130938,
+      0.011459299363195896,
+      0.00012841464194934815,
+      0.00032200850546360016,
+      0.002479828894138336,
+      0.020498858764767647,
+      0.0492841936647892,
+      0.0004136069619562477,
+      0.0018225455423817039,
+      0.00670581916347146,
+      0.02576701156795025,
+      0.05879252031445503,
+      0.0001861673081293702,
+      0.0007734026876278222,
+      0.0031454041600227356,
+      0.015968522056937218,
+      0.041506294161081314,
+      8.863076072884724e-05,
+      0.00010734869283623993,
+      0.00024385917640756816,
+      0.0009513169643469155,
+      0.005015363451093435,
+      0.01122501865029335,
+      0.0001457350590499118,
+      0.0005867330473847687,
+      0.003996468614786863,
+      0.024536943063139915,
+      0.04942074418067932,
+      0.0003671852173283696,
+      0.0017636840930208564,
+      0.006667343433946371,
+      0.025740137323737144,
+      0.05883483216166496,
+      0.00020066140859853476,
+      0.0008587518823333085,
+      0.003442299785092473,
+      0.017283150926232338,
+      0.04407673701643944,
+      4.7818295570323244e-05,
+      6.418704288080335e-05,
+      0.00018834024376701564,
+      0.0008652449469082057,
+      0.004854699596762657,
+      0.011913458816707134,
+      8.997444092528895e-05,
+      0.00048502173740416765,
+      0.003827332518994808,
+      0.02434917539358139,
+      0.04943827912211418,
+      0.0003145260561723262,
+      0.0017012585885822773,
+      0.006553896237164736,
+      0.02587224543094635,
+      0.05880546569824219,
+      0.0001529518631286919,
+      0.0008182446472346783,
+      0.0035633475054055452,
+      0.018200399354100227,
+      0.045483190566301346,
+      5.9761430748039857e-05,
+      6.312259210972115e-05,
+      0.0001591232867212966,
+      0.0007496173493564129,
+      0.00455600256100297,
+      0.011567685753107071,
+      0.00010816011490533128,
+      0.0004983931430615485,
+      0.0038369663525372744,
+      0.024499088525772095,
+      0.04942777752876282,
+      0.00035602969001047313,
+      0.0017938284436240792,
+      0.00676346942782402,
+      0.02624397538602352,
+      0.05916552618145943,
+      0.0001765426277415827,
+      0.0008249327074736357,
+      0.00354986940510571,
+      0.017844699323177338,
+      0.04489557072520256,
+      9.276545461034402e-05,
+      9.391325147589669e-05,
+      0.00019086354586761445,
+      0.0008140404825098813,
+      0.004696911200881004,
+      0.011645413935184479,
+      0.00018542316684033722,
+      0.0007617826922796667,
+      0.004600553307682276,
+      0.02619321644306183,
+      0.04934978485107422,
+      0.00034272344782948494,
+      0.001700734137557447,
+      0.006580962333828211,
+      0.02560005895793438,
+      0.05852217599749565,
+      0.000185875003808178,
+      0.0008002337999641895,
+      0.0033043797593563795,
+      0.017223289236426353,
+      0.04418151080608368,
+      0.00011706820077961311,
+      0.00011157375411130488,
+      0.00019136459741275758,
+      0.0007541438681073487,
+      0.004449176602065563,
+      0.011219936423003674,
+      0.00013230905460659415,
+      0.0004165944701526314,
+      0.0031740895938128233,
+      0.022507132962346077,
+      0.04929850623011589,
+      0.0003840205317828804,
+      0.001759422360919416,
+      0.00664352485910058,
+      0.025692634284496307,
+      0.0585627444088459,
+      0.00019975150644313544,
+      0.0007899893098510802,
+      0.0032401636708527803,
+      0.016507213935256004,
+      0.04260672256350517,
+      9.827057510847226e-05,
+      0.00010933644807664678,
+      0.00022253191855270416,
+      0.0008737007156014442,
+      0.004883691668510437,
+      0.012630902230739594,
+      0.0001262243022210896,
+      0.00033942656591534615,
+      0.0027231972198933363,
+      0.021190131083130836,
+      0.0497552752494812,
+      0.00038011124706827104,
+      0.001772140501998365,
+      0.006674011703580618,
+      0.02555861324071884,
+      0.05834503099322319,
+      0.00020024216792080551,
+      0.000813939783256501,
+      0.003294196678325534,
+      0.01649768464267254,
+      0.04242077097296715,
+      9.955136192729697e-05,
+      9.906231571221724e-05,
+      0.00020510829926934093,
+      0.000833315949421376,
+      0.004622846841812134,
+      0.01160802599042654,
+      0.00016993364260997623,
+      0.0005930151673965156,
+      0.003897120477631688,
+      0.024327533319592476,
+      0.049519311636686325,
+      0.0003748968301806599,
+      0.0017756832530722022,
+      0.006707293447107077,
+      0.026143169030547142,
+      0.05900460481643677,
+      0.000201888193259947,
+      0.0008447436266578734,
+      0.0036979680880904198,
+      0.01846080832183361,
+      0.04570016264915466,
+      0.00010700904385885224,
+      0.000136816524900496,
+      0.0002960822603199631,
+      0.0010256710229441524,
+      0.005122255999594927,
+      0.012335720472037792,
+      0.00017655202827882022,
+      0.0006049447110854089,
+      0.0040167695842683315,
+      0.02464352734386921,
+      0.049659837037324905,
+      0.00035239089629612863,
+      0.0017193065723404288,
+      0.0065657347440719604,
+      0.025671660900115967,
+      0.058347273617982864,
+      0.00021642410138156265,
+      0.0008785023237578571,
+      0.003708128584548831,
+      0.017994416877627373,
+      0.04531443119049072,
+      0.00014819142234046012,
+      0.00017643679166212678,
+      0.00035752952680923045,
+      0.0011746439849957824,
+      0.005519659724086523,
+      0.01262423675507307,
+      0.00011655201524263248,
+      0.0003434922837186605,
+      0.0026162865106016397,
+      0.020435495302081108,
+      0.04886336997151375,
+      0.0003803420113399625,
+      0.0017060759710147977,
+      0.006479697767645121,
+      0.025411635637283325,
+      0.0583130307495594,
+      0.00021193490829318762,
+      0.0008258153684437275,
+      0.0033735211472958326,
+      0.01598106324672699,
+      0.041822198778390884,
+      5.22041336807888e-05,
+      5.9192821936449036e-05,
+      0.00015244992391671985,
+      0.0007583178230561316,
+      0.004631791729480028,
+      0.011619330383837223,
+      7.969125726958737e-05,
+      0.00039569157524965703,
+      0.0032875605393201113,
+      0.022914595901966095,
+      0.049331147223711014,
+      0.0003147813258692622,
+      0.001696741790510714,
+      0.0065613798797130585,
+      0.025513922795653343,
+      0.05843305587768555,
+      0.00014620459114667028,
+      0.0007445525261573493,
+      0.0031454407144337893,
+      0.01641491800546646,
+      0.04264126345515251,
+      8.713733404874802e-05,
+      0.0001051996077876538,
+      0.0002513359358999878,
+      0.0009718243381939828,
+      0.005026243627071381,
+      0.011801422573626041,
+      0.00016633929044473916,
+      0.0006886997143737972,
+      0.004389055538922548,
+      0.025632096454501152,
+      0.04935215786099434,
+      0.0003473215037956834,
+      0.0017189253121614456,
+      0.0065473229624331,
+      0.02582859992980957,
+      0.05878571793437004,
+      0.00019920943304896355,
+      0.0008714945870451629,
+      0.003780088620260358,
+      0.018244503065943718,
+      0.04542601481080055,
+      0.0002441781689412892,
+      0.0002452717162668705,
+      0.00035453971941024065,
+      0.0009643163648433983,
+      0.004814371466636658,
+      0.012531120330095291,
+      0.00030614822753705084,
+      0.0007814419805072248,
+      0.004321775399148464,
+      0.025072842836380005,
+      0.04959745332598686,
+      0.0005203491891734302,
+      0.0019014176214113832,
+      0.0068296766839921474,
+      0.02584620751440525,
+      0.058628346771001816,
+      0.00034083411446772516,
+      0.0009574329596944153,
+      0.0034074652940034866,
+      0.016817552968859673,
+      0.04312482476234436,
+      0.00010178680531680584,
+      0.0001892788422992453,
+      0.0004784029442816973,
+      0.001551770605146885,
+      0.006481211632490158,
+      0.012795697897672653,
+      0.00021453952649608254,
+      0.0008440671372227371,
+      0.005098435562103987,
+      0.027200400829315186,
+      0.0498419851064682,
+      0.00034957192838191986,
+      0.0017272460972890258,
+      0.006481293588876724,
+      0.025632493197917938,
+      0.05879347026348114,
+      0.0002724593214225024,
+      0.00107356789521873,
+      0.004220414441078901,
+      0.019256092607975006,
+      0.04696481302380562,
+      7.10464155417867e-05,
+      0.00010303426097379997,
+      0.00028086971724405885,
+      0.0010946261463686824,
+      0.0054140593856573105,
+      0.012247391045093536,
+      0.00010344356996938586,
+      0.00038760050665587187,
+      0.002895900746807456,
+      0.02147829532623291,
+      0.04944019392132759,
+      0.00033901192364282906,
+      0.001714981161057949,
+      0.0064363726414740086,
+      0.0257259514182806,
+      0.058652207255363464,
+      0.00018259936769027263,
+      0.0008448867010883987,
+      0.0036182142794132233,
+      0.017291314899921417,
+      0.04338750243186951,
+      8.235581481130794e-05,
+      9.323706035502255e-05,
+      0.00021502534218598157,
+      0.0008583515882492065,
+      0.004744356498122215,
+      0.011427490971982479,
+      0.00014626365737058222,
+      0.0006122416234575212,
+      0.004279396031051874,
+      0.025405244901776314,
+      0.04958207905292511,
+      0.00038163585122674704,
+      0.0018126219511032104,
+      0.006801579147577286,
+      0.026371663436293602,
+      0.05947206914424896,
+      0.00020688062068074942,
+      0.0008952452917583287,
+      0.003648471785709262,
+      0.018337301909923553,
+      0.0457853265106678,
+      0.00017070012108888477,
+      0.0001721916487440467,
+      0.00035551967448554933,
+      0.001209014910273254,
+      0.0055794189684093,
+      0.011815776117146015,
+      0.00027566906646825373,
+      0.0007959794602356851,
+      0.004580568056553602,
+      0.02586943469941616,
+      0.04939479008316994,
+      0.000412957975640893,
+      0.0018089000368490815,
+      0.006568982731550932,
+      0.025873318314552307,
+      0.05885303020477295,
+      0.0002715362061280757,
+      0.0009833936346694827,
+      0.003996177110821009,
+      0.018837109208106995,
+      0.04675179347395897,
+      0.000129101870697923,
+      0.00012429457274265587,
+      0.00019307549518998712,
+      0.000736546004191041,
+      0.004410861060023308,
+      0.011263982392847538,
+      0.0001650610356591642,
+      0.0005059387185610831,
+      0.003491370938718319,
+      0.0231829434633255,
+      0.04938453808426857,
+      0.0004353858530521393,
+      0.0018642364302650094,
+      0.006816171109676361,
+      0.02602752484381199,
+      0.05909338593482971,
+      0.00023607212642673403,
+      0.0008408453431911767,
+      0.00321392435580492,
+      0.01600159890949726,
+      0.0416916199028492,
+      0.00010216349619440734,
+      0.00014320075570140034,
+      0.0003487206995487213,
+      0.0012448070337995887,
+      0.005827600136399269,
+      0.012967773713171482,
+      0.00016231559857260436,
+      0.0005251786205917597,
+      0.0036646127700805664,
+      0.023739660158753395,
+      0.049568187445402145,
+      0.000390065397368744,
+      0.0018117801519110799,
+      0.006675601005554199,
+      0.025705737993121147,
+      0.058762770146131516,
+      0.0002438725932734087,
+      0.0009626962128095329,
+      0.003863462246954441,
+      0.017854316160082817,
+      0.04476901888847351,
+      7.42571210139431e-05,
+      8.965594315668568e-05,
+      0.00021573598496615887,
+      0.0009016392286866903,
+      0.004900227766484022,
+      0.011370192281901836,
+      0.00012056122795911506,
+      0.0005041983094997704,
+      0.003517864039167762,
+      0.023142246529459953,
+      0.049426715821027756,
+      0.0003586469974834472,
+      0.001728901988826692,
+      0.006505725905299187,
+      0.025772564113140106,
+      0.058944981545209885,
+      0.00017294485587626696,
+      0.0007713641971349716,
+      0.0032734412234276533,
+      0.015830961987376213,
+      0.04148712381720543,
+      0.00013553853204939514,
+      0.0001637477398617193,
+      0.0003309207095298916,
+      0.0011142062721773982,
+      0.005335701163858175,
+      0.01224314421415329,
+      0.0002993368834722787,
+      0.0011465101270005107,
+      0.006099219899624586,
+      0.029771490022540092,
+      0.04944055154919624,
+      0.0003721741959452629,
+      0.0017165528843179345,
+      0.006510686594992876,
+      0.025642303749918938,
+      0.058663930743932724,
+      0.0002461112744640559,
+      0.0009475573315285146,
+      0.0037918658927083015,
+      0.018982192501425743,
+      0.047206442803144455
+    ]
+  }
+}

@@ -1,308 +1,64 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { request, verifyBackend } from './api.js';
+import { Panel, Plot, ModelFlow, LoadingResult, Icon } from './components.jsx';
+import Research from './Research.jsx';
+import AdvancedLab from './AdvancedLab.jsx';
+import ModelArena from './ModelArena.jsx';
+import Showcase from './Showcase.jsx';
 
-export default function App() {
-  const [cpu, setCpu] = useState(22);
-  const [mem, setMem] = useState(41);
-  const [lat, setLat] = useState(18);
-  const [sock, setSock] = useState(120);
+const SCENARIOS = [['normal','Reference baseline'],['memory_leak','Gradual memory leak'],['cpu_spike','Sudden CPU spike'],['network_saturation','Network saturation'],['mixed_resource','Combined resource pressure']];
+const FEATURES = [['cpu','CPU utilization','%'],['memory','Memory usage','%'],['latency','Latency','ms'],['sockets','Active sockets','connections']];
+const MODEL_NAMES = {temporal_autoencoder:'Temporal CNN autoencoder',isolation_forest:'Isolation Forest',constant_window_ablation:'Constant-window ablation'};
+const pct = n => `${(100*n).toFixed(1)}%`;
+const num = n => Number(n).toPrecision(4);
 
-  const [healthIndex, setHealthIndex] = useState(98.2);
-  const [isAnomaly, setIsAnomaly] = useState(false);
-  const [anomalyScore, setAnomalyScore] = useState(0.152);
-  const [matchedRunbook, setMatchedRunbook] = useState('None (System Healthy)');
-  const [ragConfidence, setRagConfidence] = useState(95);
-  const [mttr, setMttr] = useState(0);
-  const [rcaReport, setRcaReport] = useState('Waiting for telemetry ingestion...');
-  const [latencyMs, setLatencyMs] = useState(3.4);
-  const [copied, setCopied] = useState(false);
-
-  const chartRef = useRef(null);
-  const chartInstance = useRef(null);
-
-  useEffect(() => {
-    if (window.Chart && chartRef.current) {
-      if (!chartInstance.current) {
-        chartInstance.current = new window.Chart(chartRef.current, {
-          type: 'line',
-          data: {
-            labels: ['-50s', '-40s', '-30s', '-20s', '-10s', 'Now'],
-            datasets: [
-              {
-                label: 'CPU %',
-                data: [20, 22, 21, 24, 22, cpu],
-                borderColor: '#2563eb',
-                backgroundColor: 'rgba(37, 99, 235, 0.25)',
-                borderWidth: 3,
-                tension: 0.3,
-                fill: true,
-                pointRadius: 4,
-                pointBackgroundColor: '#2563eb'
-              },
-              {
-                label: 'RAM %',
-                data: [40, 41, 41, 42, 40, mem],
-                borderColor: '#7c3aed',
-                backgroundColor: 'rgba(124, 58, 237, 0.25)',
-                borderWidth: 3,
-                tension: 0.3,
-                fill: true,
-                pointRadius: 4,
-                pointBackgroundColor: '#7c3aed'
-              }
-            ]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: { legend: { labels: { color: '#cbd5e1', font: { size: 11, weight: 'bold' } } } },
-            scales: {
-              y: { min: 0, max: 100, ticks: { color: '#94a3b8' }, grid: { color: '#1e293b' } },
-              x: { ticks: { color: '#94a3b8' }, grid: { display: false } }
-            }
-          }
-        });
-      } else {
-        const d = chartInstance.current.data.datasets;
-        d[0].data.shift();
-        d[0].data.push(cpu);
-        d[1].data.shift();
-        d[1].data.push(mem);
-        chartInstance.current.update();
-      }
-    }
-  }, [cpu, mem]);
-
-  const sendTelemetry = async (cVal = cpu, mVal = mem, lVal = lat, sVal = sock) => {
-    const t0 = performance.now();
+function Experiment({report}) {
+  if (!report) return <p>Evaluation report unavailable. Train the models, then refresh the connection.</p>;
+  const p=report.provenance, e=report.evaluation;
+  return <div className="stack">
+    <div className="intro"><h1>What the experiment establishes</h1><p>Reproducible results on controlled faults in held-out telemetry. The source CSV has no verified incident labels; these results describe the synthetic benchmark.</p></div>
+    <Panel title="Chronological split · no shared windows"><div className="table-scroll"><table><thead><tr><th>Partition</th><th>Rows</th><th>Reference windows</th><th>Period</th></tr></thead><tbody>{Object.entries(p.split).map(([key,s])=><tr key={key}><th>{key}</th><td>{s.rows}</td><td>{s.reference_windows}</td><td>{s.start_timestamp} → {s.end_timestamp}</td></tr>)}</tbody></table></div><p className="note">{p.reference_selection} Each window contains 12 consecutive samples at five-minute intervals. Entire unsuitable windows are rejected; rows are never joined across gaps.</p></Panel>
+    <Panel title={`Model comparison · ${report.benchmark_windows} benchmark windows`}><div className="table-scroll"><table><thead><tr><th>Method</th><th>Precision</th><th>Recall</th><th>F1</th><th>Reference false alerts</th><th>Balanced accuracy</th><th>ROC AUC</th></tr></thead><tbody>{Object.entries(e).map(([key,m])=><tr key={key}><th>{MODEL_NAMES[key]}</th><td>{pct(m.precision)}</td><td>{pct(m.recall)}</td><td>{m.f1.toFixed(3)}</td><td>{pct(m.reference_false_positive_rate)}</td><td>{pct(m.balanced_accuracy)}</td><td>{m.roc_auc.toFixed(3)}</td></tr>)}</tbody></table></div><p className="note">All methods use the same test windows and thresholds calibrated at the 99th validation percentile. Constant-window ablation reuses the CNN weights with repeated single points; it is not a separately trained baseline.</p></Panel>
+    <Panel title="Fault strength and confusion counts"><p className="note">Class balance: {report.benchmark_class_counts.reference} assumed-normal reference windows and {report.benchmark_class_counts.injected_fault} injected fault variants. Precision and F1 depend on this benchmark prevalence.</p><div className="table-scroll"><table><thead><tr><th>Method</th>{[.1,.25,.5,1,1.5].map(s=><th key={s}>{s}× recall</th>)}<th>TN / FP / FN / TP</th></tr></thead><tbody>{Object.entries(e).map(([key,m])=><tr key={key}><th>{MODEL_NAMES[key]}</th>{[.1,.25,.5,1,1.5].map(s=><td key={s}>{pct(m.per_strength_recall[s.toFixed(1)] ?? m.per_strength_recall[String(s)])}</td>)}<td>{['tn','fp','fn','tp'].map(k=>m.confusion_matrix[k]).join(' / ')}</td></tr>)}</tbody></table></div><p className="note">Only 24 independent reference windows are available. A single false alert changes the reference false-positive estimate by about 4.2 percentage points; fault variants are correlated.</p></Panel>
+    <Panel title="Learning curve"><Plot title="Training and validation reconstruction error" labels={report.learning_curve.map(x=>x.epoch)} series={[{label:'Training MSE',values:report.learning_curve.map(x=>x.train_mse),color:'#2563eb'},{label:'Validation MSE',values:report.learning_curve.map(x=>x.validation_mse),color:'#a16207',dashed:true}]}/><p className="note">The checkpoint is selected by lowest validation loss, with early stopping after 25 epochs without improvement. Test data does not select weights or thresholds.</p></Panel>
+    <Panel title="Fault breakdown and detection delay"><div className="table-scroll"><table><thead><tr><th>Method</th>{SCENARIOS.slice(1).map(s=><th key={s[0]}>{s[1]} recall</th>)}<th>Median delay*</th><th>Missed windows</th></tr></thead><tbody>{Object.entries(e).map(([key,m])=><tr key={key}><th>{MODEL_NAMES[key]}</th>{SCENARIOS.slice(1).map(s=><td key={s[0]}>{pct(m.per_scenario_recall[s[0]])}</td>)}<td>{m.detection_delay.median_detected_only ?? '—'} samples</td><td>{m.detection_delay.missed_fault_windows}</td></tr>)}</tbody></table></div><p className="note">*Among detected faults only; replay uses left-padded prefixes and a six-sample horizon after onset. Five minutes per source sample. Detection delay is not recovery time. Related fault variants share reference windows.</p></Panel>
+    <Panel title="Reproducibility and limitations"><dl className="facts"><dt>Architecture</dt><dd>Conv1d 4 → 16 → 8; temporal pooling; transposed-convolution decoder 8 → 16 → 4</dd><dt>Learned parameters</dt><dd>{report.temporal_autoencoder.parameter_count.toLocaleString()}</dd><dt>Validation threshold</dt><dd>{num(report.temporal_autoencoder.validation_anomaly_threshold)}</dd><dt>Random seed</dt><dd>{p.seed}</dd><dt>Dataset SHA-256</dt><dd className="hash">{p.dataset_sha256}</dd></dl><ul className="limitations">{p.limitations.map(x=><li key={x}>{x}</li>)}</ul><button className="secondary-btn" onClick={()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='experiment-results.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}}>Download experiment results</button></Panel>
+  </div>;
+}
+function Telemetry() {
+  const [values,setValues]=useState([25,45,15,120]);
+  const [note,setNote]=useState(''),[result,setResult]=useState(null),[busy,setBusy]=useState(false),[error,setError]=useState(''),[source,setSource]=useState(''),[copied,setCopied]=useState(false);
+  async function analyze(live=false) {
+    setBusy(true);setError('');setResult(null);
     try {
-      const res = await fetch('/api/aiops/telemetry', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ cpu: cVal, memory: mVal, latency: lVal, sockets: sVal })
-      });
-      const data = await res.json();
-      setLatencyMs(Math.round(performance.now() - t0));
-
-      setHealthIndex(data.monitoring.system_health_index || 95.0);
-      setIsAnomaly(data.monitoring.is_anomaly);
-      setAnomalyScore(data.monitoring.anomaly_score);
-      setMatchedRunbook(data.investigation.retrieved_runbook.title);
-      setRagConfidence(Math.round((data.investigation.rag_confidence || 0.9) * 100));
-      setMttr(data.remediation.estimated_recovery_time_sec || 12);
-      setRcaReport(data.rca_report);
-    } catch (err) {
-      setRcaReport('AIOps Microservice API Error: ' + err.message);
+      let inputs=values;
+      if(live){const host=await request('/api/aiops/live-host');inputs=FEATURES.map(([key])=>host[key]);setValues(inputs);setSource(`Host CPU and RAM from psutil. Latency: ${host.latency_source}. Sockets: ${host.sockets_source}.`)}
+      const payload={...Object.fromEntries(FEATURES.map(([k],i)=>[k,inputs[i]])),symptom_note:note};
+      setResult(await request('/api/aiops/telemetry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}));
+    }catch(err){setError(err.message)}finally{setBusy(false)}
+  }
+  return <><div className="intro"><h1>Single-sample operations assistant</h1><p>Isolation Forest and six searchable runbooks support the deep learning demonstration. Commands are recommendations; nothing is executed.</p></div><div className="workspace"><Panel title="Telemetry input">{FEATURES.map(([key,label,unit],i)=><div className="slider-group" key={key}><div className="slider-header"><label htmlFor={key}>{label}</label><output htmlFor={key}>{values[i]} {unit}</output></div><input id={key} type="range" min="0" max={[100,100,1500,4000][i]} step="1" value={values[i]} onChange={e=>setValues(values.map((v,j)=>j===i?Number(e.target.value):v))}/></div>)}<label htmlFor="symptom">Additional symptoms</label><input id="symptom" type="text" value={note} maxLength={2000} onChange={e=>setNote(e.target.value)} placeholder="For example: TLS handshake failures"/><div className="button-row"><button className="primary-btn" disabled={busy} onClick={()=>analyze()}>{busy?'Analyzing…':'Analyze sample'}</button><button className="secondary-btn" disabled={busy} onClick={()=>analyze(true)}>Sample host</button></div>{source&&<p className="note">{source}</p>}{error&&<p role="alert" className="error">{error}</p>}</Panel><div className="stack">{result?<><Panel title="Retrieved runbook · dry-run only"><dl className="facts"><dt>Isolation Forest</dt><dd>{result.monitoring.is_anomaly?'Anomaly':'Normal'} · {result.monitoring.anomaly_score}</dd><dt>Runbook</dt><dd>{result.investigation.retrieved_runbook.title}</dd><dt>Cosine similarity</dt><dd>{result.investigation.rag_confidence} · not calibrated confidence</dd><dt>Status</dt><dd>{result.remediation.remediation_status}</dd><dt>Suggested command</dt><dd><code>{result.remediation.dispatched_command}</code></dd></dl></Panel><Panel title="Diagnostic report" aside={<button className="secondary-btn" onClick={async()=>{try{await navigator.clipboard.writeText(result.rca_report);setCopied(true)}catch{setError('Clipboard unavailable. Select and copy the report text.')}}}>{copied?'Copied':'Copy report'}</button>}><pre className="report-text">{result.rca_report}</pre></Panel></>:<Panel title="Ready for a sample"><p>Adjust the inputs and analyze a sample, or read CPU and memory from this host.</p></Panel>}</div></div></>;
+}
+export default function App(){
+  const [tab,setTab]=useState('showcase'),[health,setHealth]=useState(null),[report,setReport]=useState(null),[connectionError,setConnectionError]=useState('');
+  const [scenario,setScenario]=useState('normal'),[strength,setStrength]=useState(1),[demo,setDemo]=useState(null),[busy,setBusy]=useState(false),[error,setError]=useState(''),[feature,setFeature]=useState(1);
+  const generation=useRef(0);
+  async function connect(){
+    setConnectionError('');
+    try {
+      const h=verifyBackend(await request('/health'));
+      setHealth(h);
+    } catch(e) {
+      setHealth(null);setReport(null);setConnectionError(e.message);return;
     }
-  };
-
-  useEffect(() => {
-    sendTelemetry(cpu, mem, lat, sock);
-  }, []);
-
-  const handleCopy = () => {
-    navigator.clipboard.writeText(rcaReport);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
-
-  return (
-    <div>
-      {/* Header */}
-      <header>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-          <div className="brand-badge">Δ</div>
-          <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <h1 style={{ fontSize: '17px', fontWeight: 800 }}>AIOps Cloud Intelligence Platform</h1>
-              <span style={{ backgroundColor: 'var(--solid-blue)', color: '#fff', fontSize: '10px', padding: '2px 8px', borderRadius: '4px', fontWeight: 800 }}>
-                HARD SOLID v2.0
-              </span>
-            </div>
-            <p style={{ fontSize: '11px', color: 'var(--text-muted)' }}>Student: Mohit Raj Deo (12323329 | Roll: 62) | INT422 Capstone</p>
-          </div>
-        </div>
-
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-          <div className="chip">PORT: 5001</div>
-          <div className="chip">LATENCY: {latencyMs}ms</div>
-          <div className="status-chip">
-            <span className="pulse-dot"></span>
-            <span>MICROSERVICE ONLINE</span>
-          </div>
-        </div>
-      </header>
-
-      {/* Main Container */}
-      <main>
-        {/* 4-Stage Agent State Pipeline */}
-        <div className="pipeline-tracker">
-          <div className="pipeline-node active-node">
-            <div className="pipeline-step">Stage 1: Ingestion</div>
-            <div className="pipeline-title">Telemetry Streamer</div>
-            <div className="pipeline-desc">Real-time rolling buffer &amp; gradients</div>
-          </div>
-          <div className="pipeline-node active-node">
-            <div className="pipeline-step">Stage 2: Inference</div>
-            <div className="pipeline-title">Isolation Forest</div>
-            <div className="pipeline-desc">100 iTrees unsupervised anomaly scoring</div>
-          </div>
-          <div className="pipeline-node active-node">
-            <div className="pipeline-step">Stage 3: Vector RAG</div>
-            <div className="pipeline-title">Runbook Matcher</div>
-            <div className="pipeline-desc">Cosine similarity ranking over SRE SOPs</div>
-          </div>
-          <div className="pipeline-node active-node">
-            <div className="pipeline-step">Stage 4: LLM Action</div>
-            <div className="pipeline-title">Auto-Remediation</div>
-            <div className="pipeline-desc">Automated SQL/Shell recovery execution</div>
-          </div>
-        </div>
-
-        {/* Deep Learning Model Architecture Card */}
-        <div style={{ backgroundColor: '#0f182c', border: '2px solid #2563eb', padding: '14px 20px', borderRadius: '8px', marginBottom: '20px', boxShadow: '0 4px 0 #000', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <div style={{ display: 'flex', gap: '24px', alignItems: 'center' }}>
-            <div>
-              <span style={{ fontSize: '10px', color: 'var(--text-muted)', fontWeight: 800, textTransform: 'uppercase' }}>Core ML Model</span>
-              <div style={{ fontSize: '13px', fontWeight: 800, color: '#60a5fa' }}>Isolation Forest (100 Trees)</div>
-            </div>
-            <div>
-              <span style={{ fontSize: '10px', color: 'var(--text-muted)', fontWeight: 800, textTransform: 'uppercase' }}>Sub-Sample Size</span>
-              <div style={{ fontSize: '13px', fontWeight: 800, color: '#fff' }}>256 Instances</div>
-            </div>
-            <div>
-              <span style={{ fontSize: '10px', color: 'var(--text-muted)', fontWeight: 800, textTransform: 'uppercase' }}>Contamination</span>
-              <div style={{ fontSize: '13px', fontWeight: 800, color: '#34d399' }}>5.0% (0.05)</div>
-            </div>
-            <div>
-              <span style={{ fontSize: '10px', color: 'var(--text-muted)', fontWeight: 800, textTransform: 'uppercase' }}>Knowledge Base</span>
-              <div style={{ fontSize: '13px', fontWeight: 800, color: '#c084fc' }}>Vectorized RAG (8 SOPs)</div>
-            </div>
-          </div>
-          <span style={{ backgroundColor: '#2563eb', color: '#fff', padding: '4px 12px', borderRadius: '4px', fontWeight: 800, fontSize: '11px' }}>
-            ACTIVE MODEL ENGINE
-          </span>
-        </div>
-
-        {/* 4 Stat Cards */}
-        <div className="grid-4">
-          <div className="stat-card">
-            <div className="stat-label">System Health Index</div>
-            <div className="stat-val" style={{ color: healthIndex < 50 ? 'var(--solid-red)' : (healthIndex < 75 ? 'var(--solid-amber)' : 'var(--solid-green)') }}>
-              {Math.round(healthIndex)}%
-            </div>
-            <div className="stat-sub">{healthIndex < 50 ? 'CRITICAL STATE' : (healthIndex < 75 ? 'DEGRADED PERFORMANCE' : 'OPTIMAL BASELINE')}</div>
-          </div>
-
-          <div className="stat-card">
-            <div className="stat-label">ML Anomaly Status</div>
-            <div className="stat-val" style={{ color: isAnomaly ? 'var(--solid-red)' : 'var(--solid-green)' }}>
-              {isAnomaly ? 'ANOMALY DETECTED' : 'NORMAL'}
-            </div>
-            <div className="stat-sub">Decision Score: <strong style={{ color: '#fff' }}>{anomalyScore}</strong></div>
-          </div>
-
-          <div className="stat-card">
-            <div className="stat-label">Matched SRE Runbook</div>
-            <div className="stat-val" style={{ fontSize: '14px', marginTop: '6px', color: '#38bdf8', lineHeight: 1.3 }}>
-              {matchedRunbook}
-            </div>
-            <div className="stat-sub">Vector RAG Confidence: <strong style={{ color: '#fff' }}>{ragConfidence}%</strong></div>
-          </div>
-
-          <div className="stat-card">
-            <div className="stat-label">Estimated MTTR</div>
-            <div className="stat-val" style={{ color: 'var(--solid-amber)' }}>
-              {mttr}s
-            </div>
-            <div className="stat-sub">Autonomous Self-Healing Loop</div>
-          </div>
-        </div>
-
-        {/* 2-Column Main Content */}
-        <div className="grid-2">
-          {/* Controls Column */}
-          <div className="card">
-            <div className="card-header">
-              <span className="card-title">Live Telemetry Ingestion Controls</span>
-              <span style={{ backgroundColor: 'var(--solid-blue)', color: '#fff', fontSize: '10px', padding: '2px 8px', borderRadius: '4px', fontWeight: 800 }}>4 FEATURES</span>
-            </div>
-
-            <div className="control-group">
-              <div className="control-label">
-                <span>CPU Utilization</span>
-                <span>{cpu}%</span>
-              </div>
-              <input type="range" min="1" max="100" value={cpu} onChange={(e) => { const v = Number(e.target.value); setCpu(v); sendTelemetry(v, mem, lat, sock); }} />
-            </div>
-
-            <div className="control-group">
-              <div className="control-label">
-                <span>Memory Consumption</span>
-                <span>{mem}%</span>
-              </div>
-              <input type="range" min="1" max="100" value={mem} onChange={(e) => { const v = Number(e.target.value); setMem(v); sendTelemetry(cpu, v, lat, sock); }} />
-            </div>
-
-            <div className="control-group">
-              <div className="control-label">
-                <span>HTTP / TCP Latency (ms)</span>
-                <span>{lat}ms</span>
-              </div>
-              <input type="range" min="5" max="2500" value={lat} onChange={(e) => { const v = Number(e.target.value); setLat(v); sendTelemetry(cpu, mem, v, sock); }} />
-            </div>
-
-            <div className="control-group">
-              <div className="control-label">
-                <span>Active Sockets</span>
-                <span>{sock}</span>
-              </div>
-              <input type="range" min="10" max="5000" value={sock} onChange={(e) => { const v = Number(e.target.value); setSock(v); sendTelemetry(cpu, mem, lat, v); }} />
-            </div>
-
-            {/* Sparkline Canvas */}
-            <div className="card-header" style={{ marginTop: '16px', marginBottom: '8px' }}>
-              <span className="card-title" style={{ fontSize: '12px' }}>📊 Live Telemetry Stream Trend</span>
-            </div>
-            <div style={{ position: 'relative', height: '140px', width: '100%', marginBottom: '14px' }}>
-              <canvas ref={chartRef}></canvas>
-            </div>
-
-            <div className="card-header">
-              <span className="card-title" style={{ fontSize: '12px' }}>🚨 Chaos Fault Injection Presets</span>
-            </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '8px' }}>
-              <button className="btn btn-solid-dark" onClick={() => { setCpu(22); setMem(41); setLat(18); setSock(120); sendTelemetry(22, 41, 18, 120); }}>
-                Normal Baseline
-              </button>
-              <button className="btn btn-solid-red" onClick={() => { setCpu(94); setMem(95); setLat(450); setSock(420); sendTelemetry(94, 95, 450, 420); }}>
-                Memory Leak (RB-104)
-              </button>
-              <button className="btn btn-solid-red" onClick={() => { setCpu(98); setMem(55); setLat(320); setSock(250); sendTelemetry(98, 55, 320, 250); }}>
-                CPU Choke (RB-108)
-              </button>
-              <button className="btn btn-solid-red" onClick={() => { setCpu(85); setMem(88); setLat(1200); setSock(3200); sendTelemetry(85, 88, 1200, 3200); }}>
-                Socket Storm (RB-212)
-              </button>
-            </div>
-          </div>
-
-          {/* Terminal Output */}
-          <div className="card">
-            <div className="card-header">
-              <span className="card-title">AIOps Autonomous Multi-Agent Response Stream</span>
-              <div style={{ display: 'flex', gap: '8px' }}>
-                <button className="btn btn-solid-dark" onClick={handleCopy}>
-                  {copied ? '✓ Copied' : '📋 Copy RCA'}
-                </button>
-                <button className="btn" onClick={() => sendTelemetry()}>
-                  ⚡ Force Cycle
-                </button>
-              </div>
-            </div>
-            <div className="terminal-box">{rcaReport}</div>
-          </div>
-        </div>
-      </main>
-    </div>
-  );
+    try { setReport(await request('/api/experiment')); }
+    catch(e) { setReport(null);setConnectionError(e.message); }
+  }
+  async function run(target=scenario,amount=strength){
+    const id=++generation.current;setBusy(true);setError('');setDemo(null);
+    try{const d=await request(`/api/demo?scenario=${target}&strength=${amount}`);if(id===generation.current)setDemo(d)}catch(e){if(id===generation.current)setError(e.message)}finally{if(id===generation.current)setBusy(false)}
+  }
+  useEffect(()=>{connect();run('normal',1);const timer=setInterval(connect,30000);return()=>{clearInterval(timer);generation.current++}},[]);
+  const detection=demo?.temporal_anomaly_detection;
+  return <><a className="skip-link" href="#main">Skip to main content</a><header className="topbar"><div className="topbar-left"><div className="brand"><span className="brand-symbol" aria-hidden="true"><Icon name="model"/></span><span className="brand-name">Cloud Telemetry Lab</span><span className="brand-meta">Mohit Raj Deo · Deep Learning</span></div></div><div className="topbar-right"><span className={`badge ${health?'badge-ok':'badge-warn'}`} role="status"><span className="connection-dot" aria-hidden="true"/>{health?'API connected':connectionError?'API unavailable':'Connecting…'}</span><a className="docs-link" href="/docs" target="_blank" rel="noreferrer">API reference</a></div></header><nav className="page-nav" aria-label="Project views">{[['showcase','Guided demonstration'],['model','Explore the model'],['experiment','Experiment results'],['research','Research study'],['arena','Model comparison & tour'],['lab','Advanced demo lab'],['operations','Operations assistant']].map(([key,label])=><button key={key} className={`tab ${tab===key?'active':''}`} aria-pressed={tab===key} onClick={()=>setTab(key)}><Icon name={key}/><span>{label}</span></button>)}</nav><main className="container" id="main"><div className="view-content" key={tab}>{connectionError&&<div className="connection-error" role="alert"><span>{connectionError}</span><button className="secondary-btn" onClick={connect}>Retry connection</button></div>}{tab==='showcase'?<Showcase connected={Boolean(health)} trainingAvailable={Boolean(health?.capabilities?.includes('training_study'))} publicAvailable={Boolean(health?.capabilities?.includes('public_benchmark'))} onExplore={setTab}/>:tab==='arena'?<ModelArena available={Boolean(health?.capabilities?.includes('model_arena'))}/>:tab==='lab'?<AdvancedLab available={Boolean(health?.capabilities?.includes('advanced_lab'))}/>:tab==='research'?<Research liveAvailable={Boolean(health?.capabilities?.includes('research_gru'))}/>:tab==='experiment'?<Experiment report={report}/>:tab==='operations'?<Telemetry/>:<div className="stack"><div className="intro model-intro"><div><h1>See how a neural network detects an incident.</h1><p>The temporal autoencoder learns to reconstruct usual cloud behavior. When a new sequence differs from that learned pattern, its reconstruction error rises.</p><div className="intro-facts"><span>12 time steps</span><span>4 telemetry features</span><span>Real PyTorch inference</span></div></div><ModelFlow/></div><div className="workspace"><div className="stack"><Panel title="Choose a controlled experiment"><label htmlFor="scenario">Telemetry scenario</label><select id="scenario" value={scenario} disabled={busy} onChange={e=>{setScenario(e.target.value);run(e.target.value,strength)}}>{SCENARIOS.map(([key,label])=><option key={key} value={key}>{label}</option>)}</select><div className="slider-group"><div className="slider-header"><label htmlFor="strength">Fault strength</label><output htmlFor="strength">{strength.toFixed(2)}×</output></div><input id="strength" type="range" min="0.25" max="1.5" step="0.25" value={strength} disabled={busy} onChange={e=>{setStrength(Number(e.target.value));setDemo(null)}}/></div><button className="primary-btn" disabled={busy} onClick={()=>run()}>{busy?'Running neural inference…':'Run experiment'}</button><p className="note">12 readings · 4 features · 5 minutes per sample. Faults start at sample 7. A complete window spans 55 minutes from first to last reading.</p><p className="note">Inputs come from a held-out reference window with an optional synthetic fault. Kernel events are simulated; diagnostic text uses rules.</p>{error&&<p className="error" role="alert">{error} Retry the experiment.</p>}</Panel><Panel title="What the model computes"><ol className="explanation"><li>Scale each metric with fixed physical bounds.</li><li>Encode the 4 × 12 input using two convolution layers and temporal pooling.</li><li>Decode the compressed representation back into telemetry.</li><li>Average squared reconstruction errors and compare with a threshold learned from validation data.</li></ol><p className="note">Error attribution highlights poorly reconstructed features. It does not prove the underlying cause of a failure.</p></Panel></div><div className="stack result-stack" aria-live="polite" aria-busy={busy}>{detection?<><Panel title="Model verdict" aside={<span className={`badge ${detection.is_anomaly?'badge-err':'badge-ok'}`}>{detection.is_anomaly?'ANOMALY':'WITHIN BASELINE'}</span>}><dl className="verdict"><div><dt>Window reconstruction MSE</dt><dd>{num(detection.reconstruction_loss_mse)}</dd></div><div><dt>Validation threshold</dt><dd>{num(detection.threshold)}</dd></div><div><dt>Error / threshold</dt><dd>{detection.threshold_ratio.toFixed(2)}×</dd></div></dl><p className="note">A ratio above 1 triggers an alert. This score is not a probability.</p></Panel><Panel title="Actual versus reconstructed telemetry"><label htmlFor="feature">Inspect feature</label><select id="feature" value={feature} onChange={e=>setFeature(Number(e.target.value))}>{FEATURES.map((f,i)=><option value={i} key={f[0]}>{f[1]}</option>)}</select><Plot title={FEATURES[feature][1]} unit={FEATURES[feature][2]} labels={Array.from({length:12},(_,i)=>i+1)} onset={demo.onset_index} series={[{label:'Actual',values:detection.input_series.map(row=>row[feature]),color:'#2563eb'},{label:'Reconstructed',values:detection.reconstructed_series.map(row=>row[feature]),color:'#a16207',dashed:true}]}/></Panel><Panel title="Which feature contributed to the error?"><table><thead><tr><th>Feature</th><th>Mean squared error</th><th>Share of total feature error</th></tr></thead><tbody>{Object.entries(detection.feature_loss_attribution).sort((a,b)=>b[1]-a[1]).map(([k,v])=><tr key={k}><th>{k.replace('_mse','')}</th><td>{num(v)}</td><td>{pct(v/Math.max(1e-12,Object.values(detection.feature_loss_attribution).reduce((a,b)=>a+b,0)))}</td></tr>)}</tbody></table><details><summary>Inspect diagnostic evidence</summary><ul className="limitations">{demo.diagnostic_summary.evidence.map(x=><li key={x}>{x}</li>)}</ul><p>{demo.diagnostic_summary.status} · {demo.diagnostic_summary.recommended_action}</p></details></Panel></>:<Panel title={busy?'Evaluating the sequence…':'Run an experiment to inspect the model'}>{busy?<LoadingResult/>:<div className="empty-result"><Icon name="model"/><p>Choose a scenario, then run the experiment to compare actual and reconstructed telemetry.</p></div>}</Panel>}</div></div></div>}</div></main><footer className="footer">Academic prototype · Real PyTorch inference · Controlled + public-data benchmarks · Dry-run remediation</footer></>;
 }

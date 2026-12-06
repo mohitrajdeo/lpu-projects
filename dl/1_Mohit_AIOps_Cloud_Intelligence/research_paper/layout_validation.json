@@ -1,0 +1,562 @@
+{
+  "blocks_rendered" : 68,
+  "body_font" : "TimesNewRomanPSMT",
+  "body_font_size_pt" : 10,
+  "column_gap_pt" : 18,
+  "column_width_pt" : 252,
+  "final_column" : 1,
+  "final_y" : 78,
+  "first_body_top" : 578,
+  "page_count" : 5,
+  "page_size_points" : [
+    612,
+    792
+  ],
+  "render_log" : [
+    {
+      "block" : 0,
+      "end_column" : 0,
+      "end_page" : 1,
+      "kind" : "h1",
+      "start_column" : 0,
+      "start_page" : 1
+    },
+    {
+      "block" : 1,
+      "end_column" : 0,
+      "end_page" : 1,
+      "kind" : "p",
+      "start_column" : 0,
+      "start_page" : 1
+    },
+    {
+      "block" : 2,
+      "end_column" : 0,
+      "end_page" : 1,
+      "kind" : "p",
+      "start_column" : 0,
+      "start_page" : 1
+    },
+    {
+      "block" : 3,
+      "end_column" : 1,
+      "end_page" : 1,
+      "kind" : "p",
+      "start_column" : 0,
+      "start_page" : 1
+    },
+    {
+      "block" : 4,
+      "end_column" : 1,
+      "end_page" : 1,
+      "kind" : "p",
+      "start_column" : 1,
+      "start_page" : 1
+    },
+    {
+      "block" : 5,
+      "end_column" : 1,
+      "end_page" : 1,
+      "kind" : "h1",
+      "start_column" : 1,
+      "start_page" : 1
+    },
+    {
+      "block" : 6,
+      "end_column" : 1,
+      "end_page" : 1,
+      "kind" : "p",
+      "start_column" : 1,
+      "start_page" : 1
+    },
+    {
+      "block" : 7,
+      "end_column" : 1,
+      "end_page" : 1,
+      "kind" : "p",
+      "start_column" : 1,
+      "start_page" : 1
+    },
+    {
+      "block" : 8,
+      "end_column" : 0,
+      "end_page" : 2,
+      "kind" : "p",
+      "start_column" : 1,
+      "start_page" : 1
+    },
+    {
+      "block" : 9,
+      "end_column" : 0,
+      "end_page" : 2,
+      "kind" : "h1",
+      "start_column" : 0,
+      "start_page" : 2
+    },
+    {
+      "block" : 10,
+      "end_column" : 0,
+      "end_page" : 2,
+      "kind" : "h2",
+      "start_column" : 0,
+      "start_page" : 2
+    },
+    {
+      "block" : 11,
+      "end_column" : 0,
+      "end_page" : 2,
+      "kind" : "p",
+      "start_column" : 0,
+      "start_page" : 2
+    },
+    {
+      "block" : 12,
+      "end_column" : 0,
+      "end_page" : 2,
+      "kind" : "p",
+      "start_column" : 0,
+      "start_page" : 2
+    },
+    {
+      "block" : 13,
+      "end_column" : 0,
+      "end_page" : 2,
+      "kind" : "h2",
+      "start_column" : 0,
+      "start_page" : 2
+    },
+    {
+      "block" : 14,
+      "end_column" : 0,
+      "end_page" : 2,
+      "kind" : "p",
+      "start_column" : 0,
+      "start_page" : 2
+    },
+    {
+      "block" : 15,
+      "end_column" : 0,
+      "end_page" : 2,
+      "kind" : "equation",
+      "start_column" : 0,
+      "start_page" : 2
+    },
+    {
+      "block" : 16,
+      "end_column" : 0,
+      "end_page" : 2,
+      "kind" : "h2",
+      "start_column" : 0,
+      "start_page" : 2
+    },
+    {
+      "block" : 17,
+      "end_column" : 0,
+      "end_page" : 2,
+      "kind" : "p",
+      "start_column" : 0,
+      "start_page" : 2
+    },
+    {
+      "block" : 18,
+      "end_column" : 1,
+      "end_page" : 2,
+      "kind" : "table",
+      "start_column" : 0,
+      "start_page" : 2
+    },
+    {
+      "block" : 19,
+      "end_column" : 1,
+      "end_page" : 2,
+      "kind" : "h2",
+      "start_column" : 1,
+      "start_page" : 2
+    },
+    {
+      "block" : 20,
+      "end_column" : 1,
+      "end_page" : 2,
+      "kind" : "p",
+      "start_column" : 1,
+      "start_page" : 2
+    },
+    {
+      "block" : 21,
+      "end_column" : 1,
+      "end_page" : 2,
+      "kind" : "p",
+      "start_column" : 1,
+      "start_page" : 2
+    },
+    {
+      "block" : 22,
+      "end_column" : 1,
+      "end_page" : 2,
+      "kind" : "p",
+      "start_column" : 1,
+      "start_page" : 2
+    },
+    {
+      "block" : 23,
+      "end_column" : 1,
+      "end_page" : 2,
+      "kind" : "h1",
+      "start_column" : 1,
+      "start_page" : 2
+    },
+    {
+      "block" : 24,
+      "end_column" : 1,
+      "end_page" : 2,
+      "kind" : "figure",
+      "start_column" : 1,
+      "start_page" : 2
+    },
+    {
+      "block" : 25,
+      "end_column" : 0,
+      "end_page" : 3,
+      "kind" : "h2",
+      "start_column" : 1,
+      "start_page" : 2
+    },
+    {
+      "block" : 26,
+      "end_column" : 0,
+      "end_page" : 3,
+      "kind" : "p",
+      "start_column" : 0,
+      "start_page" : 3
+    },
+    {
+      "block" : 27,
+      "end_column" : 0,
+      "end_page" : 3,
+      "kind" : "p",
+      "start_column" : 0,
+      "start_page" : 3
+    },
+    {
+      "block" : 28,
+      "end_column" : 0,
+      "end_page" : 3,
+      "kind" : "equation",
+      "start_column" : 0,
+      "start_page" : 3
+    },
+    {
+      "block" : 29,
+      "end_column" : 0,
+      "end_page" : 3,
+      "kind" : "h2",
+      "start_column" : 0,
+      "start_page" : 3
+    },
+    {
+      "block" : 30,
+      "end_column" : 0,
+      "end_page" : 3,
+      "kind" : "p",
+      "start_column" : 0,
+      "start_page" : 3
+    },
+    {
+      "block" : 31,
+      "end_column" : 0,
+      "end_page" : 3,
+      "kind" : "p",
+      "start_column" : 0,
+      "start_page" : 3
+    },
+    {
+      "block" : 32,
+      "end_column" : 0,
+      "end_page" : 3,
+      "kind" : "h2",
+      "start_column" : 0,
+      "start_page" : 3
+    },
+    {
+      "block" : 33,
+      "end_column" : 0,
+      "end_page" : 3,
+      "kind" : "p",
+      "start_column" : 0,
+      "start_page" : 3
+    },
+    {
+      "block" : 34,
+      "end_column" : 0,
+      "end_page" : 3,
+      "kind" : "equation",
+      "start_column" : 0,
+      "start_page" : 3
+    },
+    {
+      "block" : 35,
+      "end_column" : 0,
+      "end_page" : 3,
+      "kind" : "p",
+      "start_column" : 0,
+      "start_page" : 3
+    },
+    {
+      "block" : 36,
+      "end_column" : 1,
+      "end_page" : 3,
+      "kind" : "h2",
+      "start_column" : 0,
+      "start_page" : 3
+    },
+    {
+      "block" : 37,
+      "end_column" : 1,
+      "end_page" : 3,
+      "kind" : "p",
+      "start_column" : 1,
+      "start_page" : 3
+    },
+    {
+      "block" : 38,
+      "end_column" : 1,
+      "end_page" : 3,
+      "kind" : "p",
+      "start_column" : 1,
+      "start_page" : 3
+    },
+    {
+      "block" : 39,
+      "end_column" : 1,
+      "end_page" : 3,
+      "kind" : "equation",
+      "start_column" : 1,
+      "start_page" : 3
+    },
+    {
+      "block" : 40,
+      "end_column" : 1,
+      "end_page" : 3,
+      "kind" : "p",
+      "start_column" : 1,
+      "start_page" : 3
+    },
+    {
+      "block" : 41,
+      "end_column" : 1,
+      "end_page" : 3,
+      "kind" : "h1",
+      "start_column" : 1,
+      "start_page" : 3
+    },
+    {
+      "block" : 42,
+      "end_column" : 1,
+      "end_page" : 3,
+      "kind" : "h2",
+      "start_column" : 1,
+      "start_page" : 3
+    },
+    {
+      "block" : 43,
+      "end_column" : 1,
+      "end_page" : 3,
+      "kind" : "p",
+      "start_column" : 1,
+      "start_page" : 3
+    },
+    {
+      "block" : 44,
+      "end_column" : 1,
+      "end_page" : 3,
+      "kind" : "equation",
+      "start_column" : 1,
+      "start_page" : 3
+    },
+    {
+      "block" : 45,
+      "end_column" : 1,
+      "end_page" : 3,
+      "kind" : "p",
+      "start_column" : 1,
+      "start_page" : 3
+    },
+    {
+      "block" : 46,
+      "end_column" : 0,
+      "end_page" : 4,
+      "kind" : "table",
+      "start_column" : 1,
+      "start_page" : 3
+    },
+    {
+      "block" : 47,
+      "end_column" : 0,
+      "end_page" : 4,
+      "kind" : "table",
+      "start_column" : 0,
+      "start_page" : 4
+    },
+    {
+      "block" : 48,
+      "end_column" : 0,
+      "end_page" : 4,
+      "kind" : "figure",
+      "start_column" : 0,
+      "start_page" : 4
+    },
+    {
+      "block" : 49,
+      "end_column" : 0,
+      "end_page" : 4,
+      "kind" : "h2",
+      "start_column" : 0,
+      "start_page" : 4
+    },
+    {
+      "block" : 50,
+      "end_column" : 1,
+      "end_page" : 4,
+      "kind" : "p",
+      "start_column" : 0,
+      "start_page" : 4
+    },
+    {
+      "block" : 51,
+      "end_column" : 1,
+      "end_page" : 4,
+      "kind" : "p",
+      "start_column" : 1,
+      "start_page" : 4
+    },
+    {
+      "block" : 52,
+      "end_column" : 1,
+      "end_page" : 4,
+      "kind" : "p",
+      "start_column" : 1,
+      "start_page" : 4
+    },
+    {
+      "block" : 53,
+      "end_column" : 1,
+      "end_page" : 4,
+      "kind" : "h2",
+      "start_column" : 1,
+      "start_page" : 4
+    },
+    {
+      "block" : 54,
+      "end_column" : 1,
+      "end_page" : 4,
+      "kind" : "table",
+      "start_column" : 1,
+      "start_page" : 4
+    },
+    {
+      "block" : 55,
+      "end_column" : 1,
+      "end_page" : 4,
+      "kind" : "p",
+      "start_column" : 1,
+      "start_page" : 4
+    },
+    {
+      "block" : 56,
+      "end_column" : 1,
+      "end_page" : 4,
+      "kind" : "p",
+      "start_column" : 1,
+      "start_page" : 4
+    },
+    {
+      "block" : 57,
+      "end_column" : 0,
+      "end_page" : 5,
+      "kind" : "h1",
+      "start_column" : 1,
+      "start_page" : 4
+    },
+    {
+      "block" : 58,
+      "end_column" : 0,
+      "end_page" : 5,
+      "kind" : "p",
+      "start_column" : 0,
+      "start_page" : 5
+    },
+    {
+      "block" : 59,
+      "end_column" : 0,
+      "end_page" : 5,
+      "kind" : "p",
+      "start_column" : 0,
+      "start_page" : 5
+    },
+    {
+      "block" : 60,
+      "end_column" : 0,
+      "end_page" : 5,
+      "kind" : "p",
+      "start_column" : 0,
+      "start_page" : 5
+    },
+    {
+      "block" : 61,
+      "end_column" : 0,
+      "end_page" : 5,
+      "kind" : "p",
+      "start_column" : 0,
+      "start_page" : 5
+    },
+    {
+      "block" : 62,
+      "end_column" : 0,
+      "end_page" : 5,
+      "kind" : "h1",
+      "start_column" : 0,
+      "start_page" : 5
+    },
+    {
+      "block" : 63,
+      "end_column" : 0,
+      "end_page" : 5,
+      "kind" : "p",
+      "start_column" : 0,
+      "start_page" : 5
+    },
+    {
+      "block" : 64,
+      "end_column" : 1,
+      "end_page" : 5,
+      "kind" : "p",
+      "start_column" : 0,
+      "start_page" : 5
+    },
+    {
+      "block" : 65,
+      "end_column" : 1,
+      "end_page" : 5,
+      "kind" : "p",
+      "start_column" : 1,
+      "start_page" : 5
+    },
+    {
+      "block" : 66,
+      "end_column" : 1,
+      "end_page" : 5,
+      "kind" : "h1",
+      "start_column" : 1,
+      "start_page" : 5
+    },
+    {
+      "block" : 67,
+      "end_column" : 1,
+      "end_page" : 5,
+      "kind" : "p",
+      "start_column" : 1,
+      "start_page" : 5
+    }
+  ],
+  "renderer" : "Native CoreText\/CoreGraphics; IEEE-style layout, not PDF eXpress certified"
+}

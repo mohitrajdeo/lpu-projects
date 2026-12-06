@@ -6,6 +6,8 @@ export default defineConfig({
   server: {
     port: 3001,
     proxy: {
+      '/docs': 'http://localhost:5001',
+      '/openapi.json': 'http://localhost:5001',
       '/api': 'http://localhost:5001',
       '/health': 'http://localhost:5001',
       '/metrics': 'http://localhost:5001'

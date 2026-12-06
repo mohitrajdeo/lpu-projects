@@ -1,0 +1,171 @@
+\documentclass[conference,letterpaper]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx,amsmath,amssymb,booktabs,cite,url}
+\title{Causal Forecasting and Score Fusion for Cloud Telemetry Anomaly Detection: A Controlled Comparative Study}
+\author{\IEEEauthorblockN{Mohit Raj Deo}\IEEEauthorblockA{School of Computer Science and Engineering\\Lovely Professional University\\Phagwara, Punjab, India}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Cloud telemetry anomaly detection requires separating deviations in individual readings from changes in temporal context. This paper presents a controlled comparison of gated recurrent unit (GRU) and causal temporal convolutional network (TCN) forecasters, a static autoencoder, Isolation Forest, One-Class SVM, persistence, and fixed score fusion. Four-feature, twelve-reading windows are partitioned chronologically into training, model-validation, threshold-calibration, and test periods. Evaluation uses an unlabelled 1,500-row educational CSV and a reproducible 6,000-row generated dynamics dataset, with controlled amplitude faults and a point-set-preserving temporal perturbation. Across three training seeds, fusion achieves mean balanced accuracy of 85.54\% and 80.04\%, compared with 84.80\% and 78.49\% for GRU. These modest differences do not establish statistical superiority. On generated temporal reorder faults, persistence recall is 58.67\%, exceeding GRU recall of 56.89\%, showing that order sensitivity is not uniquely neural. The implementation provides inspectable forecasts, score calibration, input-sensitivity diagnostics, and reproducible artifacts. Findings are limited to the controlled benchmarks and do not establish production accuracy or autonomous recovery.
+\end{abstract}
+\begin{IEEEkeywords}time-series anomaly detection, causal forecasting, cloud telemetry, score fusion, threshold calibration\end{IEEEkeywords}
+\section{Introduction}
+Operational telemetry combines resource levels and temporal behavior. A high reading may be unusual on its own, whereas a sequence can violate normal dynamics even when every constituent point remains plausible. Anomaly detection therefore depends on what reference behavior a model represents and how its operating threshold is selected \cite{r1}. An application dashboard alone cannot establish either a temporal-learning advantage or reliable incident detection.
+
+Evaluation is especially difficult when source data lack verified incident labels. Synthetic interventions make particular changes observable, but they do not convert an educational dataset into production ground truth. Time-series evaluation protocols can also create misleadingly strong results; prior work identifies problems with point-adjusted scoring \cite{r2}. Here, every tested window receives its own decision without expanding a detection to an entire incident segment.
+
+We study whether causal forecasting provides useful evidence beyond static point models and a simple previous-reading predictor. The contribution is an implemented comparative protocol and an inspectable inference system, not a novel neural architecture. The study makes three contributions: (i) separate chronological model-selection and threshold-calibration periods; (ii) comparisons among seven approaches using identical test windows; and (iii) an order-only control that preserves the multivariate point set, exposing which score functions use temporal order.
+
+The system also supports replay, what-if edits, gradient sensitivity, and distribution-drift inspection. These are operational teaching tools around the evaluated models; they are not additional evidence of detection accuracy. The paper concentrates on the seven-method study and does not combine its scores with the separate convolutional reconstruction demonstration bundled with the application.
+
+\section{Related Work}
+Isolation Forest isolates observations through random partitioning rather than learning a sequence representation \cite{r3}. One-Class SVM estimates a reference support boundary through a kernel expansion \cite{r4}. Both provide useful non-neural controls for telemetry, but a mean of their independent point scores is invariant to a permutation of whole readings within a window. A static autoencoder provides a separate neural point-based control, distinguishing neural reconstruction from temporal conditioning.
+
+GRUs use gated recurrent state to model sequential dependence \cite{r5}. Causal dilated convolutions offer a different route to sequence modeling, with expanding receptive fields and no recurrent transition \cite{r6}. These established architectures motivate the two forecasting models; the current study does not claim to reproduce the broad task comparisons of those works. Persistence is included because the existence of temporal dependence does not imply that a learned neural predictor is necessary.
+
+Calibration ranks are motivated by finite-sample uncertainty methods \cite{r7}, while precision--recall analysis helps interpret prevalence-sensitive results \cite{r8}. Bootstrap resampling offers descriptive sampling summaries \cite{r9}. However, chronological dependence, few reference windows, and shared fault variants limit the guarantees available here. We therefore report ranks, source-family intervals, and seed variation as distinct pieces of evidence rather than a single confidence claim.
+
+\section{Data and Experimental Protocol}
+\subsection{Telemetry and Window Construction}
+Each observation contains CPU utilization (\%), memory utilization (\%), latency (ms), and active sockets. A window X contains twelve consecutive four-feature readings. Source cadence is five minutes; the interval between its first and last reading is 55 minutes. Training windows use stride four, whereas validation, calibration, and test windows use stride twelve. No window crosses a partition boundary or a timestamp gap.
+
+The educational CSV contains 1,500 rows, but its collection provenance and incident labels are not supplied. Training-period median plus or minus six scaled median absolute deviations defines an assumed-reference envelope. A complete window is rejected if any point is outside that envelope; rows are never deleted and joined across missing times. This filtering is an explicit health assumption that can remove difficult behavior and restrict the evaluated distribution.
+
+\subsection{Generated Contextual Dataset}
+A separate 6,000-reading dataset is generated from z(t) = A z(t-1) + $\varepsilon$(t), with independent Gaussian innovations of standard deviation 0.23 per component. The fixed transition matrix is shown below. After 200 warmup readings, states are mapped to physical units using center (40, 50, 35, 150) and scales (7, 6, 9, 20). Generator seed 31415 is fixed. This dataset deliberately contains temporal dependence and must not be described as collected cloud traffic.
+
+\begin{equation*}A=\begin{bmatrix}.88&.07&0&0\\.14&.72&.04&0\\0&.15&.68&.04\\.07&0&.12&.72\end{bmatrix}\end{equation*}
+\subsection{Four Disjoint Chronological Partitions}
+Rows are divided into 60\% training, 15\% validation, 10\% calibration, and 15\% test. Training reference points determine feature means and standard deviations, with a minimum scale of 0.001. These same normalized observations are used by every method. Validation selects neural checkpoints and fusion scaling; calibration sets score thresholds. Test labels select neither weights nor thresholds. Table I reports accepted window counts, which are smaller than row counts because of window length, stride, and filtering.
+
+\begin{table}[t]\caption{Accepted reference windows by chronological partition.}\centering\footnotesize
+\begin{tabular}{lrr}\toprule
+Partition & CSV rows / win. & Generated rows / win.\\\midrule
+Train & 900 / 216 & 3600 / 898\\
+Validation & 225 / 17 & 900 / 75\\
+Calibration & 150 / 12 & 600 / 50\\
+Test & 225 / 17 & 900 / 75\\
+\bottomrule\end{tabular}
+\end{table}
+\subsection{Controlled Faults and Order Probe}
+CPU spikes and memory drifts begin at reading seven. For strengths s in \{0.5, 1.0\}, CPU receives an additive 4$\sigma$CPU s across the final six readings. Memory receives 4$\sigma$RAM times a ramp from 0.1s to s. The $\sigma$ values come from training normalization; percentages are clipped to the closed interval from 0 to 100. Each unchanged reference window and its four amplitude variants are retained as one source family.
+
+The generated-data benchmark adds one contextual variant per family: the final six whole multivariate points are reordered into alternating low/high CPU order. Values and within-point feature relationships remain identical. Static mean point scores must therefore remain unchanged apart from numerical rounding. A reordered sequence is not necessarily statistically implausible, so this controlled label does not imply that every temporal detector should alert. In the unlabelled CSV, the same transformation is only a sensitivity probe and is excluded from labelled accuracy.
+
+The resulting CSV benchmark has 85 windows: 17 assumed-reference windows and 68 amplitude variants. The generated benchmark has 450 windows: 75 references and 375 fault variants, including 75 reorders. Variants sharing a reference window are correlated. Positive-class prevalence is consequently artificial and much higher than many operational incident rates.
+
+\section{Models, Scores, and Calibration}
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{figures/architecture.pdf}\caption{Shared inference structure. Every method uses its own separately calibrated threshold; explanatory outputs do not execute remediation.}\end{figure}
+\subsection{Causal Neural Forecasting}
+The GRU receives four normalized features, maintains sixteen hidden units, and maps each state to four next-reading predictions. It has 1,124 trainable parameters. The TCN projects four inputs to sixteen channels, then applies residual causal convolutions with kernel size three and dilations 1, 2, and 4 before a four-output projection. Left-only padding gives a receptive field of fifteen input positions. It has 2,500 parameters and no future-dependent normalization.
+
+Both predictors process the first eleven readings to predict readings two through twelve. Their window score is the mean squared error over 44 predicted feature values. A target reading is never supplied as an input for its own forecast. Causality tests perturb future inputs and verify that earlier outputs do not change. Different parameter counts prevent a capacity-matched architecture conclusion.
+
+\begin{equation}S_{\mathrm{pred}}(X)=\frac{1}{44}\sum_{t=1}^{11}\left\|\widehat{x}_{t+1}-x_{t+1}\right\|_2^2.\end{equation}
+\subsection{Independent Static and Traditional Controls}
+The static autoencoder is an independently initialized 4--16--2--16--4 multilayer perceptron with ReLU hidden layers and a linear output. Its 230 parameters reconstruct individual normalized points; the score averages squared errors over all twelve readings. It never receives temporal context. Persistence predicts that the next reading equals the previous reading and uses the same prediction-MSE aggregation as the learned forecasters, without fitted weights.
+
+Isolation Forest uses 150 trees. One-Class SVM uses an RBF kernel, gamma=scale and $\nu$=0.05, with a deterministic maximum of 2,000 training points to bound fitting cost. Each classical window score averages negative point support scores; larger values are more unusual. SVM scores may be negative, and $\nu$ is not the threshold-calibrated alert rate. The SVM budget and unequal neural capacities are explicit comparison limitations.
+
+\subsection{Fixed Validation-Scaled Fusion}
+Fusion combines GRU, TCN, Isolation Forest, and One-Class SVM. For component i, validation scores define median mi and width wi equal to the 90th percentile minus mi, floored at 10$^{-8}$. Nonnegative standardized excess scores are combined by their median. This is fixed score fusion, not a supervised fault classifier or learned voting probability.
+
+\begin{equation}e_i(X)=\max\left(0,\frac{S_i(X)-m_i}{w_i}\right),\quad S_F(X)=\operatorname{median}_i e_i(X).\end{equation}
+The fusion receives its own calibration threshold. It can underperform a component when complementary evidence is weak or validation scaling is unstable. Raw scores across methods have different scales and signs; only comparison with a method's own threshold defines its decision. A count of alerting models is descriptive agreement among correlated methods, not an anomaly probability.
+
+\subsection{Training and Threshold Selection}
+Neural models use AdamW with learning rate 0.003, weight decay 0.0001, batch size 128, and gradient-norm clipping at 1. A maximum of 100 epochs and patience fifteen are used; minimum validation MSE selects the checkpoint. Seeds 7, 42, and 2026 vary initialization, minibatch order, and forest randomness on fixed data and partitions. Static-AE and TCN initialization offsets are 101 and 202 relative to the run seed.
+
+For n calibration reference scores sorted increasingly, threshold $\tau$ is the value at rank k = ceil((n+1)(1-$\alpha$)), with $\alpha$=0.1. A window alerts only when its score exceeds $\tau$. With twelve CSV calibration windows the selected rank is twelve; with fifty generated calibration windows it is forty-six. The code rejects an unrealizable rank rather than silently promising an unsupported operating point.
+
+\begin{equation}k=\left\lceil(n+1)(1-\alpha)\right\rceil,\quad \widehat{y}=\mathbb{1}\{S(X)>S_{(k)}\}.\end{equation}
+The rank resembles finite-sample calibration constructions \cite{r7}, but exchangeability is not established for these time series. Consequently, the nominal ten-percent alert budget is not a distribution-free bound on future false alarms. This distinction is material when the calibration sample is small or the data distribution changes.
+
+\section{Results and Analysis}
+\subsection{Metrics and Uncertainty Summaries}
+Precision, recall, F1, balanced accuracy (BA), ROC AUC and average precision are computed from unadjusted window predictions. BA averages sensitivity and specificity. The reference alert rate (RA) is FP/(TN+FP), where negative labels designate experimental reference windows; on the CSV, this is conditional on assumed health rather than verified real-world normality. Precision and F1 depend on the constructed prevalence \cite{r8}.
+
+\begin{equation}\mathrm{BA}=\frac12\left(\frac{TP}{TP+FN}+\frac{TN}{TN+FP}\right).\end{equation}
+Tables II and III give means over the three seeds; BA includes sample standard deviation in percentage points. Persistence and the deterministic SVM can have zero seed variance, which does not imply no uncertainty. Within each fitted run, 400 bootstrap resamples draw entire source families so injected variants stay grouped. The 2.5th--97.5th percentiles describe conditional F1 and BA variation \cite{r9}. Adjacent families can remain dependent, so these are descriptive intervals rather than guaranteed coverage or formal significance tests.
+
+\begin{table}[t]\caption{Educational CSV: three-seed means. BA $\pm$ SD is in percent; RA is reference alert rate.}\centering\footnotesize
+\begin{tabular}{lrrr}\toprule
+Method & BA $\pm$ SD (\%) & F1 & RA (\%)\\\midrule
+GRU & 84.80 $\pm$ 2.36 & 0.919 & 19.61\\
+TCN & 83.82 $\pm$ 0.74 & 0.917 & 21.57\\
+Static AE & 76.23 $\pm$ 11.40 & 0.724 & 5.88\\
+IF & 77.94 $\pm$ 2.21 & 0.793 & 11.76\\
+OCSVM & 83.82 $\pm$ 0.00 & 0.840 & 5.88\\
+Persistence & 52.94 $\pm$ 0.00 & 0.208 & 5.88\\
+Fusion & 85.54 $\pm$ 1.85 & 0.892 & 11.76\\
+\bottomrule\end{tabular}
+\end{table}
+\begin{table}[t]\caption{Generated temporal dynamics: three-seed means. BA $\pm$ SD is in percent; RA is reference alert rate.}\centering\footnotesize
+\begin{tabular}{lrrr}\toprule
+Method & BA $\pm$ SD (\%) & F1 & RA (\%)\\\midrule
+GRU & 78.49 $\pm$ 0.80 & 0.786 & 8.89\\
+TCN & 77.78 $\pm$ 0.56 & 0.787 & 10.67\\
+Static AE & 74.40 $\pm$ 0.35 & 0.691 & 4.44\\
+IF & 57.96 $\pm$ 0.47 & 0.443 & 13.33\\
+OCSVM & 73.87 $\pm$ 0.00 & 0.746 & 13.33\\
+Persistence & 69.60 $\pm$ 0.00 & 0.634 & 8.00\\
+Fusion & 80.04 $\pm$ 0.56 & 0.821 & 11.11\\
+\bottomrule\end{tabular}
+\end{table}
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{figures/balanced_accuracy.pdf}\caption{Balanced accuracy across the fixed three-seed runs. Error bars are sample standard deviations over training seeds, not confidence intervals or independent-dataset uncertainty.}\end{figure}
+\subsection{Aggregate Detection and Alert Tradeoffs}
+On the CSV, fusion reaches 85.54\% mean BA, compared with 84.80\% for GRU and 83.82\% for both TCN and SVM. The gain over GRU is 0.74 percentage points. Fusion RA is 11.76\%, whereas GRU RA is 19.61\%. GRU nevertheless has higher positive-class recall (89.22\% versus 82.84\%) and higher F1 (0.919 versus 0.892). Thus the preferred model depends on the cost of missed faults and reference alerts; the highest BA is not the highest F1.
+
+On generated dynamics, fusion obtains 80.04\% BA, GRU 78.49\%, and TCN 77.78\%. The improvement over GRU is 1.56 percentage points and is not established as statistically significant. The static AE obtains 74.40\%, SVM 73.87\%, persistence 69.60\%, and Isolation Forest 57.96\%. These rankings are properties of the chosen generator, score aggregation and controlled faults, not general rankings of the algorithms.
+
+Observed reference alerts can exceed the nominal calibration budget. The CSV has only seventeen test references, so one changed decision shifts RA by 5.88 percentage points; the corresponding increment is 1.33 points with seventy-five generated references. GRU and TCN CSV RA values of 19.61\% and 21.57\% are therefore reported explicitly rather than hidden behind high positive-class F1.
+
+\subsection{Temporal Order Is Useful but Not Uniquely Neural}
+\begin{table}[t]\caption{Generated-data temporal-reorder recall, averaged over seeds. Static order invariance does not imply zero reference alerts.}\centering\footnotesize
+\begin{tabular}{lr}\toprule
+Method & Reorder recall (\%)\\\midrule
+GRU & 56.89\\
+TCN & 55.11\\
+Static AE & 4.44\\
+IF & 13.33\\
+OCSVM & 13.33\\
+Persistence & 58.67\\
+Fusion & 55.11\\
+\bottomrule\end{tabular}
+\end{table}
+Persistence detects 58.67\% of generated reorder variants, compared with 56.89\% for GRU, 55.11\% for TCN and fusion, 13.33\% for both classical point models, and 4.44\% for static AE. Static detections match their corresponding reference alert behavior because permuting whole points does not change their mean score. Persistence's competitive contextual recall demonstrates that temporal sensitivity is not a uniquely neural capability.
+
+A single reordered example may reduce a temporal model's score or cause no alert. The application intentionally uses a fixed first example rather than selecting a visually impressive test window. The stronger evidence is the complete scenario breakdown and static-invariance control, not a chosen animation. The unlabelled CSV order probe is reported only as score sensitivity and never enters the tables of labelled detection performance.
+
+\section{Implementation and Reproducibility}
+PyTorch checkpoints contain neural weights, training normalization and saved thresholds; fitted classical bundles are stored separately. FastAPI validates exactly twelve finite, nonnegative input readings and bounded percentages. Live comparison reuses the evaluated artifacts, with tests matching live scores to recorded benchmark outputs. Clients remain responsible for chronological order and cadence because the prediction request has no timestamps.
+
+The React interface shows forecasts, model disagreement, ROC/precision--recall curves and seed forecast ranges. Accelerated replay runs fresh backend inference per moving window. An illustrative alert opens after two consecutive threshold exceedances and clears after three scores below 0.8 times threshold. These rules are not separately calibrated incident policies. Removing an injection affects future readings while past edits remain in the window.
+
+What-if comparisons edit a copy of the final six readings and use autograd to differentiate normalized prediction MSE with respect to standardized telemetry, including target values. These local derivatives do not establish causality or root cause. A Population Stability Index monitor requires thirty recent readings and uses an illustrative 0.2 cutoff; it measures distribution change, not labelled accuracy loss. No automatic retraining, shell execution, or recovery verification occurs.
+
+The reproducibility package includes source code, data hashes, the generated CSV, six dataset/seed neural bundles, fitted classical bundles, complete per-window scores, learning curves and protocols. Python 3.9.6, NumPy 1.26.4, PyTorch 2.2.2 and scikit-learn 1.6.1 are recorded for the study. CPU deterministic operations are enabled. Reproduction uses research\_suite.py with seeds 7, 42 and 2026; the source report is research/results.json. No runtime or recovery-time performance claim is inferred from the dashboard.
+
+\section{Threats to Validity and Future Work}
+First, the CSV has unknown collection provenance and unverified normality. Its train-derived envelope narrows the reference population and can remove challenging behavior. Synthetic injections establish knowledge of an edit, not of a real incident. The generated process was intentionally chosen to possess temporal dependence and may favor forecasting. Additional independently sourced, labelled telemetry is required before deployment or external-generalization claims.
+
+Second, three seeds share the same datasets and split. They measure fitting variability rather than independent experimental replications. Training windows overlap, variants share source families, and serial correlation may persist between non-overlapping windows. Cluster resampling addresses the shared-family structure but does not eliminate all dependence. Small calibration/reference counts prevent precise false-alarm estimates. Repeated time-based splits, additional regimes and dependence-aware uncertainty analysis are needed.
+
+Third, neural capacities differ and SVM has a restricted fitting budget. The controls support task-level comparison, not a causal claim that one architecture is intrinsically better. Fusion scaling is a fixed heuristic whose behavior can change under drift. No calibrated forecast intervals, probability of anomaly, formal significance test, real cloud remediation experiment or measured MTTR is supplied. Future work should include capacity-matched baselines, external labels, cost-sensitive evaluation and independent calibration under distribution shift.
+
+\section{Conclusion}
+This controlled study compares causal forecasting, static anomaly detection and fixed score fusion for four-feature telemetry. Separate model-validation and threshold-calibration periods make the decision protocol inspectable. Fusion yields the highest mean BA on the two included benchmarks, with modest gains that do not establish statistical superiority. Persistence's reorder recall and static-invariance controls show why temporal sensitivity must be separated from neural-model novelty. The implemented system provides reproducible artifacts and explainable demonstrations while retaining explicit limits on data provenance, uncertainty and operational claims.
+
+\begin{thebibliography}{9}
+\bibitem{r1}V. Chandola, A. Banerjee, and V. Kumar, ``Anomaly detection: A survey,'' ACM Computing Surveys, vol. 41, no. 3, Art. no. 15, pp. 1--58, 2009, doi: 10.1145/1541880.1541882.
+\bibitem{r2}S. Kim, K. Choi, H.-S. Choi, B. Lee, and S. Yoon, ``Towards a rigorous evaluation of time-series anomaly detection,'' in Proc. AAAI Conf. Artificial Intelligence, vol. 36, no. 7, pp. 7194--7201, 2022, doi: 10.1609/aaai.v36i7.20680.
+\bibitem{r3}F. T. Liu, K. M. Ting, and Z.-H. Zhou, ``Isolation forest,'' in Proc. 8th IEEE Int. Conf. Data Mining, 2008, pp. 413--422, doi: 10.1109/ICDM.2008.17.
+\bibitem{r4}B. Schölkopf, J. C. Platt, J. Shawe-Taylor, A. J. Smola, and R. C. Williamson, ``Estimating the support of a high-dimensional distribution,'' Neural Computation, vol. 13, no. 7, pp. 1443--1471, 2001, doi: 10.1162/089976601750264965.
+\bibitem{r5}K. Cho et al., ``Learning phrase representations using RNN encoder--decoder for statistical machine translation,'' in Proc. EMNLP, 2014, pp. 1724--1734, doi: 10.3115/v1/D14-1179.
+\bibitem{r6}S. Bai, J. Z. Kolter, and V. Koltun, ``An empirical evaluation of generic convolutional and recurrent networks for sequence modeling,'' arXiv:1803.01271, 2018.
+\bibitem{r7}A. N. Angelopoulos and S. Bates, ``A gentle introduction to conformal prediction and distribution-free uncertainty quantification,'' arXiv:2107.07511, 2021, revised 2022.
+\bibitem{r8}T. Saito and M. Rehmsmeier, ``The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets,'' PLoS ONE, vol. 10, no. 3, Art. no. e0118432, 2015, doi: 10.1371/journal.pone.0118432.
+\bibitem{r9}B. Efron, ``Bootstrap methods: Another look at the jackknife,'' Annals of Statistics, vol. 7, no. 1, pp. 1--26, 1979, doi: 10.1214/aos/1176344552.
+\end{thebibliography}
+\end{document}

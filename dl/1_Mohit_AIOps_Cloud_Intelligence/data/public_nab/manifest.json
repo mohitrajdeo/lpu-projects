@@ -1,0 +1,31 @@
+{
+  "dataset": "Numenta Anomaly Benchmark \u2014 fixed three-series realAWSCloudwatch CPU subset",
+  "retrieved_at": "2026-12-06T16:27:03.752046+00:00",
+  "retrieval": "Public raw CSV rows retrieved through the research browser. Every numbered source data row 1\u20134032 was collected without interpolation. Local CSVs normalize line endings; hashes identify these vendored files, not upstream HTTP bytes.",
+  "label_source": "https://raw.githubusercontent.com/numenta/NAB/master/labels/combined_windows.json?raw=1",
+  "labels_sha256": "776bb19d4988dc5746ae3365e532afefc7ff7b1e7bc2a17f29b730be6e770424",
+  "license_source": "https://raw.githubusercontent.com/numenta/NAB/master/LICENSE.txt",
+  "files": {
+    "ec2_cpu_utilization_24ae8d.csv": {
+      "source": "https://raw.githubusercontent.com/numenta/NAB/master/data/realAWSCloudwatch/ec2_cpu_utilization_24ae8d.csv",
+      "normalized_csv_sha256": "ab446fbd8b9f37507eb2fdb06315826d8daeef02e241133ce06e0ee571ba53d9",
+      "rows": 4032,
+      "first_timestamp": "2014-02-14 14:30:00",
+      "last_timestamp": "2014-02-28 14:25:00"
+    },
+    "ec2_cpu_utilization_53ea38.csv": {
+      "source": "https://raw.githubusercontent.com/numenta/NAB/master/data/realAWSCloudwatch/ec2_cpu_utilization_53ea38.csv",
+      "normalized_csv_sha256": "8942e498de7b40f1b4a6d802755592c09b8fb73ce8f658763a09cb9ea1ea94ac",
+      "rows": 4032,
+      "first_timestamp": "2014-02-14 14:30:00",
+      "last_timestamp": "2014-02-28 14:25:00"
+    },
+    "ec2_cpu_utilization_5f5533.csv": {
+      "source": "https://raw.githubusercontent.com/numenta/NAB/master/data/realAWSCloudwatch/ec2_cpu_utilization_5f5533.csv",
+      "normalized_csv_sha256": "01613e6f632d067f11a5dfd40a188b0789752b388d9bc77a398bd06333878a76",
+      "rows": 4032,
+      "first_timestamp": "2014-02-14 14:27:00",
+      "last_timestamp": "2014-02-28 14:22:00"
+    }
+  }
+}
