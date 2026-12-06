@@ -1,0 +1,239 @@
+\documentclass[conference,10pt]{IEEEtran}
+
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\IfFileExists{cite.sty}{\usepackage{cite}}{}
+\usepackage[hyphens]{url}
+\usepackage{microtype}
+
+\newtheorem{proposition}{Proposition}
+% Set to true ONLY after you have run the tail-length/percentile ablation
+% and filled Table III with real numbers.
+\newif\ifablation
+\ablationfalse
+
+\begin{document}
+
+\title{Pooled Versus Per-Stream False-Positive Changes\\Under Threshold Calibration on Public Telemetry}
+
+\author{\IEEEauthorblockN{Akash Choudhary, Mohit Raj Deo, Priyanshu Srivastava,
+Saif Siddique, Shyam Baranwal, and Ujjwal Kumar}
+\IEEEauthorblockA{School of Computer Science and Engineering\\
+Lovely Professional University, Punjab, India\\
+Email: \texttt{akashchoudhary9368@gmail.com, mohitrajdeo16deoghar@gmail.com,}\\
+\texttt{prsrivastava28@gmail.com, saifsiddiqui0009@gmail.com,}\\
+\texttt{baranwal07shyam@gmail.com, soulmortalty1@gmail.com}}
+}
+
+\maketitle
+
+\begin{abstract}
+A threshold change can lower the fleet-wide false-positive rate (FPR) while most monitored streams get worse. We compare fixed and prefix-calibrated thresholds for a rolling z-score and Isolation Forest union on 59 Microsoft cloud telemetry series. The pooled FPR changes by $-1.54$ percentage points, but the equal-stream mean changes by $+7.74$ points, the median by $+1.12$ points, and 39 streams worsen. Three ingress streams, holding 21.18\% of the scored negative samples, supply 83.49\% of all removed false positives, and the reduction costs 431 true positives. A stream-level bootstrap interval for the pooled change, $-10.8$ to $+9.3$ points, includes zero, whereas the interval for the mean excludes it. On 17 NAB AWS streams, ten improve while pooled and mean alert activity rise. We give a paired-count diagnostic that reports pooled, mean and median changes together with the streams driving them, and release it with the archived counts.
+\end{abstract}
+
+\begin{IEEEkeywords}
+anomaly detection, cloud monitoring, threshold calibration, false-positive rate, evaluation
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+A monitoring team considering a threshold change can ask two distinct questions. Will fewer normal samples trigger an alert across the fleet? Will a typical monitored stream see fewer false positives? Long streams carry more weight in the first question, so a rollout decision that uses only that answer can overlook deterioration on many shorter streams. Scoring conventions are already known to change detector rankings \cite{kim2022,tatbul2018,liu2024}; here the observations and labels are held fixed and only the unit of averaging changes.
+
+Our problem is to determine when the two decisions disagree on the same scored observations, and to identify the streams and threshold changes responsible. All analyses are exploratory, run on archived per-stream counts. We make three contributions.
+\begin{itemize}
+\item A paired-count diagnostic that decomposes the pooled change into signed stream contributions, with an exact identity linking it to the equal-stream mean, a sign-reversal condition, and a concentration measure for gross reductions.
+\item A case study on 59 Microsoft series in which the pooled FPR falls while 39 streams worsen. We quantify the accompanying recall loss, the exposure of the dominant streams, and stream-level bootstrap intervals, and show that cutoff direction accounts for most increases by construction.
+\item Two further comparisons (NAB AWS and SMD) that show the diagnostic can return a majority/mean disagreement or full agreement, so a reversal is an outcome to check, not a given.
+\end{itemize}
+
+\section{Related Work}
+
+Time-series benchmark critiques show that scoring choices matter. Point adjustment can over-credit predictions \cite{kim2022}, range-based measures separate coverage and timing \cite{tatbul2018}, and benchmark integrity and metric reliability vary across many datasets \cite{liu2024,wu2023}. These works change how \emph{points} are scored. We keep the point labels fixed and change how \emph{streams} are weighted.
+
+The difference between pooling and per-unit averaging is classical: micro and macro averaging can rank classifiers differently \cite{manning2008,sokolova2009}, and aggregated rates can reverse the direction seen in every subgroup, as in Simpson's paradox \cite{simpson1951,bickel1975}. Our identity makes this effect exact for a paired before/after change and attaches it to named streams.
+
+Threshold calibration on a held-out prefix is standard. Extreme-value methods set thresholds from score tails \cite{siffer2017}, conformal methods give finite-sample false-alarm control under exchangeability \cite{laxhammar2015}, and Isolation Forest \cite{liu2008} exposes a contamination parameter that assumes a clean fit set. Cloud-telemetry comparisons that include the Microsoft series report aggregate scores \cite{islam2026}. We do not propose a new calibration rule; we ask what an aggregate improvement hides.
+
+\section{Paired-Count Diagnostic}
+
+For stream $i$ of $S$, let $n_i$ be the number of eligible samples, $a_i$ and $b_i$ the baseline and candidate alert counts among them, $N=\sum_i n_i$ and $\bar n=N/S$. The paired change in percentage points is
+\begin{equation}
+d_i = 100\,(b_i-a_i)/n_i .
+\end{equation}
+The pooled change, equal-stream change and contribution of stream $i$ are
+\begin{align}
+\Delta_{\mathrm{pool}} &= \sum_i c_i=\frac{\sum_i n_i d_i}{N}, \quad c_i=\frac{100\,(b_i-a_i)}{N}, \\
+\Delta_{\mathrm{mean}} &= \frac{1}{S}\sum_i d_i .
+\end{align}
+The median of the $d_i$ is a third summary with no additive decomposition; it differs in general from the difference of the marginal medians. Writing $\mathrm{Cov}$ for the population covariance over streams,
+\begin{equation}
+\Delta_{\mathrm{pool}}-\Delta_{\mathrm{mean}}=\frac{\mathrm{Cov}(n,d)}{\bar n}.
+\end{equation}
+The two summaries therefore disagree exactly when exposure and change covary.
+
+\begin{proposition}
+Let $D=\sum_i (b_i-a_i)<0$ be the net count change. Omitting stream $j$ makes the pooled change positive if and only if $b_j-a_j<D$, that is, if stream $j$ alone removes more alerts than the net reduction.
+\end{proposition}
+\noindent\emph{Proof.} The count change without $j$ is $D-(b_j-a_j)$, which is positive exactly when $b_j-a_j<D$. \hfill$\square$
+
+For gross removals $R=\sum_{i:\,b_i<a_i}(a_i-b_i)$, the top-$k$ share is the removals from the $k$ streams with the largest reductions divided by $R$. It stays defined when increases and decreases nearly cancel, and is undefined if no stream improves. We pair it with the share of eligible exposure held by the same $k$ streams, because a large share of removals from large streams is expected. Finally, a team that weights the two summaries by $\lambda$ and $1-\lambda$ obtains $\Delta_\lambda=(1-\lambda)\Delta_{\mathrm{pool}}+\lambda\Delta_{\mathrm{mean}}$, which changes sign at $\lambda^\ast=-\Delta_{\mathrm{pool}}/(\Delta_{\mathrm{mean}}-\Delta_{\mathrm{pool}})$; for the Microsoft counts below, $\lambda^\ast=16.6\%$.
+
+\section{Data and Comparisons}
+
+\textbf{Microsoft.} The pinned snapshot of the Cloud Monitoring Dataset \cite{microsoft} contains 60 series with expert labels. The first 20\% of raw rows of each series form a prefix; source order, including duplicate timestamps, is preserved and nonfinite values are omitted. One series has fewer than 50 finite prefix points, leaving 59. The first 80\% of the finite prefix fits a 100-tree univariate Isolation Forest (contamination 0.01, random state 42) and the final 20\% supplies calibration scores. On average the calibration tail holds only about 150 rows (225,445 rows over 60 series). The suffix supplies 176,400 negative and 3,796 positive observations; prefix labels play no role in threshold selection, although the fit and calibration portions contain 543 and 207 positive-labelled points.
+
+The fixed union alerts when the absolute z-score against the preceding 30 samples exceeds 4 or the forest decision score is negative. The calibrated union replaces each component cutoff by its own empirical 99th percentile in that stream's calibration tail. Both use strict exceedance and reuse the same scores on the same suffix.
+
+\textbf{NAB AWS.} The same comparison and chronological split are applied to 17 streams of the Numenta benchmark \cite{ahmad2017}. Samples outside labelled windows have unknown status, so the eligible rate is alert activity, not FPR.
+
+\textbf{SMD.} On the 28 machines of the Server Machine Dataset \cite{su2019} we contrast a full-vector Isolation Forest with a PCA reconstruction detector (95\% variance, 99th-percentile threshold on the last 20\% of training). This changes detector family and does not isolate calibration.
+
+\section{Results}
+
+\subsection{Pooled versus per-stream change}
+
+Table~\ref{tab:summary} summarises the three comparisons and Fig.~\ref{fig:fpr} shows the signed Microsoft changes beside the exposures that weight them. Pooled FPR falls from 16.76\% to 15.22\% (29,570 to 26,855 false positives), true positives fall from 2,665 to 2,234 (pooled recall 70.21\% to 58.85\%), yet the equal-stream mean rises from 7.47\% to 15.22\%. The two 15.22\% values are a coincidence (15.2239\% pooled versus 15.2171\% mean).
+
+\begin{table}[!t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.15}
+\caption{Percentage-point changes by dataset. Last column: increased / decreased / tied streams.}
+\label{tab:summary}
+\begin{tabular}{lcccc}
+\toprule
+Comparison & Pooled & Mean & Median & R / F / T \\
+\midrule
+Microsoft, fixed to tail-99 & $-1.54$ & $+7.74$ & $+1.12$ & 39 / 18 / 2 \\
+NAB AWS, fixed to tail-99 & $+0.68$ & $+0.86$ & $-0.09$ & 6 / 10 / 1 \\
+SMD, IF to PCA & $+17.58$ & $+16.93$ & $+12.73$ & 20 / 8 / 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[!t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.84\textwidth,height=3.5cm,scale only axis,
+xmin=0,xmax=60,xtick={1,10,20,30,40,50,59},tick label style={font=\scriptsize},
+title style={font=\footnotesize},title={Change in false-positive rate (percentage points)},ymin=-50,ymax=100,xticklabels=\empty,ymajorgrids,grid style={gray!20}]
+\addplot+[ycomb,mark=*,mark size=0.7pt,thick,teal] coordinates {(1,-40.328467) (2,-37.326389) (3,-32.352941) (4,-30.932169) (5,-23.991559) (6,-12.591241) (7,-8.905380) (8,-8.120265) (9,-5.561862) (10,-3.713299) (11,-3.185841) (12,-1.626401) (13,-1.265823) (14,-0.923788) (15,-0.891266) (16,-0.780234) (17,-0.597610) (18,-0.421941) (19,0.000000) (20,0.000000) (21,0.023674) (22,0.202840) (23,0.225989) (24,0.300300) (25,0.337838) (26,0.469484) (27,0.473485) (28,0.810185) (29,1.065719) (30,1.123596) (31,1.443299) (32,1.807229) (33,2.328289) (34,2.378877) (35,2.460457) (36,3.303303) (37,3.643725) (38,3.842049) (39,6.197414) (40,6.574029) (41,7.309645) (42,13.194444) (43,13.368056) (44,18.063315) (45,18.402778) (46,18.421053) (47,19.270833) (48,20.614828) (49,20.802920) (50,20.833333) (51,21.006944) (52,29.850746) (53,40.451389) (54,45.008757) (55,45.434351) (56,45.833333) (57,64.785553) (58,84.330986) (59,84.330986)};
+\end{axis}
+\end{tikzpicture}
+
+\vspace{4pt}
+
+\begin{tikzpicture}
+\begin{axis}[width=0.84\textwidth,height=3.5cm,scale only axis,
+xmin=0,xmax=60,xtick={1,10,20,30,40,50,59},tick label style={font=\scriptsize},
+title style={font=\footnotesize},title={Negative-labelled test samples (thousands)},ymin=0,ymax=18,xlabel={Series rank by change in false-positive rate},ymajorgrids,grid style={gray!20}]
+\addplot+[ycomb,mark=*,mark size=0.7pt,thick,teal] coordinates {(1,0.548000) (2,12.672000) (3,0.544000) (4,12.369000) (5,12.321000) (6,0.548000) (7,0.539000) (8,12.672000) (9,0.881000) (10,11.580000) (11,0.565000) (12,12.666000) (13,0.474000) (14,0.866000) (15,0.561000) (16,0.769000) (17,0.502000) (18,0.474000) (19,0.562000) (20,0.503000) (21,12.672000) (22,0.986000) (23,0.885000) (24,0.999000) (25,0.888000) (26,0.426000) (27,12.672000) (28,0.864000) (29,0.563000) (30,0.445000) (31,0.970000) (32,0.830000) (33,0.859000) (34,16.058000) (35,0.569000) (36,0.999000) (37,0.247000) (38,0.937000) (39,4.873000) (40,12.306000) (41,0.985000) (42,0.576000) (43,0.576000) (44,0.537000) (45,0.576000) (46,0.570000) (47,0.576000) (48,0.553000) (49,0.548000) (50,0.576000) (51,0.576000) (52,0.737000) (53,0.576000) (54,0.571000) (55,12.605000) (56,0.576000) (57,0.886000) (58,0.568000) (59,0.568000)};
+\end{axis}
+\end{tikzpicture}
+\caption{All 59 Microsoft series ordered by paired FPR change. The lower panel shows the negative-labelled test samples used to weight the same series in the pooled estimate. A positive change means more false positives after calibration.}
+\label{fig:fpr}
+\end{figure*}
+
+Across the 59 streams, 39 rise, 18 fall and two tie. Excluding ties, an exact two-sided sign test gives $p=0.0075$ under independent, equally likely directions; because streams share metric families and infrastructure this is a sensitivity calculation, not a population claim. A bootstrap over streams (10{,}000 resamples) gives 95\% intervals of $[-10.8,+9.3]$ for the pooled change, $[+1.9,+13.9]$ for the mean and $[+0.2,+3.6]$ for the median. The pooled reduction is therefore not distinguishable from zero at the stream level, while the per-stream deterioration is. Weighting the two summaries equally already gives a positive verdict, since $\lambda^\ast=16.6\%$.
+
+\subsection{Concentration and exposure}
+
+Ingress-03, -04 and -05 remove 4,730, 3,826 and 2,956 false positives, together 11,512 of the 13,788 gross reductions (83.49\%). These three streams hold 37,362 of the 176,400 scored negative samples (21.18\%), so their share of removals is about four times their share of exposure. By Proposition~1, omitting ingress-03 alone moves the net count change from $-2{,}715$ to $+2{,}015$. Direction varies even among high-volume streams: Ingress-02 adds 5,727 false positives, the largest increase. Removing all five ingress streams gives a pooled change of $+1.98$ points; removing the 23 middle-tier latency streams, of which 17 worsen with median $+18.40$ points, gives $-3.03$. Spearman correlations of the paired change with scored length, scored prevalence, tail length and tail anomaly fraction are $-0.144$, $-0.292$, $-0.200$ and $-0.061$, all weak and domain-mixed.
+
+\subsection{Cutoff direction and detector component}
+
+Table~\ref{tab:cutoff} groups streams by how the calibrated cutoffs moved. With strict exceedance on identical scores, lowering or keeping both cutoffs yields a superset of the old alerts, so those 44 streams can only gain alerts, and raising both can only lose them. This is an identity, not an explanation: it accounts for 29 of the 39 increases and for none of the question of \emph{why} so many calibration tails produced permissive cutoffs. The remaining ten increases occur on streams whose cutoffs moved in opposite directions.
+
+\begin{table}[!t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.15}
+\caption{Microsoft streams grouped by calibrated cutoffs relative to fixed cutoffs.}
+\label{tab:cutoff}
+\begin{tabular}{lcccc}
+\toprule
+Cutoff movement & Streams & R / F / T & Median $\Delta$ & Net FP \\
+\midrule
+Both no higher & 30 & 29 / 0 / 1 & $+18.23$ & $+10{,}900$ \\
+Both no lower & 14 & 0 / 13 / 1 & $-3.45$ & $-5{,}872$ \\
+Opposite & 15 & 10 / 5 / 0 & $+0.30$ & $-7{,}743$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Per component, rolling z alone raises pooled FPR by 4.05 points (mean +3.78, median +0.47), while the forest alone lowers it by 5.36 points but raises the mean by 5.16 and the median by 1.24. The forest removes 9,452 false-positive samples and rolling z adds 6,737 samples beyond those, leaving the net $-2{,}715$. The reversal is therefore already present in a single component; the OR rule changes its size only.
+
+\ifablation
+\subsection{Sensitivity to tail length and percentile}
+Table~\ref{tab:ablation} repeats the diagnostic while varying the calibration-tail fraction and percentile, and once with oracle-clean tails.
+\begin{table}[!t]\centering\footnotesize
+\caption{Sensitivity of the reversal to calibration choices (fill from your runs).}
+\label{tab:ablation}
+\begin{tabular}{lcccc}
+\toprule
+Setting & Worse & Pooled & Mean & Median \\
+\midrule
+Tail 5\%, p99 & -- & -- & -- & -- \\
+Tail 20\%, p99 (primary) & 39 & $-$1.54 & +7.74 & +1.12 \\
+Tail 40\%, p99 & -- & -- & -- & -- \\
+Tail 20\%, p95 & -- & -- & -- & -- \\
+Tail 20\%, p99.5 & -- & -- & -- & -- \\
+Tail 20\%, p99, oracle-clean & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+\fi
+
+\section{Implications and Limitations}
+
+For each proposed threshold change, report the pooled, mean and median paired changes with stream-level intervals; name the largest contributors in each direction; give the top-three share of gross reductions beside their exposure share; and publish rise/fall/tie counts and recall cost. Here a reviewer would see at once that the three streams behind the pooled gain hold about a fifth of the exposure, that 431 true positives were lost, and that the pooled interval spans zero. Tick counts are not operator notifications, and a count audit cannot measure alert duration or delay.
+
+The study has clear limits. A reversal appears only on Microsoft; NAB shows a majority/mean disagreement and SMD shows agreement, so no reversal frequency can be estimated. The 99th percentile of a calibration tail of about 150 rows is set by its one or two largest values, and FPRs of 15--17\% far exceed that nominal 1\%, which is consistent with a prefix-to-suffix shift. We did not test this mechanism: it needs raw scores under other tail lengths, percentiles and contamination-free tails. Series are correlated, labels are incomplete, and the secondary datasets have different endpoints or policy contrasts. Generalisation requires a prospectively specified comparison on new workloads.
+
+\section{Artifacts}
+
+Paired-count code, the three input artifacts, per-stream and domain outputs, and an offline reproduction command are available at \url{https://github.com/mohitrajdeo/lpu-projects/tree/d57356b12bb8c989f14bb8a80d0aa0edb5a151bb/capstone}. The results above use the archived count files.
+
+\section{Conclusion}
+
+A fleet-wide reduction of 2,715 false-positive samples coincided with higher FPR on 39 of 59 Microsoft streams, a pooled interval that spans zero, and 431 lost true positives. Cutoff direction accounts for most individual increases by construction, while three streams holding a fifth of the exposure supply most gross reductions. Reporting pooled, mean and median changes with their contributors exposes such outcomes before a rollout decision.
+
+\begin{thebibliography}{15}
+\sloppy
+
+\bibitem{kim2022} S. Kim, K. Choi, H.-S. Choi, B. Lee, and S. Yoon, ``Towards a rigorous evaluation of time-series anomaly detection,'' in \emph{Proc. AAAI Conf. Artif. Intell.}, vol. 36, 2022, pp. 7194--7201.
+
+\bibitem{tatbul2018} N. Tatbul, T. J. Lee, S. Zdonik, M. Alam, and J. Gottschlich, ``Precision and recall for time series,'' in \emph{Adv. Neural Inf. Process. Syst.}, vol. 31, 2018.
+
+\bibitem{liu2024} Q. Liu and J. Paparrizos, ``The elephant in the room: Towards a reliable time-series anomaly detection benchmark,'' in \emph{Adv. Neural Inf. Process. Syst.}, vol. 37, 2024.
+
+\bibitem{wu2023} R. Wu and E. J. Keogh, ``Current time series anomaly detection benchmarks are flawed and are creating the illusion of progress,'' \emph{IEEE Trans. Knowl. Data Eng.}, vol. 35, no. 3, pp. 2421--2429, 2023.
+
+\bibitem{manning2008} C. D. Manning, P. Raghavan, and H. Sch\"utze, \emph{Introduction to Information Retrieval}. Cambridge, U.K.: Cambridge Univ. Press, 2008.
+
+\bibitem{sokolova2009} M. Sokolova and G. Lapalme, ``A systematic analysis of performance measures for classification tasks,'' \emph{Inf. Process. Manage.}, vol. 45, no. 4, pp. 427--437, 2009.
+
+\bibitem{simpson1951} E. H. Simpson, ``The interpretation of interaction in contingency tables,'' \emph{J. Roy. Statist. Soc. B}, vol. 13, no. 2, pp. 238--241, 1951.
+
+\bibitem{bickel1975} P. J. Bickel, E. A. Hammel, and J. W. O'Connell, ``Sex bias in graduate admissions: Data from Berkeley,'' \emph{Science}, vol. 187, no. 4175, pp. 398--404, 1975.
+
+\bibitem{siffer2017} A. Siffer, P.-A. Fouque, A. Termier, and C. Largou\"et, ``Anomaly detection in streams with extreme value theory,'' in \emph{Proc. 23rd ACM SIGKDD Int. Conf. Knowl. Discovery Data Mining}, 2017, pp. 1067--1075.
+
+\bibitem{laxhammar2015} R. Laxhammar and G. Falkman, ``Inductive conformal anomaly detection for sequential detection of anomalous sub-trajectories,'' \emph{Ann. Math. Artif. Intell.}, vol. 74, no. 1--2, pp. 67--94, 2015.
+
+\bibitem{liu2008} F. T. Liu, K. M. Ting, and Z.-H. Zhou, ``Isolation forest,'' in \emph{Proc. 8th IEEE Int. Conf. Data Mining}, 2008, pp. 413--422.
+
+\bibitem{islam2026} M. S. Islam and A. Miranskyy, ``Benchmarking anomaly detection across heterogeneous cloud telemetry datasets,'' 2026, arXiv:2602.13288.
+
+\bibitem{microsoft} Microsoft, ``Cloud Monitoring Dataset,'' GitHub, rev. 6a07a53c2fac495fb6831811df4c980d6c04bd10. [Online]. Available: \url{https://github.com/microsoft/cloud-monitoring-dataset}
+
+\bibitem{ahmad2017} S. Ahmad, A. Lavin, S. Purdy, and Z. Agha, ``Unsupervised real-time anomaly detection for streaming data,'' \emph{Neurocomputing}, vol. 262, pp. 134--147, 2017.
+
+\bibitem{su2019} Y. Su, Y. Zhao, C. Niu, R. Liu, W. Sun, and D. Pei, ``Robust anomaly detection for multivariate time series through stochastic recurrent neural network,'' in \emph{Proc. 25th ACM SIGKDD Int. Conf. Knowl. Discovery Data Mining}, 2019, pp. 2828--2837.
+
+\end{thebibliography}
+\end{document}

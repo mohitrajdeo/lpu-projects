@@ -1,0 +1,111 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[top=0.85in, bottom=0.85in, left=0.9in, right=0.9in]{geometry}
+\usepackage{setspace}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric}
+\usepackage[hidelinks]{hyperref}
+
+\onehalfspacing
+
+\begin{document}
+
+\begin{center}
+{\fontsize{16}{20}\selectfont \textbf{Capstone Project: Work Breakdown, Priority Ranking \& 2-Month Workflow}}\\[0.08in]
+{\fontsize{11}{14}\selectfont \textit{Pooled Versus Per-Stream False-Positive Changes Under Threshold Calibration on Public Telemetry}}\\[0.06in]
+{\small School of Computer Science and Engineering, Lovely Professional University}
+\end{center}
+\noindent\rule{\textwidth}{0.6pt}
+
+\section{Priority Ranking: Most Important to Least Important}
+
+\begin{enumerate}[leftmargin=0.35in]
+    \item \textbf{Priority 1 (Most Important) --- Core Research Finding \& IEEE Paper:}\\
+    \texttt{IEEE\_Pooled\_vs\_PerStream\_FPR\_Telemetry.pdf} proves that a fleet-wide (pooled) false-positive rate (FPR) reduction can hide widespread per-stream deterioration. On 59 Microsoft Cloud Monitoring streams, pooled FPR drops $-1.54$~pp ($16.76\% \to 15.22\%$, removing 2,715 FPs), yet \textbf{39 of 59 streams worsen} (mean $+7.74$~pp, median $+1.12$~pp, sign test $p = 0.0075$) and \textbf{431 true positives are lost} (recall $70.21\% \to 58.85\%$). Three streams (\texttt{ingress-03}, \texttt{-04}, \texttt{-05}) supply $83.49\%$ of gross removals while holding $21.18\%$ of exposure. Exact identity: $\Delta_{\text{pool}} - \Delta_{\text{mean}} = \text{Cov}(n, d) / \bar{n}$.
+
+    \item \textbf{Priority 2 --- Formal LPU Capstone Project Report (\texttt{LPU\_Capstone\_Project\_Report.pdf} \& \texttt{project\_report.md}):}
+    Full academic report structured in the LPU spiral-bound format (Title Page, Declaration, Certificate, Acknowledgement, Table of Contents, Chapters 1--4, References).
+
+    \item \textbf{Priority 3 --- 14-Slide Presentation Deck (\texttt{capstone\_presentation.pptx}):}
+    Viva/defense presentation covering Title, Overview, Motivation, Objectives, Methodology, Data \& Detectors, 3 Results slides, Contributions, Expertise, Work Division, Limitations/Conclusion, and Thank You.
+
+    \item \textbf{Priority 4 --- 2-Month (8-Week) Work Division (\texttt{team\_work\_division.md}):}
+    Documents the 360 person-hours across 6 team members and 8 weekly deliverables.
+
+    \item \textbf{Priority 5 (Least Important for Viva) --- Publication \& Submission Helpers:}
+    \texttt{paper\_submission\_template.md}, \texttt{free\_publication\_options.md}, and \texttt{iccsa\_workshop\_choices.md} for post-capstone journal/conference submission.
+\end{enumerate}
+
+\section{Two-Month (8-Week) Project Workflow}
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[
+    node distance=0.18in,
+    wk/.style={rectangle, draw=black, thick, rounded corners=2pt, text width=6.1in, align=left, inner sep=5pt, font=\footnotesize},
+    arrow/.style={-{Stealth[length=2mm]}, thick}
+]
+\node[wk] (w1) {\textbf{Week 1 -- Literature Survey \& Topic Finalization (50 hrs):} Survey 15 papers (scoring critiques, micro/macro averaging, Simpson's paradox, EVT/conformal, cloud benchmarks); finalize problem statement.};
+\node[wk, below of=w1, yshift=-0.26in] (w2) {\textbf{Week 2 -- Data Acquisition \& Preprocessing (44 hrs):} Download Microsoft (59/60), NAB AWS (17), SMD (28); apply chronological prefix/suffix splits and nonfinite filtering.};
+\node[wk, below of=w2, yshift=-0.26in] (w3) {\textbf{Week 3 -- Baseline Detector Implementation (44 hrs):} Implement rolling z-score ($|z|>4$, 30-sample window) and 100-tree Isolation Forest (fixed union).};
+\node[wk, below of=w3, yshift=-0.26in] (w4) {\textbf{Week 4 -- Threshold Calibration Experiments (44 hrs):} Run prefix-tail 99th-percentile calibration across all 59 Microsoft streams.};
+\node[wk, below of=w4, yshift=-0.26in] (w5) {\textbf{Week 5 -- Paired-Count Diagnostic \& Statistics (44 hrs):} Derive covariance identity \& Proposition 1; run 10,000-resample stream bootstrap \& exact sign test ($p=0.0075$).};
+\node[wk, below of=w5, yshift=-0.26in] (w6) {\textbf{Week 6 -- Cross-Dataset Validation (46 hrs):} Validate on NAB AWS (17 streams) and SMD (28 machines, Isolation Forest vs.\ 95\%-variance PCA).};
+\node[wk, below of=w6, yshift=-0.26in] (w7) {\textbf{Week 7 -- Figures, Tables \& First Draft (48 hrs):} Generate \texttt{pgfplots} figures and result tables; verify all numbers; draft full manuscript.};
+\node[wk, below of=w7, yshift=-0.26in] (w8) {\textbf{Week 8 -- Revision, IEEE Formatting \& Submission (40 hrs):} Finalize IEEEtran PDF, GitHub reproducible artifact repo, 14-slide PPTX, and LPU capstone report.};
+
+\draw[arrow] (w1) -- (w2);
+\draw[arrow] (w2) -- (w3);
+\draw[arrow] (w3) -- (w4);
+\draw[arrow] (w4) -- (w5);
+\draw[arrow] (w5) -- (w6);
+\draw[arrow] (w6) -- (w7);
+\draw[arrow] (w7) -- (w8);
+\end{tikzpicture}
+\caption{Two-month (8-week) workflow from literature survey to final submission.}
+\end{figure}
+
+\clearpage
+\section{Individual Team Member Topics, Roles \& Hours (360 Hours Total)}
+
+\begin{table}[h!]
+\centering
+\footnotesize
+\begin{tabular}{p{1.2in} c p{4.2in}}
+\toprule
+\textbf{Team Member} & \textbf{Hours (\%)} & \textbf{Exact Topics \& Work Owned} \\
+\midrule
+Mohit Raj Deo & 74 (20.6\%) & Problem formulation; derived paired-count identity ($\Delta_{\text{pool}}-\Delta_{\text{mean}}=\text{Cov}(n,d)/\bar{n}$), Proposition 1, top-$k$ share, and $\lambda^*$; experiment design; bootstrap/sign tests; GitHub artifact repository. \\
+\addlinespace
+Saif Siddique & 66 (18.3\%) & Result tables and \texttt{pgfplots} figures; 10,000-resample stream-level bootstrap CIs ($[-10.8,+9.3]$ pooled vs.\ $[+1.9,+13.9]$ mean); Spearman correlations; verification of all numbers. \\
+\addlinespace
+Ujjwal Kumar & 62 (17.2\%) & Abstract and manuscript drafting across all sections; \texttt{IEEEtran} formatting; proofreading; submission packages and templates. \\
+\addlinespace
+Priyanshu Srivastava & 60 (16.7\%) & Rolling z-score (30-sample window) and 100-tree Isolation Forest; 99th-percentile prefix-tail calibration; cutoff-direction grouping (both no higher / both no lower / opposite). \\
+\addlinespace
+Akash Choudhary & 54 (15.0\%) & Microsoft, NAB AWS, and SMD dataset acquisition; chronological prefix--suffix splits (80\% fit / 20\% calibration); nonfinite filtering; eligibility counts. \\
+\addlinespace
+Shyam Baranwal & 44 (12.2\%) & Literature survey (15 key papers on scoring critique, micro/macro averaging, Simpson's paradox, EVT/conformal calibration, cloud benchmarks); bibliography. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Six Fields of Expertise Developed}
+
+\begin{enumerate}[leftmargin=0.35in]
+    \item \textbf{Time-Series Anomaly Detection:} Built rolling z-score and Isolation Forest detectors; handled streaming scores, duplicate timestamps, and 30-sample windows.
+    \item \textbf{Threshold Calibration \& Extreme-Value Methods:} Designed prefix-based empirical 99th-percentile calibration; compared fixed vs.\ calibrated thresholds under strict exceedance.
+    \item \textbf{Unsupervised Machine Learning:} Trained 100-tree Isolation Forest (contamination 0.01) and PCA reconstruction detector (95\% variance) across three datasets.
+    \item \textbf{Evaluation Metrics \& Aggregation Theory:} Analyzed FPR, recall loss (431 TPs lost), micro vs.\ macro averaging, and Simpson's-paradox-style reversals via the exact covariance identity.
+    \item \textbf{Statistical Inference \& Significance Testing:} Executed 10,000-resample stream-level bootstrap, exact two-sided sign test ($p = 0.0075$), Spearman rank correlations, and sensitivity checks.
+    \item \textbf{Data Engineering \& Reproducible Research:} Preprocessed $59 + 17 + 28 = 104$ telemetry streams, archived paired-count artifacts, and published an offline reproduction command on GitHub.
+\end{enumerate}
+
+\end{document}
