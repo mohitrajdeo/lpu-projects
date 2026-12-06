@@ -141,9 +141,9 @@ See `team_work_division.md` for the complete week-by-week schedule. Summary:
 | Mohit Raj Deo | Study design, paired-count diagnostic, statistics, repository/artifacts |
 | Akash Choudhary | Data acquisition, preprocessing, prefix/suffix splits |
 | Saif Siddique | Results analysis, figures, tables, bootstrap |
-| Ujjwal Kumar | Paper writing, editing, formatting, submission |
+| Ujjwal Kumar | Detector implementation, ML models (Isolation Forest, PCA), calibration experiments |
 | Shyam Baranwal | Literature review, related work, references |
-| Priyanshu Srivastava | Detector implementation, calibration experiments |
+| Priyanshu Srivastava | Paper writing, editing, formatting, submission |
 
 ## 10. Implications and Limitations
 

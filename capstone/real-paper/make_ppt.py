@@ -279,9 +279,9 @@ bullets(s, [
 ], y=4.6, size=16.5, gap=10)
 notes(s, "Saif: Compare Microsoft vs NAB AWS vs SMD.")
 
-# ---- Slide 13 (Ujjwal 1) ----
+# ---- Slide 13 (Priyanshu 1) ----
 s = prs.slides.add_slide(BLANK)
-header(s, "Key Contributions & Pre-Rollout Audit Protocol", presenter="Ujjwal Kumar")
+header(s, "Key Contributions & Pre-Rollout Audit Protocol", presenter="Priyanshu Srivastava")
 bullets(s, [
     ("1. Paired-Count Diagnostic:", "Exact identity linking pooled & mean summaries, Proposition 1 sign-reversal condition, and top-k removal share."),
     ("2. Empirical Reversal Case Study:", "Demonstrated −1.54 pp pooled drop vs. +7.74 pp per-stream rise and 431 lost TPs on Microsoft telemetry."),
@@ -291,9 +291,9 @@ bullets(s, [
 ], size=16.5, gap=11)
 notes(s, "Ujjwal: Summarize contributions and the pre-rollout audit checklist.")
 
-# ---- Slide 14 (Ujjwal 2) ----
+# ---- Slide 14 (Priyanshu 2) ----
 s = prs.slides.add_slide(BLANK)
-header(s, "Six Areas of Expertise Developed", presenter="Ujjwal Kumar")
+header(s, "Six Areas of Expertise Developed", presenter="Priyanshu Srivastava")
 table(s,
       ["#", "Field of Expertise", "Applied in This Project"],
       [
@@ -306,18 +306,18 @@ table(s,
       ], col_widths=[0.6, 4.0, 7.5], font_size=13.5)
 notes(s, "Ujjwal: Connect the project to the 6 core competencies.")
 
-# ---- Slide 15 (Ujjwal 3) ----
+# ---- Slide 15 (Priyanshu 3) ----
 s = prs.slides.add_slide(BLANK)
-header(s, "12-Week Project Roadmap & Team Topics", presenter="Ujjwal Kumar")
+header(s, "12-Week Project Roadmap & Team Topics", presenter="Priyanshu Srivastava")
 table(s,
       ["Team Member", "Primary Role & Topics Owned"],
       [
           ["Mohit Raj Deo", "Study design, paired-count diagnostic & propositions, sign test, GitHub repository"],
           ["Akash Choudhary", "Data acquisition (Microsoft, NAB, SMD), cleaning, chronological prefix/suffix splits"],
           ["Saif Siddique", "Results analysis, pgfplots/matplotlib figures, tables, 10,000-resample bootstrap"],
-          ["Ujjwal Kumar", "Abstract, manuscript drafting, IEEEtran formatting, proofreading, submission"],
+          ["Ujjwal Kumar", "Rolling z-score, 100-tree Isolation Forest, PCA (95% var.), tail-99 calibration, cutoffs"],
           ["Shyam Baranwal", "Literature survey (15 papers), related work, limitations, bibliography"],
-          ["Priyanshu Srivastava", "Rolling z-score, 100-tree Isolation Forest, 99th-percentile calibration, cutoff grouping"],
+          ["Priyanshu Srivastava", "Abstract, manuscript drafting, IEEEtran formatting, proofreading, submission"],
       ], x=0.6, y=1.75, w=8.3, col_widths=[2.7, 5.6], font_size=13)
 textbox(s, 9.2, 1.75, 3.6, 0.4, "12-Week Milestones", size=15, color=BLUE, bold=True)
 textbox(s, 9.2, 2.2, 3.6, 4.5,
@@ -348,9 +348,9 @@ bullets(s, [
 ], size=16.5, gap=13)
 notes(s, "Shyam: Cover the honest limitations and future directions.")
 
-# ---- Slide 18 (Priyanshu 1) ----
+# ---- Slide 18 (Ujjwal 1) ----
 s = prs.slides.add_slide(BLANK)
-header(s, "Detectors & Threshold Calibration Mechanics", presenter="Priyanshu Srivastava")
+header(s, "ML Detectors & Threshold Calibration Mechanics", presenter="Ujjwal Kumar")
 bullets(s, [
     ("Fixed Union (Baseline):", "Alert when |z-score| > 4 (preceding 30 samples) OR Isolation Forest decision score < 0."),
     ("Isolation Forest Config:", "100 trees, contamination 0.01, random_state = 42, trained on the 80% fit portion of the prefix."),
@@ -359,9 +359,9 @@ bullets(s, [
 ], size=17, gap=13)
 notes(s, "Priyanshu: Explain the detector hyperparameters and calibration rules.")
 
-# ---- Slide 19 (Priyanshu 2) ----
+# ---- Slide 19 (Ujjwal 2) ----
 s = prs.slides.add_slide(BLANK)
-header(s, "Cutoff-Direction Grouping & Component Breakdown", presenter="Priyanshu Srivastava")
+header(s, "Cutoff-Direction Grouping & Component Breakdown", presenter="Ujjwal Kumar")
 s.shapes.add_picture(os.path.join(FIG_DIR, "fig4_cutoff_direction.png"), Inches(0.55), Inches(1.65), width=Inches(6.9))
 bullets(s, [
     ("Both No Higher (30 streams):", "29 rise, 0 fall, 1 tie; +10,900 net FPs. Lowering both cutoffs can only gain alerts."),
@@ -371,9 +371,9 @@ bullets(s, [
 ], x=7.65, y=1.7, w=5.2, size=15, gap=11)
 notes(s, "Priyanshu: Explain the cutoff-direction chart and single-component reversal.")
 
-# ---- Slide 20 (Priyanshu 3) ----
+# ---- Slide 20 (Ujjwal 3) ----
 s = prs.slides.add_slide(BLANK)
-header(s, "Verification Suite & Reproducibility", presenter="Priyanshu Srivastava")
+header(s, "Verification Suite & Reproducibility", presenter="Ujjwal Kumar")
 table(s,
       ["Verification Check", "Scope & Condition", "Outcome"],
       [

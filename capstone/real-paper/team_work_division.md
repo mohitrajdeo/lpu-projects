@@ -6,9 +6,9 @@ Project: Pooled Versus Per-Stream False-Positive Changes Under Threshold Calibra
 1. Mohit Raj Deo — Study design, diagnostics, statistics, repository
 2. Akash Choudhary — Data pipeline & preprocessing
 3. Saif Siddique — Results, figures & tables, bootstrap
-4. Ujjwal Kumar — Writing, formatting & submission
+4. Ujjwal Kumar — Detector implementation & calibration (ML)
 5. Shyam Baranwal — Literature review & references
-6. Priyanshu Srivastava — Detector implementation & calibration
+6. Priyanshu Srivastava — Writing, formatting & submission
 
 ---
 
@@ -18,12 +18,12 @@ Project: Pooled Versus Per-Stream False-Positive Changes Under Threshold Calibra
 |---|---|---|
 | 1 | Literature survey, topic finalization | Shyam Baranwal, Mohit Raj Deo, Ujjwal Kumar, Akash Choudhary, Saif Siddique, Priyanshu Srivastava |
 | 2 | Data acquisition & preprocessing | Akash Choudhary, Mohit Raj Deo, Priyanshu Srivastava, Saif Siddique, Ujjwal Kumar, Shyam Baranwal |
-| 3 | Detector implementation (z-score, IF) | Priyanshu Srivastava, Akash Choudhary, Mohit Raj Deo, Saif Siddique, Ujjwal Kumar, Shyam Baranwal |
-| 4 | Threshold calibration experiments | Priyanshu Srivastava, Mohit Raj Deo, Saif Siddique, Akash Choudhary, Ujjwal Kumar, Shyam Baranwal |
-| 5 | Paired-count diagnostic & statistics | Mohit Raj Deo, Saif Siddique, Priyanshu Srivastava, Ujjwal Kumar, Akash Choudhary, Shyam Baranwal |
-| 6 | NAB AWS & SMD validation runs | Akash Choudhary, Saif Siddique, Mohit Raj Deo, Priyanshu Srivastava, Ujjwal Kumar, Shyam Baranwal |
-| 7 | Figures, tables, first paper draft | Ujjwal Kumar, Saif Siddique, Mohit Raj Deo, Shyam Baranwal, Akash Choudhary, Priyanshu Srivastava |
-| 8 | Revision, IEEE formatting, submission | Ujjwal Kumar, Shyam Baranwal, Mohit Raj Deo, Saif Siddique, Akash Choudhary, Priyanshu Srivastava |
+| 3 | Detector implementation (z-score, IF) | Ujjwal Kumar, Akash Choudhary, Mohit Raj Deo, Saif Siddique, Priyanshu Srivastava, Shyam Baranwal |
+| 4 | Threshold calibration experiments | Ujjwal Kumar, Mohit Raj Deo, Saif Siddique, Akash Choudhary, Priyanshu Srivastava, Shyam Baranwal |
+| 5 | Paired-count diagnostic & statistics | Mohit Raj Deo, Saif Siddique, Ujjwal Kumar, Priyanshu Srivastava, Akash Choudhary, Shyam Baranwal |
+| 6 | NAB AWS & SMD validation runs | Akash Choudhary, Saif Siddique, Mohit Raj Deo, Ujjwal Kumar, Priyanshu Srivastava, Shyam Baranwal |
+| 7 | Figures, tables, first paper draft | Priyanshu Srivastava, Saif Siddique, Mohit Raj Deo, Shyam Baranwal, Akash Choudhary, Ujjwal Kumar |
+| 8 | Revision, IEEE formatting, submission | Priyanshu Srivastava, Shyam Baranwal, Mohit Raj Deo, Saif Siddique, Akash Choudhary, Ujjwal Kumar |
 
 ## Individual topics and responsibilities
 
@@ -32,9 +32,9 @@ Project: Pooled Versus Per-Stream False-Positive Changes Under Threshold Calibra
 | Mohit Raj Deo | Study design, diagnostics, statistics, repository | Problem formulation, paired-count identity & propositions, experiment design, bootstrap/sign tests, GitHub artifacts |
 | Akash Choudhary | Data pipeline & preprocessing | Microsoft/NAB/SMD downloads, prefix–suffix splits, nonfinite filtering, eligibility counts |
 | Saif Siddique | Results, figures & tables, bootstrap | Result tables, pgfplots figures, bootstrap intervals, correlation analysis, verification of all numbers |
-| Ujjwal Kumar | Writing, formatting & submission | Abstract, manuscript drafting across all sections, IEEEtran formatting, proofreading, submission packages |
+| Ujjwal Kumar | Detector implementation & calibration (ML) | Rolling z-score, 100-tree Isolation Forest, PCA (95% variance), 99th-percentile calibration, cutoff-direction grouping |
 | Shyam Baranwal | Literature review & references | Related work (scoring critique, micro/macro, Simpson's paradox, EVT/conformal, cloud benchmarks), bibliography |
-| Priyanshu Srivastava | Detector implementation & calibration | Rolling z-score, 100-tree Isolation Forest, 99th-percentile calibration, cutoff-direction grouping |
+| Priyanshu Srivastava | Writing, formatting & submission | Abstract, manuscript drafting across all sections, IEEEtran formatting, proofreading, submission packages |
 
 ## Week-wise deliverables
 
