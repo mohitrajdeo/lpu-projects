@@ -134,17 +134,16 @@ With strict exceedance on identical scores, "both no higher" can only gain alert
 
 ## 9. Work Distribution (2 months, 8 weeks)
 
-See `team_work_division.md` for the complete week-by-week matrix. Summary:
+See `team_work_division.md` for the complete week-by-week schedule. Summary:
 
-| Member | Hours | Share | Main responsibility |
-|---|---|---|---|
-| Mohit Raj Deo | 74 | 20.6% | Study design, paired-count diagnostic, statistics, repository/artifacts |
-| Akash Choudhary | 54 | 15.0% | Data acquisition, preprocessing, prefix/suffix splits |
-| Saif Siddique | 66 | 18.3% | Results analysis, figures, tables, bootstrap |
-| Ujjwal Kumar | 62 | 17.2% | Paper writing, editing, formatting, submission |
-| Shyam Baranwal | 44 | 12.2% | Literature review, related work, references |
-| Priyanshu Srivastava | 60 | 16.7% | Detector implementation, calibration experiments |
-| **Total** | **360** | **100%** | |
+| Member | Main responsibility |
+|---|---|
+| Mohit Raj Deo | Study design, paired-count diagnostic, statistics, repository/artifacts |
+| Akash Choudhary | Data acquisition, preprocessing, prefix/suffix splits |
+| Saif Siddique | Results analysis, figures, tables, bootstrap |
+| Ujjwal Kumar | Paper writing, editing, formatting, submission |
+| Shyam Baranwal | Literature review, related work, references |
+| Priyanshu Srivastava | Detector implementation, calibration experiments |
 
 ## 10. Implications and Limitations
 

@@ -37,7 +37,7 @@
     Viva/defense presentation covering Title, Overview, Motivation, Objectives, Methodology, Data \& Detectors, 3 Results slides, Contributions, Expertise, Work Division, Limitations/Conclusion, and Thank You.
 
     \item \textbf{Priority 4 --- 2-Month (8-Week) Work Division (\texttt{team\_work\_division.md}):}
-    Documents the 360 person-hours across 6 team members and 8 weekly deliverables.
+    Documents the team's topics, responsibilities, and 8 weekly deliverables across 6 team members.
 
     \item \textbf{Priority 5 (Least Important for Viva) --- Publication \& Submission Helpers:}
     \texttt{paper\_submission\_template.md}, \texttt{free\_publication\_options.md}, and \texttt{iccsa\_workshop\_choices.md} for post-capstone journal/conference submission.
@@ -52,14 +52,14 @@
     wk/.style={rectangle, draw=black, thick, rounded corners=2pt, text width=6.1in, align=left, inner sep=5pt, font=\footnotesize},
     arrow/.style={-{Stealth[length=2mm]}, thick}
 ]
-\node[wk] (w1) {\textbf{Week 1 -- Literature Survey \& Topic Finalization (50 hrs):} Survey 15 papers (scoring critiques, micro/macro averaging, Simpson's paradox, EVT/conformal, cloud benchmarks); finalize problem statement.};
-\node[wk, below of=w1, yshift=-0.26in] (w2) {\textbf{Week 2 -- Data Acquisition \& Preprocessing (44 hrs):} Download Microsoft (59/60), NAB AWS (17), SMD (28); apply chronological prefix/suffix splits and nonfinite filtering.};
-\node[wk, below of=w2, yshift=-0.26in] (w3) {\textbf{Week 3 -- Baseline Detector Implementation (44 hrs):} Implement rolling z-score ($|z|>4$, 30-sample window) and 100-tree Isolation Forest (fixed union).};
-\node[wk, below of=w3, yshift=-0.26in] (w4) {\textbf{Week 4 -- Threshold Calibration Experiments (44 hrs):} Run prefix-tail 99th-percentile calibration across all 59 Microsoft streams.};
-\node[wk, below of=w4, yshift=-0.26in] (w5) {\textbf{Week 5 -- Paired-Count Diagnostic \& Statistics (44 hrs):} Derive covariance identity \& Proposition 1; run 10,000-resample stream bootstrap \& exact sign test ($p=0.0075$).};
-\node[wk, below of=w5, yshift=-0.26in] (w6) {\textbf{Week 6 -- Cross-Dataset Validation (46 hrs):} Validate on NAB AWS (17 streams) and SMD (28 machines, Isolation Forest vs.\ 95\%-variance PCA).};
-\node[wk, below of=w6, yshift=-0.26in] (w7) {\textbf{Week 7 -- Figures, Tables \& First Draft (48 hrs):} Generate \texttt{pgfplots} figures and result tables; verify all numbers; draft full manuscript.};
-\node[wk, below of=w7, yshift=-0.26in] (w8) {\textbf{Week 8 -- Revision, IEEE Formatting \& Submission (40 hrs):} Finalize IEEEtran PDF, GitHub reproducible artifact repo, 14-slide PPTX, and LPU capstone report.};
+\node[wk] (w1) {\textbf{Week 1 -- Literature Survey \& Topic Finalization:} Survey 15 papers (scoring critiques, micro/macro averaging, Simpson's paradox, EVT/conformal, cloud benchmarks); finalize problem statement.};
+\node[wk, below of=w1, yshift=-0.26in] (w2) {\textbf{Week 2 -- Data Acquisition \& Preprocessing:} Download Microsoft (59/60), NAB AWS (17), SMD (28); apply chronological prefix/suffix splits and nonfinite filtering.};
+\node[wk, below of=w2, yshift=-0.26in] (w3) {\textbf{Week 3 -- Baseline Detector Implementation:} Implement rolling z-score ($|z|>4$, 30-sample window) and 100-tree Isolation Forest (fixed union).};
+\node[wk, below of=w3, yshift=-0.26in] (w4) {\textbf{Week 4 -- Threshold Calibration Experiments:} Run prefix-tail 99th-percentile calibration across all 59 Microsoft streams.};
+\node[wk, below of=w4, yshift=-0.26in] (w5) {\textbf{Week 5 -- Paired-Count Diagnostic \& Statistics:} Derive covariance identity \& Proposition 1; run 10,000-resample stream bootstrap \& exact sign test ($p=0.0075$).};
+\node[wk, below of=w5, yshift=-0.26in] (w6) {\textbf{Week 6 -- Cross-Dataset Validation:} Validate on NAB AWS (17 streams) and SMD (28 machines, Isolation Forest vs.\ 95\%-variance PCA).};
+\node[wk, below of=w6, yshift=-0.26in] (w7) {\textbf{Week 7 -- Figures, Tables \& First Draft:} Generate \texttt{pgfplots} figures and result tables; verify all numbers; draft full manuscript.};
+\node[wk, below of=w7, yshift=-0.26in] (w8) {\textbf{Week 8 -- Revision, IEEE Formatting \& Submission:} Finalize IEEEtran PDF, GitHub reproducible artifact repo, 14-slide PPTX, and LPU capstone report.};
 
 \draw[arrow] (w1) -- (w2);
 \draw[arrow] (w2) -- (w3);
@@ -73,26 +73,26 @@
 \end{figure}
 
 \clearpage
-\section{Individual Team Member Topics, Roles \& Hours (360 Hours Total)}
+\section{Individual Team Member Topics and Contributions}
 
 \begin{table}[h!]
 \centering
 \footnotesize
-\begin{tabular}{p{1.2in} c p{4.2in}}
+\begin{tabular}{p{1.35in} p{4.95in}}
 \toprule
-\textbf{Team Member} & \textbf{Hours (\%)} & \textbf{Exact Topics \& Work Owned} \\
+\textbf{Team Member} & \textbf{Exact Topics \& Work Owned} \\
 \midrule
-Mohit Raj Deo & 74 (20.6\%) & Problem formulation; derived paired-count identity ($\Delta_{\text{pool}}-\Delta_{\text{mean}}=\text{Cov}(n,d)/\bar{n}$), Proposition 1, top-$k$ share, and $\lambda^*$; experiment design; bootstrap/sign tests; GitHub artifact repository. \\
+Mohit Raj Deo & Problem formulation; derived paired-count identity ($\Delta_{\text{pool}}-\Delta_{\text{mean}}=\text{Cov}(n,d)/\bar{n}$), Proposition 1, top-$k$ share, and $\lambda^*$; experiment design; bootstrap/sign tests; GitHub artifact repository. \\
 \addlinespace
-Akash Choudhary & 54 (15.0\%) & Microsoft, NAB AWS, and SMD dataset acquisition; chronological prefix--suffix splits (80\% fit / 20\% calibration); nonfinite filtering; eligibility counts. \\
+Akash Choudhary & Microsoft, NAB AWS, and SMD dataset acquisition; chronological prefix--suffix splits (80\% fit / 20\% calibration); nonfinite filtering; eligibility counts. \\
 \addlinespace
-Saif Siddique & 66 (18.3\%) & Result tables and \texttt{pgfplots} figures; 10,000-resample stream-level bootstrap CIs ($[-10.8,+9.3]$ pooled vs.\ $[+1.9,+13.9]$ mean); Spearman correlations; verification of all numbers. \\
+Saif Siddique & Result tables and \texttt{pgfplots} figures; 10,000-resample stream-level bootstrap CIs ($[-10.8,+9.3]$ pooled vs.\ $[+1.9,+13.9]$ mean); Spearman correlations; verification of all numbers. \\
 \addlinespace
-Ujjwal Kumar & 62 (17.2\%) & Abstract and manuscript drafting across all sections; \texttt{IEEEtran} formatting; proofreading; submission packages and templates. \\
+Ujjwal Kumar & Abstract and manuscript drafting across all sections; \texttt{IEEEtran} formatting; proofreading; submission packages and templates. \\
 \addlinespace
-Shyam Baranwal & 44 (12.2\%) & Literature survey (15 key papers on scoring critique, micro/macro averaging, Simpson's paradox, EVT/conformal calibration, cloud benchmarks); bibliography. \\
+Shyam Baranwal & Literature survey (15 key papers on scoring critique, micro/macro averaging, Simpson's paradox, EVT/conformal calibration, cloud benchmarks); bibliography. \\
 \addlinespace
-Priyanshu Srivastava & 60 (16.7\%) & Rolling z-score (30-sample window) and 100-tree Isolation Forest; 99th-percentile prefix-tail calibration; cutoff-direction grouping (both no higher / both no lower / opposite). \\
+Priyanshu Srivastava & Rolling z-score (30-sample window) and 100-tree Isolation Forest; 99th-percentile prefix-tail calibration; cutoff-direction grouping (both no higher / both no lower / opposite). \\
 \bottomrule
 \end{tabular}
 \end{table}

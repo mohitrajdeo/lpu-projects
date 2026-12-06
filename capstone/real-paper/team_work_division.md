@@ -12,31 +12,29 @@ Project: Pooled Versus Per-Stream False-Positive Changes Under Threshold Calibra
 
 ---
 
-## Week-wise hours and focus
+## Week-wise focus and active contributors
 
-| Week | Focus | Akash | Mohit | Priyanshu | Saif | Shyam | Ujjwal | Week total |
-|---|---|---|---|---|---|---|---|---|
-| 1 | Literature survey, topic finalization | 8 | 10 | 6 | 6 | 12 | 8 | 50 |
-| 2 | Data acquisition & preprocessing | 12 | 8 | 8 | 6 | 4 | 6 | 44 |
-| 3 | Detector implementation (z-score, IF) | 8 | 8 | 14 | 8 | 2 | 4 | 44 |
-| 4 | Threshold calibration experiments | 6 | 12 | 12 | 8 | 2 | 4 | 44 |
-| 5 | Paired-count diagnostic & statistics | 4 | 14 | 6 | 12 | 2 | 6 | 44 |
-| 6 | NAB AWS & SMD validation runs | 10 | 8 | 8 | 10 | 4 | 6 | 46 |
-| 7 | Figures, tables, first paper draft | 4 | 8 | 4 | 10 | 8 | 14 | 48 |
-| 8 | Revision, IEEE formatting, submission | 2 | 6 | 2 | 6 | 10 | 14 | 40 |
-| **Total** | | **54** | **74** | **60** | **66** | **44** | **62** | **360** |
+| Week | Focus | Lead & Supporting Contributors |
+|---|---|---|
+| 1 | Literature survey, topic finalization | Shyam Baranwal, Mohit Raj Deo, Ujjwal Kumar, Akash Choudhary, Saif Siddique, Priyanshu Srivastava |
+| 2 | Data acquisition & preprocessing | Akash Choudhary, Mohit Raj Deo, Priyanshu Srivastava, Saif Siddique, Ujjwal Kumar, Shyam Baranwal |
+| 3 | Detector implementation (z-score, IF) | Priyanshu Srivastava, Akash Choudhary, Mohit Raj Deo, Saif Siddique, Ujjwal Kumar, Shyam Baranwal |
+| 4 | Threshold calibration experiments | Priyanshu Srivastava, Mohit Raj Deo, Saif Siddique, Akash Choudhary, Ujjwal Kumar, Shyam Baranwal |
+| 5 | Paired-count diagnostic & statistics | Mohit Raj Deo, Saif Siddique, Priyanshu Srivastava, Ujjwal Kumar, Akash Choudhary, Shyam Baranwal |
+| 6 | NAB AWS & SMD validation runs | Akash Choudhary, Saif Siddique, Mohit Raj Deo, Priyanshu Srivastava, Ujjwal Kumar, Shyam Baranwal |
+| 7 | Figures, tables, first paper draft | Ujjwal Kumar, Saif Siddique, Mohit Raj Deo, Shyam Baranwal, Akash Choudhary, Priyanshu Srivastava |
+| 8 | Revision, IEEE formatting, submission | Ujjwal Kumar, Shyam Baranwal, Mohit Raj Deo, Saif Siddique, Akash Choudhary, Priyanshu Srivastava |
 
-## Individual share of total work
+## Individual topics and responsibilities
 
-| Member | Hours | Share | Principal contributions |
-|---|---|---|---|
-| Mohit Raj Deo | 74 | 20.6% | Problem formulation, paired-count identity & propositions, experiment design, bootstrap/sign tests, GitHub artifacts |
-| Akash Choudhary | 54 | 15.0% | Microsoft/NAB/SMD downloads, prefix–suffix splits, nonfinite filtering, eligibility counts |
-| Saif Siddique | 66 | 18.3% | Result tables, pgfplots figures, bootstrap intervals, correlation analysis, verification of all numbers |
-| Ujjwal Kumar | 62 | 17.2% | Abstract, manuscript drafting across all sections, IEEEtran formatting, proofreading, submission packages |
-| Shyam Baranwal | 44 | 12.2% | Related work (scoring critique, micro/macro, Simpson's paradox, EVT/conformal, cloud benchmarks), bibliography |
-| Priyanshu Srivastava | 60 | 16.7% | Rolling z-score, 100-tree Isolation Forest, 99th-percentile calibration, cutoff-direction grouping |
-| **Total** | **360** | **100%** | |
+| Member | Primary Role | Principal Contributions |
+|---|---|---|
+| Mohit Raj Deo | Study design, diagnostics, statistics, repository | Problem formulation, paired-count identity & propositions, experiment design, bootstrap/sign tests, GitHub artifacts |
+| Akash Choudhary | Data pipeline & preprocessing | Microsoft/NAB/SMD downloads, prefix–suffix splits, nonfinite filtering, eligibility counts |
+| Saif Siddique | Results, figures & tables, bootstrap | Result tables, pgfplots figures, bootstrap intervals, correlation analysis, verification of all numbers |
+| Ujjwal Kumar | Writing, formatting & submission | Abstract, manuscript drafting across all sections, IEEEtran formatting, proofreading, submission packages |
+| Shyam Baranwal | Literature review & references | Related work (scoring critique, micro/macro, Simpson's paradox, EVT/conformal, cloud benchmarks), bibliography |
+| Priyanshu Srivastava | Detector implementation & calibration | Rolling z-score, 100-tree Isolation Forest, 99th-percentile calibration, cutoff-direction grouping |
 
 ## Week-wise deliverables
 

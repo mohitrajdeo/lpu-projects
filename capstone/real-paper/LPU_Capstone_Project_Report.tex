@@ -370,7 +370,7 @@ All paired-count code, three dataset input artifacts, per-stream and domain-leve
 \chapter{Scheduling, Estimates \& Conclusion}
 
 \section{Project Schedule (2-Month / 8-Week Workflow)}
-The project was executed over an 8-week (2-month) schedule totaling 360 person-hours across six team members. Figure~\ref{fig:workflow} presents the week-by-week workflow, and Table~\ref{tab:deliverables} lists the weekly milestones.
+The project was executed over an 8-week (2-month) schedule across six team members. Figure~\ref{fig:workflow} presents the week-by-week workflow, and Table~\ref{tab:deliverables} summarizes each member's topics and responsibilities.
 
 \begin{figure}[h!]
 \centering
@@ -379,14 +379,14 @@ The project was executed over an 8-week (2-month) schedule totaling 360 person-h
     wk/.style={rectangle, draw=black, thick, rounded corners=2pt, text width=5.4in, align=left, inner sep=5pt, font=\footnotesize},
     arrow/.style={-{Stealth[length=2mm]}, thick}
 ]
-\node[wk] (w1) {\textbf{Week 1 -- Literature Survey \& Topic Finalization (50 hrs):} Survey 15 papers (scoring, micro/macro, Simpson's paradox, EVT); finalize problem statement.};
-\node[wk, below of=w1, yshift=-0.28in] (w2) {\textbf{Week 2 -- Data Acquisition \& Preprocessing (44 hrs):} Download Microsoft, NAB AWS, SMD; build chronological splits and eligibility counts.};
-\node[wk, below of=w2, yshift=-0.28in] (w3) {\textbf{Week 3 -- Baseline Detector Implementation (44 hrs):} Implement rolling z-score ($|z|>4$) and 100-tree Isolation Forest (fixed union).};
-\node[wk, below of=w3, yshift=-0.28in] (w4) {\textbf{Week 4 -- Threshold Calibration Experiments (44 hrs):} Run prefix-tail 99th-percentile calibration across 59 Microsoft streams.};
-\node[wk, below of=w4, yshift=-0.28in] (w5) {\textbf{Week 5 -- Diagnostic Formulas \& Statistics (44 hrs):} Derive covariance identity \& Proposition 1; run 10,000-resample bootstrap \& sign test.};
-\node[wk, below of=w5, yshift=-0.28in] (w6) {\textbf{Week 6 -- Cross-Dataset Validation (46 hrs):} Execute NAB AWS (17 streams) and SMD (28 machines, IF vs.\ PCA) validation runs.};
-\node[wk, below of=w6, yshift=-0.28in] (w7) {\textbf{Week 7 -- Figures, Tables \& First Draft (48 hrs):} Generate \texttt{pgfplots} figures and result tables; draft full manuscript.};
-\node[wk, below of=w7, yshift=-0.28in] (w8) {\textbf{Week 8 -- Revision, IEEE Formatting \& Submission (40 hrs):} Finalize IEEEtran PDF, GitHub artifact repo, presentation deck, and capstone report.};
+\node[wk] (w1) {\textbf{Week 1 -- Literature Survey \& Topic Finalization:} Survey 15 papers (scoring, micro/macro, Simpson's paradox, EVT); finalize problem statement.};
+\node[wk, below of=w1, yshift=-0.28in] (w2) {\textbf{Week 2 -- Data Acquisition \& Preprocessing:} Download Microsoft, NAB AWS, SMD; build chronological splits and eligibility counts.};
+\node[wk, below of=w2, yshift=-0.28in] (w3) {\textbf{Week 3 -- Baseline Detector Implementation:} Implement rolling z-score ($|z|>4$) and 100-tree Isolation Forest (fixed union).};
+\node[wk, below of=w3, yshift=-0.28in] (w4) {\textbf{Week 4 -- Threshold Calibration Experiments:} Run prefix-tail 99th-percentile calibration across 59 Microsoft streams.};
+\node[wk, below of=w4, yshift=-0.28in] (w5) {\textbf{Week 5 -- Diagnostic Formulas \& Statistics:} Derive covariance identity \& Proposition 1; run 10,000-resample bootstrap \& sign test.};
+\node[wk, below of=w5, yshift=-0.28in] (w6) {\textbf{Week 6 -- Cross-Dataset Validation:} Execute NAB AWS (17 streams) and SMD (28 machines, IF vs.\ PCA) validation runs.};
+\node[wk, below of=w6, yshift=-0.28in] (w7) {\textbf{Week 7 -- Figures, Tables \& First Draft:} Generate \texttt{pgfplots} figures and result tables; draft full manuscript.};
+\node[wk, below of=w7, yshift=-0.28in] (w8) {\textbf{Week 8 -- Revision, IEEE Formatting \& Submission:} Finalize IEEEtran PDF, GitHub artifact repo, presentation deck, and capstone report.};
 
 \draw[arrow] (w1) -- (w2);
 \draw[arrow] (w2) -- (w3);
@@ -402,45 +402,42 @@ The project was executed over an 8-week (2-month) schedule totaling 360 person-h
 
 \begin{table}[h!]
 \centering
-\caption{Week-wise hours matrix across the six team members.}
+\caption{Week-wise project milestones and deliverables.}
 \vspace{0.08in}
-\scriptsize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{clccccccc}
+\small
+\begin{tabular}{clp{3.3in}}
 \toprule
-\textbf{Wk} & \textbf{Weekly Focus} & \textbf{Akash} & \textbf{Mohit} & \textbf{Priyanshu} & \textbf{Saif} & \textbf{Shyam} & \textbf{Ujjwal} & \textbf{Total} \\
+\textbf{Wk} & \textbf{Weekly Focus} & \textbf{Key Deliverable} \\
 \midrule
-1 & Literature survey, topic finalization & 8 & 10 & 6 & 6 & 12 & 8 & 50 \\
-2 & Data acquisition \& preprocessing & 12 & 8 & 8 & 6 & 4 & 6 & 44 \\
-3 & Detector implementation (z-score, IF) & 8 & 8 & 14 & 8 & 2 & 4 & 44 \\
-4 & Threshold calibration experiments & 6 & 12 & 12 & 8 & 2 & 4 & 44 \\
-5 & Paired-count diagnostic \& statistics & 4 & 14 & 6 & 12 & 2 & 6 & 44 \\
-6 & NAB AWS \& SMD validation runs & 10 & 8 & 8 & 10 & 4 & 6 & 46 \\
-7 & Figures, tables, first paper draft & 4 & 8 & 4 & 10 & 8 & 14 & 48 \\
-8 & Revision, IEEE formatting, submission & 2 & 6 & 2 & 6 & 10 & 14 & 40 \\
-\midrule
-\multicolumn{2}{l}{\textbf{Total Hours (Share \%)}} & \textbf{54 (15.0\%)} & \textbf{74 (20.6\%)} & \textbf{60 (16.7\%)} & \textbf{66 (18.3\%)} & \textbf{44 (12.2\%)} & \textbf{62 (17.2\%)} & \textbf{360} \\
+1 & Literature survey, topic finalization & Finalized problem statement, 15-paper reference list \\
+2 & Data acquisition \& preprocessing & Cleaned per-stream count artifacts for all three datasets \\
+3 & Detector implementation (z-score, IF) & Working fixed-union detector implementation \\
+4 & Threshold calibration experiments & Calibrated-union results for 59 Microsoft series \\
+5 & Paired-count diagnostic \& statistics & Diagnostic formulas, propositions, sign test, bootstrap intervals \\
+6 & NAB AWS \& SMD validation runs & NAB AWS (17 streams) and SMD (28 machines) results tables \\
+7 & Figures, tables, first paper draft & Full first draft + all figures and tables \\
+8 & Revision, IEEE formatting, submission & Camera-ready PDF, submission forms, artifact repository link \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\section{Resource and Effort Estimates}
+\section{Team Roles and Topics}
 \begin{table}[h!]
 \centering
-\caption{Individual member roles, hours, and principal contributions.}
+\caption{Individual member roles and principal contributions.}
 \label{tab:deliverables}
 \vspace{0.08in}
 \footnotesize
-\begin{tabular}{p{1.2in} c p{3.9in}}
+\begin{tabular}{p{1.3in} p{4.4in}}
 \toprule
-\textbf{Team Member} & \textbf{Hours (\%)} & \textbf{Principal Contributions} \\
+\textbf{Team Member} & \textbf{Topics \& Principal Contributions} \\
 \midrule
-Mohit Raj Deo & 74 (20.6\%) & Problem formulation, paired-count identity \& propositions, experiment design, bootstrap/sign tests, GitHub artifacts. \\
-Akash Choudhary & 54 (15.0\%) & Microsoft/NAB/SMD acquisition, prefix--suffix splits, nonfinite filtering, eligibility counts. \\
-Saif Siddique & 66 (18.3\%) & Result tables, \texttt{pgfplots} figures, 10,000-resample bootstrap intervals, Spearman correlation, number verification. \\
-Ujjwal Kumar & 62 (17.2\%) & Abstract, manuscript drafting across all sections, IEEEtran formatting, proofreading, submission packages. \\
-Shyam Baranwal & 44 (12.2\%) & Related work (scoring critique, micro/macro, Simpson's paradox, EVT/conformal, cloud benchmarks), bibliography. \\
-Priyanshu Srivastava & 60 (16.7\%) & Rolling z-score, 100-tree Isolation Forest, 99th-percentile calibration, cutoff-direction grouping. \\
+Mohit Raj Deo & Problem formulation, paired-count identity \& propositions, experiment design, bootstrap/sign tests, GitHub artifacts. \\
+Akash Choudhary & Microsoft/NAB/SMD acquisition, prefix--suffix splits, nonfinite filtering, eligibility counts. \\
+Saif Siddique & Result tables, \texttt{pgfplots} figures, 10,000-resample bootstrap intervals, Spearman correlation, number verification. \\
+Ujjwal Kumar & Abstract, manuscript drafting across all sections, IEEEtran formatting, proofreading, submission packages. \\
+Shyam Baranwal & Related work (scoring critique, micro/macro, Simpson's paradox, EVT/conformal, cloud benchmarks), bibliography. \\
+Priyanshu Srivastava & Rolling z-score, 100-tree Isolation Forest, 99th-percentile calibration, cutoff-direction grouping. \\
 \bottomrule
 \end{tabular}
 \end{table}

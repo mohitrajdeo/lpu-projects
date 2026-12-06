@@ -259,17 +259,17 @@ table(s,
 
 # ---- Slide 12: Work division ----
 s = prs.slides.add_slide(BLANK)
-header(s, "Work Division — 6 Members, 2 Months", "360 person-hours across 8 weeks")
+header(s, "Work Division — 6 Members, 2 Months", "Topics and responsibilities across 8 weeks")
 table(s,
-      ["Member", "Hrs", "Share", "Main responsibility"],
+      ["Member", "Main responsibility"],
       [
-          ["Mohit Raj Deo", "74", "20.6%", "Design, diagnostic, statistics, repository"],
-          ["Akash Choudhary", "54", "15.0%", "Data acquisition, preprocessing, splits"],
-          ["Saif Siddique", "66", "18.3%", "Results, figures, tables, bootstrap"],
-          ["Ujjwal Kumar", "62", "17.2%", "Writing, formatting, submission"],
-          ["Shyam Baranwal", "44", "12.2%", "Literature review, references"],
-          ["Priyanshu Srivastava", "60", "16.7%", "Detectors, calibration experiments"],
-      ], x=0.6, y=1.7, w=9.0, col_widths=[2.7, 0.8, 1.0, 4.5], font_size=13)
+          ["Mohit Raj Deo", "Design, diagnostic, statistics, repository"],
+          ["Akash Choudhary", "Data acquisition, preprocessing, splits"],
+          ["Saif Siddique", "Results, figures, tables, bootstrap"],
+          ["Ujjwal Kumar", "Writing, formatting, submission"],
+          ["Shyam Baranwal", "Literature review, references"],
+          ["Priyanshu Srivastava", "Detectors, calibration experiments"],
+      ], x=0.6, y=1.7, w=9.0, col_widths=[3.2, 5.8], font_size=14)
 textbox(s, 10.0, 1.7, 3.0, 0.4, "Week-wise focus", size=15, color=BLUE, bold=True)
 textbox(s, 10.0, 2.2, 3.0, 4.5,
         "W1  Literature survey\nW2  Data preprocessing\nW3  Detector code\nW4  Calibration runs\n"
