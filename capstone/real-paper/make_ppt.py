@@ -263,12 +263,12 @@ header(s, "Work Division — 6 Members, 2 Months", "360 person-hours across 8 we
 table(s,
       ["Member", "Hrs", "Share", "Main responsibility"],
       [
-          ["Akash Choudhary", "54", "15.0%", "Data acquisition, preprocessing, splits"],
           ["Mohit Raj Deo", "74", "20.6%", "Design, diagnostic, statistics, repository"],
-          ["Priyanshu Srivastava", "60", "16.7%", "Detectors, calibration experiments"],
+          ["Akash Choudhary", "54", "15.0%", "Data acquisition, preprocessing, splits"],
           ["Saif Siddique", "66", "18.3%", "Results, figures, tables, bootstrap"],
-          ["Shyam Baranwal", "44", "12.2%", "Literature review, references"],
           ["Ujjwal Kumar", "62", "17.2%", "Writing, formatting, submission"],
+          ["Shyam Baranwal", "44", "12.2%", "Literature review, references"],
+          ["Priyanshu Srivastava", "60", "16.7%", "Detectors, calibration experiments"],
       ], x=0.6, y=1.7, w=9.0, col_widths=[2.7, 0.8, 1.0, 4.5], font_size=13)
 textbox(s, 10.0, 1.7, 3.0, 0.4, "Week-wise focus", size=15, color=BLUE, bold=True)
 textbox(s, 10.0, 2.2, 3.0, 4.5,

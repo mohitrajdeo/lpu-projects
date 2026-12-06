@@ -3,12 +3,12 @@
 Project: Pooled Versus Per-Stream False-Positive Changes Under Threshold Calibration on Public Telemetry
 
 **Team (6 members):**
-1. Akash Choudhary — Data pipeline & preprocessing
-2. Mohit Raj Deo — Study design, diagnostics, statistics, repository
-3. Priyanshu Srivastava — Detector implementation & calibration
-4. Saif Siddique — Results, figures & tables, bootstrap
+1. Mohit Raj Deo — Study design, diagnostics, statistics, repository
+2. Akash Choudhary — Data pipeline & preprocessing
+3. Saif Siddique — Results, figures & tables, bootstrap
+4. Ujjwal Kumar — Writing, formatting & submission
 5. Shyam Baranwal — Literature review & references
-6. Ujjwal Kumar — Writing, formatting & submission
+6. Priyanshu Srivastava — Detector implementation & calibration
 
 ---
 
@@ -30,12 +30,12 @@ Project: Pooled Versus Per-Stream False-Positive Changes Under Threshold Calibra
 
 | Member | Hours | Share | Principal contributions |
 |---|---|---|---|
-| Akash Choudhary | 54 | 15.0% | Microsoft/NAB/SMD downloads, prefix–suffix splits, nonfinite filtering, eligibility counts |
 | Mohit Raj Deo | 74 | 20.6% | Problem formulation, paired-count identity & propositions, experiment design, bootstrap/sign tests, GitHub artifacts |
-| Priyanshu Srivastava | 60 | 16.7% | Rolling z-score, 100-tree Isolation Forest, 99th-percentile calibration, cutoff-direction grouping |
+| Akash Choudhary | 54 | 15.0% | Microsoft/NAB/SMD downloads, prefix–suffix splits, nonfinite filtering, eligibility counts |
 | Saif Siddique | 66 | 18.3% | Result tables, pgfplots figures, bootstrap intervals, correlation analysis, verification of all numbers |
-| Shyam Baranwal | 44 | 12.2% | Related work (scoring critique, micro/macro, Simpson's paradox, EVT/conformal, cloud benchmarks), bibliography |
 | Ujjwal Kumar | 62 | 17.2% | Abstract, manuscript drafting across all sections, IEEEtran formatting, proofreading, submission packages |
+| Shyam Baranwal | 44 | 12.2% | Related work (scoring critique, micro/macro, Simpson's paradox, EVT/conformal, cloud benchmarks), bibliography |
+| Priyanshu Srivastava | 60 | 16.7% | Rolling z-score, 100-tree Isolation Forest, 99th-percentile calibration, cutoff-direction grouping |
 | **Total** | **360** | **100%** | |
 
 ## Week-wise deliverables

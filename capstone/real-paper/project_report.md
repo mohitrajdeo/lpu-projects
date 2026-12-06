@@ -3,12 +3,12 @@
 ## Pooled Versus Per-Stream False-Positive Changes Under Threshold Calibration on Public Telemetry
 
 **Team members (6):**
-1. Akash Choudhary
-2. Mohit Raj Deo
-3. Priyanshu Srivastava
-4. Saif Siddique
+1. Mohit Raj Deo
+2. Akash Choudhary
+3. Saif Siddique
+4. Ujjwal Kumar
 5. Shyam Baranwal
-6. Ujjwal Kumar
+6. Priyanshu Srivastava
 
 **Affiliation:** School of Computer Science and Engineering, Lovely Professional University, Punjab, India
 
@@ -138,12 +138,12 @@ See `team_work_division.md` for the complete week-by-week matrix. Summary:
 
 | Member | Hours | Share | Main responsibility |
 |---|---|---|---|
-| Akash Choudhary | 54 | 15.0% | Data acquisition, preprocessing, prefix/suffix splits |
 | Mohit Raj Deo | 74 | 20.6% | Study design, paired-count diagnostic, statistics, repository/artifacts |
-| Priyanshu Srivastava | 60 | 16.7% | Detector implementation, calibration experiments |
+| Akash Choudhary | 54 | 15.0% | Data acquisition, preprocessing, prefix/suffix splits |
 | Saif Siddique | 66 | 18.3% | Results analysis, figures, tables, bootstrap |
-| Shyam Baranwal | 44 | 12.2% | Literature review, related work, references |
 | Ujjwal Kumar | 62 | 17.2% | Paper writing, editing, formatting, submission |
+| Shyam Baranwal | 44 | 12.2% | Literature review, related work, references |
+| Priyanshu Srivastava | 60 | 16.7% | Detector implementation, calibration experiments |
 | **Total** | **360** | **100%** | |
 
 ## 10. Implications and Limitations
