@@ -212,8 +212,13 @@ Our work sits at the intersection of time-series anomaly evaluation, aggregation
     \item \textbf{Micro vs.\ Macro Averaging:} Manning et al.\ (2008) and Sokolova and Lapalme (2009) formalize micro-averaging (sample-weighted) versus macro-averaging (class/entity-weighted) in information retrieval. We adapt this distinction to paired alert-count audits across heterogeneous telemetry streams.
     \item \textbf{Aggregation Reversals (Simpson's Paradox):} Simpson (1951) and Bickel et al.\ (Science 1975) established how pooled summaries can reverse subgroup trends when subgroup sizes correlate with outcomes. Our covariance identity $\Delta_{\text{pool}} - \Delta_{\text{mean}} = \text{Cov}(n, d)/\bar{n}$ provides an exact algebraic characterization of this phenomenon for threshold calibration.
     \item \textbf{Threshold Calibration \& Extreme-Value Methods:} Siffer et al.\ (KDD 2017) apply extreme-value theory (SPOT) to streaming thresholds, while Laxhammar and Falkman (2015) study inductive conformal calibration. Our study audits empirical 99th-percentile prefix-tail calibration and shows how non-stationary prefix-to-suffix shifts produce realized FPRs (15--17\%) far above the nominal 1\% target.
-    \item \textbf{Detectors \& Public Benchmarks:} Liu et al.\ (ICDM 2008) introduced Isolation Forest. Our empirical evaluation spans the Microsoft Cloud Monitoring dataset, Ahmad et al.'s NAB AWS benchmark (2017), and Su et al.'s Server Machine Dataset (KDD 2019), complementing recent cloud telemetry studies (Islam and Miranskyy, 2026).
+    \item \textbf{Detectors \& Public Benchmarks:} Liu et al.\ (ICDM 2008) introduced Isolation Forest. Our empirical evaluation spans the Microsoft Cloud Monitoring dataset, Ahmad et al.\'s NAB AWS benchmark (2017), and Su et al.\'s Server Machine Dataset (KDD 2019), complementing recent cloud telemetry studies (Islam and Miranskyy, 2026).
 \end{itemize}
+
+\section{Problem Significance and Industrial Motivation}
+In production cloud operations, Site Reliability Engineering (SRE) teams manage hundreds or thousands of heterogeneous telemetry streams—spanning ingress gateways, load balancers, middle-tier latency monitors, and storage nodes. When tuning an anomaly detector, teams typically evaluate a candidate threshold policy on historical data and inspect a single aggregate false-positive rate (FPR) across the entire fleet. Because high-traffic streams generate far more observations per day than low-traffic streams, fleet-level averages are mathematically dominated by a handful of high-exposure streams.
+
+If a threshold calibration significantly reduces false alarms on two or three high-volume ingress streams while slightly or moderately increasing false alarms on dozens of middle-tier or edge streams, the fleet-wide FPR still appears to improve. Deploying such a policy in production creates ``alert fatigue'' for the majority of service owners whose streams actually worsened, while simultaneously masking severe recall degradation on anomalous events. Providing an exact, lightweight audit framework that surfaces this divergence before rollout is therefore of direct practical value to cloud monitoring teams.
 
 % ------------------------------------------------------------------------------
 % CHAPTER 2: SYSTEM DESCRIPTION & METHODOLOGY
@@ -278,6 +283,31 @@ Server Machine Dataset (SMD) & 28 machines & Last 20\% of training split for thr
     \item \textbf{Identical Suffix Scores:} Both baseline and candidate thresholds are applied to the exact same scored observations, eliminating scoring-rule drift.
     \item \textbf{Inter-Stream Dependence:} Because telemetry streams within a cloud service share operational load, exact sign tests are interpreted strictly as sensitivity checks rather than independent-population tests.
     \item \textbf{Software Dependencies:} Python 3, NumPy, pandas, scikit-learn (IsolationForest, PCA), SciPy (exact sign test, Spearman correlation), and LaTeX/\texttt{pgfplots} for reproducible reporting.
+\end{itemize}
+
+\section{Detailed Detector Formulations}
+To ensure full mathematical transparency, each detector evaluated in our framework is defined below:
+\begin{enumerate}[leftmargin=0.6in]
+    \item \textbf{Rolling Z-Score:} Given a univariate stream $\{x_t\}$ and window $W = 30$, the rolling mean $\mu_t$ and standard deviation $\sigma_t$ are computed over $\{x_{t-W}, \dots, x_{t-1}\}$. The anomaly score is $z_t = |x_t - \mu_t| / \max(\sigma_t, \epsilon)$. The fixed baseline alerts iff $z_t > 4$.
+    \item \textbf{Isolation Forest:} An ensemble of $T = 100$ binary isolation trees trained on the 80\% fit portion of the prefix with contamination $0.01$ and \texttt{random\_state = 42}. A sample's anomaly score $s_{\text{IF}}(x_t)$ is derived from its average path length $h(x_t)$ across all trees; the fixed baseline alerts iff $s_{\text{IF}}(x_t) < 0$.
+    \item \textbf{Empirical 99th-Percentile Calibration:} On the remaining 20\% calibration tail of the prefix, we compute the empirical 99th percentile $q_{0.99}^{(z)}$ of rolling z-scores and the corresponding tail threshold $q_{0.99}^{(\text{IF})}$ of inverted Isolation Forest scores. The calibrated union alerts under strict exceedance on the identical suffix scores.
+    \item \textbf{PCA Reconstruction Error (SMD):} On multivariate 38-dimensional SMD machine vectors, principal components retaining 95\% of training variance are extracted. Each test vector $x_t$ is projected and reconstructed as $\hat{x}_t$, with anomaly score $\|x_t - \hat{x}_t\|_2$.
+\end{enumerate}
+
+\section{Functional and Non-Functional Requirements}
+\subsection{Functional Requirements}
+\begin{itemize}[leftmargin=0.6in]
+    \item \textbf{FR1 (Data Ingestion \& Cleaning):} The system must ingest raw CSV/JSON telemetry streams from Microsoft, NAB AWS, and SMD, filter nonfinite values, and enforce the minimum 50-point finite prefix rule.
+    \item \textbf{FR2 (Chronological Splitting):} The system must partition each stream chronologically into prefix (fit + calibration) and evaluation suffix without data leakage.
+    \item \textbf{FR3 (Paired-Count Auditing):} The diagnostic engine must compute $d_i$, $c_i$, $\Delta_{\text{pool}}$, $\Delta_{\text{mean}}$, median, $\text{Cov}(n,d)/\bar{n}$, Proposition 1 flags, and top-$k$ concentration shares.
+    \item \textbf{FR4 (Statistical Inference):} The system must execute 10,000-resample stream-level bootstrap confidence intervals and exact two-sided sign tests.
+\end{itemize}
+
+\subsection{Non-Functional Requirements}
+\begin{itemize}[leftmargin=0.6in]
+    \item \textbf{NFR1 (Determinism \& Reproducibility):} All stochastic models must fix \texttt{random\_state = 42} so offline re-runs produce bit-identical alert counts.
+    \item \textbf{NFR2 (Zero Scoring Drift):} Baseline and candidate thresholds must be evaluated on identical suffix score arrays.
+    \item \textbf{NFR3 (Portability):} The audit pipeline must run offline on standard Python 3 environments without cloud API dependencies.
 \end{itemize}
 
 % ------------------------------------------------------------------------------
@@ -469,6 +499,22 @@ Bootstrap \& Sign Check & 10,000 stream resamples and exact two-sided sign test 
 \end{tabular}
 \end{table}
 
+\section{Per-Domain and Stream-Level Breakdown}
+A key strength of the paired-count diagnostic is its ability to isolate exactly which service domains drive fleet-level vs.\ per-stream behavior on the Microsoft Cloud Monitoring dataset:
+\begin{itemize}[leftmargin=0.6in]
+    \item \textbf{Ingress Gateways (\texttt{ingress-01} to \texttt{ingress-05}):} These five high-exposure streams dominate gross alert movements. \texttt{ingress-03} ($-4{,}730$ FPs), \texttt{ingress-04} ($-3{,}826$ FPs), and \texttt{ingress-05} ($-2{,}956$ FPs) account for 83.49\% of all gross reductions while holding only 21.18\% of eligible normal observations. Conversely, \texttt{ingress-02} experiences the single largest increase ($+5{,}727$ FPs). Removing all five ingress streams flips the pooled fleet change from $-1.54$ pp to $+1.98$ pp.
+    \item \textbf{Middle-Tier Latency Streams (23 streams):} Of the 23 middle-tier latency streams, 17 worsen under tail-99 calibration with a median paired change of $+18.40$ pp. Removing these 23 streams yields a pooled fleet change of $-3.03$ pp, confirming that middle-tier services bear the brunt of the per-stream regression.
+\end{itemize}
+
+\section{Comparative Discussion Across All Three Datasets}
+Comparing Microsoft, NAB AWS, and SMD demonstrates why practitioners must never assume that fleet-level and stream-level summaries agree or disagree universally:
+\begin{enumerate}[leftmargin=0.6in]
+    \item \textbf{Microsoft (Full Sign Reversal):} Pooled FPR falls ($-1.54$ pp), whereas both equal-stream mean ($+7.74$ pp) and median ($+1.12$ pp) rise, with 39 of 59 streams worsening.
+    \item \textbf{NAB AWS (Majority/Mean Disagreement):} Both pooled ($+0.68$ pp) and mean ($+0.86$ pp) rise slightly, while the median ($-0.09$ pp) and stream majority (10 of 17 streams fall) move in the opposite direction.
+    \item \textbf{SMD (Full Agreement):} Switching from Isolation Forest to 95\%-variance PCA increases alerts across all three summaries ($+17.58$ pp pooled, $+16.93$ pp mean, $+12.73$ pp median; 20 of 28 machines rise).
+\end{enumerate}
+Together, these three outcomes establish that sign reversals are an empirical property of the interaction between stream exposure and threshold movement—making pre-rollout paired-count auditing indispensable.
+
 % ------------------------------------------------------------------------------
 % CHAPTER 4: SCHEDULING, ESTIMATES & CONCLUSION
 % ------------------------------------------------------------------------------
@@ -560,6 +606,34 @@ A fleet-wide reduction of 2,715 false-positive samples on the Microsoft Cloud Mo
 
 \section{Future Scope}
 Future work includes evaluating conformal and extreme-value-theory (EVT) adaptive calibration methods that account for non-stationarity between prefix and suffix windows, extending the paired-count diagnostic to event-based (range-based) precision/recall metrics, and integrating automated exposure-concentration alerts into CI/CD telemetry rollout gates.
+
+% ------------------------------------------------------------------------------
+% APPENDIX A: ARTIFACT REPOSITORY & REPRODUCTION GUIDE
+% ------------------------------------------------------------------------------
+\clearpage
+\addcontentsline{toc}{chapter}{Appendix A: Artifact Repository \& Reproduction Guide}
+\chapter*{Appendix A: Artifact Repository \& Reproduction Guide}
+
+All code, input count tables, per-stream/domain diagnostic outputs, and documentation are archived in the pinned GitHub repository:
+\begin{center}
+\url{https://github.com/mohitrajdeo/lpu-projects/tree/d57356b12bb8c989f14bb8a80d0aa0edb5a151bb/capstone}
+\end{center}
+
+\section*{A.1 Paired-Count Input Schema}
+Each dataset artifact stores one row per stream $i$ containing:
+\begin{itemize}[leftmargin=0.6in]
+    \item \texttt{stream\_id}: Unique identifier of the monitored telemetry stream or machine.
+    \item \texttt{n\_eligible}: Number of eligible normal (or scored) suffix observations $n_i$.
+    \item \texttt{alerts\_baseline}: Baseline alert count $a_i$ under fixed thresholds.
+    \item \texttt{alerts\_candidate}: Candidate alert count $b_i$ under calibrated thresholds.
+\end{itemize}
+
+\section*{A.2 Offline Reproduction Workflow}
+\begin{enumerate}[leftmargin=0.6in]
+    \item Clone the repository and check out the pinned commit \texttt{d57356b}.
+    \item Install Python 3 dependencies (\texttt{numpy}, \texttt{pandas}, \texttt{scikit-learn}, \texttt{scipy}).
+    \item Run the offline paired-count audit command documented in the repository \texttt{README.md} to regenerate all pooled, equal-stream mean, median, Proposition 1, top-$k$ share, and 10,000-resample bootstrap tables.
+\end{enumerate}
 
 % ------------------------------------------------------------------------------
 % REFERENCES
