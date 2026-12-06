@@ -2,13 +2,13 @@
 
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage{mathptmx} % Times New Roman style
+\usepackage{mathptmx}
 \usepackage[top=1in, bottom=1in, left=1.25in, right=1in]{geometry}
 \usepackage{setspace}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
 \usepackage{array}
-\usepackage{longtable}
+\usepackage{graphicx}
 \usepackage{enumitem}
 \usepackage{titlesec}
 \usepackage{tocloft}
@@ -19,9 +19,8 @@
 
 \onehalfspacing
 \setlength{\parindent}{0.35in}
-\setlength{\parskip}{0.4em}
+\setlength{\parskip}{0.45em}
 
-% Format Chapter headings as "1. Introduction" matching sample
 \titleformat{\chapter}[hang]
   {\normalfont\fontsize{16}{19}\bfseries}{\thechapter.\ }{0pt}{}
 \titlespacing*{\chapter}{0pt}{-10pt}{12pt}
@@ -34,7 +33,6 @@
   {\normalfont\fontsize{12}{14}\bfseries}{\thesubsection\ }{0pt}{}
 \titlespacing*{\subsection}{0pt}{10pt}{4pt}
 
-% Dotted leaders in Table of Contents
 \renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
 \renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
 \renewcommand{\cftsubsecleader}{\cftdotfill{\cftdotsep}}
@@ -87,7 +85,7 @@ Under the Guidance of\\[0.08in]
 % FRONT MATTER (ROMAN NUMERALS)
 % ==============================================================================
 \pagenumbering{roman}
-\setcounter{page}{3} % Matches sample starting at iii
+\setcounter{page}{3}
 
 % --- DECLARATION ---
 \clearpage
@@ -207,6 +205,16 @@ The scope of this project covers three public telemetry benchmarks, two unsuperv
     \item \textbf{Data engineering \& reproducible research:} Chronological prefix/suffix splitting, nonfinite filtering, and pinned GitHub artifact release.
 \end{enumerate}
 
+\section{Literature Review and Related Work}
+Our work sits at the intersection of time-series anomaly evaluation, aggregation theory, and adaptive threshold calibration:
+\begin{itemize}[leftmargin=0.6in]
+    \item \textbf{Time-Series Scoring Critiques:} Kim et al.\ (AAAI 2022), Tatbul et al.\ (NeurIPS 2018), Liu and Paparrizos (NeurIPS 2024), and Wu and Keogh (IEEE TKDE 2023) demonstrate that point-adjustment and range-based scoring conventions strongly alter detector rankings. Unlike those studies, our work holds the scoring rule and ground-truth labels strictly constant and isolates the effect of the \textit{aggregation unit} alone.
+    \item \textbf{Micro vs.\ Macro Averaging:} Manning et al.\ (2008) and Sokolova and Lapalme (2009) formalize micro-averaging (sample-weighted) versus macro-averaging (class/entity-weighted) in information retrieval. We adapt this distinction to paired alert-count audits across heterogeneous telemetry streams.
+    \item \textbf{Aggregation Reversals (Simpson's Paradox):} Simpson (1951) and Bickel et al.\ (Science 1975) established how pooled summaries can reverse subgroup trends when subgroup sizes correlate with outcomes. Our covariance identity $\Delta_{\text{pool}} - \Delta_{\text{mean}} = \text{Cov}(n, d)/\bar{n}$ provides an exact algebraic characterization of this phenomenon for threshold calibration.
+    \item \textbf{Threshold Calibration \& Extreme-Value Methods:} Siffer et al.\ (KDD 2017) apply extreme-value theory (SPOT) to streaming thresholds, while Laxhammar and Falkman (2015) study inductive conformal calibration. Our study audits empirical 99th-percentile prefix-tail calibration and shows how non-stationary prefix-to-suffix shifts produce realized FPRs (15--17\%) far above the nominal 1\% target.
+    \item \textbf{Detectors \& Public Benchmarks:} Liu et al.\ (ICDM 2008) introduced Isolation Forest. Our empirical evaluation spans the Microsoft Cloud Monitoring dataset, Ahmad et al.'s NAB AWS benchmark (2017), and Su et al.'s Server Machine Dataset (KDD 2019), complementing recent cloud telemetry studies (Islam and Miranskyy, 2026).
+\end{itemize}
+
 % ------------------------------------------------------------------------------
 % CHAPTER 2: SYSTEM DESCRIPTION & METHODOLOGY
 % ------------------------------------------------------------------------------
@@ -231,7 +239,7 @@ Subtracting the two summaries produces the \textbf{exact covariance identity}:
 \end{equation}
 Thus, fleet-level and stream-level summaries disagree exactly when stream exposure $n_i$ and paired change $d_i$ covary. The median of $\{d_i\}$ provides a third, outlier-resistant summary without an additive decomposition.
 
-\subsection{Diagnostic Propositions}
+\section{Diagnostic Propositions and Concentration Metrics}
 \begin{itemize}[leftmargin=0.6in]
     \item \textbf{Proposition 1 (Single-Stream Sign Reversal):} Let the net fleet alert change be $D = \sum_{i=1}^S (b_i - a_i) < 0$. Omitting stream $j$ reverses the pooled change from negative to positive if and only if $b_j - a_j < D$; that is, stream $j$ alone removes more alerts than the entire net fleet reduction.
     \item \textbf{Top-$k$ Concentration Share:} Defining gross alert removals as $R = \sum_{i:\, b_i < a_i} (a_i - b_i)$, the top-$k$ share is the fraction of $R$ contributed by the $k$ largest reducing streams, compared directly against their share of eligible exposure $n_i / N$.
@@ -264,19 +272,46 @@ Server Machine Dataset (SMD) & 28 machines & Last 20\% of training split for thr
 \end{tabular}
 \end{table}
 
-% ------------------------------------------------------------------------------
-% CHAPTER 3: IMPLEMENTATION, RESULTS & VERIFICATION
-% ------------------------------------------------------------------------------
-\chapter{Implementation, Results \& Verification}
+\section{Assumptions and Dependencies}
+\begin{itemize}[leftmargin=0.6in]
+    \item \textbf{Minimum Finite Prefix Length:} Streams with fewer than 50 finite observations in the prefix are excluded (1 of 60 Microsoft streams) so empirical tail percentiles remain well-defined.
+    \item \textbf{Identical Suffix Scores:} Both baseline and candidate thresholds are applied to the exact same scored observations, eliminating scoring-rule drift.
+    \item \textbf{Inter-Stream Dependence:} Because telemetry streams within a cloud service share operational load, exact sign tests are interpreted strictly as sensitivity checks rather than independent-population tests.
+    \item \textbf{Software Dependencies:} Python 3, NumPy, pandas, scikit-learn (IsolationForest, PCA), SciPy (exact sign test, Spearman correlation), and LaTeX/\texttt{pgfplots} for reproducible reporting.
+\end{itemize}
 
-\section{System Pipeline Architecture}
-Figure~\ref{fig:pipeline} illustrates the end-to-end execution pipeline from raw telemetry ingestion to paired-count diagnostic reporting.
+% ------------------------------------------------------------------------------
+% CHAPTER 3: DESIGN, IMPLEMENTATION, RESULTS & VERIFICATION
+% ------------------------------------------------------------------------------
+\chapter{Design, Implementation, Results \& Verification}
+
+\section{System Architecture and Data Flow Diagrams}
+Figure~\ref{fig:dfd0} shows the Level-0 Context Data Flow Diagram (DFD), and Figure~\ref{fig:pipeline} shows the Level-1 five-stage execution pipeline from raw telemetry ingestion to paired-count diagnostic reporting.
 
 \begin{figure}[h!]
 \centering
 \begin{tikzpicture}[
-    node distance=0.45in,
-    box/.style={rectangle, draw=black, thick, rounded corners=3pt, text width=4.6in, align=center, minimum height=0.42in, font=\small},
+    node distance=0.85in,
+    ext/.style={rectangle, draw=black, thick, minimum width=1.6in, minimum height=0.55in, align=center, font=\small},
+    proc/.style={circle, draw=black, thick, minimum size=1.15in, align=center, font=\small\bfseries},
+    arrow/.style={-{Stealth[length=2.5mm]}, thick}
+]
+\node[ext] (src) {Public Telemetry\\(Microsoft, NAB, SMD)};
+\node[proc, right of=src, xshift=1.45in] (sys) {Paired-Count\\Diagnostic\\Engine};
+\node[ext, right of=sys, xshift=1.45in] (out) {Rollout Audit\\Report \& Artifacts};
+
+\draw[arrow] (src) -- node[above, font=\footnotesize] {Raw Streams} (sys);
+\draw[arrow] (sys) -- node[above, font=\footnotesize] {CIs, Reversal, Top-$k$} (out);
+\end{tikzpicture}
+\caption{Level-0 Data Flow Diagram (DFD) of the Paired-Count Audit System.}
+\label{fig:dfd0}
+\end{figure}
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[
+    node distance=0.4in,
+    box/.style={rectangle, draw=black, thick, rounded corners=3pt, text width=4.8in, align=center, minimum height=0.42in, font=\small},
     arrow/.style={-{Stealth[length=2.5mm]}, thick}
 ]
 \node[box] (n1) {\textbf{1. Data Ingestion \& Cleaning:} Load Microsoft (59), NAB AWS (17), SMD (28); filter nonfinite values; apply chronological prefix/suffix splits.};
@@ -290,12 +325,31 @@ Figure~\ref{fig:pipeline} illustrates the end-to-end execution pipeline from raw
 \draw[arrow] (n3) -- (n4);
 \draw[arrow] (n4) -- (n5);
 \end{tikzpicture}
-\caption{End-to-end paired-count diagnostic and verification pipeline.}
+\caption{Level-1 Data Flow \& Execution Pipeline.}
 \label{fig:pipeline}
 \end{figure}
 
+\section{Core Algorithms and Pseudocode}
+To ensure complete clarity and reproducibility, Algorithm~1 summarizes the paired-count audit procedure applied to each stream's baseline and candidate alert counts.
+
+\begin{quote}
+\small
+\noindent\textbf{Algorithm 1: Paired-Count Audit \& Reversal Check}\\
+\textbf{Input:} Streams $i = 1, \dots, S$ with prefix/suffix split, fixed window $W=30$, forest trees $=100$.\\
+\textbf{Output:} $\Delta_{\text{pool}}, \Delta_{\text{mean}}, \text{Median}(d_i)$, 95\% Bootstrap CIs, Top-$k$ concentration, $\lambda^*$.
+\begin{enumerate}[leftmargin=0.4in, itemsep=2pt]
+    \item \textbf{For each} stream $i \in \{1,\dots,S\}$: filter nonfinite prefix points; if $<50$, exclude stream.
+    \item Split prefix into 80\% fit and 20\% calibration tail; train Isolation Forest on fit portion.
+    \item Score suffix observations with rolling $z$-score ($W=30$) and Isolation Forest.
+    \item Compute baseline alerts $a_i$ ($|z|>4$ or $\text{IF}<0$) and calibrated alerts $b_i$ (using 99th percentile of calibration tail) on identical suffix scores.
+    \item Compute $d_i = 100(b_i - a_i)/n_i$ and $c_i = 100(b_i - a_i)/N$.
+    \item Aggregate $\Delta_{\text{pool}} = \sum c_i$, $\Delta_{\text{mean}} = \frac{1}{S}\sum d_i$, and verify $\Delta_{\text{pool}} - \Delta_{\text{mean}} = \text{Cov}(n,d)/\bar{n}$.
+    \item Resample streams $B=10{,}000$ times with replacement to obtain 95\% bootstrap CIs; run exact two-sided sign test on $\text{sign}(d_i)$.
+\end{enumerate}
+\end{quote}
+
 \section{Pooled Versus Per-Stream Results}
-Table~\ref{tab:main_results} summarizes the paired-count outcomes across all three datasets.
+Table~\ref{tab:main_results} summarizes the paired-count outcomes across all three datasets, and Figure~\ref{fig:f1} visualizes the stark sign reversal on Microsoft telemetry.
 
 \begin{table}[h!]
 \centering
@@ -313,6 +367,13 @@ SMD, IF $\to$ PCA & $+$17.58 & $+$16.93 & $+$12.73 & 20 / 8 / 0 \\
 \end{tabular}
 \end{table}
 
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/fig1_pooled_vs_stream.png}
+\caption{Pooled vs.\ equal-stream mean and median paired change across Microsoft, NAB AWS, and SMD.}
+\label{fig:f1}
+\end{figure}
+
 Key observations on the primary Microsoft case study:
 \begin{itemize}[leftmargin=0.6in]
     \item Pooled FPR falls from 16.76\% to 15.22\% ($29{,}570 \to 26{,}855$ false positives, a net reduction of 2,715 FPs).
@@ -321,7 +382,23 @@ Key observations on the primary Microsoft case study:
     \item Excluding ties, an exact two-sided sign test yields \textbf{$p = 0.0075$} (interpreted as a sensitivity check rather than a population claim due to inter-stream correlation).
 \end{itemize}
 
-\section{Bootstrap Intervals, Concentration, and Cutoff Direction}
+\section{Concentration and Exposure Analysis}
+As shown in Figure~\ref{fig:f2}, gross false-positive removals are heavily concentrated in a tiny subset of streams:
+\begin{itemize}[leftmargin=0.6in]
+    \item \textbf{Top-3 Concentration:} Streams \texttt{ingress-03}, \texttt{ingress-04}, and \texttt{ingress-05} remove 4,730, 3,826, and 2,956 false positives respectively—accounting for \textbf{11,512 of 13,788 gross removals (83.49\%)} while holding only 37,362 of 176,400 scored negatives (\textbf{21.18\% of exposure}), a $\approx 4\times$ concentration ratio.
+    \item \textbf{Proposition 1 Verification:} Omitting \texttt{ingress-03} alone flips the net fleet count change from $-2{,}715$ to $+2{,}015$. Meanwhile, \texttt{ingress-02} adds 5,727 false positives (the single largest increase).
+    \item \textbf{Domain Sensitivity:} Removing all five ingress streams yields a pooled change of $+1.98$ pp; removing the 23 middle-tier latency streams (17 worsen, median $+18.40$ pp) yields $-3.03$ pp.
+    \item \textbf{Weak Covariate Correlations:} Spearman correlations of paired change $d_i$ with scored length, anomaly prevalence, tail length, and tail anomaly fraction are $-0.144$, $-0.292$, $-0.200$, and $-0.061$.
+\end{itemize}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.78\textwidth]{figures/fig2_concentration.png}
+\caption{Top-3 ingress streams account for 83.49\% of gross FP removals despite holding only 21.18\% of exposure.}
+\label{fig:f2}
+\end{figure}
+
+\section{Bootstrap Intervals and Statistical Significance}
 \begin{table}[h!]
 \centering
 \caption{95\% stream-level bootstrap confidence intervals (10,000 resamples) on Microsoft.}
@@ -337,13 +414,16 @@ Median change & $[+0.2,\ +3.6]$ & No (excludes zero) \\
 \end{tabular}
 \end{table}
 
-\noindent Equal weighting of pooled and mean summaries already yields a positive verdict, with sign-flip threshold $\lambda^* = 16.6\%$. Regarding concentration and cutoff direction:
-\begin{itemize}[leftmargin=0.6in]
-    \item \textbf{Top-3 Concentration:} Streams \texttt{ingress-03}, \texttt{ingress-04}, and \texttt{ingress-05} remove 4,730, 3,826, and 2,956 false positives respectively—accounting for \textbf{11,512 of 13,788 gross removals (83.49\%)} while holding only 37,362 of 176,400 scored negatives (\textbf{21.18\% of exposure}), a $\approx 4\times$ concentration ratio.
-    \item \textbf{Proposition 1 Verification:} Omitting \texttt{ingress-03} alone flips the net fleet count change from $-2{,}715$ to $+2{,}015$. Meanwhile, \texttt{ingress-02} adds 5,727 false positives (the single largest increase).
-    \item \textbf{Weak Covariate Correlations:} Spearman correlations of paired change $d_i$ with scored length, anomaly prevalence, tail length, and tail anomaly fraction are $-0.144$, $-0.292$, $-0.200$, and $-0.061$.
-\end{itemize}
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.80\textwidth]{figures/fig3_bootstrap_ci.png}
+\caption{95\% stream-level bootstrap confidence intervals on Microsoft (10,000 resamples).}
+\label{fig:f3}
+\end{figure}
 
+\noindent Equal weighting of pooled and mean summaries already yields a positive verdict, with sign-flip threshold $\lambda^* = 16.6\%$.
+
+\section{Cutoff Direction and Detector Component Breakdown}
 \begin{table}[h!]
 \centering
 \caption{Cutoff-movement grouping on Microsoft (59 streams).}
@@ -359,10 +439,35 @@ Opposite directions & 15 & 10 / 5 / 0 & $+$0.30 & $-$7,743 \\
 \end{tabular}
 \end{table}
 
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.78\textwidth]{figures/fig4_cutoff_direction.png}
+\caption{Net false-positive count change grouped by threshold cutoff movement.}
+\label{fig:f4}
+\end{figure}
+
 Under strict exceedance on identical scores, lowering or maintaining both cutoffs can only gain alerts; this accounts for 29 of the 39 observed increases. Rolling z-score alone raises pooled FPR by $+4.05$ pp; Isolation Forest alone lowers pooled FPR by $-5.36$ pp while raising the equal-stream mean by $+5.16$ pp.
 
-\section{Reproducibility and Artifact Verification}
-All paired-count code, three dataset input artifacts, per-stream and domain-level output tables, and an offline reproduction command are archived in the project GitHub repository (\url{https://github.com/mohitrajdeo/lpu-projects/tree/d57356b12bb8c989f14bb8a80d0aa0edb5a151bb/capstone}).
+\section{Testing and Reproducibility Verification}
+To guarantee the integrity of all reported metrics, we executed four verification checks summarized in Table~\ref{tab:testing}. All paired-count code, three dataset input artifacts, per-stream and domain-level output tables, and an offline reproduction command are archived in the project GitHub repository (\url{https://github.com/mohitrajdeo/lpu-projects/tree/d57356b12bb8c989f14bb8a80d0aa0edb5a151bb/capstone}).
+
+\begin{table}[h!]
+\centering
+\caption{Verification and reproducibility test suite.}
+\label{tab:testing}
+\vspace{0.08in}
+\footnotesize
+\begin{tabular}{p{1.6in} p{2.7in} p{1.2in}}
+\toprule
+\textbf{Verification Check} & \textbf{Scope \& Condition} & \textbf{Outcome} \\
+\midrule
+Algebraic Identity Check & Verify $\Delta_{\text{pool}} - \Delta_{\text{mean}} = \text{Cov}(n,d)/\bar{n}$ across all 3 datasets & Passed (exact) \\
+Determinism Check & Isolation Forest (\texttt{random\_state=42}) offline re-execution & Passed (identical) \\
+Single-Stream Flip Check & Omit \texttt{ingress-03} and verify Proposition 1 sign flip ($-2{,}715 \to +2{,}015$) & Passed (verified) \\
+Bootstrap \& Sign Check & 10,000 stream resamples and exact two-sided sign test ($p=0.0075$) & Passed (verified) \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 % ------------------------------------------------------------------------------
 % CHAPTER 4: SCHEDULING, ESTIMATES & CONCLUSION
