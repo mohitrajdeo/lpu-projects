@@ -22,3 +22,8 @@ Thumbs.db
 **/.chrome-temp/
 /Brain20/
 **/terraform.tfvars
+
+# Local environments and large archives
+.venv/
+**/.venv/
+/dl/1_Mohit_AIOps_Cloud_Intelligence.zip
