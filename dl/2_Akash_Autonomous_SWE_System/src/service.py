@@ -49,6 +49,8 @@ async def health_check():
         "service": "Akash Autonomous SWE Platform Microservice",
         "port": 5002,
         "model_loaded": os.path.exists(model_path),
+        "dl_model_loaded": swe_engine.dl_model is not None,
+        "rag_backend": swe_engine.rag.backend,
         "student": "Akash Choudhary (12301625 | Roll: 11)"
     })
 

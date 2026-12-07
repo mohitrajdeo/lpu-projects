@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+pydantic
+numpy<2
+pandas
+joblib
+scikit-learn
+torch
+sentence-transformers
