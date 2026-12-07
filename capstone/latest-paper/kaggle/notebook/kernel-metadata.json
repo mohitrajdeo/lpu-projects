@@ -1,0 +1,16 @@
+{
+  "id": "akashchaudhary13321/pooled-vs-per-stream-fpr-telemetry-calibration",
+  "title": "Pooled vs Per-Stream FPR Telemetry Calibration",
+  "code_file": "pooled-vs-per-stream-fpr-telemetry.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "akashchaudhary13321/pooled-vs-per-stream-fpr-telemetry-data"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}

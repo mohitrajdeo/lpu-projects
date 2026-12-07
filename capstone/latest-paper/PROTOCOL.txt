@@ -1,0 +1,51 @@
+Prospective raw-data sensitivity study | local protocol draft
+
+Status
+The original Microsoft comparison and archived-count analyses have already
+been examined. They are exploratory. This document is suitable for external
+registration with a timestamp before opening results from the new arms.
+No OSF registration or DOI has been issued for this package.
+
+Data and units
+Use exactly the 59 identifiers and SHA-256 values in the supplied Microsoft
+tail-calibration artifact. Preserve row order, ties and the original split
+for the historical comparison. Count each series once for distributional
+summaries and weight by negative-labelled observations for pooled outcomes.
+
+Primary proposed comparison
+On the same last 40% of raw rows per series, compare the proportion of
+series with higher FPR after 99th-percentile calibration using the preceding
+5%, 10%, 20% and 40% of the full series. Windows end at the same time.
+The detector fit uses the first 80% of the finite original 20% prefix.
+Use identical fitted models, scored timestamps and rolling history across
+the four calibration lengths. Exclude nonfinite observations. The calibration
+samples are adjacent historical observations, so changing window length also
+changes how much older data contribute. Report all four points even if the
+relationship is nonmonotonic. Report both recall and absolute FPR changes.
+A falling proportion alone does not establish sampling noise as its cause.
+
+Secondary comparisons
+1. Repeat the original 80%-suffix comparison and the four window comparisons
+   after excluding positive-labelled samples from forest fitting and from
+   threshold quantile estimation. Rolling scores use the history that was
+   actually observed. Quantify the change between calibrated dirty and
+   calibrated clean policies on identical test rows. This oracle intervention
+   examines a joint fit/calibration change and uses labels unavailable at
+   deployment; it is distinct from completely removing faults from history.
+2. Compare fixed cutoffs against empirical 95th, 99th, 99.5th percentiles,
+   median + 3 x 1.4826 MAD, and the one-sided split-calibration order statistic
+   ceil((m+1)*0.99). If the rank exceeds m use positive infinity. No nominal
+   1% union error control is claimed: component scores can depend on time and
+   a union aggregates two component tests.
+3. On the original split add a nonlinear 12-sample lag-window reconstruction
+   baseline. A 4-unit tanh bottleneck is fitted for at most 300 iterations
+   with a fixed seed on prefix windows standardized by training statistics.
+   Compare the 99th percentile of training scores with the 99th percentile
+   of calibration scores. Report convergence warnings and actual iterations.
+   This is a contrast within one additional detector family.
+
+Interpretation
+Report every arm and any reconstruction discrepancy against the original
+split. Summarize directions by domain. Do not tune thresholds or select
+windows on test labels. To test whether reversals are common, specify a
+sampling frame and a larger independent dataset collection before evaluation.

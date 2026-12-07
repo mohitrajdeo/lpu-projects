@@ -1,0 +1,662 @@
+\documentclass[12pt,a4paper]{report}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[top=1in, bottom=1in, left=1.25in, right=1in]{geometry}
+\usepackage{setspace}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\onehalfspacing
+\setlength{\parindent}{0.35in}
+\setlength{\parskip}{0.45em}
+
+\titleformat{\chapter}[hang]
+  {\normalfont\fontsize{16}{19}\bfseries}{\thechapter.\ }{0pt}{}
+\titlespacing*{\chapter}{0pt}{-10pt}{12pt}
+
+\titleformat{\section}
+  {\normalfont\fontsize{13}{16}\bfseries}{\thesection\ }{0pt}{}
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+
+\titleformat{\subsection}
+  {\normalfont\fontsize{12}{14}\bfseries}{\thesubsection\ }{0pt}{}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsubsecleader}{\cftdotfill{\cftdotsep}}
+
+\begin{document}
+
+% ==============================================================================
+% TITLE PAGE
+% ==============================================================================
+\begin{titlepage}
+\centering
+\vspace*{0.2in}
+
+{\fontsize{16}{20}\selectfont \textbf{CAPSTONE PROJECT REPORT}}\\[0.08in]
+{\fontsize{11}{14}\selectfont (Project Term -- VII)}\\[0.35in]
+
+{\fontsize{15}{19}\selectfont \textbf{Pooled Versus Per-Stream False-Positive Changes Under Threshold Calibration on Public Telemetry}}\\[0.45in]
+
+{\fontsize{11}{14}\selectfont Submitted by}\\[0.2in]
+
+\begin{tabular}{p{2.6in} p{2.4in}}
+Mohit Raj Deo & Registration Number: [Reg. No.] \\[0.06in]
+Akash Choudhary & Registration Number: [Reg. No.] \\[0.06in]
+Saif Siddique & Registration Number: [Reg. No.] \\[0.06in]
+Ujjwal Kumar & Registration Number: [Reg. No.] \\[0.06in]
+Shyam Baranwal & Registration Number: [Reg. No.] \\[0.06in]
+Priyanshu Srivastava & Registration Number: [Reg. No.] \\
+\end{tabular}
+
+\vspace{0.35in}
+\noindent\rule{4.5in}{0.4pt}\\[0.15in]
+
+{\fontsize{11}{15}\selectfont
+\textbf{Project Group Number:} [Group Number]\\[0.08in]
+\textbf{Course Code:} [Course Code]\\[0.25in]
+Under the Guidance of\\[0.08in]
+\textbf{[Supervisor Name]}\\[0.2in]
+\textbf{School of Computer Science and Engineering}\\[0.35in]
+}
+
+\fbox{\parbox{3.8in}{\centering\vspace{0.18in}
+{\fontsize{14}{17}\selectfont \textbf{LOVELY PROFESSIONAL UNIVERSITY}}\\
+{\fontsize{10}{13}\selectfont Phagwara, Punjab (India)}
+\vspace{0.18in}}}
+
+\vfill
+\end{titlepage}
+
+% ==============================================================================
+% FRONT MATTER (ROMAN NUMERALS)
+% ==============================================================================
+\pagenumbering{roman}
+\setcounter{page}{3}
+
+% --- DECLARATION ---
+\clearpage
+\addcontentsline{toc}{chapter}{DECLARATION}
+\begin{center}
+{\fontsize{14}{17}\selectfont \textbf{DECLARATION}}
+\end{center}
+\vspace{0.2in}
+
+\noindent We hereby declare that the project work entitled \textit{``Pooled Versus Per-Stream False-Positive Changes Under Threshold Calibration on Public Telemetry''} is an authentic record of our own work carried out as requirements of Capstone Project for the award of B.Tech degree in Computer Science and Engineering from Lovely Professional University, Phagwara, under the guidance of [Supervisor Name], during VII term. All the information furnished in this capstone project report is based on our own intensive work and is genuine.
+
+\vspace{0.25in}
+\noindent \textbf{Project Group Number:} [Group Number]
+
+\vspace{0.2in}
+\noindent
+\begin{tabular}{p{3.4in} p{2.0in}}
+Name of Student 1: Mohit Raj Deo & \dotfill \\
+Registration Number: [Reg. No.] & \\[0.15in]
+Name of Student 2: Akash Choudhary & \dotfill \\
+Registration Number: [Reg. No.] & \\[0.15in]
+Name of Student 3: Saif Siddique & \dotfill \\
+Registration Number: [Reg. No.] & \\[0.15in]
+Name of Student 4: Ujjwal Kumar & \dotfill \\
+Registration Number: [Reg. No.] & \\[0.15in]
+Name of Student 5: Shyam Baranwal & \dotfill \\
+Registration Number: [Reg. No.] & \\[0.15in]
+Name of Student 6: Priyanshu Srivastava & \dotfill \\
+Registration Number: [Reg. No.] & \\
+\end{tabular}
+
+\vspace{0.25in}
+\noindent \textbf{Date:} 06/12/2026
+
+% --- CERTIFICATE ---
+\clearpage
+\addcontentsline{toc}{chapter}{CERTIFICATE}
+\begin{center}
+{\fontsize{14}{17}\selectfont \textbf{CERTIFICATE}}
+\end{center}
+\vspace{0.2in}
+
+\noindent This is to certify that the declaration statement made by this group of students is correct to the best of my knowledge and belief. They have completed this Capstone Project under my guidance and supervision. The present work is the result of their original investigation, effort and study. No part of the work has ever been submitted for any other degree at any University. The Capstone Project is fit for the submission and partial fulfillment of the conditions for the award of B.Tech degree in Computer Science and Engineering from Lovely Professional University, Phagwara.
+
+\vspace{0.5in}
+\noindent [Supervisor Name]\\
+Assistant Professor\\
+School of Computer Science and Engineering,\\
+Lovely Professional University,\\
+Phagwara, Punjab.\\[0.25in]
+\noindent Date: 06/12/2026
+
+% --- ACKNOWLEDGEMENT ---
+\clearpage
+\addcontentsline{toc}{chapter}{ACKNOWLEDGEMENT}
+\begin{center}
+{\fontsize{14}{17}\selectfont \textbf{ACKNOWLEDGEMENT}}
+\end{center}
+\vspace{0.2in}
+
+We would like to thank the School of Computer Science and Engineering for giving us the chance to take up this capstone project, \textit{Pooled Versus Per-Stream False-Positive Changes Under Threshold Calibration on Public Telemetry}. Working on it gave us a clear picture of how the theoretical concepts of machine learning, statistics, and data engineering studied in class are applied to a real-world cloud monitoring problem. It deepened our understanding of anomaly detection, threshold calibration, and rigorous empirical evaluation. Working together as a group also strengthened our problem-solving, communication, and teamwork skills.
+
+We are sincerely grateful to our project supervisor, [Supervisor Name], for steady support from the initial problem formulation to the final report. Helpful suggestions and honest feedback assisted us in defining the scope of our investigation and improving its analytical rigor at every stage. Whenever we encountered methodological difficulties, guidance helped us find a clear path forward.
+
+We also thank every member of our team. Each of us took responsibility for a dedicated share of the data engineering, detector implementation, statistical analysis, writing, and reproducible artifact packaging, and the project would not have been completed without that cooperation. Finally, we thank our friends and mentors for their encouragement along the way. Completing this project has been a rewarding experience for all of us.
+
+% --- TABLE OF CONTENTS ---
+\clearpage
+\renewcommand{\contentsname}{\centerline{\fontsize{14}{17}\selectfont \textbf{TABLE OF CONTENTS}}}
+\tableofcontents
+
+% ==============================================================================
+% MAIN CHAPTERS (ARABIC NUMERALS)
+% ==============================================================================
+\clearpage
+\pagenumbering{arabic}
+
+% ------------------------------------------------------------------------------
+% CHAPTER 1: INTRODUCTION
+% ------------------------------------------------------------------------------
+\chapter{Introduction}
+
+Monitoring teams operating large-scale cloud telemetry pipelines frequently evaluate whether a proposed threshold calibration reduces false alarms. When assessing a candidate threshold change against a baseline policy, two distinct questions can be asked:
+\begin{itemize}[leftmargin=0.6in]
+    \item \textbf{Fleet question:} Will fewer normal samples trigger an alert across the entire fleet?
+    \item \textbf{Stream question:} Will a \textit{typical} monitored stream experience fewer false positives?
+\end{itemize}
+
+Longer streams carry greater weight in the fleet (pooled) question because they contribute more eligible normal observations. Consequently, a rollout decision based solely on the pooled fleet false-positive rate (FPR) can conceal widespread deterioration across many shorter streams. While prior literature has established that scoring conventions can alter detector rankings, in this project the underlying observations, scores, and ground-truth labels are held completely fixed; only the \textbf{unit of averaging} (pooled fleet vs.\ per-stream) is changed.
+
+\section{Objective of the project}
+The aim of this project is to design, implement, and validate a paired-count diagnostic framework that determines when fleet-wide (pooled) and per-stream false-positive summaries disagree under threshold calibration, and to identify the exact streams and cutoff changes responsible.
+
+To achieve this, the project sets the following specific objectives:
+\begin{itemize}[leftmargin=0.6in]
+    \item To build a paired-count diagnostic that decomposes the pooled false-positive rate change into signed per-stream contributions.
+    \item To establish the exact mathematical identity linking pooled change, equal-stream mean change, and the covariance between stream exposure and per-stream change.
+    \item To conduct a primary case study on the Microsoft Cloud Monitoring dataset demonstrating a Simpson's-paradox-style reversal where pooled FPR falls while most individual streams worsen.
+    \item To quantify the true-positive recall cost, gross-removal concentration across streams, and stream-level bootstrap confidence intervals.
+    \item To validate the diagnostic across two additional public telemetry datasets (NAB AWS and Server Machine Dataset) and release fully reproducible offline artifacts on GitHub.
+    \item To apply the analysis, design, statistical validation, and documentation techniques learned in the B.Tech programme to a real operational monitoring problem.
+\end{itemize}
+
+\section{Description of the project}
+\textit{Pooled Versus Per-Stream False-Positive Changes Under Threshold Calibration on Public Telemetry} is a quantitative data science and systems evaluation project. In modern telemetry systems, anomaly detectors such as rolling z-score and Isolation Forest are often calibrated using a historical prefix of each stream. Replacing fixed global thresholds with per-stream empirical tail percentiles (e.g., 99th percentile) is a standard practice intended to adapt to stream-specific behavior.
+
+However, our investigation reveals a critical pitfall: on 59 streams from the Microsoft Cloud Monitoring dataset (176,400 normal observations and 3,796 anomalous observations), switching from a fixed union detector to a tail-99 calibrated union reduces pooled FPR by $-1.54$ percentage points (from 16.76\% to 15.22\%, removing 2,715 false positives), yet \textbf{39 out of 59 streams worsen} (mean $+7.74$ pp, median $+1.12$ pp). Furthermore, 431 true positives are lost (pooled recall drops from 70.21\% to 58.85%). Our project explains why this happens mathematically and provides a practical auditing protocol for engineering teams.
+
+\section{Scope of the project}
+The scope of this project covers three public telemetry benchmarks, two unsupervised anomaly detection paradigms, and six core technical areas of expertise:
+\begin{enumerate}[leftmargin=0.6in]
+    \item \textbf{Time-series anomaly detection:} Rolling z-score (30-sample window) and streaming Isolation Forest scoring.
+    \item \textbf{Threshold calibration \& extreme-value methods:} Prefix-based empirical 99th-percentile calibration under strict exceedance.
+    \item \textbf{Unsupervised machine learning:} 100-tree Isolation Forest (contamination 0.01) and PCA reconstruction error (95\% variance).
+    \item \textbf{Evaluation metrics \& aggregation theory:} Micro vs.\ macro averaging, recall trade-offs, and covariance-driven reversals.
+    \item \textbf{Statistical inference \& significance testing:} 10,000-resample stream-level bootstrap, exact two-sided sign test, and Spearman rank correlation.
+    \item \textbf{Data engineering \& reproducible research:} Chronological prefix/suffix splitting, nonfinite filtering, and pinned GitHub artifact release.
+\end{enumerate}
+
+\section{Literature Review and Related Work}
+Our work sits at the intersection of time-series anomaly evaluation, aggregation theory, and adaptive threshold calibration:
+\begin{itemize}[leftmargin=0.6in]
+    \item \textbf{Time-Series Scoring Critiques:} Kim et al.\ (AAAI 2022), Tatbul et al.\ (NeurIPS 2018), Liu and Paparrizos (NeurIPS 2024), and Wu and Keogh (IEEE TKDE 2023) demonstrate that point-adjustment and range-based scoring conventions strongly alter detector rankings. Unlike those studies, our work holds the scoring rule and ground-truth labels strictly constant and isolates the effect of the \textit{aggregation unit} alone.
+    \item \textbf{Micro vs.\ Macro Averaging:} Manning et al.\ (2008) and Sokolova and Lapalme (2009) formalize micro-averaging (sample-weighted) versus macro-averaging (class/entity-weighted) in information retrieval. We adapt this distinction to paired alert-count audits across heterogeneous telemetry streams.
+    \item \textbf{Aggregation Reversals (Simpson's Paradox):} Simpson (1951) and Bickel et al.\ (Science 1975) established how pooled summaries can reverse subgroup trends when subgroup sizes correlate with outcomes. Our covariance identity $\Delta_{\text{pool}} - \Delta_{\text{mean}} = \text{Cov}(n, d)/\bar{n}$ provides an exact algebraic characterization of this phenomenon for threshold calibration.
+    \item \textbf{Threshold Calibration \& Extreme-Value Methods:} Siffer et al.\ (KDD 2017) apply extreme-value theory (SPOT) to streaming thresholds, while Laxhammar and Falkman (2015) study inductive conformal calibration. Our study audits empirical 99th-percentile prefix-tail calibration and shows how non-stationary prefix-to-suffix shifts produce realized FPRs (15--17\%) far above the nominal 1\% target.
+    \item \textbf{Detectors \& Public Benchmarks:} Liu et al.\ (ICDM 2008) introduced Isolation Forest. Our empirical evaluation spans the Microsoft Cloud Monitoring dataset, Ahmad et al.\'s NAB AWS benchmark (2017), and Su et al.\'s Server Machine Dataset (KDD 2019), complementing recent cloud telemetry studies (Islam and Miranskyy, 2026).
+\end{itemize}
+
+\section{Problem Significance and Industrial Motivation}
+In production cloud operations, Site Reliability Engineering (SRE) teams manage hundreds or thousands of heterogeneous telemetry streams—spanning ingress gateways, load balancers, middle-tier latency monitors, and storage nodes. When tuning an anomaly detector, teams typically evaluate a candidate threshold policy on historical data and inspect a single aggregate false-positive rate (FPR) across the entire fleet. Because high-traffic streams generate far more observations per day than low-traffic streams, fleet-level averages are mathematically dominated by a handful of high-exposure streams.
+
+If a threshold calibration significantly reduces false alarms on two or three high-volume ingress streams while slightly or moderately increasing false alarms on dozens of middle-tier or edge streams, the fleet-wide FPR still appears to improve. Deploying such a policy in production creates ``alert fatigue'' for the majority of service owners whose streams actually worsened, while simultaneously masking severe recall degradation on anomalous events. Providing an exact, lightweight audit framework that surfaces this divergence before rollout is therefore of direct practical value to cloud monitoring teams.
+
+% ------------------------------------------------------------------------------
+% CHAPTER 2: SYSTEM DESCRIPTION & METHODOLOGY
+% ------------------------------------------------------------------------------
+\chapter{System Description \& Methodology}
+
+\section{Problem Formulation and Notation}
+Consider a collection of $S$ monitored telemetry streams indexed by $i \in \{1, \dots, S\}$. On a fixed evaluation suffix, stream $i$ contains $n_i$ eligible normal (or scored) samples, with total fleet exposure $N = \sum_{i=1}^S n_i$ and average stream exposure $\bar{n} = N / S$. Under a baseline thresholding policy, stream $i$ produces $a_i$ alerts; under a candidate policy on the exact same scores, it produces $b_i$ alerts.
+
+\section{Paired-Count Diagnostic and Exact Identity}
+For each stream $i$, we define the per-stream paired change in percentage points (pp) and its contribution to the pooled fleet change:
+\begin{align}
+d_i &= \frac{100\,(b_i - a_i)}{n_i}, \\
+c_i &= \frac{100\,(b_i - a_i)}{N} = \frac{n_i}{N}\, d_i.
+\end{align}
+Summing across all $S$ streams yields the pooled change $\Delta_{\text{pool}}$ and the equal-stream mean change $\Delta_{\text{mean}}$:
+\begin{equation}
+\Delta_{\text{pool}} = \sum_{i=1}^S c_i = \frac{1}{N} \sum_{i=1}^S n_i d_i, \qquad \Delta_{\text{mean}} = \frac{1}{S} \sum_{i=1}^S d_i.
+\end{equation}
+Subtracting the two summaries produces the \textbf{exact covariance identity}:
+\begin{equation}
+\Delta_{\text{pool}} - \Delta_{\text{mean}} = \frac{\text{Cov}(n, d)}{\bar{n}}.
+\end{equation}
+Thus, fleet-level and stream-level summaries disagree exactly when stream exposure $n_i$ and paired change $d_i$ covary. The median of $\{d_i\}$ provides a third, outlier-resistant summary without an additive decomposition.
+
+\section{Diagnostic Propositions and Concentration Metrics}
+\begin{itemize}[leftmargin=0.6in]
+    \item \textbf{Proposition 1 (Single-Stream Sign Reversal):} Let the net fleet alert change be $D = \sum_{i=1}^S (b_i - a_i) < 0$. Omitting stream $j$ reverses the pooled change from negative to positive if and only if $b_j - a_j < D$; that is, stream $j$ alone removes more alerts than the entire net fleet reduction.
+    \item \textbf{Top-$k$ Concentration Share:} Defining gross alert removals as $R = \sum_{i:\, b_i < a_i} (a_i - b_i)$, the top-$k$ share is the fraction of $R$ contributed by the $k$ largest reducing streams, compared directly against their share of eligible exposure $n_i / N$.
+    \item \textbf{Weighted Verdict Threshold ($\lambda^*$):} A convex combination $\Delta_\lambda = (1-\lambda)\Delta_{\text{pool}} + \lambda\Delta_{\text{mean}}$ flips sign at $\lambda^* = -\Delta_{\text{pool}} / (\Delta_{\text{mean}} - \Delta_{\text{pool}})$.
+\end{itemize}
+
+\section{Detectors and Threshold Calibration}
+Two thresholding regimes are evaluated using strict exceedance on identical suffix scores:
+\begin{enumerate}[leftmargin=0.6in]
+    \item \textbf{Fixed Union (Baseline):} An alert is raised when either $|z\text{-score}| > 4$ (computed against the preceding 30 samples) or the Isolation Forest decision score is negative ($< 0$). Isolation Forest uses 100 trees, contamination $0.01$, and random state $42$.
+    \item \textbf{Calibrated Union (Candidate):} Each component cutoff is replaced by its own empirical 99th percentile estimated from the final 20\% calibration tail of that stream's prefix.
+\end{enumerate}
+On the Server Machine Dataset (SMD), we additionally compare a full-vector Isolation Forest against a PCA reconstruction detector retaining 95\% variance.
+
+\section{Datasets and Experimental Setup}
+\begin{table}[h!]
+\centering
+\caption{Summary of public telemetry datasets and chronological splits.}
+\vspace{0.08in}
+\begin{tabular}{p{1.6in} p{0.9in} p{1.6in} p{1.7in}}
+\toprule
+\textbf{Dataset} & \textbf{Series} & \textbf{Split} & \textbf{Evaluation Purpose} \\
+\midrule
+Microsoft Cloud Monitoring (pinned snapshot) & 59 of 60 (1 had $<50$ finite prefix pts) & First 20\% prefix (80\% fit / 20\% cal.); suffix scored & Primary FPR \& recall case study: 176,400 negative, 3,796 positive obs. \\
+\addlinespace
+NAB AWS & 17 & Same chronological split & Alert activity (labels unknown outside anomaly windows) \\
+\addlinespace
+Server Machine Dataset (SMD) & 28 machines & Last 20\% of training split for threshold calibration & Multivariate comparison: Isolation Forest vs.\ PCA (95\% var.) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Assumptions and Dependencies}
+\begin{itemize}[leftmargin=0.6in]
+    \item \textbf{Minimum Finite Prefix Length:} Streams with fewer than 50 finite observations in the prefix are excluded (1 of 60 Microsoft streams) so empirical tail percentiles remain well-defined.
+    \item \textbf{Identical Suffix Scores:} Both baseline and candidate thresholds are applied to the exact same scored observations, eliminating scoring-rule drift.
+    \item \textbf{Inter-Stream Dependence:} Because telemetry streams within a cloud service share operational load, exact sign tests are interpreted strictly as sensitivity checks rather than independent-population tests.
+    \item \textbf{Software Dependencies:} Python 3, NumPy, pandas, scikit-learn (IsolationForest, PCA), SciPy (exact sign test, Spearman correlation), and LaTeX/\texttt{pgfplots} for reproducible reporting.
+\end{itemize}
+
+\section{Detailed Detector Formulations}
+To ensure full mathematical transparency, each detector evaluated in our framework is defined below:
+\begin{enumerate}[leftmargin=0.6in]
+    \item \textbf{Rolling Z-Score:} Given a univariate stream $\{x_t\}$ and window $W = 30$, the rolling mean $\mu_t$ and standard deviation $\sigma_t$ are computed over $\{x_{t-W}, \dots, x_{t-1}\}$. The anomaly score is $z_t = |x_t - \mu_t| / \max(\sigma_t, \epsilon)$. The fixed baseline alerts iff $z_t > 4$.
+    \item \textbf{Isolation Forest:} An ensemble of $T = 100$ binary isolation trees trained on the 80\% fit portion of the prefix with contamination $0.01$ and \texttt{random\_state = 42}. A sample's anomaly score $s_{\text{IF}}(x_t)$ is derived from its average path length $h(x_t)$ across all trees; the fixed baseline alerts iff $s_{\text{IF}}(x_t) < 0$.
+    \item \textbf{Empirical 99th-Percentile Calibration:} On the remaining 20\% calibration tail of the prefix, we compute the empirical 99th percentile $q_{0.99}^{(z)}$ of rolling z-scores and the corresponding tail threshold $q_{0.99}^{(\text{IF})}$ of inverted Isolation Forest scores. The calibrated union alerts under strict exceedance on the identical suffix scores.
+    \item \textbf{PCA Reconstruction Error (SMD):} On multivariate 38-dimensional SMD machine vectors, principal components retaining 95\% of training variance are extracted. Each test vector $x_t$ is projected and reconstructed as $\hat{x}_t$, with anomaly score $\|x_t - \hat{x}_t\|_2$.
+\end{enumerate}
+
+\section{Functional and Non-Functional Requirements}
+\subsection{Functional Requirements}
+\begin{itemize}[leftmargin=0.6in]
+    \item \textbf{FR1 (Data Ingestion \& Cleaning):} The system must ingest raw CSV/JSON telemetry streams from Microsoft, NAB AWS, and SMD, filter nonfinite values, and enforce the minimum 50-point finite prefix rule.
+    \item \textbf{FR2 (Chronological Splitting):} The system must partition each stream chronologically into prefix (fit + calibration) and evaluation suffix without data leakage.
+    \item \textbf{FR3 (Paired-Count Auditing):} The diagnostic engine must compute $d_i$, $c_i$, $\Delta_{\text{pool}}$, $\Delta_{\text{mean}}$, median, $\text{Cov}(n,d)/\bar{n}$, Proposition 1 flags, and top-$k$ concentration shares.
+    \item \textbf{FR4 (Statistical Inference):} The system must execute 10,000-resample stream-level bootstrap confidence intervals and exact two-sided sign tests.
+\end{itemize}
+
+\subsection{Non-Functional Requirements}
+\begin{itemize}[leftmargin=0.6in]
+    \item \textbf{NFR1 (Determinism \& Reproducibility):} All stochastic models must fix \texttt{random\_state = 42} so offline re-runs produce bit-identical alert counts.
+    \item \textbf{NFR2 (Zero Scoring Drift):} Baseline and candidate thresholds must be evaluated on identical suffix score arrays.
+    \item \textbf{NFR3 (Portability):} The audit pipeline must run offline on standard Python 3 environments without cloud API dependencies.
+\end{itemize}
+
+% ------------------------------------------------------------------------------
+% CHAPTER 3: DESIGN, IMPLEMENTATION, RESULTS & VERIFICATION
+% ------------------------------------------------------------------------------
+\chapter{Design, Implementation, Results \& Verification}
+
+\section{System Architecture and Data Flow Diagrams}
+Figure~\ref{fig:dfd0} shows the Level-0 Context Data Flow Diagram (DFD), and Figure~\ref{fig:pipeline} shows the Level-1 five-stage execution pipeline from raw telemetry ingestion to paired-count diagnostic reporting.
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[
+    node distance=0.85in,
+    ext/.style={rectangle, draw=black, thick, minimum width=1.6in, minimum height=0.55in, align=center, font=\small},
+    proc/.style={circle, draw=black, thick, minimum size=1.15in, align=center, font=\small\bfseries},
+    arrow/.style={-{Stealth[length=2.5mm]}, thick}
+]
+\node[ext] (src) {Public Telemetry\\(Microsoft, NAB, SMD)};
+\node[proc, right of=src, xshift=1.45in] (sys) {Paired-Count\\Diagnostic\\Engine};
+\node[ext, right of=sys, xshift=1.45in] (out) {Rollout Audit\\Report \& Artifacts};
+
+\draw[arrow] (src) -- node[above, font=\footnotesize] {Raw Streams} (sys);
+\draw[arrow] (sys) -- node[above, font=\footnotesize] {CIs, Reversal, Top-$k$} (out);
+\end{tikzpicture}
+\caption{Level-0 Data Flow Diagram (DFD) of the Paired-Count Audit System.}
+\label{fig:dfd0}
+\end{figure}
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[
+    node distance=0.4in,
+    box/.style={rectangle, draw=black, thick, rounded corners=3pt, text width=4.8in, align=center, minimum height=0.42in, font=\small},
+    arrow/.style={-{Stealth[length=2.5mm]}, thick}
+]
+\node[box] (n1) {\textbf{1. Data Ingestion \& Cleaning:} Load Microsoft (59), NAB AWS (17), SMD (28); filter nonfinite values; apply chronological prefix/suffix splits.};
+\node[box, below of=n1, yshift=-0.12in] (n2) {\textbf{2. Scoring Engine:} Compute rolling z-scores (30-sample window), 100-tree Isolation Forest scores, and PCA (95\% variance) scores.};
+\node[box, below of=n2, yshift=-0.12in] (n3) {\textbf{3. Thresholding:} Apply Fixed Union ($|z|>4$ or $\text{IF}<0$) vs.\ Calibrated Union (prefix-tail 99th percentile) on identical suffix scores.};
+\node[box, below of=n3, yshift=-0.12in] (n4) {\textbf{4. Paired-Count Diagnostic:} Compute $d_i$, $c_i$, $\Delta_{\text{pool}}$, $\Delta_{\text{mean}}$, $\text{Cov}(n,d)/\bar{n}$, top-$k$ removal share, and cutoff-direction groups.};
+\node[box, below of=n4, yshift=-0.12in] (n5) {\textbf{5. Statistical Inference:} Run 10,000-resample stream bootstrap CIs, exact two-sided sign test, Spearman correlations, and archive artifacts.};
+
+\draw[arrow] (n1) -- (n2);
+\draw[arrow] (n2) -- (n3);
+\draw[arrow] (n3) -- (n4);
+\draw[arrow] (n4) -- (n5);
+\end{tikzpicture}
+\caption{Level-1 Data Flow \& Execution Pipeline.}
+\label{fig:pipeline}
+\end{figure}
+
+\section{Core Algorithms and Pseudocode}
+To ensure complete clarity and reproducibility, Algorithm~1 summarizes the paired-count audit procedure applied to each stream's baseline and candidate alert counts.
+
+\begin{quote}
+\small
+\noindent\textbf{Algorithm 1: Paired-Count Audit \& Reversal Check}\\
+\textbf{Input:} Streams $i = 1, \dots, S$ with prefix/suffix split, fixed window $W=30$, forest trees $=100$.\\
+\textbf{Output:} $\Delta_{\text{pool}}, \Delta_{\text{mean}}, \text{Median}(d_i)$, 95\% Bootstrap CIs, Top-$k$ concentration, $\lambda^*$.
+\begin{enumerate}[leftmargin=0.4in, itemsep=2pt]
+    \item \textbf{For each} stream $i \in \{1,\dots,S\}$: filter nonfinite prefix points; if $<50$, exclude stream.
+    \item Split prefix into 80\% fit and 20\% calibration tail; train Isolation Forest on fit portion.
+    \item Score suffix observations with rolling $z$-score ($W=30$) and Isolation Forest.
+    \item Compute baseline alerts $a_i$ ($|z|>4$ or $\text{IF}<0$) and calibrated alerts $b_i$ (using 99th percentile of calibration tail) on identical suffix scores.
+    \item Compute $d_i = 100(b_i - a_i)/n_i$ and $c_i = 100(b_i - a_i)/N$.
+    \item Aggregate $\Delta_{\text{pool}} = \sum c_i$, $\Delta_{\text{mean}} = \frac{1}{S}\sum d_i$, and verify $\Delta_{\text{pool}} - \Delta_{\text{mean}} = \text{Cov}(n,d)/\bar{n}$.
+    \item Resample streams $B=10{,}000$ times with replacement to obtain 95\% bootstrap CIs; run exact two-sided sign test on $\text{sign}(d_i)$.
+\end{enumerate}
+\end{quote}
+
+\section{Pooled Versus Per-Stream Results}
+Table~\ref{tab:main_results} summarizes the paired-count outcomes across all three datasets, and Figure~\ref{fig:f1} visualizes the stark sign reversal on Microsoft telemetry.
+
+\begin{table}[h!]
+\centering
+\caption{Pooled, equal-stream mean, and median paired changes across datasets.}
+\label{tab:main_results}
+\vspace{0.08in}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Comparison} & \textbf{Pooled (pp)} & \textbf{Mean (pp)} & \textbf{Median (pp)} & \textbf{Rise / Fall / Tie} \\
+\midrule
+Microsoft, fixed $\to$ tail-99 & \textbf{$-$1.54} & \textbf{$+$7.74} & $+$1.12 & 39 / 18 / 2 \\
+NAB AWS, fixed $\to$ tail-99 & $+$0.68 & $+$0.86 & $-$0.09 & 6 / 10 / 1 \\
+SMD, IF $\to$ PCA & $+$17.58 & $+$16.93 & $+$12.73 & 20 / 8 / 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/fig1_pooled_vs_stream.png}
+\caption{Pooled vs.\ equal-stream mean and median paired change across Microsoft, NAB AWS, and SMD.}
+\label{fig:f1}
+\end{figure}
+
+Key observations on the primary Microsoft case study:
+\begin{itemize}[leftmargin=0.6in]
+    \item Pooled FPR falls from 16.76\% to 15.22\% ($29{,}570 \to 26{,}855$ false positives, a net reduction of 2,715 FPs).
+    \item True positives simultaneously fall from 2,665 to 2,234 (pooled recall drops from 70.21\% to 58.85\%), resulting in \textbf{431 true positives lost}.
+    \item Equal-stream mean FPR rises from 7.47\% to 15.22\% (the two 15.22\% values are a coincidence: 15.2239\% pooled vs.\ 15.2171\% mean).
+    \item Excluding ties, an exact two-sided sign test yields \textbf{$p = 0.0075$} (interpreted as a sensitivity check rather than a population claim due to inter-stream correlation).
+\end{itemize}
+
+\section{Concentration and Exposure Analysis}
+As shown in Figure~\ref{fig:f2}, gross false-positive removals are heavily concentrated in a tiny subset of streams:
+\begin{itemize}[leftmargin=0.6in]
+    \item \textbf{Top-3 Concentration:} Streams \texttt{ingress-03}, \texttt{ingress-04}, and \texttt{ingress-05} remove 4,730, 3,826, and 2,956 false positives respectively—accounting for \textbf{11,512 of 13,788 gross removals (83.49\%)} while holding only 37,362 of 176,400 scored negatives (\textbf{21.18\% of exposure}), a $\approx 4\times$ concentration ratio.
+    \item \textbf{Proposition 1 Verification:} Omitting \texttt{ingress-03} alone flips the net fleet count change from $-2{,}715$ to $+2{,}015$. Meanwhile, \texttt{ingress-02} adds 5,727 false positives (the single largest increase).
+    \item \textbf{Domain Sensitivity:} Removing all five ingress streams yields a pooled change of $+1.98$ pp; removing the 23 middle-tier latency streams (17 worsen, median $+18.40$ pp) yields $-3.03$ pp.
+    \item \textbf{Weak Covariate Correlations:} Spearman correlations of paired change $d_i$ with scored length, anomaly prevalence, tail length, and tail anomaly fraction are $-0.144$, $-0.292$, $-0.200$, and $-0.061$.
+\end{itemize}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.78\textwidth]{figures/fig2_concentration.png}
+\caption{Top-3 ingress streams account for 83.49\% of gross FP removals despite holding only 21.18\% of exposure.}
+\label{fig:f2}
+\end{figure}
+
+\section{Bootstrap Intervals and Statistical Significance}
+\begin{table}[h!]
+\centering
+\caption{95\% stream-level bootstrap confidence intervals (10,000 resamples) on Microsoft.}
+\vspace{0.08in}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Summary Metric} & \textbf{95\% Bootstrap Interval (pp)} & \textbf{Zero Included?} \\
+\midrule
+Pooled change ($\Delta_{\text{pool}}$) & $[-10.8,\ +9.3]$ & \textbf{Yes (includes zero)} \\
+Equal-stream mean ($\Delta_{\text{mean}}$) & $[+1.9,\ +13.9]$ & No (excludes zero) \\
+Median change & $[+0.2,\ +3.6]$ & No (excludes zero) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.80\textwidth]{figures/fig3_bootstrap_ci.png}
+\caption{95\% stream-level bootstrap confidence intervals on Microsoft (10,000 resamples).}
+\label{fig:f3}
+\end{figure}
+
+\noindent Equal weighting of pooled and mean summaries already yields a positive verdict, with sign-flip threshold $\lambda^* = 16.6\%$.
+
+\section{Cutoff Direction and Detector Component Breakdown}
+\begin{table}[h!]
+\centering
+\caption{Cutoff-movement grouping on Microsoft (59 streams).}
+\vspace{0.08in}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Cutoff Movement} & \textbf{Streams} & \textbf{Rise / Fall / Tie} & \textbf{Median $\Delta$ (pp)} & \textbf{Net FP Change} \\
+\midrule
+Both no higher & 30 & 29 / 0 / 1 & $+$18.23 & $+$10,900 \\
+Both no lower & 14 & 0 / 13 / 1 & $-$3.45 & $-$5,872 \\
+Opposite directions & 15 & 10 / 5 / 0 & $+$0.30 & $-$7,743 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.78\textwidth]{figures/fig4_cutoff_direction.png}
+\caption{Net false-positive count change grouped by threshold cutoff movement.}
+\label{fig:f4}
+\end{figure}
+
+Under strict exceedance on identical scores, lowering or maintaining both cutoffs can only gain alerts; this accounts for 29 of the 39 observed increases. Rolling z-score alone raises pooled FPR by $+4.05$ pp; Isolation Forest alone lowers pooled FPR by $-5.36$ pp while raising the equal-stream mean by $+5.16$ pp.
+
+\section{Testing and Reproducibility Verification}
+To guarantee the integrity of all reported metrics, we executed four verification checks summarized in Table~\ref{tab:testing}. All paired-count code, three dataset input artifacts, per-stream and domain-level output tables, and an offline reproduction command are archived in the project GitHub repository (\url{https://github.com/mohitrajdeo/lpu-projects/tree/d57356b12bb8c989f14bb8a80d0aa0edb5a151bb/capstone}).
+
+\begin{table}[h!]
+\centering
+\caption{Verification and reproducibility test suite.}
+\label{tab:testing}
+\vspace{0.08in}
+\footnotesize
+\begin{tabular}{p{1.6in} p{2.7in} p{1.2in}}
+\toprule
+\textbf{Verification Check} & \textbf{Scope \& Condition} & \textbf{Outcome} \\
+\midrule
+Algebraic Identity Check & Verify $\Delta_{\text{pool}} - \Delta_{\text{mean}} = \text{Cov}(n,d)/\bar{n}$ across all 3 datasets & Passed (exact) \\
+Determinism Check & Isolation Forest (\texttt{random\_state=42}) offline re-execution & Passed (identical) \\
+Single-Stream Flip Check & Omit \texttt{ingress-03} and verify Proposition 1 sign flip ($-2{,}715 \to +2{,}015$) & Passed (verified) \\
+Bootstrap \& Sign Check & 10,000 stream resamples and exact two-sided sign test ($p=0.0075$) & Passed (verified) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Per-Domain and Stream-Level Breakdown}
+A key strength of the paired-count diagnostic is its ability to isolate exactly which service domains drive fleet-level vs.\ per-stream behavior on the Microsoft Cloud Monitoring dataset:
+\begin{itemize}[leftmargin=0.6in]
+    \item \textbf{Ingress Gateways (\texttt{ingress-01} to \texttt{ingress-05}):} These five high-exposure streams dominate gross alert movements. \texttt{ingress-03} ($-4{,}730$ FPs), \texttt{ingress-04} ($-3{,}826$ FPs), and \texttt{ingress-05} ($-2{,}956$ FPs) account for 83.49\% of all gross reductions while holding only 21.18\% of eligible normal observations. Conversely, \texttt{ingress-02} experiences the single largest increase ($+5{,}727$ FPs). Removing all five ingress streams flips the pooled fleet change from $-1.54$ pp to $+1.98$ pp.
+    \item \textbf{Middle-Tier Latency Streams (23 streams):} Of the 23 middle-tier latency streams, 17 worsen under tail-99 calibration with a median paired change of $+18.40$ pp. Removing these 23 streams yields a pooled fleet change of $-3.03$ pp, confirming that middle-tier services bear the brunt of the per-stream regression.
+\end{itemize}
+
+\section{Comparative Discussion Across All Three Datasets}
+Comparing Microsoft, NAB AWS, and SMD demonstrates why practitioners must never assume that fleet-level and stream-level summaries agree or disagree universally:
+\begin{enumerate}[leftmargin=0.6in]
+    \item \textbf{Microsoft (Full Sign Reversal):} Pooled FPR falls ($-1.54$ pp), whereas both equal-stream mean ($+7.74$ pp) and median ($+1.12$ pp) rise, with 39 of 59 streams worsening.
+    \item \textbf{NAB AWS (Majority/Mean Disagreement):} Both pooled ($+0.68$ pp) and mean ($+0.86$ pp) rise slightly, while the median ($-0.09$ pp) and stream majority (10 of 17 streams fall) move in the opposite direction.
+    \item \textbf{SMD (Full Agreement):} Switching from Isolation Forest to 95\%-variance PCA increases alerts across all three summaries ($+17.58$ pp pooled, $+16.93$ pp mean, $+12.73$ pp median; 20 of 28 machines rise).
+\end{enumerate}
+Together, these three outcomes establish that sign reversals are an empirical property of the interaction between stream exposure and threshold movement—making pre-rollout paired-count auditing indispensable.
+
+% ------------------------------------------------------------------------------
+% CHAPTER 4: SCHEDULING, ESTIMATES & CONCLUSION
+% ------------------------------------------------------------------------------
+\chapter{Scheduling, Estimates \& Conclusion}
+
+\section{Project Schedule (2-Month / 8-Week Workflow)}
+The project was executed over an 8-week (2-month) schedule across six team members. Figure~\ref{fig:workflow} presents the week-by-week workflow, and Table~\ref{tab:deliverables} summarizes each member's topics and responsibilities.
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[
+    node distance=0.22in,
+    wk/.style={rectangle, draw=black, thick, rounded corners=2pt, text width=5.4in, align=left, inner sep=5pt, font=\footnotesize},
+    arrow/.style={-{Stealth[length=2mm]}, thick}
+]
+\node[wk] (w1) {\textbf{Week 1 -- Literature Survey \& Topic Finalization:} Survey 15 papers (scoring, micro/macro, Simpson's paradox, EVT); finalize problem statement.};
+\node[wk, below of=w1, yshift=-0.28in] (w2) {\textbf{Week 2 -- Data Acquisition \& Preprocessing:} Download Microsoft, NAB AWS, SMD; build chronological splits and eligibility counts.};
+\node[wk, below of=w2, yshift=-0.28in] (w3) {\textbf{Week 3 -- Baseline Detector Implementation:} Implement rolling z-score ($|z|>4$) and 100-tree Isolation Forest (fixed union).};
+\node[wk, below of=w3, yshift=-0.28in] (w4) {\textbf{Week 4 -- Threshold Calibration Experiments:} Run prefix-tail 99th-percentile calibration across 59 Microsoft streams.};
+\node[wk, below of=w4, yshift=-0.28in] (w5) {\textbf{Week 5 -- Diagnostic Formulas \& Statistics:} Derive covariance identity \& Proposition 1; run 10,000-resample bootstrap \& sign test.};
+\node[wk, below of=w5, yshift=-0.28in] (w6) {\textbf{Week 6 -- Cross-Dataset Validation:} Execute NAB AWS (17 streams) and SMD (28 machines, IF vs.\ PCA) validation runs.};
+\node[wk, below of=w6, yshift=-0.28in] (w7) {\textbf{Week 7 -- Figures, Tables \& First Draft:} Generate \texttt{pgfplots} figures and result tables; draft full manuscript.};
+\node[wk, below of=w7, yshift=-0.28in] (w8) {\textbf{Week 8 -- Revision, IEEE Formatting \& Submission:} Finalize IEEEtran PDF, GitHub artifact repo, presentation deck, and capstone report.};
+
+\draw[arrow] (w1) -- (w2);
+\draw[arrow] (w2) -- (w3);
+\draw[arrow] (w3) -- (w4);
+\draw[arrow] (w4) -- (w5);
+\draw[arrow] (w5) -- (w6);
+\draw[arrow] (w6) -- (w7);
+\draw[arrow] (w7) -- (w8);
+\end{tikzpicture}
+\caption{Two-month (8-week) project execution workflow.}
+\label{fig:workflow}
+\end{figure}
+
+\begin{table}[h!]
+\centering
+\caption{Week-wise project milestones and deliverables.}
+\vspace{0.08in}
+\small
+\begin{tabular}{clp{3.3in}}
+\toprule
+\textbf{Wk} & \textbf{Weekly Focus} & \textbf{Key Deliverable} \\
+\midrule
+1 & Literature survey, topic finalization & Finalized problem statement, 15-paper reference list \\
+2 & Data acquisition \& preprocessing & Cleaned per-stream count artifacts for all three datasets \\
+3 & Detector implementation (z-score, IF) & Working fixed-union detector implementation \\
+4 & Threshold calibration experiments & Calibrated-union results for 59 Microsoft series \\
+5 & Paired-count diagnostic \& statistics & Diagnostic formulas, propositions, sign test, bootstrap intervals \\
+6 & NAB AWS \& SMD validation runs & NAB AWS (17 streams) and SMD (28 machines) results tables \\
+7 & Figures, tables, first paper draft & Full first draft + all figures and tables \\
+8 & Revision, IEEE formatting, submission & Camera-ready PDF, submission forms, artifact repository link \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Team Roles and Topics}
+\begin{table}[h!]
+\centering
+\caption{Individual member roles and principal contributions.}
+\label{tab:deliverables}
+\vspace{0.08in}
+\footnotesize
+\begin{tabular}{p{1.3in} p{4.4in}}
+\toprule
+\textbf{Team Member} & \textbf{Topics \& Principal Contributions} \\
+\midrule
+Mohit Raj Deo & Problem formulation, paired-count identity \& propositions, experiment design, bootstrap/sign tests, GitHub artifacts. \\
+Akash Choudhary & Microsoft/NAB/SMD acquisition, prefix--suffix splits, nonfinite filtering, eligibility counts. \\
+Saif Siddique & Result tables, \texttt{pgfplots} figures, 10,000-resample bootstrap intervals, Spearman correlation, number verification. \\
+Ujjwal Kumar & Rolling z-score, 100-tree Isolation Forest, PCA (95\% var.), 99th-percentile calibration, cutoff-direction grouping. \\
+Shyam Baranwal & Related work (scoring critique, micro/macro, Simpson's paradox, EVT/conformal, cloud benchmarks), bibliography. \\
+Priyanshu Srivastava & Abstract, manuscript drafting across all sections, IEEEtran formatting, proofreading, submission packages. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Conclusion}
+A fleet-wide reduction of 2,715 false-positive samples on the Microsoft Cloud Monitoring dataset coincided with higher false-positive rates on 39 of 59 individual streams, a pooled bootstrap interval spanning zero ($[-10.8, +9.3]$ pp), and 431 lost true positives. Cutoff-direction mechanics explain most per-stream increases by construction, while just three ingress streams holding one-fifth of the exposure supply 83.49\% of all gross reductions. Reporting pooled, equal-stream mean, and median paired changes alongside their largest contributors exposes such reversals before a production rollout decision.
+
+\section{Limitations}
+\begin{itemize}[leftmargin=0.6in]
+    \item A full sign reversal appeared only on the Microsoft dataset; NAB AWS exhibits majority/mean disagreement and SMD exhibits full agreement, so reversal frequency cannot be generalized.
+    \item Empirical 99th-percentile thresholds estimated from a $\approx 150$-sample calibration tail are determined by one or two extreme values.
+    \item Observed FPRs of 15--17\% far exceed the nominal 1\% target, consistent with prefix-to-suffix distribution shift (not formally tested).
+    \item Streams are correlated and labels are incomplete; tick-level alert counts cannot measure alert duration or detection delay.
+\end{itemize}
+
+\section{Future Scope}
+Future work includes evaluating conformal and extreme-value-theory (EVT) adaptive calibration methods that account for non-stationarity between prefix and suffix windows, extending the paired-count diagnostic to event-based (range-based) precision/recall metrics, and integrating automated exposure-concentration alerts into CI/CD telemetry rollout gates.
+
+% ------------------------------------------------------------------------------
+% APPENDIX A: ARTIFACT REPOSITORY & REPRODUCTION GUIDE
+% ------------------------------------------------------------------------------
+\clearpage
+\addcontentsline{toc}{chapter}{Appendix A: Artifact Repository \& Reproduction Guide}
+\chapter*{Appendix A: Artifact Repository \& Reproduction Guide}
+
+All code, input count tables, per-stream/domain diagnostic outputs, and documentation are archived in the pinned GitHub repository:
+\begin{center}
+\url{https://github.com/mohitrajdeo/lpu-projects/tree/d57356b12bb8c989f14bb8a80d0aa0edb5a151bb/capstone}
+\end{center}
+
+\section*{A.1 Paired-Count Input Schema}
+Each dataset artifact stores one row per stream $i$ containing:
+\begin{itemize}[leftmargin=0.6in]
+    \item \texttt{stream\_id}: Unique identifier of the monitored telemetry stream or machine.
+    \item \texttt{n\_eligible}: Number of eligible normal (or scored) suffix observations $n_i$.
+    \item \texttt{alerts\_baseline}: Baseline alert count $a_i$ under fixed thresholds.
+    \item \texttt{alerts\_candidate}: Candidate alert count $b_i$ under calibrated thresholds.
+\end{itemize}
+
+\section*{A.2 Offline Reproduction Workflow}
+\begin{enumerate}[leftmargin=0.6in]
+    \item Clone the repository and check out the pinned commit \texttt{d57356b}.
+    \item Install Python 3 dependencies (\texttt{numpy}, \texttt{pandas}, \texttt{scikit-learn}, \texttt{scipy}).
+    \item Run the offline paired-count audit command documented in the repository \texttt{README.md} to regenerate all pooled, equal-stream mean, median, Proposition 1, top-$k$ share, and 10,000-resample bootstrap tables.
+\end{enumerate}
+
+% ------------------------------------------------------------------------------
+% REFERENCES
+% ------------------------------------------------------------------------------
+\clearpage
+\addcontentsline{toc}{chapter}{References}
+\chapter*{References}
+\begin{enumerate}[leftmargin=0.45in]
+    \item S. Kim, K. Choi, H.-S. Choi, B. Lee, and S. Yoon, ``Towards a rigorous evaluation of time-series anomaly detection,'' \textit{AAAI}, 2022.
+    \item N. Tatbul, T. J. Lee, S. Zdonik, M. Alam, and J. Gottschlich, ``Precision and recall for time series,'' \textit{NeurIPS}, 2018.
+    \item Q. Liu and J. Paparrizos, ``The elephant in the room: Towards a reliable time-series anomaly detection benchmark,'' \textit{NeurIPS}, 2024.
+    \item R. Wu and E. J. Keogh, ``Current time series anomaly detection benchmarks are flawed and are creating the illusion of progress,'' \textit{IEEE TKDE}, 2023.
+    \item C. D. Manning, P. Raghavan, and H. Sch\"utze, \textit{Introduction to Information Retrieval}, Cambridge University Press, 2008.
+    \item M. Sokolova and G. Lapalme, ``A systematic analysis of performance measures for classification tasks,'' \textit{Information Processing \& Management}, 2009.
+    \item E. H. Simpson, ``The interpretation of interaction in contingency tables,'' \textit{Journal of the Royal Statistical Society: Series B}, 1951.
+    \item P. J. Bickel, E. A. Hammel, and J. W. O'Connell, ``Sex bias in graduate admissions: Data from Berkeley,'' \textit{Science}, 1975.
+    \item A. Siffer, P.-A. Fouque, A. Termier, and C. Largouet, ``Anomaly detection in streams with extreme value theory,'' \textit{ACM SIGKDD}, 2017.
+    \item R. Laxhammar and G. Falkman, ``Inductive conformal anomaly detection for sequential detection of anomalous sub-trajectories,'' \textit{Annals of Mathematics and Artificial Intelligence}, 2015.
+    \item F. T. Liu, K. M. Ting, and Z.-H. Zhou, ``Isolation forest,'' \textit{IEEE ICDM}, 2008.
+    \item M. S. Islam and A. Miranskyy, ``Anomaly detection in cloud telemetry,'' 2026.
+    \item Microsoft Cloud Monitoring Dataset (Public Telemetry Snapshot).
+    \item S. Ahmad, A. Lavin, S. Purdy, and Z. Agha, ``Unsupervised real-time anomaly detection for streaming data,'' \textit{Neurocomputing} (NAB Benchmark), 2017.
+    \item Y. Su et al., ``Robust anomaly detection for multivariate time series through stochastic recurrent neural network,'' \textit{ACM SIGKDD} (SMD Dataset), 2019.
+\end{enumerate}
+
+\end{document}

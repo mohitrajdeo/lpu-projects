@@ -1,0 +1,864 @@
+{
+  "scope": "Post-hoc same-rule validation-tail sensitivity on 17 NAB AWS series. Outside-window activity is not an FPR or official NAB score.",
+  "status": "complete",
+  "source_commit": "ea702d75cc2258d9d7dd35ca8e5e2539d71f3140",
+  "protocol_sha256": "159d04f933cebacb9adcad7b74aa91b787364a1131e2e8a3894b835b3485f57e",
+  "script_sha256": "c691ef3c099a0fe7ed6c7a05f588e4db979944f8c8921e9eb4f2758bf400f5a1",
+  "labels_sha256": "1e1fbc4601321aad8d0f8b3784c8134299379f68f6c1f7777565f8ffd57ab6b1",
+  "python": "3.13.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "sklearn": "1.9.1",
+  "totals": {
+    "series": 17,
+    "eligible_windows": 27,
+    "outside_window_points": 48147,
+    "calibration_overlapping_windows": 3
+  },
+  "summary": {
+    "z_fixed": {
+      "any_window_hits": 25,
+      "new_onset_window_hits": 25,
+      "outside_window_alert_points": 593,
+      "pooled_outside_window_alert_pct": 1.2316447546056868,
+      "macro_outside_window_alert_pct": 1.210871845714187
+    },
+    "z_tail99": {
+      "any_window_hits": 21,
+      "new_onset_window_hits": 21,
+      "outside_window_alert_points": 666,
+      "pooled_outside_window_alert_pct": 1.3832637547510749,
+      "macro_outside_window_alert_pct": 1.3523102817549892
+    },
+    "if_fixed": {
+      "any_window_hits": 24,
+      "new_onset_window_hits": 22,
+      "outside_window_alert_points": 6370,
+      "pooled_outside_window_alert_pct": 13.230315492138658,
+      "macro_outside_window_alert_pct": 12.984199623010385
+    },
+    "if_tail99": {
+      "any_window_hits": 24,
+      "new_onset_window_hits": 22,
+      "outside_window_alert_points": 6659,
+      "pooled_outside_window_alert_pct": 13.830560574906016,
+      "macro_outside_window_alert_pct": 13.792959160192883
+    },
+    "union_fixed": {
+      "any_window_hits": 26,
+      "new_onset_window_hits": 24,
+      "outside_window_alert_points": 6728,
+      "pooled_outside_window_alert_pct": 13.97387168463248,
+      "macro_outside_window_alert_pct": 13.740358615204471
+    },
+    "union_tail99": {
+      "any_window_hits": 24,
+      "new_onset_window_hits": 22,
+      "outside_window_alert_points": 7055,
+      "pooled_outside_window_alert_pct": 14.653041726379628,
+      "macro_outside_window_alert_pct": 14.596405819757695
+    }
+  },
+  "per_series_comparison": {
+    "z": {
+      "less": 10,
+      "more": 7,
+      "equal": 0
+    },
+    "if": {
+      "less": 7,
+      "more": 8,
+      "equal": 2
+    },
+    "union": {
+      "less": 10,
+      "more": 6,
+      "equal": 1
+    }
+  },
+  "per_series": [
+    {
+      "series": "ec2_cpu_utilization_24ae8d.csv",
+      "sha256": "ab446fbd8b9f37507eb2fdb06315826d8daeef02e241133ce06e0ee571ba53d9",
+      "fit_points": 644,
+      "calibration_points": 162,
+      "test_points": 3226,
+      "eligible_windows": 2,
+      "outside_window_points": 2824,
+      "calibration_overlapping_windows": 0,
+      "thresholds": {
+        "z": 2.6434830045289197,
+        "if": 0.02924515764954115
+      },
+      "metrics": {
+        "z_fixed": {
+          "any_window_hits": 2,
+          "new_onset_window_hits": 2,
+          "outside_window_alert_points": 12
+        },
+        "z_tail99": {
+          "any_window_hits": 2,
+          "new_onset_window_hits": 2,
+          "outside_window_alert_points": 48
+        },
+        "if_fixed": {
+          "any_window_hits": 2,
+          "new_onset_window_hits": 2,
+          "outside_window_alert_points": 77
+        },
+        "if_tail99": {
+          "any_window_hits": 2,
+          "new_onset_window_hits": 2,
+          "outside_window_alert_points": 48
+        },
+        "union_fixed": {
+          "any_window_hits": 2,
+          "new_onset_window_hits": 2,
+          "outside_window_alert_points": 78
+        },
+        "union_tail99": {
+          "any_window_hits": 2,
+          "new_onset_window_hits": 2,
+          "outside_window_alert_points": 76
+        }
+      }
+    },
+    {
+      "series": "ec2_cpu_utilization_53ea38.csv",
+      "sha256": "8942e498de7b40f1b4a6d802755592c09b8fb73ce8f658763a09cb9ea1ea94ac",
+      "fit_points": 644,
+      "calibration_points": 162,
+      "test_points": 3226,
+      "eligible_windows": 2,
+      "outside_window_points": 2824,
+      "calibration_overlapping_windows": 0,
+      "thresholds": {
+        "z": 2.740187783057614,
+        "if": -0.041962913189703216
+      },
+      "metrics": {
+        "z_fixed": {
+          "any_window_hits": 2,
+          "new_onset_window_hits": 2,
+          "outside_window_alert_points": 13
+        },
+        "z_tail99": {
+          "any_window_hits": 2,
+          "new_onset_window_hits": 2,
+          "outside_window_alert_points": 51
+        },
+        "if_fixed": {
+          "any_window_hits": 2,
+          "new_onset_window_hits": 2,
+          "outside_window_alert_points": 33
+        },
+        "if_tail99": {
+          "any_window_hits": 2,
+          "new_onset_window_hits": 2,
+          "outside_window_alert_points": 46
+        },
+        "union_fixed": {
+          "any_window_hits": 2,
+          "new_onset_window_hits": 2,
+          "outside_window_alert_points": 34
+        },
+        "union_tail99": {
+          "any_window_hits": 2,
+          "new_onset_window_hits": 2,
+          "outside_window_alert_points": 64
+        }
+      }
+    },
+    {
+      "series": "ec2_cpu_utilization_5f5533.csv",
+      "sha256": "01613e6f632d067f11a5dfd40a188b0789752b388d9bc77a398bd06333878a76",
+      "fit_points": 644,
+      "calibration_points": 162,
+      "test_points": 3226,
+      "eligible_windows": 2,
+      "outside_window_points": 2824,
+      "calibration_overlapping_windows": 0,
+      "thresholds": {
+        "z": 2.014634428720098,
+        "if": -0.034630299509571014
+      },
+      "metrics": {
+        "z_fixed": {
+          "any_window_hits": 1,
+          "new_onset_window_hits": 1,
+          "outside_window_alert_points": 0
+        },
+        "z_tail99": {
+          "any_window_hits": 2,
+          "new_onset_window_hits": 2,
+          "outside_window_alert_points": 145
+        },
+        "if_fixed": {
+          "any_window_hits": 2,
+          "new_onset_window_hits": 2,
+          "outside_window_alert_points": 994
+        },
+        "if_tail99": {
+          "any_window_hits": 2,
+          "new_onset_window_hits": 2,
+          "outside_window_alert_points": 1027
+        },
+        "union_fixed": {
+          "any_window_hits": 2,
+          "new_onset_window_hits": 2,
+          "outside_window_alert_points": 994
+        },
+        "union_tail99": {
+          "any_window_hits": 2,
+          "new_onset_window_hits": 2,
+          "outside_window_alert_points": 1144
+        }
+      }
+    },
+    {
+      "series": "ec2_cpu_utilization_77c1ca.csv",
+      "sha256": "90ceabd570b449241ee24ff8a116a793979b7671ce4490707311bfea0e0aae1f",
+      "fit_points": 644,
+      "calibration_points": 162,
+      "test_points": 3226,
+      "eligible_windows": 1,
+      "outside_window_points": 2823,
+      "calibration_overlapping_windows": 0,
+      "thresholds": {
+        "z": 38.16158898809813,
+        "if": -0.005704674054520889
+      },
+      "metrics": {
+        "z_fixed": {
+          "any_window_hits": 1,
+          "new_onset_window_hits": 1,
+          "outside_window_alert_points": 76
+        },
+        "z_tail99": {
+          "any_window_hits": 1,
+          "new_onset_window_hits": 1,
+          "outside_window_alert_points": 17
+        },
+        "if_fixed": {
+          "any_window_hits": 1,
+          "new_onset_window_hits": 1,
+          "outside_window_alert_points": 95
+        },
+        "if_tail99": {
+          "any_window_hits": 1,
+          "new_onset_window_hits": 1,
+          "outside_window_alert_points": 148
+        },
+        "union_fixed": {
+          "any_window_hits": 1,
+          "new_onset_window_hits": 1,
+          "outside_window_alert_points": 165
+        },
+        "union_tail99": {
+          "any_window_hits": 1,
+          "new_onset_window_hits": 1,
+          "outside_window_alert_points": 162
+        }
+      }
+    },
+    {
+      "series": "ec2_cpu_utilization_825cc2.csv",
+      "sha256": "d768419037c9db269343822957314f57ee21a7d9a4d41df2add0d1ba45ba84de",
+      "fit_points": 644,
+      "calibration_points": 162,
+      "test_points": 3226,
+      "eligible_windows": 1,
+      "outside_window_points": 2883,
+      "calibration_overlapping_windows": 0,
+      "thresholds": {
+        "z": 3.227642905208895,
+        "if": -0.05442272651764947
+      },
+      "metrics": {
+        "z_fixed": {
+          "any_window_hits": 1,
+          "new_onset_window_hits": 1,
+          "outside_window_alert_points": 10
+        },
+        "z_tail99": {
+          "any_window_hits": 1,
+          "new_onset_window_hits": 1,
+          "outside_window_alert_points": 26
+        },
+        "if_fixed": {
+          "any_window_hits": 1,
+          "new_onset_window_hits": 1,
+          "outside_window_alert_points": 303
+        },
+        "if_tail99": {
+          "any_window_hits": 1,
+          "new_onset_window_hits": 1,
+          "outside_window_alert_points": 613
+        },
+        "union_fixed": {
+          "any_window_hits": 1,
+          "new_onset_window_hits": 1,
+          "outside_window_alert_points": 308
+        },
+        "union_tail99": {
+          "any_window_hits": 1,
+          "new_onset_window_hits": 1,
+          "outside_window_alert_points": 622
+        }
+      }
+    },
+    {
+      "series": "ec2_cpu_utilization_ac20cd.csv",
+      "sha256": "749a15c2e1a4543c21fee9cbf3338cd8a7ed5f5f8a1308b9b099b06c2c66e66b",
+      "fit_points": 644,
+      "calibration_points": 162,
+      "test_points": 3226,
+      "eligible_windows": 1,
+      "outside_window_points": 2823,
+      "calibration_overlapping_windows": 0,
+      "thresholds": {
+        "z": 2.932628763950121,
+        "if": -0.02971090226000806
+      },
+      "metrics": {
+        "z_fixed": {
+          "any_window_hits": 1,
+          "new_onset_window_hits": 1,
+          "outside_window_alert_points": 3
+        },
+        "z_tail99": {
+          "any_window_hits": 1,
+          "new_onset_window_hits": 1,
+          "outside_window_alert_points": 33
+        },
+        "if_fixed": {
+          "any_window_hits": 1,
+          "new_onset_window_hits": 1,
+          "outside_window_alert_points": 266
+        },
+        "if_tail99": {
+          "any_window_hits": 1,
+          "new_onset_window_hits": 1,
+          "outside_window_alert_points": 306
+        },
+        "union_fixed": {
+          "any_window_hits": 1,
+          "new_onset_window_hits": 1,
+          "outside_window_alert_points": 267
+        },
+        "union_tail99": {
+          "any_window_hits": 1,
+          "new_onset_window_hits": 1,
+          "outside_window_alert_points": 325
+        }
+      }
+    },
+    {
+      "series": "ec2_cpu_utilization_c6585a.csv",
+      "sha256": "d936cea74682ed43ac96b778352d7de294c0b0c168f4a7e6817162346cdb28c1",
+      "fit_points": 644,
+      "calibration_points": 162,
+      "test_points": 3226,
+      "eligible_windows": 0,
+      "outside_window_points": 3226,
+      "calibration_overlapping_windows": 0,
+      "thresholds": {
+        "z": 4.030819571345647,
+        "if": 0.11667501513832401
+      },
+      "metrics": {
+        "z_fixed": {
+          "any_window_hits": 0,
+          "new_onset_window_hits": 0,
+          "outside_window_alert_points": 24
+        },
+        "z_tail99": {
+          "any_window_hits": 0,
+          "new_onset_window_hits": 0,
+          "outside_window_alert_points": 23
+        },
+        "if_fixed": {
+          "any_window_hits": 0,
+          "new_onset_window_hits": 0,
+          "outside_window_alert_points": 28
+        },
+        "if_tail99": {
+          "any_window_hits": 0,
+          "new_onset_window_hits": 0,
+          "outside_window_alert_points": 23
+        },
+        "union_fixed": {
+          "any_window_hits": 0,
+          "new_onset_window_hits": 0,
+          "outside_window_alert_points": 28
+        },
+        "union_tail99": {
+          "any_window_hits": 0,
+          "new_onset_window_hits": 0,
+          "outside_window_alert_points": 25
+        }
+      }
+    },
+    {
+      "series": "ec2_cpu_utilization_fe7f93.csv",
+      "sha256": "f3433f8171f4dcea86c0c7af9996d0f166f812fa0f4567f1d5cd85d2d2cd69b4",
+      "fit_points": 644,
+      "calibration_points": 162,
+      "test_points": 3226,
+      "eligible_windows": 2,
+      "outside_window_points": 2929,
+      "calibration_overlapping_windows": 1,
+      "thresholds": {
+        "z": 5.774596511609985,
+        "if": 0.05264066895320694
+      },
+      "metrics": {
+        "z_fixed": {
+          "any_window_hits": 2,
+          "new_onset_window_hits": 2,
+          "outside_window_alert_points": 82
+        },
+        "z_tail99": {
+          "any_window_hits": 1,
+          "new_onset_window_hits": 1,
+          "outside_window_alert_points": 57
+        },
+        "if_fixed": {
+          "any_window_hits": 1,
+          "new_onset_window_hits": 1,
+          "outside_window_alert_points": 127
+        },
+        "if_tail99": {
+          "any_window_hits": 1,
+          "new_onset_window_hits": 1,
+          "outside_window_alert_points": 14
+        },
+        "union_fixed": {
+          "any_window_hits": 2,
+          "new_onset_window_hits": 2,
+          "outside_window_alert_points": 170
+        },
+        "union_tail99": {
+          "any_window_hits": 1,
+          "new_onset_window_hits": 1,
+          "outside_window_alert_points": 63
+        }
+      }
+    },
+    {
+      "series": "ec2_disk_write_bytes_1ef3de.csv",
+      "sha256": "ce3d6c6a652ed7c31a6dd3727a36e128fcac6fb2381c63267ad0fbc02eccd9df",
+      "fit_points": 756,
+      "calibration_points": 190,
+      "test_points": 3784,
+      "eligible_windows": 1,
+      "outside_window_points": 3311,
+      "calibration_overlapping_windows": 0,
+      "thresholds": {
+        "z": 52.75393309753815,
+        "if": 0.033989766087096855
+      },
+      "metrics": {
+        "z_fixed": {
+          "any_window_hits": 1,
+          "new_onset_window_hits": 1,
+          "outside_window_alert_points": 79
+        },
+        "z_tail99": {
+          "any_window_hits": 1,
+          "new_onset_window_hits": 1,
+          "outside_window_alert_points": 34
+        },
+        "if_fixed": {
+          "any_window_hits": 1,
+          "new_onset_window_hits": 1,
+          "outside_window_alert_points": 67
+        },
+        "if_tail99": {
+          "any_window_hits": 1,
+          "new_onset_window_hits": 1,
+          "outside_window_alert_points": 44
+        },
+        "union_fixed": {
+          "any_window_hits": 1,
+          "new_onset_window_hits": 1,
+          "outside_window_alert_points": 104
+        },
+        "union_tail99": {
+          "any_window_hits": 1,
+          "new_onset_window_hits": 1,
+          "outside_window_alert_points": 72
+        }
+      }
+    },
+    {
+      "series": "ec2_disk_write_bytes_c0d644.csv",
+      "sha256": "a0e734a66098bb81833835f0839dadafbc8ae829c51494670ee8849e46eb5b63",
+      "fit_points": 644,
+      "calibration_points": 162,
+      "test_points": 3226,
+      "eligible_windows": 3,
+      "outside_window_points": 2821,
+      "calibration_overlapping_windows": 0,
+      "thresholds": {
+        "z": 112.89027696755316,
+        "if": -0.020185598797974415
+      },
+      "metrics": {
+        "z_fixed": {
+          "any_window_hits": 2,
+          "new_onset_window_hits": 2,
+          "outside_window_alert_points": 102
+        },
+        "z_tail99": {
+          "any_window_hits": 0,
+          "new_onset_window_hits": 0,
+          "outside_window_alert_points": 28
+        },
+        "if_fixed": {
+          "any_window_hits": 2,
+          "new_onset_window_hits": 2,
+          "outside_window_alert_points": 40
+        },
+        "if_tail99": {
+          "any_window_hits": 2,
+          "new_onset_window_hits": 2,
+          "outside_window_alert_points": 53
+        },
+        "union_fixed": {
+          "any_window_hits": 2,
+          "new_onset_window_hits": 2,
+          "outside_window_alert_points": 117
+        },
+        "union_tail99": {
+          "any_window_hits": 2,
+          "new_onset_window_hits": 2,
+          "outside_window_alert_points": 80
+        }
+      }
+    },
+    {
+      "series": "ec2_network_in_257a54.csv",
+      "sha256": "39104b08f2e0a673b5137eb7681897fcadf0955fedf565740a6a94edc63a81a4",
+      "fit_points": 644,
+      "calibration_points": 162,
+      "test_points": 3226,
+      "eligible_windows": 1,
+      "outside_window_points": 2823,
+      "calibration_overlapping_windows": 0,
+      "thresholds": {
+        "z": 2.5265586116837944,
+        "if": -0.20720826535415782
+      },
+      "metrics": {
+        "z_fixed": {
+          "any_window_hits": 1,
+          "new_onset_window_hits": 1,
+          "outside_window_alert_points": 20
+        },
+        "z_tail99": {
+          "any_window_hits": 1,
+          "new_onset_window_hits": 1,
+          "outside_window_alert_points": 86
+        },
+        "if_fixed": {
+          "any_window_hits": 1,
+          "new_onset_window_hits": 1,
+          "outside_window_alert_points": 3
+        },
+        "if_tail99": {
+          "any_window_hits": 1,
+          "new_onset_window_hits": 1,
+          "outside_window_alert_points": 760
+        },
+        "union_fixed": {
+          "any_window_hits": 1,
+          "new_onset_window_hits": 1,
+          "outside_window_alert_points": 21
+        },
+        "union_tail99": {
+          "any_window_hits": 1,
+          "new_onset_window_hits": 1,
+          "outside_window_alert_points": 801
+        }
+      }
+    },
+    {
+      "series": "ec2_network_in_5abac7.csv",
+      "sha256": "c27ef93f582af63bf42e80d804764cbe64ae987620f3cfab5477d6ebb3c6157e",
+      "fit_points": 756,
+      "calibration_points": 190,
+      "test_points": 3784,
+      "eligible_windows": 2,
+      "outside_window_points": 3310,
+      "calibration_overlapping_windows": 0,
+      "thresholds": {
+        "z": 140.84459850592665,
+        "if": 0.017287452193201835
+      },
+      "metrics": {
+        "z_fixed": {
+          "any_window_hits": 2,
+          "new_onset_window_hits": 2,
+          "outside_window_alert_points": 70
+        },
+        "z_tail99": {
+          "any_window_hits": 2,
+          "new_onset_window_hits": 2,
+          "outside_window_alert_points": 34
+        },
+        "if_fixed": {
+          "any_window_hits": 2,
+          "new_onset_window_hits": 2,
+          "outside_window_alert_points": 50
+        },
+        "if_tail99": {
+          "any_window_hits": 2,
+          "new_onset_window_hits": 2,
+          "outside_window_alert_points": 46
+        },
+        "union_fixed": {
+          "any_window_hits": 2,
+          "new_onset_window_hits": 2,
+          "outside_window_alert_points": 87
+        },
+        "union_tail99": {
+          "any_window_hits": 2,
+          "new_onset_window_hits": 2,
+          "outside_window_alert_points": 66
+        }
+      }
+    },
+    {
+      "series": "elb_request_count_8c0756.csv",
+      "sha256": "74c26574a01ca9fb89dddb5021e2e13c3a93eb25dc640438a9acb1ceb00f1021",
+      "fit_points": 644,
+      "calibration_points": 162,
+      "test_points": 3226,
+      "eligible_windows": 1,
+      "outside_window_points": 2947,
+      "calibration_overlapping_windows": 1,
+      "thresholds": {
+        "z": 4.820667320929685,
+        "if": 0.06873385817954314
+      },
+      "metrics": {
+        "z_fixed": {
+          "any_window_hits": 1,
+          "new_onset_window_hits": 1,
+          "outside_window_alert_points": 28
+        },
+        "z_tail99": {
+          "any_window_hits": 1,
+          "new_onset_window_hits": 1,
+          "outside_window_alert_points": 13
+        },
+        "if_fixed": {
+          "any_window_hits": 1,
+          "new_onset_window_hits": 1,
+          "outside_window_alert_points": 12
+        },
+        "if_tail99": {
+          "any_window_hits": 1,
+          "new_onset_window_hits": 1,
+          "outside_window_alert_points": 7
+        },
+        "union_fixed": {
+          "any_window_hits": 1,
+          "new_onset_window_hits": 1,
+          "outside_window_alert_points": 32
+        },
+        "union_tail99": {
+          "any_window_hits": 1,
+          "new_onset_window_hits": 1,
+          "outside_window_alert_points": 15
+        }
+      }
+    },
+    {
+      "series": "grok_asg_anomaly.csv",
+      "sha256": "86a0abe9d58e376858d2fd4f4a438f1997e24c64a09e5af03accd4e1b372ac47",
+      "fit_points": 739,
+      "calibration_points": 185,
+      "test_points": 3697,
+      "eligible_windows": 3,
+      "outside_window_points": 3232,
+      "calibration_overlapping_windows": 0,
+      "thresholds": {
+        "z": 13.28309382918779,
+        "if": 0.06819593716842709
+      },
+      "metrics": {
+        "z_fixed": {
+          "any_window_hits": 3,
+          "new_onset_window_hits": 3,
+          "outside_window_alert_points": 32
+        },
+        "z_tail99": {
+          "any_window_hits": 2,
+          "new_onset_window_hits": 2,
+          "outside_window_alert_points": 7
+        },
+        "if_fixed": {
+          "any_window_hits": 3,
+          "new_onset_window_hits": 3,
+          "outside_window_alert_points": 830
+        },
+        "if_tail99": {
+          "any_window_hits": 3,
+          "new_onset_window_hits": 3,
+          "outside_window_alert_points": 66
+        },
+        "union_fixed": {
+          "any_window_hits": 3,
+          "new_onset_window_hits": 3,
+          "outside_window_alert_points": 855
+        },
+        "union_tail99": {
+          "any_window_hits": 3,
+          "new_onset_window_hits": 3,
+          "outside_window_alert_points": 72
+        }
+      }
+    },
+    {
+      "series": "iio_us-east-1_i-a2eb1cd9_NetworkIn.csv",
+      "sha256": "f115fbe6542159eed5612445bfa620708a28ab6b41349d1432bb15c3a3b8414d",
+      "fit_points": 198,
+      "calibration_points": 50,
+      "test_points": 995,
+      "eligible_windows": 1,
+      "outside_window_points": 899,
+      "calibration_overlapping_windows": 1,
+      "thresholds": {
+        "z": 16.168617941099885,
+        "if": 0.010319671769689094
+      },
+      "metrics": {
+        "z_fixed": {
+          "any_window_hits": 1,
+          "new_onset_window_hits": 1,
+          "outside_window_alert_points": 10
+        },
+        "z_tail99": {
+          "any_window_hits": 0,
+          "new_onset_window_hits": 0,
+          "outside_window_alert_points": 0
+        },
+        "if_fixed": {
+          "any_window_hits": 0,
+          "new_onset_window_hits": 0,
+          "outside_window_alert_points": 0
+        },
+        "if_tail99": {
+          "any_window_hits": 0,
+          "new_onset_window_hits": 0,
+          "outside_window_alert_points": 0
+        },
+        "union_fixed": {
+          "any_window_hits": 1,
+          "new_onset_window_hits": 1,
+          "outside_window_alert_points": 10
+        },
+        "union_tail99": {
+          "any_window_hits": 0,
+          "new_onset_window_hits": 0,
+          "outside_window_alert_points": 0
+        }
+      }
+    },
+    {
+      "series": "rds_cpu_utilization_cc0c53.csv",
+      "sha256": "d5df979ef85928769a016cd0f935919d8c2a113926e21e1eb3a5001d688760e2",
+      "fit_points": 644,
+      "calibration_points": 162,
+      "test_points": 3226,
+      "eligible_windows": 2,
+      "outside_window_points": 2824,
+      "calibration_overlapping_windows": 0,
+      "thresholds": {
+        "z": 4.15329450971798,
+        "if": -0.02277111681119236
+      },
+      "metrics": {
+        "z_fixed": {
+          "any_window_hits": 2,
+          "new_onset_window_hits": 2,
+          "outside_window_alert_points": 18
+        },
+        "z_tail99": {
+          "any_window_hits": 2,
+          "new_onset_window_hits": 2,
+          "outside_window_alert_points": 16
+        },
+        "if_fixed": {
+          "any_window_hits": 2,
+          "new_onset_window_hits": 1,
+          "outside_window_alert_points": 660
+        },
+        "if_tail99": {
+          "any_window_hits": 2,
+          "new_onset_window_hits": 1,
+          "outside_window_alert_points": 673
+        },
+        "union_fixed": {
+          "any_window_hits": 2,
+          "new_onset_window_hits": 1,
+          "outside_window_alert_points": 673
+        },
+        "union_tail99": {
+          "any_window_hits": 2,
+          "new_onset_window_hits": 1,
+          "outside_window_alert_points": 683
+        }
+      }
+    },
+    {
+      "series": "rds_cpu_utilization_e47b3b.csv",
+      "sha256": "6b712b922ab3b3404c5a629d64a570c390c99471ee8b9b0ff7665f553fda92c1",
+      "fit_points": 644,
+      "calibration_points": 162,
+      "test_points": 3226,
+      "eligible_windows": 2,
+      "outside_window_points": 2824,
+      "calibration_overlapping_windows": 0,
+      "thresholds": {
+        "z": 2.504840373798148,
+        "if": -0.05115784326771156
+      },
+      "metrics": {
+        "z_fixed": {
+          "any_window_hits": 2,
+          "new_onset_window_hits": 2,
+          "outside_window_alert_points": 14
+        },
+        "z_tail99": {
+          "any_window_hits": 2,
+          "new_onset_window_hits": 2,
+          "outside_window_alert_points": 48
+        },
+        "if_fixed": {
+          "any_window_hits": 2,
+          "new_onset_window_hits": 1,
+          "outside_window_alert_points": 2785
+        },
+        "if_tail99": {
+          "any_window_hits": 2,
+          "new_onset_window_hits": 1,
+          "outside_window_alert_points": 2785
+        },
+        "union_fixed": {
+          "any_window_hits": 2,
+          "new_onset_window_hits": 1,
+          "outside_window_alert_points": 2785
+        },
+        "union_tail99": {
+          "any_window_hits": 2,
+          "new_onset_window_hits": 1,
+          "outside_window_alert_points": 2785
+        }
+      }
+    }
+  ],
+  "command": "python reproduction/nab_validation_tail.py --data-root <nab_cloud_snapshot>"
+}

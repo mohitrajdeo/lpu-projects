@@ -1,0 +1,10 @@
+domain,n,up,down,same,median,net_fp
+application-crash-rate-1,8,3,3,2,0.0,5
+application-crash-rate-2,10,7,3,0,0.5740115115115115,778
+consumer-purchase-rate,6,6,0,0,2.373301136187734,160
+data-ingress-rate,5,2,3,0,-23.991559126694263,-4976
+ecommerce-api-incoming-rps,1,1,0,0,6.197414323825159,302
+middle-tier-api-dependency-latency,23,17,6,0,18.40277777777778,2236
+mongodb-application-rps,4,1,3,0,-2.6698500902829085,-1662
+mongodb-machine-rps,1,1,0,0,2.3788765724249594,382
+service-unavailable,1,1,0,0,0.4734848484848485,60

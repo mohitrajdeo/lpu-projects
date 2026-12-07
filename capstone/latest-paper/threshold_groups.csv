@@ -1,0 +1,4 @@
+threshold_group,n,up,down,same,median,net_fp
+both no higher,30,29,0,1,18.23304624456859,10900
+both no lower,14,0,13,1,-3.4495697494918,-5872
+opposite directions,15,10,5,0,0.3003003003003003,-7743

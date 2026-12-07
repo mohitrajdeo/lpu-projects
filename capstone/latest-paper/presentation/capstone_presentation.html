@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Capstone Defense (21 Slides) — Pooled vs. Per-Stream FPR Under Threshold Calibration</title>
+<style>
+  :root {
+    --navy: #1B365D;
+    --navy-dark: #0F2342;
+    --blue: #2B579A;
+    --teal: #008080;
+    --teal-light: #E6F4F4;
+    --coral: #C0392B;
+    --coral-light: #FDEDEC;
+    --bg: #F4F7FA;
+    --white: #FFFFFF;
+    --dark: #1E293B;
+    --muted: #64748B;
+    --border: #DCE3EC;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", Calibri, system-ui, -apple-system, sans-serif;
+    background: var(--navy-dark);
+    color: var(--dark);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .deck { position: relative; flex: 1; width: 100%; max-width: 1400px; margin: 0 auto; overflow: hidden; }
+  .slide {
+    position: absolute;
+    inset: 14px 18px 62px 18px;
+    background: var(--white);
+    border-radius: 14px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    transform: translateX(40px) scale(0.985);
+    pointer-events: none;
+    transition: opacity 0.35s ease, transform 0.35s cubic-bezier(.22,.61,.36,1);
+    overflow: hidden;
+  }
+  .slide.active { opacity: 1; transform: translateX(0) scale(1); pointer-events: auto; }
+  .slide.prev { opacity: 0; transform: translateX(-40px) scale(0.985); }
+
+  .slide.title-slide {
+    background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 60%, var(--blue) 100%);
+    color: var(--white);
+    justify-content: space-between;
+    padding: 54px 62px;
+  }
+  .title-accent { width: 110px; height: 6px; background: var(--teal); border-radius: 3px; margin-bottom: 22px; }
+  .title-slide h1 { font-size: clamp(28px, 3.3vw, 42px); line-height: 1.2; font-weight: 700; margin-bottom: 16px; }
+  .title-slide .subtitle { font-size: 18.5px; color: #CBD5E1; margin-bottom: 24px; }
+  .team-bar {
+    background: rgba(255,255,255,0.1);
+    border-left: 4px solid var(--teal);
+    padding: 16px 22px;
+    border-radius: 8px;
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: #F8FAFC;
+  }
+
+  .slide-header {
+    background: var(--navy);
+    color: var(--white);
+    padding: 16px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 4px solid var(--teal);
+  }
+  .slide-header h2 { font-size: clamp(19px, 2.1vw, 26px); font-weight: 700; }
+  .presenter-badge {
+    background: var(--teal);
+    color: var(--white);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .slide-body { flex: 1; padding: 22px 34px; overflow-y: auto; display: flex; flex-direction: column; gap: 15px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+  .grid-chart { display: grid; grid-template-columns: 1.25fr 1fr; gap: 22px; align-items: center; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+
+  .card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 15px 18px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(27,54,93,0.08); }
+  .card h3 { color: var(--navy); font-size: 16.5px; margin-bottom: 7px; }
+  .card p, .card li { font-size: 14.8px; line-height: 1.48; color: var(--dark); }
+
+  .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .kpi { background: var(--bg); border-top: 4px solid var(--navy); border-radius: 10px; padding: 14px 16px; text-align: center; }
+  .kpi.bad { border-top-color: var(--coral); background: var(--coral-light); }
+  .kpi.good { border-top-color: var(--teal); background: var(--teal-light); }
+  .kpi .val { font-size: 27px; font-weight: 800; color: var(--navy); }
+  .kpi.bad .val { color: var(--coral); }
+  .kpi.good .val { color: var(--teal); }
+  .kpi .lbl { font-size: 12.8px; color: var(--muted); margin-top: 4px; font-weight: 600; }
+
+  ul.clean { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  ul.clean li { position: relative; padding-left: 20px; font-size: 15.5px; line-height: 1.45; }
+  ul.clean li::before { content: "▸"; position: absolute; left: 0; color: var(--teal); font-weight: 700; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { background: var(--navy); color: var(--white); text-align: left; padding: 9px 11px; }
+  td { padding: 8px 11px; border-bottom: 1px solid var(--border); }
+  tr:nth-child(even) td { background: var(--bg); }
+
+  .chart-img {
+    width: 100%;
+    max-height: 390px;
+    object-fit: contain;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--white);
+    padding: 6px;
+  }
+
+  .interactive-box { background: #EEF4FB; border: 1.5px solid var(--blue); border-radius: 10px; padding: 14px 18px; }
+  .interactive-box h4 { color: var(--blue); font-size: 15px; margin-bottom: 8px; }
+  .btn-toggle {
+    background: var(--navy); color: var(--white); border: none; padding: 9px 16px;
+    border-radius: 7px; font-size: 14px; font-weight: 600; cursor: pointer; transition: background 0.2s;
+  }
+  .btn-toggle:hover { background: var(--teal); }
+  .btn-toggle.active-state { background: var(--coral); }
+
+  .pipeline-step {
+    display: flex; align-items: center; gap: 14px; padding: 10px 15px; border-radius: 8px;
+    background: var(--bg); border: 1px solid var(--border); cursor: pointer; transition: all 0.2s;
+  }
+  .pipeline-step.selected { background: var(--teal-light); border-color: var(--teal); transform: translateX(6px); }
+  .step-num {
+    width: 30px; height: 30px; border-radius: 50%; background: var(--navy); color: var(--white);
+    display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0;
+  }
+
+  .controls {
+    height: 52px; background: rgba(15, 35, 66, 0.96); color: var(--white);
+    display: flex; align-items: center; justify-content: space-between; padding: 0 22px;
+    font-size: 13.5px; border-top: 1px solid rgba(255,255,255,0.12); z-index: 20;
+  }
+  .ctrl-group { display: flex; align-items: center; gap: 9px; }
+  .ctrl-btn {
+    background: rgba(255,255,255,0.12); color: var(--white); border: none;
+    padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600;
+  }
+  .ctrl-btn:hover { background: var(--teal); }
+  select.slide-jump {
+    background: rgba(255,255,255,0.14); color: var(--white); border: 1px solid rgba(255,255,255,0.2);
+    padding: 5px 8px; border-radius: 6px; font-size: 13px; cursor: pointer;
+  }
+  select.slide-jump option { color: var(--dark); background: var(--white); }
+  .progress-track { flex: 1; max-width: 300px; height: 6px; background: rgba(255,255,255,0.18); border-radius: 3px; overflow: hidden; margin: 0 12px; }
+  .progress-fill { height: 100%; background: var(--teal); transition: width 0.3s ease; }
+
+  .notes-drawer {
+    position: fixed; left: 50%; bottom: 60px; transform: translateX(-50%);
+    width: min(92vw, 1000px); background: #111827; color: #F1F5F9; padding: 13px 18px;
+    border-radius: 10px; border: 1px solid var(--teal); box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    font-size: 14px; line-height: 1.5; display: none; z-index: 30;
+  }
+  .notes-drawer.open { display: block; }
+  .notes-drawer strong { color: #5EEAD4; }
+  @media (max-width: 900px) { .grid-2, .grid-chart, .grid-3, .kpi-row { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+  <!-- SLIDE 1: TITLE -->
+  <section class="slide title-slide active" data-notes="Welcome the panel. Introduce the project title and 6-member team. Speaking order: Mohit (2-5) -> Akash (6-8) -> Saif (9-12) -> Ujjwal (13-15) -> Shyam (16-17) -> Priyanshu (18-20).">
+    <div>
+      <div class="title-accent"></div>
+      <h1>Pooled Versus Per-Stream False-Positive Changes Under Threshold Calibration on Public Telemetry</h1>
+      <p class="subtitle">12-Week Capstone Project Defense &nbsp;|&nbsp; School of Computer Science and Engineering &nbsp;|&nbsp; Lovely Professional University</p>
+    </div>
+    <div class="team-bar">
+      <strong>Team (6 Members):</strong> Mohit Raj Deo &bull; Akash Choudhary &bull; Saif Siddique &bull; Ujjwal Kumar &bull; Shyam Baranwal &bull; Priyanshu Srivastava<br/>
+      <span style="font-size:13px; color:#CBD5E1;">&larr; / &rarr; to navigate &bull; <strong>N</strong> for Viva Speaker Notes &bull; <strong>F</strong> for Fullscreen</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: MOHIT 1 -->
+  <section class="slide" data-notes="Mohit: Give the 30-second executive summary. Highlight that observations and scores stay fixed — only the unit of averaging changes.">
+    <div class="slide-header"><h2>What We Did — Executive Summary</h2><span class="presenter-badge">Presenter: Mohit Raj Deo</span></div>
+    <div class="slide-body">
+      <div class="kpi-row">
+        <div class="kpi good"><div class="val">&minus;1.54 pp</div><div class="lbl">Pooled Fleet FPR Change</div></div>
+        <div class="kpi bad"><div class="val">+7.74 pp</div><div class="lbl">Equal-Stream Mean Change</div></div>
+        <div class="kpi bad"><div class="val">39 / 59</div><div class="lbl">Individual Streams Worsened</div></div>
+        <div class="kpi bad"><div class="val">431 TPs</div><div class="lbl">True Positives Lost</div></div>
+      </div>
+      <ul class="clean">
+        <li><strong>Core Question:</strong> When a threshold change lowers fleet-wide (pooled) FPR, does a typical individual stream actually improve?</li>
+        <li><strong>Diagnostic:</strong> Derived an exact paired-count decomposition linking pooled change, equal-stream mean, and exposure–change covariance.</li>
+        <li><strong>Root Cause:</strong> Just <strong>3 streams</strong> (<code>ingress-03</code>, <code>-04</code>, <code>-05</code>) supply <strong>83.49%</strong> of gross FP removals while holding only <strong>21.18%</strong> of exposure.</li>
+        <li><strong>12-Week Validation:</strong> Audited across 104 public telemetry series (Microsoft 59, NAB AWS 17, SMD 28).</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: MOHIT 2 -->
+  <section class="slide" data-notes="Mohit: Explain the Simpson's-paradox-style reversal in monitoring: ops teams look at one fleet number and miss 39 degraded streams.">
+    <div class="slide-header"><h2>Motivation: Fleet Question vs. Stream Question</h2><span class="presenter-badge">Presenter: Mohit Raj Deo</span></div>
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="card">
+          <h3>1. The Fleet Question (Pooled / Micro)</h3>
+          <p><em>"Will fewer normal samples trigger an alert across the whole fleet?"</em></p>
+          <ul class="clean" style="margin-top:10px;">
+            <li>Weights each stream by its number of eligible samples <em>n<sub>i</sub></em>.</li>
+            <li>Long, high-volume streams dominate the overall metric.</li>
+            <li>Can mask widespread regressions on shorter streams.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>2. The Stream Question (Equal-Weight / Macro)</h3>
+          <p><em>"Will a typical monitored stream see fewer false positives?"</em></p>
+          <ul class="clean" style="margin-top:10px;">
+            <li>Gives every stream equal weight (1 / <em>S</em>).</li>
+            <li>Reflects what most service owners actually experience.</li>
+            <li>Exposes regressions hidden by a few noisy streams.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="interactive-box">
+        <h4>Controlled Experimental Principle</h4>
+        <p style="font-size:15px;">Unlike prior scoring critiques, our audit holds <strong>observations, anomaly scores, and ground-truth labels 100% fixed</strong>—only the unit of averaging changes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: MOHIT 3 (INTERACTIVE LAMBDA) -->
+  <section class="slide" data-notes="Mohit: Walk through the exact identity. Drag the slider live to show how even 16.6% weight on the per-stream mean flips the verdict positive.">
+    <div class="slide-header"><h2>Methodology: Exact Identity &amp; Interactive Verdict</h2><span class="presenter-badge">Presenter: Mohit Raj Deo</span></div>
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="card">
+          <h3>Paired-Count Notation &amp; Identity</h3>
+          <ul class="clean">
+            <li><strong>Paired change:</strong> <code>d<sub>i</sub> = 100(b<sub>i</sub> &minus; a<sub>i</sub>) / n<sub>i</sub></code> (pp)</li>
+            <li><strong>Stream contribution:</strong> <code>c<sub>i</sub> = 100(b<sub>i</sub> &minus; a<sub>i</sub>) / N = (n<sub>i</sub>/N) d<sub>i</sub></code></li>
+            <li><strong>Pooled change:</strong> <code>&Delta;<sub>pool</sub> = &Sigma; c<sub>i</sub> = &Sigma; (n<sub>i</sub>/N) d<sub>i</sub></code></li>
+            <li><strong>Equal-stream mean:</strong> <code>&Delta;<sub>mean</sub> = (1/S) &Sigma; d<sub>i</sub></code></li>
+            <li><strong>Exact Identity:</strong> <code>&Delta;<sub>pool</sub> &minus; &Delta;<sub>mean</sub> = Cov(n, d) / n&#772;</code></li>
+          </ul>
+        </div>
+        <div class="interactive-box">
+          <h4>Interactive Demo: &Delta;<sub>&lambda;</sub> = (1&minus;&lambda;)&Delta;<sub>pool</sub> + &lambda;&Delta;<sub>mean</sub></h4>
+          <p style="font-size:14px; margin-bottom:10px;">Slide &lambda; between Pure Fleet (0%) and Pure Stream (100%). Sign flips at <strong>&lambda;* = 16.6%</strong>.</p>
+          <input type="range" id="lambdaSlider" min="0" max="100" value="0" style="width:100%; cursor:pointer;" />
+          <div style="display:flex; justify-content:space-between; font-size:12.5px; color:var(--muted); margin-top:4px;">
+            <span>0% Fleet</span><span>16.6% Flip</span><span>50% Equal</span><span>100% Stream</span>
+          </div>
+          <div id="lambdaReadout" style="margin-top:14px; padding:12px; border-radius:8px; background:var(--white); font-size:15.5px; font-weight:700; text-align:center; border:1px solid var(--border);">
+            &lambda; = 0% &rarr; &Delta;<sub>&lambda;</sub> = &minus;1.54 pp (Fleet Improves)
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: MOHIT 4 (PROPOSITIONS) -->
+  <section class="slide" data-notes="Mohit: Explain Proposition 1, Top-k share, and why median has no additive decomposition.">
+    <div class="slide-header"><h2>Diagnostic Propositions &amp; Concentration Theory</h2><span class="presenter-badge">Presenter: Mohit Raj Deo</span></div>
+    <div class="slide-body">
+      <div class="grid-3">
+        <div class="card">
+          <h3>Proposition 1 (Sign Flip)</h3>
+          <p>Let net fleet change be <code>D = &Sigma;(b<sub>i</sub> &minus; a<sub>i</sub>) &lt; 0</code>. Omitting stream <em>j</em> flips the pooled change positive <strong>if and only if</strong> <code>b<sub>j</sub> &minus; a<sub>j</sub> &lt; D</code>.</p>
+        </div>
+        <div class="card">
+          <h3>Top-<em>k</em> Removal Share</h3>
+          <p>With gross removals <code>R = &Sigma;<sub>b&lt;a</sub> (a<sub>i</sub> &minus; b<sub>i</sub>)</code>, compare the top-<em>k</em> reducers' share of <em>R</em> directly against their exposure share <code>n<sub>i</sub> / N</code>.</p>
+        </div>
+        <div class="card">
+          <h3>Weighted Verdict &lambda;*</h3>
+          <p>Any convex blend <code>&Delta;<sub>&lambda;</sub></code> flips sign at <code>&lambda;* = &minus;&Delta;<sub>pool</sub> / (&Delta;<sub>mean</sub> &minus; &Delta;<sub>pool</sub>)</code>. Median provides a third robust check.</p>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Key Takeaway</h3>
+        <p>These are <strong>exact algebraic properties</strong> of paired alert counts—requiring zero distributional assumptions.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: AKASH 1 (DATASETS) -->
+  <section class="slide" data-notes="Akash: Introduce the 3 public datasets (104 series total) and chronological split design.">
+    <div class="slide-header"><h2>Data Acquisition &amp; Chronological Splits</h2><span class="presenter-badge">Presenter: Akash Choudhary</span></div>
+    <div class="slide-body">
+      <table>
+        <thead>
+          <tr><th>Dataset</th><th>Series</th><th>Chronological Split</th><th>Evaluation Purpose</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Microsoft Cloud Monitoring</strong></td><td>59 of 60</td><td>First 20% prefix (80% fit / 20% cal.); suffix scored</td><td>Primary FPR &amp; recall: 176,400 neg, 3,796 pos</td></tr>
+          <tr><td><strong>NAB AWS</strong></td><td>17 streams</td><td>Same chronological prefix/suffix split</td><td>Alert activity validation (labels unknown outside windows)</td></tr>
+          <tr><td><strong>Server Machine Dataset (SMD)</strong></td><td>28 machines</td><td>Last 20% of training for threshold calibration</td><td>Multivariate: Isolation Forest vs. PCA (95% var.)</td></tr>
+        </tbody>
+      </table>
+      <div class="card">
+        <h3>Why Chronological Splitting?</h3>
+        <p>Telemetry streams evolve over time. Using the first 20% prefix for model fitting and tail calibration—and scoring the remaining 80% suffix—mirrors real production deployment.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: AKASH 2 (DATA HYGIENE) -->
+  <section class="slide" data-notes="Akash: Explain Weeks 3-4 data cleaning work: dropping 1 Microsoft stream, filtering nonfinite points, and exporting eligibility counts.">
+    <div class="slide-header"><h2>Data Hygiene, Filtering &amp; Eligibility Counts</h2><span class="presenter-badge">Presenter: Akash Choudhary</span></div>
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="card">
+          <h3>Cleaning Rules Applied</h3>
+          <ul class="clean">
+            <li><strong>Nonfinite Filtering:</strong> Removed NaN/Inf values prior to rolling window and Isolation Forest scoring.</li>
+            <li><strong>Minimum Prefix Gate:</strong> Excluded 1 of 60 Microsoft streams that had fewer than 50 finite prefix points.</li>
+            <li><strong>Timestamp Hygiene:</strong> Handled duplicate timestamps consistently across all 104 series.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Archived Count Artifacts</h3>
+          <ul class="clean">
+            <li>Exported exact per-stream tuples <code>(n<sub>i</sub>, a<sub>i</sub>, b<sub>i</sub>)</code> for Microsoft, NAB AWS, and SMD.</li>
+            <li><strong>Microsoft Exposure:</strong> 176,400 negative and 3,796 positive scored suffix observations.</li>
+            <li><strong>Identical Scores:</strong> Fixed and calibrated thresholds run on the exact same suffix score arrays.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 8: AKASH 3 (INTERACTIVE PIPELINE) -->
+  <section class="slide" data-notes="Akash: Click through the 5 pipeline stages to show how raw telemetry flows into statistical inference.">
+    <div class="slide-header"><h2>System Pipeline Architecture (Click Any Stage)</h2><span class="presenter-badge">Presenter: Akash Choudhary</span></div>
+    <div class="slide-body">
+      <div style="display:flex; flex-direction:column; gap:9px;" id="pipelineList">
+        <div class="pipeline-step selected" data-detail="Loads Microsoft (59/60), NAB AWS (17), and SMD (28); removes nonfinite entries; creates chronological 20% prefix / 80% suffix splits.">
+          <div class="step-num">1</div><div><strong>Data Ingestion &amp; Cleaning</strong> &mdash; 104 public telemetry series standardized</div>
+        </div>
+        <div class="pipeline-step" data-detail="Computes rolling z-score (30-sample window), 100-tree Isolation Forest (contamination 0.01, random_state=42), and 95%-variance PCA scores.">
+          <div class="step-num">2</div><div><strong>Anomaly Scoring Engine</strong> &mdash; Rolling Z-Score, Isolation Forest &amp; PCA</div>
+        </div>
+        <div class="pipeline-step" data-detail="Applies Fixed Union (|z| > 4 or IF < 0) vs. Calibrated Union (empirical 99th percentile from each stream's calibration tail) under strict exceedance.">
+          <div class="step-num">3</div><div><strong>Threshold Calibration</strong> &mdash; Fixed Union vs. Prefix-Tail 99th Percentile</div>
+        </div>
+        <div class="pipeline-step" data-detail="Computes d_i, c_i, pooled vs. equal-stream mean, Cov(n,d)/n_bar identity, Proposition 1 flip check, and top-3 gross removal concentration.">
+          <div class="step-num">4</div><div><strong>Paired-Count Diagnostic</strong> &mdash; Decomposes fleet change into stream contributions</div>
+        </div>
+        <div class="pipeline-step" data-detail="Executes 10,000-resample stream-level bootstrap CIs, exact two-sided sign test (p = 0.0075), Spearman correlations, and archives reproducible artifacts.">
+          <div class="step-num">5</div><div><strong>Statistical Inference &amp; Artifact Release</strong> &mdash; Bootstrap CIs, sign test &amp; GitHub snapshot</div>
+        </div>
+      </div>
+      <div class="interactive-box" id="pipelineDetail">
+        <h4>Stage 1 Details</h4>
+        <p style="font-size:14.5px;">Loads Microsoft (59/60), NAB AWS (17), and SMD (28); removes nonfinite entries; creates chronological 20% prefix / 80% suffix splits.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 9: SAIF 1 (REVERSAL CHART) -->
+  <section class="slide" data-notes="Saif: Point to the red vs navy bar on Microsoft (-1.54 vs +7.74 pp). Highlight the 431 lost true positives.">
+    <div class="slide-header"><h2>Results 1: Microsoft Sign Reversal &amp; Recall Cost</h2><span class="presenter-badge">Presenter: Saif Siddique</span></div>
+    <div class="slide-body">
+      <div class="grid-chart">
+        <img class="chart-img" src="figures/fig1_pooled_vs_stream.png" alt="Pooled vs Per-Stream Chart" />
+        <ul class="clean">
+          <li><strong>Pooled FPR Drops:</strong> 16.76% &rarr; 15.22% (<strong>&minus;1.54 pp</strong>; 29,570 &rarr; 26,855 FPs).</li>
+          <li><strong>Per-Stream FPR Worsens:</strong> <strong>39 / 59 streams rise</strong> (mean 7.47% &rarr; 15.22%, <strong>+7.74 pp</strong>; median +1.12 pp).</li>
+          <li><strong>431 True Positives Lost:</strong> TPs fall 2,665 &rarr; 2,234 (recall 70.21% &rarr; 58.85%).</li>
+          <li><strong>Sign Test:</strong> Exact two-sided <strong>p = 0.0075</strong> (sensitivity check).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 10: SAIF 2 (CONCENTRATION + PROP 1 TOGGLE) -->
+  <section class="slide" data-notes="Saif: Click the Proposition 1 button live to show how removing just ingress-03 flips the entire fleet from -2,715 FPs to +2,015 FPs.">
+    <div class="slide-header"><h2>Results 2: Exposure &amp; Removal Concentration</h2><span class="presenter-badge">Presenter: Saif Siddique</span></div>
+    <div class="slide-body">
+      <div class="grid-chart">
+        <img class="chart-img" src="figures/fig2_concentration.png" alt="Concentration Chart" />
+        <div style="display:flex; flex-direction:column; gap:11px;">
+          <ul class="clean">
+            <li><strong>83.49% from 3 Streams:</strong> <code>ingress-03</code> (4,730), <code>-04</code> (3,826), and <code>-05</code> (2,956) remove 11,512 of 13,788 gross FPs.</li>
+            <li><strong>~4&times; Concentration:</strong> Those 3 hold only <strong>21.18%</strong> of exposure (37,362 / 176,400).</li>
+            <li><strong>Largest Increase:</strong> <code>ingress-02</code> adds +5,727 false positives.</li>
+          </ul>
+          <div class="interactive-box">
+            <h4>Interactive Proposition 1 Check</h4>
+            <button class="btn-toggle" id="prop1Btn">Omit ingress-03 (&minus;4,730 FPs)</button>
+            <p id="prop1Text" style="margin-top:9px; font-size:14.5px; font-weight:700; color:var(--teal);">
+              All 59 Streams: Net FP Change = &minus;2,715 (Fleet Appears Improved)
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 11: SAIF 3 (BOOTSTRAP CIs) -->
+  <section class="slide" data-notes="Saif: Show that the pooled CI crosses zero while both stream-level CIs lie strictly above zero.">
+    <div class="slide-header"><h2>Results 3: 95% Bootstrap Intervals (10,000 Resamples)</h2><span class="presenter-badge">Presenter: Saif Siddique</span></div>
+    <div class="slide-body">
+      <div class="grid-chart">
+        <img class="chart-img" src="figures/fig3_bootstrap_ci.png" alt="Bootstrap Confidence Intervals" />
+        <ul class="clean">
+          <li><strong>Pooled CI Includes Zero:</strong> <code>[&minus;10.8, +9.3]</code> pp &mdash; fleet reduction is not statistically distinguishable from zero.</li>
+          <li><strong>Mean &amp; Median Exclude Zero:</strong> Mean <code>[+1.9, +13.9]</code> pp and Median <code>[+0.2, +3.6]</code> pp are strictly positive.</li>
+          <li><strong>Domain Sensitivity:</strong> Removing 5 ingress streams gives +1.98 pp pooled; removing 23 middle-tier latency streams gives &minus;3.03 pp.</li>
+          <li><strong>Weak Spearman Correlations:</strong> Length (&minus;0.144), prevalence (&minus;0.292), tail length (&minus;0.200), tail anomaly (&minus;0.061).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 12: SAIF 4 (CROSS-DATASET) -->
+  <section class="slide" data-notes="Saif: Compare Microsoft vs NAB AWS vs SMD to show that reversal is an outcome to audit, not universal.">
+    <div class="slide-header"><h2>Results 4: Cross-Dataset Validation (NAB AWS &amp; SMD)</h2><span class="presenter-badge">Presenter: Saif Siddique</span></div>
+    <div class="slide-body">
+      <table>
+        <thead>
+          <tr><th>Dataset &amp; Policy</th><th>Pooled (pp)</th><th>Mean (pp)</th><th>Median (pp)</th><th>Rise / Fall / Tie</th><th>Diagnostic Outcome</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Microsoft</strong> (fixed &rarr; tail-99)</td><td><strong>&minus;1.54</strong></td><td><strong>+7.74</strong></td><td>+1.12</td><td>39 / 18 / 2</td><td>Full sign reversal</td></tr>
+          <tr><td><strong>NAB AWS</strong> (fixed &rarr; tail-99)</td><td>+0.68</td><td>+0.86</td><td>&minus;0.09</td><td>6 / 10 / 1</td><td>Majority / mean disagreement</td></tr>
+          <tr><td><strong>SMD</strong> (IF &rarr; PCA 95% var.)</td><td>+17.58</td><td>+16.93</td><td>+12.73</td><td>20 / 8 / 0</td><td>Full agreement</td></tr>
+        </tbody>
+      </table>
+      <div class="card">
+        <h3>Key Lesson Across All Three Benchmarks</h3>
+        <p>Reversal is <strong>not guaranteed</strong> on every dataset—which is exactly why paired-count auditing is essential before any production rollout.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 13: PRIYANSHU 1 (CONTRIBUTIONS) -->
+  <section class="slide" data-notes="Priyanshu: Summarize the 4 contributions and the pre-rollout audit checklist for engineering teams.">
+    <div class="slide-header"><h2>Key Contributions &amp; Pre-Rollout Audit Protocol</h2><span class="presenter-badge">Presenter: Priyanshu Srivastava</span></div>
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="card">
+          <h3>Core Contributions</h3>
+          <ul class="clean">
+            <li><strong>Paired-Count Diagnostic:</strong> Exact covariance identity, Proposition 1, and top-<em>k</em> share.</li>
+            <li><strong>Microsoft Case Study:</strong> &minus;1.54 pp pooled vs. +7.74 pp mean, 39/59 worsened, 431 TPs lost.</li>
+            <li><strong>Cross-Dataset Nuance:</strong> NAB AWS and SMD show disagreement vs. full agreement.</li>
+            <li><strong>Open Artifacts:</strong> Code, 3 count inputs, and offline reproduction command on GitHub.</li>
+          </ul>
+        </div>
+        <div class="card" style="border-left:4px solid var(--teal);">
+          <h3>Mandatory Pre-Rollout Checklist</h3>
+          <ul class="clean">
+            <li>Report <strong>pooled, mean, and median</strong> paired changes with stream-level CIs.</li>
+            <li>Publish <strong>rise / fall / tie</strong> stream counts and <strong>recall cost</strong>.</li>
+            <li>Name the <strong>largest contributors</strong> in each direction.</li>
+            <li>Compare <strong>top-3 removal share</strong> beside <strong>exposure share</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 14: PRIYANSHU 2 (SIX EXPERTISE AREAS) -->
+  <section class="slide" data-notes="Priyanshu: Connect the project to the 6 core computer science and data science competencies.">
+    <div class="slide-header"><h2>Six Areas of Expertise Developed</h2><span class="presenter-badge">Presenter: Priyanshu Srivastava</span></div>
+    <div class="slide-body">
+      <div class="grid-3">
+        <div class="card"><h3>1. Time-Series Anomaly Detection</h3><p>Rolling z-score (30-sample window) and Isolation Forest on streaming telemetry under strict exceedance.</p></div>
+        <div class="card"><h3>2. Threshold Calibration &amp; EVT</h3><p>Empirical 99th-percentile prefix-tail calibration and prefix-to-suffix distribution shift analysis.</p></div>
+        <div class="card"><h3>3. Unsupervised Machine Learning</h3><p>100-tree Isolation Forest (contamination 0.01) and 95%-variance PCA reconstruction on SMD.</p></div>
+        <div class="card"><h3>4. Evaluation &amp; Aggregation Theory</h3><p>FPR/recall trade-offs, micro vs. macro averaging, and Simpson's-paradox covariance identity.</p></div>
+        <div class="card"><h3>5. Statistical Inference</h3><p>10,000-resample stream bootstrap CIs, exact two-sided sign test (p = 0.0075), Spearman correlation.</p></div>
+        <div class="card"><h3>6. Data Engineering &amp; Reproducibility</h3><p>Preprocessed 104 streams (59+17+28), archived counts, pinned GitHub offline reproduction.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 15: PRIYANSHU 3 (12-WEEK ROADMAP & WORK DIVISION) -->
+  <section class="slide" data-notes="Priyanshu: Walk through the 12-week execution roadmap (from our Excel tracker) and each member's topics (without hours/percentages).">
+    <div class="slide-header"><h2>12-Week Project Roadmap &amp; Team Topics</h2><span class="presenter-badge">Presenter: Priyanshu Srivastava</span></div>
+    <div class="slide-body">
+      <div class="grid-2">
+        <table>
+          <thead><tr><th>Weeks</th><th>12-Week Milestone</th></tr></thead>
+          <tbody>
+            <tr><td><strong>W1&ndash;W2</strong></td><td>Literature survey (15 papers) &amp; split protocol</td></tr>
+            <tr><td><strong>W3&ndash;W4</strong></td><td>Microsoft (59), NAB (17) &amp; SMD (28) cleaning</td></tr>
+            <tr><td><strong>W5&ndash;W6</strong></td><td>Baseline detectors &amp; tail-99 calibration runs</td></tr>
+            <tr><td><strong>W7&ndash;W8</strong></td><td>Covariance identity, Prop. 1, bootstrap &amp; sign test</td></tr>
+            <tr><td><strong>W9&ndash;W10</strong></td><td>NAB/SMD validation, pgfplots &amp; first draft</td></tr>
+            <tr><td><strong>W11&ndash;W12</strong></td><td>IEEE formatting, GitHub release, PPTX &amp; LPU report</td></tr>
+          </tbody>
+        </table>
+        <table>
+          <thead><tr><th>Member</th><th>Topics Owned</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Mohit</strong></td><td>Study design, math identity, propositions, repo</td></tr>
+            <tr><td><strong>Akash</strong></td><td>Data acquisition, cleaning, chronological splits</td></tr>
+            <tr><td><strong>Saif</strong></td><td>Result tables, charts, bootstrap CIs, verification</td></tr>
+            <tr><td><strong>Ujjwal</strong></td><td>Detectors, ML (IF/PCA), tail-99 calibration, cutoffs</td></tr>
+            <tr><td><strong>Shyam</strong></td><td>Literature review (15 papers), limitations, refs</td></tr>
+            <tr><td><strong>Priyanshu</strong></td><td>Manuscript drafting, IEEE formatting, submission</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 16: SHYAM 1 (LITERATURE REVIEW) -->
+  <section class="slide" data-notes="Shyam: Present the 4 literature themes from the 15-paper survey and how our project bridges them.">
+    <div class="slide-header"><h2>Literature Review &amp; Related Work (15 Papers)</h2><span class="presenter-badge">Presenter: Shyam Baranwal</span></div>
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="card">
+          <h3>1. Time-Series Scoring Critiques</h3>
+          <p>Kim et al. (AAAI 2022), Tatbul et al. (NeurIPS 2018), Liu &amp; Paparrizos (NeurIPS 2024), Wu &amp; Keogh (TKDE 2023) show scoring rules alter rankings. We hold scoring fixed and vary only averaging.</p>
+        </div>
+        <div class="card">
+          <h3>2. Micro/Macro &amp; Simpson's Paradox</h3>
+          <p>Manning et al. (2008), Sokolova &amp; Lapalme (2009), Simpson (1951), Bickel et al. (1975). We formalize subgroup reversal via <code>Cov(n,d)/n&#772;</code>.</p>
+        </div>
+        <div class="card">
+          <h3>3. Extreme-Value &amp; Conformal Calibration</h3>
+          <p>Siffer et al. (KDD 2017) &amp; Laxhammar &amp; Falkman (2015) study adaptive thresholds; we show empirical 99th-percentile prefix tails still yield 15&ndash;17% suffix FPR.</p>
+        </div>
+        <div class="card">
+          <h3>4. Detectors &amp; Public Benchmarks</h3>
+          <p>Liu et al. (ICDM 2008) Isolation Forest, Microsoft Cloud Monitoring, Ahmad et al. (NAB 2017), Su et al. (SMD 2019), Islam &amp; Miranskyy (2026).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 17: SHYAM 2 (LIMITATIONS & FUTURE SCOPE) -->
+  <section class="slide" data-notes="Shyam: State the 4 honest limitations and 3 future research directions.">
+    <div class="slide-header"><h2>Study Limitations &amp; Future Scope</h2><span class="presenter-badge">Presenter: Shyam Baranwal</span></div>
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="card" style="border-left:4px solid var(--coral);">
+          <h3>Limitations</h3>
+          <ul class="clean">
+            <li>Reversal appeared only on Microsoft (NAB shows majority/mean disagreement; SMD agrees), so no reversal frequency can be estimated.</li>
+            <li>99th percentile of a ~150-row calibration tail is set by 1&ndash;2 extreme values.</li>
+            <li>15&ndash;17% realized FPR far exceeds nominal 1% (prefix-to-suffix shift, not formally tested).</li>
+            <li>Streams are correlated, labels incomplete, and tick counts cannot measure alert duration or delay.</li>
+          </ul>
+        </div>
+        <div class="card" style="border-left:4px solid var(--teal);">
+          <h3>Future Scope</h3>
+          <ul class="clean">
+            <li>Evaluate adaptive EVT (SPOT) and conformal calibration under non-stationary suffix drift.</li>
+            <li>Extend the paired-count diagnostic to range-based / event-level precision and recall.</li>
+            <li>Integrate automated exposure-concentration gates into CI/CD telemetry rollout pipelines.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 18: UJJWAL 1 (DETECTORS & CALIBRATION) -->
+  <section class="slide" data-notes="Ujjwal: Explain the exact ML detector hyperparameters (Isolation Forest, PCA, rolling z-score) and fixed vs calibrated union policies.">
+    <div class="slide-header"><h2>ML Detectors &amp; Threshold Calibration Mechanics</h2><span class="presenter-badge">Presenter: Ujjwal Kumar</span></div>
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="card">
+          <h3>Fixed Union (Baseline)</h3>
+          <ul class="clean">
+            <li><strong>Rolling Z-Score:</strong> Alert when <code>|z-score| &gt; 4</code> relative to preceding 30 samples.</li>
+            <li><strong>Isolation Forest:</strong> 100 trees, contamination 0.01, <code>random_state=42</code>; alert when decision score <code>&lt; 0</code>.</li>
+            <li><strong>Union Rule:</strong> Triggers if either detector exceeds its fixed cutoff.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Calibrated Union (Candidate)</h3>
+          <ul class="clean">
+            <li><strong>Tail-99 Calibration:</strong> Each component cutoff replaced by its empirical 99th percentile in that stream's 20% prefix tail.</li>
+            <li><strong>Strict Exceedance:</strong> Applied to the exact same suffix score arrays.</li>
+            <li><strong>SMD Comparison:</strong> Full-vector Isolation Forest vs. PCA reconstruction (95% variance).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 19: UJJWAL 2 (CUTOFF DIRECTION CHART) -->
+  <section class="slide" data-notes="Ujjwal: Explain the cutoff-direction chart and note that the reversal already appears inside Isolation Forest alone.">
+    <div class="slide-header"><h2>Cutoff-Direction Grouping &amp; Component Breakdown</h2><span class="presenter-badge">Presenter: Ujjwal Kumar</span></div>
+    <div class="slide-body">
+      <div class="grid-chart">
+        <img class="chart-img" src="figures/fig4_cutoff_direction.png" alt="Cutoff Direction Chart" />
+        <ul class="clean">
+          <li><strong>Both No Higher (30 streams):</strong> 29 rise, 0 fall, 1 tie; median +18.23 pp; <strong>+10,900 net FPs</strong>. Under strict exceedance, lowering both cutoffs can only gain alerts.</li>
+          <li><strong>Both No Lower (14 streams):</strong> 0 rise, 13 fall, 1 tie; median &minus;3.45 pp; <strong>&minus;5,872 net FPs</strong>.</li>
+          <li><strong>Opposite (15 streams):</strong> 10 rise / 5 fall; <strong>&minus;7,743 net FPs</strong>.</li>
+          <li><strong>Single Component:</strong> z-score alone raises pooled +4.05 pp; IF alone lowers pooled &minus;5.36 pp but raises mean +5.16 pp.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 20: UJJWAL 3 (VERIFICATION & REPRODUCIBILITY) -->
+  <section class="slide" data-notes="Ujjwal: Present the 4 verification checks and offline reproduction command on GitHub.">
+    <div class="slide-header"><h2>Verification Suite &amp; Reproducibility</h2><span class="presenter-badge">Presenter: Ujjwal Kumar</span></div>
+    <div class="slide-body">
+      <table>
+        <thead><tr><th>Verification Check</th><th>Scope &amp; Condition</th><th>Outcome</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Algebraic Identity</strong></td><td>Verify <code>&Delta;<sub>pool</sub> &minus; &Delta;<sub>mean</sub> = Cov(n,d)/n&#772;</code> across all 3 datasets</td><td>Passed (exact)</td></tr>
+          <tr><td><strong>Determinism Check</strong></td><td>Isolation Forest (<code>random_state=42</code>) offline re-execution</td><td>Passed (identical)</td></tr>
+          <tr><td><strong>Proposition 1 Flip</strong></td><td>Omit <code>ingress-03</code> and verify net count flip (&minus;2,715 &rarr; +2,015)</td><td>Passed (verified)</td></tr>
+          <tr><td><strong>Bootstrap &amp; Sign Test</strong></td><td>10,000 stream resamples and exact two-sided sign test (p = 0.0075)</td><td>Passed (verified)</td></tr>
+        </tbody>
+      </table>
+      <div class="card">
+        <h3>Pinned GitHub Artifact Release</h3>
+        <p>All paired-count scripts, 3 dataset inputs, per-stream/domain outputs, and an offline reproduction command are archived at <code>github.com/mohitrajdeo/lpu-projects/tree/d57356b/capstone</code>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 21: CLOSING -->
+  <section class="slide title-slide" data-notes="Thank the panel and invite questions.">
+    <div style="margin:auto 0; text-align:center;">
+      <div class="title-accent" style="margin:0 auto 24px auto;"></div>
+      <h1 style="font-size:48px;">Thank You &nbsp;|&nbsp; Questions?</h1>
+      <p class="subtitle" style="margin-top:16px;">Pooled Versus Per-Stream False-Positive Changes Under Threshold Calibration on Public Telemetry</p>
+      <div class="team-bar" style="display:inline-block; margin-top:24px; text-align:left;">
+        <strong>Team:</strong> Mohit &bull; Akash &bull; Saif &bull; Ujjwal &bull; Shyam &bull; Priyanshu<br/>
+        <strong>Artifacts:</strong> <code>github.com/mohitrajdeo/lpu-projects/tree/d57356b/capstone</code>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="notes-drawer" id="notesDrawer">
+  <strong>Viva Speaker Notes:</strong> <span id="notesText"></span>
+</div>
+
+<div class="controls">
+  <div class="ctrl-group">
+    <button class="ctrl-btn" id="prevBtn">&larr; Prev</button>
+    <button class="ctrl-btn" id="nextBtn">Next &rarr;</button>
+    <select class="slide-jump" id="slideJump" aria-label="Jump to slide"></select>
+  </div>
+  <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:4.76%;"></div></div>
+  <div class="ctrl-group">
+    <button class="ctrl-btn" id="notesBtn">Speaker Notes (N)</button>
+    <button class="ctrl-btn" id="fsBtn">Fullscreen (F)</button>
+  </div>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll(".slide"));
+  const jump = document.getElementById("slideJump");
+  const fill = document.getElementById("progressFill");
+  const notesDrawer = document.getElementById("notesDrawer");
+  const notesText = document.getElementById("notesText");
+  let idx = 0;
+
+  slides.forEach((s, i) => {
+    const opt = document.createElement("option");
+    const h = s.querySelector("h2, h1");
+    opt.value = i;
+    opt.textContent = `${i + 1}/${slides.length}: ${h ? h.textContent.slice(0, 32) : "Slide"}`;
+    jump.appendChild(opt);
+  });
+
+  function showSlide(n) {
+    idx = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, i) => {
+      s.classList.remove("active", "prev");
+      if (i === idx) s.classList.add("active");
+      else if (i < idx) s.classList.add("prev");
+    });
+    jump.value = idx;
+    fill.style.width = `${((idx + 1) / slides.length) * 100}%`;
+    notesText.textContent = slides[idx].dataset.notes || "";
+  }
+
+  jump.onchange = () => showSlide(Number(jump.value));
+  document.getElementById("prevBtn").onclick = () => showSlide(idx - 1);
+  document.getElementById("nextBtn").onclick = () => showSlide(idx + 1);
+  document.getElementById("notesBtn").onclick = () => notesDrawer.classList.toggle("open");
+  document.getElementById("fsBtn").onclick = () => {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+    else document.exitFullscreen();
+  };
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight" || e.key === " ") showSlide(idx + 1);
+    else if (e.key === "ArrowLeft") showSlide(idx - 1);
+    else if (e.key.toLowerCase() === "n") notesDrawer.classList.toggle("open");
+    else if (e.key.toLowerCase() === "f") document.getElementById("fsBtn").click();
+  });
+
+  const slider = document.getElementById("lambdaSlider");
+  const readout = document.getElementById("lambdaReadout");
+  slider.addEventListener("input", () => {
+    const lam = Number(slider.value) / 100;
+    const val = (1 - lam) * (-1.54) + lam * 7.74;
+    const verdict = val < 0 ? "Fleet Improves (Negative)" : "Overall Verdict Worsens (Positive!)";
+    readout.style.color = val < 0 ? "#008080" : "#C0392B";
+    readout.innerHTML = `&lambda; = ${slider.value}% &rarr; &Delta;<sub>&lambda;</sub> = ${val >= 0 ? "+" : ""}${val.toFixed(2)} pp (${verdict})`;
+  });
+
+  const steps = document.querySelectorAll(".pipeline-step");
+  const detailBox = document.getElementById("pipelineDetail");
+  steps.forEach((step, i) => {
+    step.addEventListener("click", () => {
+      steps.forEach(s => s.classList.remove("selected"));
+      step.classList.add("selected");
+      detailBox.innerHTML = `<h4>Stage ${i + 1} Details</h4><p style="font-size:14.5px;">${step.dataset.detail}</p>`;
+    });
+  });
+
+  const propBtn = document.getElementById("prop1Btn");
+  const propText = document.getElementById("prop1Text");
+  let omitted = false;
+  propBtn.addEventListener("click", () => {
+    omitted = !omitted;
+    propBtn.classList.toggle("active-state", omitted);
+    if (omitted) {
+      propBtn.textContent = "Restore ingress-03";
+      propText.style.color = "#C0392B";
+      propText.textContent = "ingress-03 Omitted: Net FP Change FLIPS to +2,015 (Fleet Worsens!)";
+    } else {
+      propBtn.textContent = "Omit ingress-03 (−4,730 FPs)";
+      propText.style.color = "#008080";
+      propText.textContent = "All 59 Streams: Net FP Change = −2,715 (Fleet Appears Improved)";
+    }
+  });
+
+  showSlide(0);
+</script>
+</body>
+</html>

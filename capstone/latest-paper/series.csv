@@ -1,0 +1,60 @@
+series,domain,negative,fixed_fp,cal_fp,change_fp,delta,suffix_length,prevalence,cal_length,cal_contamination,threshold_group,delta_if,delta_z_only
+middle-tier-api-dependency-latency/outbound-04.csv,middle-tier-api-dependency-latency,548,236,15,-221,-40.32846715328467,576,0.04861111111111111,29,0.0,opposite directions,-236,15
+data-ingress-rate/ingress-03.csv,data-ingress-rate,12672,5030,300,-4730,-37.326388888888886,12672,0.0,634,0.0,opposite directions,-5025,295
+middle-tier-api-dependency-latency/outbound-02.csv,middle-tier-api-dependency-latency,544,178,2,-176,-32.35294117647059,576,0.05555555555555555,29,0.0,both no lower,-178,2
+data-ingress-rate/ingress-04.csv,data-ingress-rate,12369,3948,122,-3826,-30.93216913250869,12672,0.023910984848484848,634,0.0,both no lower,-3826,0
+data-ingress-rate/ingress-05.csv,data-ingress-rate,12321,4689,1733,-2956,-23.991559126694263,12672,0.027698863636363636,634,0.0,opposite directions,-2981,25
+middle-tier-api-dependency-latency/outbound-05.csv,middle-tier-api-dependency-latency,548,69,0,-69,-12.591240875912408,576,0.04861111111111111,29,0.1724137931034483,both no lower,-69,0
+middle-tier-api-dependency-latency/outbound-21.csv,middle-tier-api-dependency-latency,539,49,1,-48,-8.905380333951763,576,0.0642361111111111,29,0.20689655172413793,both no lower,-46,-2
+mongodb-application-rps/mongo-01.csv,mongodb-application-rps,12672,1248,219,-1029,-8.120265151515152,12672,0.0,634,0.0,both no lower,-936,-93
+application-crash-rate-2/app2-04.csv,application-crash-rate-2,881,69,20,-49,-5.561861520998865,895,0.01564245810055866,45,0.0,both no lower,-48,-1
+mongodb-application-rps/mongo-03.csv,mongodb-application-rps,11580,7384,6954,-430,-3.7132987910189983,12672,0.08617424242424243,634,0.0,both no lower,-400,-30
+middle-tier-api-dependency-latency/outbound-03.csv,middle-tier-api-dependency-latency,565,23,5,-18,-3.185840707964602,576,0.019097222222222224,29,0.0,both no lower,-18,0
+mongodb-application-rps/mongo-02.csv,mongodb-application-rps,12666,450,244,-206,-1.6264013895468183,12672,0.0004734848484848485,634,0.0,both no lower,-176,-30
+application-crash-rate-1/app1-06.csv,application-crash-rate-1,474,7,1,-6,-1.2658227848101267,548,0.13503649635036497,28,0.9285714285714286,opposite directions,0,-6
+application-crash-rate-2/app2-02.csv,application-crash-rate-2,866,39,31,-8,-0.9237875288683602,894,0.03131991051454139,45,0.0,both no lower,-4,-4
+middle-tier-api-dependency-latency/outbound-23.csv,middle-tier-api-dependency-latency,561,24,19,-5,-0.8912655971479501,576,0.026041666666666668,29,0.0,both no lower,-1,-4
+application-crash-rate-2/app2-07.csv,application-crash-rate-2,769,12,6,-6,-0.7802340702210663,888,0.134009009009009,45,0.0,both no lower,-3,-3
+application-crash-rate-1/app1-05.csv,application-crash-rate-1,502,3,0,-3,-0.5976095617529881,562,0.10676156583629894,28,0.03571428571428571,opposite directions,0,-3
+application-crash-rate-1/app1-02.csv,application-crash-rate-1,474,96,94,-2,-0.4219409282700422,568,0.16549295774647887,29,0.0,both no lower,0,-2
+application-crash-rate-1/app1-07.csv,application-crash-rate-1,562,13,13,0,0.0,568,0.01056338028169014,29,0.0,both no higher,1,-1
+application-crash-rate-1/app1-08.csv,application-crash-rate-1,503,4,4,0,0.0,568,0.11443661971830986,29,0.0,both no lower,0,0
+mongodb-application-rps/mongo-04.csv,mongodb-application-rps,12672,270,273,3,0.023674242424242424,12672,0.0,634,0.0,opposite directions,41,-38
+consumer-purchase-rate/purchase-04.csv,consumer-purchase-rate,986,0,2,2,0.2028397565922921,999,0.013013013013013013,50,0.0,both no higher,1,1
+application-crash-rate-2/app2-09.csv,application-crash-rate-2,885,6,8,2,0.22598870056497175,895,0.0111731843575419,45,0.0,opposite directions,-3,5
+consumer-purchase-rate/purchase-01.csv,consumer-purchase-rate,999,14,17,3,0.3003003003003003,999,0.0,50,0.0,opposite directions,17,-14
+application-crash-rate-2/app2-03.csv,application-crash-rate-2,888,20,23,3,0.33783783783783783,895,0.00782122905027933,45,0.0,opposite directions,22,-19
+application-crash-rate-1/app1-03.csv,application-crash-rate-1,426,4,6,2,0.4694835680751174,568,0.25,29,0.0,both no higher,0,2
+service-unavailable/unavail-01.csv,service-unavailable,12672,2,62,60,0.4734848484848485,12672,0.0,634,0.0,both no higher,0,60
+application-crash-rate-2/app2-10.csv,application-crash-rate-2,864,17,24,7,0.8101851851851852,876,0.0136986301369863,44,0.0,both no higher,4,3
+middle-tier-api-dependency-latency/outbound-07.csv,middle-tier-api-dependency-latency,563,0,6,6,1.0657193605683837,576,0.022569444444444444,29,0.13793103448275862,both no higher,0,6
+application-crash-rate-1/app1-04.csv,application-crash-rate-1,445,6,11,5,1.1235955056179776,565,0.21238938053097345,28,0.17857142857142858,opposite directions,9,-4
+consumer-purchase-rate/purchase-02.csv,consumer-purchase-rate,970,8,22,14,1.443298969072165,999,0.02902902902902903,50,0.0,both no higher,12,2
+application-crash-rate-2/app2-01.csv,application-crash-rate-2,830,15,30,15,1.8072289156626506,892,0.06950672645739911,45,0.0,opposite directions,16,-1
+application-crash-rate-2/app2-06.csv,application-crash-rate-2,859,22,42,20,2.3282887077997674,893,0.03807390817469205,45,0.0,opposite directions,40,-20
+mongodb-machine-rps/machine-01.csv,mongodb-machine-rps,16058,346,728,382,2.3788765724249594,16128,0.004340277777777778,807,0.15737298636926889,both no higher,227,155
+middle-tier-api-dependency-latency/outbound-19.csv,middle-tier-api-dependency-latency,569,10,24,14,2.460456942003515,576,0.012152777777777778,29,0.0,opposite directions,23,-9
+consumer-purchase-rate/purchase-03.csv,consumer-purchase-rate,999,0,33,33,3.3033033033033035,999,0.0,50,0.0,both no higher,32,1
+application-crash-rate-1/app1-01.csv,application-crash-rate-1,247,4,13,9,3.6437246963562755,287,0.13937282229965156,15,0.0,both no higher,9,0
+consumer-purchase-rate/purchase-05.csv,consumer-purchase-rate,937,11,47,36,3.84204909284952,999,0.062062062062062065,50,0.0,opposite directions,41,-5
+ecommerce-api-incoming-rps/api-01.csv,ecommerce-api-incoming-rps,4873,29,331,302,6.197414323825159,4954,0.016350423899878886,248,0.008064516129032258,both no higher,289,13
+data-ingress-rate/ingress-01.csv,data-ingress-rate,12306,4940,5749,809,6.574028928977734,12672,0.028882575757575756,634,0.0,both no higher,722,87
+consumer-purchase-rate/purchase-06.csv,consumer-purchase-rate,985,23,95,72,7.309644670050761,999,0.014014014014014014,50,0.0,opposite directions,89,-17
+middle-tier-api-dependency-latency/outbound-13.csv,middle-tier-api-dependency-latency,576,0,76,76,13.194444444444445,576,0.0,29,0.0,both no higher,31,45
+middle-tier-api-dependency-latency/outbound-17.csv,middle-tier-api-dependency-latency,576,1,78,77,13.368055555555555,576,0.0,29,0.0,both no higher,61,16
+middle-tier-api-dependency-latency/outbound-11.csv,middle-tier-api-dependency-latency,537,2,99,97,18.063314711359403,576,0.06770833333333333,29,0.0,both no higher,56,41
+middle-tier-api-dependency-latency/outbound-14.csv,middle-tier-api-dependency-latency,576,1,107,106,18.40277777777778,576,0.0,29,0.0,both no higher,29,77
+middle-tier-api-dependency-latency/outbound-09.csv,middle-tier-api-dependency-latency,570,0,105,105,18.42105263157895,576,0.010416666666666666,29,0.0,both no higher,35,70
+middle-tier-api-dependency-latency/outbound-12.csv,middle-tier-api-dependency-latency,576,0,111,111,19.270833333333332,576,0.0,29,0.9310344827586207,both no higher,93,18
+middle-tier-api-dependency-latency/outbound-20.csv,middle-tier-api-dependency-latency,553,0,114,114,20.61482820976492,576,0.03993055555555555,29,0.0,both no higher,27,87
+middle-tier-api-dependency-latency/outbound-08.csv,middle-tier-api-dependency-latency,548,160,274,114,20.802919708029197,576,0.04861111111111111,29,0.0,both no higher,109,5
+middle-tier-api-dependency-latency/outbound-16.csv,middle-tier-api-dependency-latency,576,4,124,120,20.833333333333332,576,0.0,29,0.0,both no higher,0,120
+middle-tier-api-dependency-latency/outbound-06.csv,middle-tier-api-dependency-latency,576,4,125,121,21.006944444444443,576,0.0,29,0.0,both no higher,103,18
+application-crash-rate-2/app2-05.csv,application-crash-rate-2,737,9,229,220,29.850746268656717,895,0.17653631284916202,45,0.0,both no higher,214,6
+middle-tier-api-dependency-latency/outbound-18.csv,middle-tier-api-dependency-latency,576,7,240,233,40.451388888888886,576,0.0,29,0.0,both no higher,216,17
+middle-tier-api-dependency-latency/outbound-01.csv,middle-tier-api-dependency-latency,571,36,293,257,45.00875656742557,576,0.008680555555555556,29,0.0,both no higher,201,56
+data-ingress-rate/ingress-02.csv,data-ingress-rate,12605,8,5735,5727,45.43435144783816,12672,0.005287247474747475,634,0.0,both no higher,0,5727
+middle-tier-api-dependency-latency/outbound-15.csv,middle-tier-api-dependency-latency,576,3,267,264,45.833333333333336,576,0.0,29,0.0,both no higher,257,7
+application-crash-rate-2/app2-08.csv,application-crash-rate-2,886,5,579,574,64.78555304740406,895,0.01005586592178771,45,0.0,both no higher,565,9
+middle-tier-api-dependency-latency/outbound-10.csv,middle-tier-api-dependency-latency,568,6,485,479,84.33098591549296,576,0.013888888888888888,29,0.13793103448275862,both no higher,453,26
+middle-tier-api-dependency-latency/outbound-22.csv,middle-tier-api-dependency-latency,568,6,485,479,84.33098591549296,576,0.013888888888888888,29,0.0,both no higher,453,26

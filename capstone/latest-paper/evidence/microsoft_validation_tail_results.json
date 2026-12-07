@@ -1,0 +1,3120 @@
+{
+  "scope": "Exploratory within-prefix threshold sensitivity; component methods only; no test-label tuning.",
+  "status": "complete",
+  "protocol_sha256": "db4b351b9ff6c9419400ad514472ed19607db12be1e488d7b5fd6d50270c8454",
+  "script_sha256": "d047417ce7bd844587e973cf7d7b7cd2b6ceaedd25fc702655421fc649837bfb",
+  "source_revision": "6a07a53c2fac495fb6831811df4c980d6c04bd10",
+  "python": "3.13.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "scikit_learn": "1.9.1",
+  "n_series": 59,
+  "excluded": [
+    {
+      "series": "application-crash-rate-1/app1-09.csv",
+      "reason": "fewer than 50 finite prefix values",
+      "prefix_points": 35,
+      "sha256": "93fd4c2c7c98d1723c5b597abfbf9d2865a848f21e354d655649c696f1def13d"
+    }
+  ],
+  "fit_positive_labels_posthoc": 543,
+  "calibration_positive_labels_posthoc": 207,
+  "summary": {
+    "z_fixed": {
+      "counts": {
+        "tp": 347,
+        "fp": 1488,
+        "fn": 3449,
+        "tn": 174912
+      },
+      "metrics": {
+        "precision_pct": 18.91008174386921,
+        "recall_pct": 9.141201264488936,
+        "f1_pct": 12.324631504173325,
+        "fpr_pct": 0.8435374149659864
+      }
+    },
+    "z_tail99": {
+      "counts": {
+        "tp": 427,
+        "fp": 8640,
+        "fn": 3369,
+        "tn": 167760
+      },
+      "metrics": {
+        "precision_pct": 4.70938568434984,
+        "recall_pct": 11.24868282402529,
+        "f1_pct": 6.639197698826091,
+        "fpr_pct": 4.8979591836734695
+      }
+    },
+    "if_fixed": {
+      "counts": {
+        "tp": 2557,
+        "fp": 28444,
+        "fn": 1239,
+        "tn": 147956
+      },
+      "metrics": {
+        "precision_pct": 8.248121028353925,
+        "recall_pct": 67.36037934668072,
+        "f1_pct": 14.696669253096532,
+        "fpr_pct": 16.124716553287982
+      }
+    },
+    "if_tail99": {
+      "counts": {
+        "tp": 2046,
+        "fp": 18992,
+        "fn": 1750,
+        "tn": 157408
+      },
+      "metrics": {
+        "precision_pct": 9.725259055043255,
+        "recall_pct": 53.898840885142256,
+        "f1_pct": 16.477410002416043,
+        "fpr_pct": 10.766439909297052
+      }
+    },
+    "union_fixed": {
+      "counts": {
+        "tp": 2665,
+        "fp": 29570,
+        "fn": 1131,
+        "tn": 146830
+      },
+      "metrics": {
+        "precision_pct": 8.26741119900729,
+        "recall_pct": 70.20547945205479,
+        "f1_pct": 14.792817296217146,
+        "fpr_pct": 16.763038548752835
+      }
+    },
+    "union_tail99": {
+      "counts": {
+        "tp": 2234,
+        "fp": 26855,
+        "fn": 1562,
+        "tn": 149545
+      },
+      "metrics": {
+        "precision_pct": 7.679878992058854,
+        "recall_pct": 58.85142255005269,
+        "f1_pct": 13.586741675535958,
+        "fpr_pct": 15.223922902494332
+      }
+    }
+  },
+  "per_series": [
+    {
+      "series": "application-crash-rate-1/app1-01.csv",
+      "sha256": "bf888a006622071b35aa4dffc0e34d23df6d51943c21e09eade1ba5f92daa2df",
+      "fit_points": 56,
+      "calibration_points": 15,
+      "test_points": 287,
+      "fit_positive_labels_posthoc": 0,
+      "calibration_positive_labels_posthoc": 0,
+      "thresholds": {
+        "z_tail99": 2.2654374502709866,
+        "if_tail99": -0.07415891790157864
+      },
+      "counts": {
+        "z_fixed": {
+          "tp": 7,
+          "fp": 1,
+          "fn": 33,
+          "tn": 246
+        },
+        "z_tail99": {
+          "tp": 10,
+          "fp": 2,
+          "fn": 30,
+          "tn": 245
+        },
+        "if_fixed": {
+          "tp": 16,
+          "fp": 4,
+          "fn": 24,
+          "tn": 243
+        },
+        "if_tail99": {
+          "tp": 22,
+          "fp": 13,
+          "fn": 18,
+          "tn": 234
+        },
+        "union_fixed": {
+          "tp": 16,
+          "fp": 4,
+          "fn": 24,
+          "tn": 243
+        },
+        "union_tail99": {
+          "tp": 22,
+          "fp": 13,
+          "fn": 18,
+          "tn": 234
+        }
+      }
+    },
+    {
+      "series": "application-crash-rate-1/app1-02.csv",
+      "sha256": "67619675598e8cd6658351feecdad191b43ebd7db41ea3dfea222e3f7c1f64ff",
+      "fit_points": 113,
+      "calibration_points": 29,
+      "test_points": 568,
+      "fit_positive_labels_posthoc": 0,
+      "calibration_positive_labels_posthoc": 0,
+      "thresholds": {
+        "z_tail99": 6.916807857609058,
+        "if_tail99": 0.009355247031329218
+      },
+      "counts": {
+        "z_fixed": {
+          "tp": 9,
+          "fp": 8,
+          "fn": 85,
+          "tn": 466
+        },
+        "z_tail99": {
+          "tp": 4,
+          "fp": 2,
+          "fn": 90,
+          "tn": 472
+        },
+        "if_fixed": {
+          "tp": 77,
+          "fp": 94,
+          "fn": 17,
+          "tn": 380
+        },
+        "if_tail99": {
+          "tp": 77,
+          "fp": 94,
+          "fn": 17,
+          "tn": 380
+        },
+        "union_fixed": {
+          "tp": 77,
+          "fp": 96,
+          "fn": 17,
+          "tn": 378
+        },
+        "union_tail99": {
+          "tp": 77,
+          "fp": 94,
+          "fn": 17,
+          "tn": 380
+        }
+      }
+    },
+    {
+      "series": "application-crash-rate-1/app1-03.csv",
+      "sha256": "a13fa87390ca4337e89dced9525ae0bca37fa06aeca8d48c259a929e28a934c1",
+      "fit_points": 113,
+      "calibration_points": 29,
+      "test_points": 568,
+      "fit_positive_labels_posthoc": 24,
+      "calibration_positive_labels_posthoc": 0,
+      "thresholds": {
+        "z_tail99": 3.2531624467720945,
+        "if_tail99": -0.19959218945933732
+      },
+      "counts": {
+        "z_fixed": {
+          "tp": 5,
+          "fp": 4,
+          "fn": 137,
+          "tn": 422
+        },
+        "z_tail99": {
+          "tp": 10,
+          "fp": 6,
+          "fn": 132,
+          "tn": 420
+        },
+        "if_fixed": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 139,
+          "tn": 426
+        },
+        "if_tail99": {
+          "tp": 68,
+          "fp": 0,
+          "fn": 74,
+          "tn": 426
+        },
+        "union_fixed": {
+          "tp": 7,
+          "fp": 4,
+          "fn": 135,
+          "tn": 422
+        },
+        "union_tail99": {
+          "tp": 71,
+          "fp": 6,
+          "fn": 71,
+          "tn": 420
+        }
+      }
+    },
+    {
+      "series": "application-crash-rate-1/app1-04.csv",
+      "sha256": "b96823b7dcb25014fc1813bcb074b24e41dfe3f3efbbc009da8e73b9e434ac26",
+      "fit_points": 112,
+      "calibration_points": 28,
+      "test_points": 565,
+      "fit_positive_labels_posthoc": 56,
+      "calibration_positive_labels_posthoc": 5,
+      "thresholds": {
+        "z_tail99": 10.057251910131889,
+        "if_tail99": -0.07183055494585143
+      },
+      "counts": {
+        "z_fixed": {
+          "tp": 20,
+          "fp": 6,
+          "fn": 100,
+          "tn": 439
+        },
+        "z_tail99": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 112,
+          "tn": 445
+        },
+        "if_fixed": {
+          "tp": 38,
+          "fp": 2,
+          "fn": 82,
+          "tn": 443
+        },
+        "if_tail99": {
+          "tp": 49,
+          "fp": 11,
+          "fn": 71,
+          "tn": 434
+        },
+        "union_fixed": {
+          "tp": 41,
+          "fp": 6,
+          "fn": 79,
+          "tn": 439
+        },
+        "union_tail99": {
+          "tp": 49,
+          "fp": 11,
+          "fn": 71,
+          "tn": 434
+        }
+      }
+    },
+    {
+      "series": "application-crash-rate-1/app1-05.csv",
+      "sha256": "0830786c3befd091c69fcb2bbc9b64c06febaa0860b0c722a402ef8ed256c392",
+      "fit_points": 109,
+      "calibration_points": 28,
+      "test_points": 562,
+      "fit_positive_labels_posthoc": 11,
+      "calibration_positive_labels_posthoc": 1,
+      "thresholds": {
+        "z_tail99": 36.08208978207972,
+        "if_tail99": -0.04822905359387186
+      },
+      "counts": {
+        "z_fixed": {
+          "tp": 12,
+          "fp": 3,
+          "fn": 48,
+          "tn": 499
+        },
+        "z_tail99": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 60,
+          "tn": 502
+        },
+        "if_fixed": {
+          "tp": 11,
+          "fp": 0,
+          "fn": 49,
+          "tn": 502
+        },
+        "if_tail99": {
+          "tp": 17,
+          "fp": 0,
+          "fn": 43,
+          "tn": 502
+        },
+        "union_fixed": {
+          "tp": 15,
+          "fp": 3,
+          "fn": 45,
+          "tn": 499
+        },
+        "union_tail99": {
+          "tp": 17,
+          "fp": 0,
+          "fn": 43,
+          "tn": 502
+        }
+      }
+    },
+    {
+      "series": "application-crash-rate-1/app1-06.csv",
+      "sha256": "b3ff47507325bf796d123ef2d4f26da481c4c00c69249f8dfdc2691b7620d6ba",
+      "fit_points": 108,
+      "calibration_points": 28,
+      "test_points": 548,
+      "fit_positive_labels_posthoc": 14,
+      "calibration_positive_labels_posthoc": 26,
+      "thresholds": {
+        "z_tail99": 10.42647481994854,
+        "if_tail99": -0.0066727551160785745
+      },
+      "counts": {
+        "z_fixed": {
+          "tp": 16,
+          "fp": 7,
+          "fn": 58,
+          "tn": 467
+        },
+        "z_tail99": {
+          "tp": 5,
+          "fp": 1,
+          "fn": 69,
+          "tn": 473
+        },
+        "if_fixed": {
+          "tp": 17,
+          "fp": 0,
+          "fn": 57,
+          "tn": 474
+        },
+        "if_tail99": {
+          "tp": 17,
+          "fp": 0,
+          "fn": 57,
+          "tn": 474
+        },
+        "union_fixed": {
+          "tp": 22,
+          "fp": 7,
+          "fn": 52,
+          "tn": 467
+        },
+        "union_tail99": {
+          "tp": 18,
+          "fp": 1,
+          "fn": 56,
+          "tn": 473
+        }
+      }
+    },
+    {
+      "series": "application-crash-rate-1/app1-07.csv",
+      "sha256": "6c231797d70cea18f7b0ee2b247e46e937d5b31cdd6d91866838888a2473cff4",
+      "fit_points": 113,
+      "calibration_points": 29,
+      "test_points": 568,
+      "fit_positive_labels_posthoc": 1,
+      "calibration_positive_labels_posthoc": 0,
+      "thresholds": {
+        "z_tail99": 3.750704241246254,
+        "if_tail99": -0.06386354484163403
+      },
+      "counts": {
+        "z_fixed": {
+          "tp": 2,
+          "fp": 2,
+          "fn": 4,
+          "tn": 560
+        },
+        "z_tail99": {
+          "tp": 2,
+          "fp": 2,
+          "fn": 4,
+          "tn": 560
+        },
+        "if_fixed": {
+          "tp": 4,
+          "fp": 11,
+          "fn": 2,
+          "tn": 551
+        },
+        "if_tail99": {
+          "tp": 4,
+          "fp": 12,
+          "fn": 2,
+          "tn": 550
+        },
+        "union_fixed": {
+          "tp": 4,
+          "fp": 13,
+          "fn": 2,
+          "tn": 549
+        },
+        "union_tail99": {
+          "tp": 4,
+          "fp": 13,
+          "fn": 2,
+          "tn": 549
+        }
+      }
+    },
+    {
+      "series": "application-crash-rate-1/app1-08.csv",
+      "sha256": "f8d5e85ec66d765543d32508533883f8df678bac2b524f93f028e2bbab8f798f",
+      "fit_points": 113,
+      "calibration_points": 29,
+      "test_points": 568,
+      "fit_positive_labels_posthoc": 0,
+      "calibration_positive_labels_posthoc": 0,
+      "thresholds": {
+        "z_tail99": 4.9174384938800735,
+        "if_tail99": 0.005989445006437978
+      },
+      "counts": {
+        "z_fixed": {
+          "tp": 10,
+          "fp": 1,
+          "fn": 55,
+          "tn": 502
+        },
+        "z_tail99": {
+          "tp": 3,
+          "fp": 1,
+          "fn": 62,
+          "tn": 502
+        },
+        "if_fixed": {
+          "tp": 19,
+          "fp": 3,
+          "fn": 46,
+          "tn": 500
+        },
+        "if_tail99": {
+          "tp": 19,
+          "fp": 3,
+          "fn": 46,
+          "tn": 500
+        },
+        "union_fixed": {
+          "tp": 21,
+          "fp": 4,
+          "fn": 44,
+          "tn": 499
+        },
+        "union_tail99": {
+          "tp": 19,
+          "fp": 4,
+          "fn": 46,
+          "tn": 499
+        }
+      }
+    },
+    {
+      "series": "application-crash-rate-2/app2-01.csv",
+      "sha256": "41a9ab5bac7627281d2c2672fb4c2b66dc7c5933d6a6f84b10c9c0a2cfcc51e6",
+      "fit_points": 177,
+      "calibration_points": 45,
+      "test_points": 892,
+      "fit_positive_labels_posthoc": 28,
+      "calibration_positive_labels_posthoc": 0,
+      "thresholds": {
+        "z_tail99": 4.174095371494603,
+        "if_tail99": -0.0892588566926685
+      },
+      "counts": {
+        "z_fixed": {
+          "tp": 13,
+          "fp": 15,
+          "fn": 49,
+          "tn": 815
+        },
+        "z_tail99": {
+          "tp": 12,
+          "fp": 15,
+          "fn": 50,
+          "tn": 815
+        },
+        "if_fixed": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 61,
+          "tn": 830
+        },
+        "if_tail99": {
+          "tp": 22,
+          "fp": 16,
+          "fn": 40,
+          "tn": 814
+        },
+        "union_fixed": {
+          "tp": 14,
+          "fp": 15,
+          "fn": 48,
+          "tn": 815
+        },
+        "union_tail99": {
+          "tp": 27,
+          "fp": 30,
+          "fn": 35,
+          "tn": 800
+        }
+      }
+    },
+    {
+      "series": "application-crash-rate-2/app2-02.csv",
+      "sha256": "a02a05b9f75e900201555fd0b7ee5100aa371540791b579ad0fce8e151c414b7",
+      "fit_points": 178,
+      "calibration_points": 45,
+      "test_points": 894,
+      "fit_positive_labels_posthoc": 0,
+      "calibration_positive_labels_posthoc": 0,
+      "thresholds": {
+        "z_tail99": 6.813318089538678,
+        "if_tail99": 0.12598544364512876
+      },
+      "counts": {
+        "z_fixed": {
+          "tp": 12,
+          "fp": 19,
+          "fn": 16,
+          "tn": 847
+        },
+        "z_tail99": {
+          "tp": 5,
+          "fp": 12,
+          "fn": 23,
+          "tn": 854
+        },
+        "if_fixed": {
+          "tp": 25,
+          "fp": 34,
+          "fn": 3,
+          "tn": 832
+        },
+        "if_tail99": {
+          "tp": 25,
+          "fp": 30,
+          "fn": 3,
+          "tn": 836
+        },
+        "union_fixed": {
+          "tp": 25,
+          "fp": 39,
+          "fn": 3,
+          "tn": 827
+        },
+        "union_tail99": {
+          "tp": 25,
+          "fp": 31,
+          "fn": 3,
+          "tn": 835
+        }
+      }
+    },
+    {
+      "series": "application-crash-rate-2/app2-03.csv",
+      "sha256": "82f0a39668385a3dddcf5e2b794674b690aa1a5731e2d62ed1b5b2f0c80f558b",
+      "fit_points": 178,
+      "calibration_points": 45,
+      "test_points": 895,
+      "fit_positive_labels_posthoc": 10,
+      "calibration_positive_labels_posthoc": 0,
+      "thresholds": {
+        "z_tail99": 10.99851729031652,
+        "if_tail99": -0.17063049024922117
+      },
+      "counts": {
+        "z_fixed": {
+          "tp": 1,
+          "fp": 20,
+          "fn": 6,
+          "tn": 868
+        },
+        "z_tail99": {
+          "tp": 1,
+          "fp": 3,
+          "fn": 6,
+          "tn": 885
+        },
+        "if_fixed": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 5,
+          "tn": 888
+        },
+        "if_tail99": {
+          "tp": 5,
+          "fp": 22,
+          "fn": 2,
+          "tn": 866
+        },
+        "union_fixed": {
+          "tp": 2,
+          "fp": 20,
+          "fn": 5,
+          "tn": 868
+        },
+        "union_tail99": {
+          "tp": 5,
+          "fp": 23,
+          "fn": 2,
+          "tn": 865
+        }
+      }
+    },
+    {
+      "series": "application-crash-rate-2/app2-04.csv",
+      "sha256": "c4266e69886b9f15d26ca458f1812aad718eec8fc11ece65b679d5d927e21d98",
+      "fit_points": 178,
+      "calibration_points": 45,
+      "test_points": 895,
+      "fit_positive_labels_posthoc": 0,
+      "calibration_positive_labels_posthoc": 0,
+      "thresholds": {
+        "z_tail99": 5.149436886838534,
+        "if_tail99": 0.05463755546873475
+      },
+      "counts": {
+        "z_fixed": {
+          "tp": 6,
+          "fp": 9,
+          "fn": 8,
+          "tn": 872
+        },
+        "z_tail99": {
+          "tp": 4,
+          "fp": 5,
+          "fn": 10,
+          "tn": 876
+        },
+        "if_fixed": {
+          "tp": 8,
+          "fp": 68,
+          "fn": 6,
+          "tn": 813
+        },
+        "if_tail99": {
+          "tp": 8,
+          "fp": 20,
+          "fn": 6,
+          "tn": 861
+        },
+        "union_fixed": {
+          "tp": 8,
+          "fp": 69,
+          "fn": 6,
+          "tn": 812
+        },
+        "union_tail99": {
+          "tp": 8,
+          "fp": 20,
+          "fn": 6,
+          "tn": 861
+        }
+      }
+    },
+    {
+      "series": "application-crash-rate-2/app2-05.csv",
+      "sha256": "af10e2436ad95308d76cfa2c9ed399b5fe6274ccb7b8d684bcd400e82db448a6",
+      "fit_points": 178,
+      "calibration_points": 45,
+      "test_points": 895,
+      "fit_positive_labels_posthoc": 45,
+      "calibration_positive_labels_posthoc": 0,
+      "thresholds": {
+        "z_tail99": 2.899683695321747,
+        "if_tail99": -0.10140319841092066
+      },
+      "counts": {
+        "z_fixed": {
+          "tp": 19,
+          "fp": 5,
+          "fn": 139,
+          "tn": 732
+        },
+        "z_tail99": {
+          "tp": 28,
+          "fp": 14,
+          "fn": 130,
+          "tn": 723
+        },
+        "if_fixed": {
+          "tp": 13,
+          "fp": 4,
+          "fn": 145,
+          "tn": 733
+        },
+        "if_tail99": {
+          "tp": 60,
+          "fp": 218,
+          "fn": 98,
+          "tn": 519
+        },
+        "union_fixed": {
+          "tp": 24,
+          "fp": 9,
+          "fn": 134,
+          "tn": 728
+        },
+        "union_tail99": {
+          "tp": 69,
+          "fp": 229,
+          "fn": 89,
+          "tn": 508
+        }
+      }
+    },
+    {
+      "series": "application-crash-rate-2/app2-06.csv",
+      "sha256": "dd6da92a34273cd72749c3e27b483dd3bf467c04634aff6355646a2c0be92283",
+      "fit_points": 178,
+      "calibration_points": 45,
+      "test_points": 893,
+      "fit_positive_labels_posthoc": 17,
+      "calibration_positive_labels_posthoc": 0,
+      "thresholds": {
+        "z_tail99": 9.203982544941326,
+        "if_tail99": -0.16780469481311022
+      },
+      "counts": {
+        "z_fixed": {
+          "tp": 14,
+          "fp": 22,
+          "fn": 20,
+          "tn": 837
+        },
+        "z_tail99": {
+          "tp": 0,
+          "fp": 6,
+          "fn": 34,
+          "tn": 853
+        },
+        "if_fixed": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 34,
+          "tn": 859
+        },
+        "if_tail99": {
+          "tp": 29,
+          "fp": 40,
+          "fn": 5,
+          "tn": 819
+        },
+        "union_fixed": {
+          "tp": 14,
+          "fp": 22,
+          "fn": 20,
+          "tn": 837
+        },
+        "union_tail99": {
+          "tp": 29,
+          "fp": 42,
+          "fn": 5,
+          "tn": 817
+        }
+      }
+    },
+    {
+      "series": "application-crash-rate-2/app2-07.csv",
+      "sha256": "10bbd1c9b7fbb632d3ec974099ce458b68cfc4cd5822c5d5e729b6fef06c8532",
+      "fit_points": 176,
+      "calibration_points": 45,
+      "test_points": 888,
+      "fit_positive_labels_posthoc": 15,
+      "calibration_positive_labels_posthoc": 0,
+      "thresholds": {
+        "z_tail99": 4.847480632471908,
+        "if_tail99": 0.0020833044348942454
+      },
+      "counts": {
+        "z_fixed": {
+          "tp": 28,
+          "fp": 6,
+          "fn": 91,
+          "tn": 763
+        },
+        "z_tail99": {
+          "tp": 24,
+          "fp": 2,
+          "fn": 95,
+          "tn": 767
+        },
+        "if_fixed": {
+          "tp": 28,
+          "fp": 7,
+          "fn": 91,
+          "tn": 762
+        },
+        "if_tail99": {
+          "tp": 25,
+          "fp": 4,
+          "fn": 94,
+          "tn": 765
+        },
+        "union_fixed": {
+          "tp": 39,
+          "fp": 12,
+          "fn": 80,
+          "tn": 757
+        },
+        "union_tail99": {
+          "tp": 36,
+          "fp": 6,
+          "fn": 83,
+          "tn": 763
+        }
+      }
+    },
+    {
+      "series": "application-crash-rate-2/app2-08.csv",
+      "sha256": "1d7f2b602371d6366640a3c5d54b71c03dec4b35c702d20291ada348b8bb5398",
+      "fit_points": 178,
+      "calibration_points": 45,
+      "test_points": 895,
+      "fit_positive_labels_posthoc": 6,
+      "calibration_positive_labels_posthoc": 0,
+      "thresholds": {
+        "z_tail99": 2.449880873051253,
+        "if_tail99": -0.25107321776545893
+      },
+      "counts": {
+        "z_fixed": {
+          "tp": 3,
+          "fp": 5,
+          "fn": 6,
+          "tn": 881
+        },
+        "z_tail99": {
+          "tp": 3,
+          "fp": 29,
+          "fn": 6,
+          "tn": 857
+        },
+        "if_fixed": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 7,
+          "tn": 886
+        },
+        "if_tail99": {
+          "tp": 7,
+          "fp": 565,
+          "fn": 2,
+          "tn": 321
+        },
+        "union_fixed": {
+          "tp": 3,
+          "fp": 5,
+          "fn": 6,
+          "tn": 881
+        },
+        "union_tail99": {
+          "tp": 7,
+          "fp": 579,
+          "fn": 2,
+          "tn": 307
+        }
+      }
+    },
+    {
+      "series": "application-crash-rate-2/app2-09.csv",
+      "sha256": "edd774edec4fb41560fca23c7a4bdc08019454516c23646c14a7213c48c96d6e",
+      "fit_points": 178,
+      "calibration_points": 45,
+      "test_points": 895,
+      "fit_positive_labels_posthoc": 0,
+      "calibration_positive_labels_posthoc": 0,
+      "thresholds": {
+        "z_tail99": 3.5412419708983753,
+        "if_tail99": 0.017275725609400584
+      },
+      "counts": {
+        "z_fixed": {
+          "tp": 3,
+          "fp": 3,
+          "fn": 7,
+          "tn": 882
+        },
+        "z_tail99": {
+          "tp": 3,
+          "fp": 8,
+          "fn": 7,
+          "tn": 877
+        },
+        "if_fixed": {
+          "tp": 4,
+          "fp": 4,
+          "fn": 6,
+          "tn": 881
+        },
+        "if_tail99": {
+          "tp": 3,
+          "fp": 1,
+          "fn": 7,
+          "tn": 884
+        },
+        "union_fixed": {
+          "tp": 4,
+          "fp": 6,
+          "fn": 6,
+          "tn": 879
+        },
+        "union_tail99": {
+          "tp": 3,
+          "fp": 8,
+          "fn": 7,
+          "tn": 877
+        }
+      }
+    },
+    {
+      "series": "application-crash-rate-2/app2-10.csv",
+      "sha256": "643a2eefaff8d5e2e908a7503e398addd7877a15d7ac335f25b350c6496620f4",
+      "fit_points": 175,
+      "calibration_points": 44,
+      "test_points": 876,
+      "fit_positive_labels_posthoc": 0,
+      "calibration_positive_labels_posthoc": 0,
+      "thresholds": {
+        "z_tail99": 3.076716550559408,
+        "if_tail99": -0.006361637888177785
+      },
+      "counts": {
+        "z_fixed": {
+          "tp": 3,
+          "fp": 16,
+          "fn": 9,
+          "tn": 848
+        },
+        "z_tail99": {
+          "tp": 4,
+          "fp": 24,
+          "fn": 8,
+          "tn": 840
+        },
+        "if_fixed": {
+          "tp": 4,
+          "fp": 6,
+          "fn": 8,
+          "tn": 858
+        },
+        "if_tail99": {
+          "tp": 4,
+          "fp": 10,
+          "fn": 8,
+          "tn": 854
+        },
+        "union_fixed": {
+          "tp": 4,
+          "fp": 17,
+          "fn": 8,
+          "tn": 847
+        },
+        "union_tail99": {
+          "tp": 4,
+          "fp": 24,
+          "fn": 8,
+          "tn": 840
+        }
+      }
+    },
+    {
+      "series": "consumer-purchase-rate/purchase-01.csv",
+      "sha256": "41c3b1392cfbf5f2f118443b7cad56e766338e2421387cb828906e498bbd3cb2",
+      "fit_points": 199,
+      "calibration_points": 50,
+      "test_points": 999,
+      "fit_positive_labels_posthoc": 0,
+      "calibration_positive_labels_posthoc": 0,
+      "thresholds": {
+        "z_tail99": 510000000000.08746,
+        "if_tail99": -0.1901085254747771
+      },
+      "counts": {
+        "z_fixed": {
+          "tp": 0,
+          "fp": 14,
+          "fn": 0,
+          "tn": 985
+        },
+        "z_tail99": {
+          "tp": 0,
+          "fp": 9,
+          "fn": 0,
+          "tn": 990
+        },
+        "if_fixed": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 999
+        },
+        "if_tail99": {
+          "tp": 0,
+          "fp": 17,
+          "fn": 0,
+          "tn": 982
+        },
+        "union_fixed": {
+          "tp": 0,
+          "fp": 14,
+          "fn": 0,
+          "tn": 985
+        },
+        "union_tail99": {
+          "tp": 0,
+          "fp": 17,
+          "fn": 0,
+          "tn": 982
+        }
+      }
+    },
+    {
+      "series": "consumer-purchase-rate/purchase-02.csv",
+      "sha256": "af93a64c6e5500754151276c06ea5177dfb9ca83bb5c84ce06e9b30a1aa96610",
+      "fit_points": 199,
+      "calibration_points": 50,
+      "test_points": 999,
+      "fit_positive_labels_posthoc": 8,
+      "calibration_positive_labels_posthoc": 0,
+      "thresholds": {
+        "z_tail99": 2.9682470265090117,
+        "if_tail99": -0.035189866662474686
+      },
+      "counts": {
+        "z_fixed": {
+          "tp": 3,
+          "fp": 2,
+          "fn": 26,
+          "tn": 968
+        },
+        "z_tail99": {
+          "tp": 7,
+          "fp": 8,
+          "fn": 22,
+          "tn": 962
+        },
+        "if_fixed": {
+          "tp": 11,
+          "fp": 6,
+          "fn": 18,
+          "tn": 964
+        },
+        "if_tail99": {
+          "tp": 11,
+          "fp": 18,
+          "fn": 18,
+          "tn": 952
+        },
+        "union_fixed": {
+          "tp": 11,
+          "fp": 8,
+          "fn": 18,
+          "tn": 962
+        },
+        "union_tail99": {
+          "tp": 11,
+          "fp": 22,
+          "fn": 18,
+          "tn": 948
+        }
+      }
+    },
+    {
+      "series": "consumer-purchase-rate/purchase-03.csv",
+      "sha256": "f313b062f9c8d33fcb8c82ec9a4e3eb4f89ae0cec802aab3e9de83efabb4f01a",
+      "fit_points": 199,
+      "calibration_points": 50,
+      "test_points": 999,
+      "fit_positive_labels_posthoc": 11,
+      "calibration_positive_labels_posthoc": 0,
+      "thresholds": {
+        "z_tail99": 2.571290697938166,
+        "if_tail99": -0.16031477433305039
+      },
+      "counts": {
+        "z_fixed": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 999
+        },
+        "z_tail99": {
+          "tp": 0,
+          "fp": 8,
+          "fn": 0,
+          "tn": 991
+        },
+        "if_fixed": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 999
+        },
+        "if_tail99": {
+          "tp": 0,
+          "fp": 32,
+          "fn": 0,
+          "tn": 967
+        },
+        "union_fixed": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 999
+        },
+        "union_tail99": {
+          "tp": 0,
+          "fp": 33,
+          "fn": 0,
+          "tn": 966
+        }
+      }
+    },
+    {
+      "series": "consumer-purchase-rate/purchase-04.csv",
+      "sha256": "1af8a8faf739d7885e33726dfb1381ca75e0603d8476546c2d0280fba49ea273",
+      "fit_points": 199,
+      "calibration_points": 50,
+      "test_points": 999,
+      "fit_positive_labels_posthoc": 14,
+      "calibration_positive_labels_posthoc": 0,
+      "thresholds": {
+        "z_tail99": 2.5803427607069507,
+        "if_tail99": -0.1002284545759599
+      },
+      "counts": {
+        "z_fixed": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 12,
+          "tn": 986
+        },
+        "z_tail99": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 9,
+          "tn": 985
+        },
+        "if_fixed": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 13,
+          "tn": 986
+        },
+        "if_tail99": {
+          "tp": 6,
+          "fp": 1,
+          "fn": 7,
+          "tn": 985
+        },
+        "union_fixed": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 12,
+          "tn": 986
+        },
+        "union_tail99": {
+          "tp": 7,
+          "fp": 2,
+          "fn": 6,
+          "tn": 984
+        }
+      }
+    },
+    {
+      "series": "consumer-purchase-rate/purchase-05.csv",
+      "sha256": "db8fcb7c8be99bf11c8aef461318963eaca0b0d16dbe12632f2866de1b3195cd",
+      "fit_points": 199,
+      "calibration_points": 50,
+      "test_points": 999,
+      "fit_positive_labels_posthoc": 20,
+      "calibration_positive_labels_posthoc": 0,
+      "thresholds": {
+        "z_tail99": 5.078259855429338,
+        "if_tail99": -0.16136849832350972
+      },
+      "counts": {
+        "z_fixed": {
+          "tp": 5,
+          "fp": 6,
+          "fn": 57,
+          "tn": 931
+        },
+        "z_tail99": {
+          "tp": 5,
+          "fp": 3,
+          "fn": 57,
+          "tn": 934
+        },
+        "if_fixed": {
+          "tp": 35,
+          "fp": 6,
+          "fn": 27,
+          "tn": 931
+        },
+        "if_tail99": {
+          "tp": 44,
+          "fp": 47,
+          "fn": 18,
+          "tn": 890
+        },
+        "union_fixed": {
+          "tp": 35,
+          "fp": 11,
+          "fn": 27,
+          "tn": 926
+        },
+        "union_tail99": {
+          "tp": 44,
+          "fp": 47,
+          "fn": 18,
+          "tn": 890
+        }
+      }
+    },
+    {
+      "series": "consumer-purchase-rate/purchase-06.csv",
+      "sha256": "41e8faf1a49585f09a0c57b1854b299696893d587eb1a41ea1c63672854623aa",
+      "fit_points": 199,
+      "calibration_points": 50,
+      "test_points": 999,
+      "fit_positive_labels_posthoc": 0,
+      "calibration_positive_labels_posthoc": 0,
+      "thresholds": {
+        "z_tail99": 5.673831249103332,
+        "if_tail99": -0.24466650003970064
+      },
+      "counts": {
+        "z_fixed": {
+          "tp": 4,
+          "fp": 21,
+          "fn": 10,
+          "tn": 964
+        },
+        "z_tail99": {
+          "tp": 3,
+          "fp": 8,
+          "fn": 11,
+          "tn": 977
+        },
+        "if_fixed": {
+          "tp": 10,
+          "fp": 6,
+          "fn": 4,
+          "tn": 979
+        },
+        "if_tail99": {
+          "tp": 13,
+          "fp": 95,
+          "fn": 1,
+          "tn": 890
+        },
+        "union_fixed": {
+          "tp": 10,
+          "fp": 23,
+          "fn": 4,
+          "tn": 962
+        },
+        "union_tail99": {
+          "tp": 13,
+          "fp": 95,
+          "fn": 1,
+          "tn": 890
+        }
+      }
+    },
+    {
+      "series": "data-ingress-rate/ingress-01.csv",
+      "sha256": "6fed09b1254f6e51acb920c20ab0f6978a36fa5efcc9fd2630f9f9dedb6bbef8",
+      "fit_points": 2534,
+      "calibration_points": 634,
+      "test_points": 12672,
+      "fit_positive_labels_posthoc": 0,
+      "calibration_positive_labels_posthoc": 0,
+      "thresholds": {
+        "z_tail99": 3.071408803175896,
+        "if_tail99": -0.09516952654851105
+      },
+      "counts": {
+        "z_fixed": {
+          "tp": 15,
+          "fp": 32,
+          "fn": 351,
+          "tn": 12274
+        },
+        "z_tail99": {
+          "tp": 34,
+          "fp": 196,
+          "fn": 332,
+          "tn": 12110
+        },
+        "if_fixed": {
+          "tp": 364,
+          "fp": 4923,
+          "fn": 2,
+          "tn": 7383
+        },
+        "if_tail99": {
+          "tp": 366,
+          "fp": 5645,
+          "fn": 0,
+          "tn": 6661
+        },
+        "union_fixed": {
+          "tp": 364,
+          "fp": 4940,
+          "fn": 2,
+          "tn": 7366
+        },
+        "union_tail99": {
+          "tp": 366,
+          "fp": 5749,
+          "fn": 0,
+          "tn": 6557
+        }
+      }
+    },
+    {
+      "series": "data-ingress-rate/ingress-02.csv",
+      "sha256": "70b9d0d7c744f67f33d60084b61b4edde530169fd670b113e1a3f1e52dd87fb6",
+      "fit_points": 2534,
+      "calibration_points": 634,
+      "test_points": 12672,
+      "fit_positive_labels_posthoc": 0,
+      "calibration_positive_labels_posthoc": 0,
+      "thresholds": {
+        "z_tail99": 0.0,
+        "if_tail99": -0.0
+      },
+      "counts": {
+        "z_fixed": {
+          "tp": 7,
+          "fp": 8,
+          "fn": 60,
+          "tn": 12597
+        },
+        "z_tail99": {
+          "tp": 67,
+          "fp": 5735,
+          "fn": 0,
+          "tn": 6870
+        },
+        "if_fixed": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 67,
+          "tn": 12605
+        },
+        "if_tail99": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 67,
+          "tn": 12605
+        },
+        "union_fixed": {
+          "tp": 7,
+          "fp": 8,
+          "fn": 60,
+          "tn": 12597
+        },
+        "union_tail99": {
+          "tp": 67,
+          "fp": 5735,
+          "fn": 0,
+          "tn": 6870
+        }
+      }
+    },
+    {
+      "series": "data-ingress-rate/ingress-03.csv",
+      "sha256": "091e1c5001d6edb6dfaef5b1d7a6e28a1edfb17e176e0c856c12068b782c88db",
+      "fit_points": 2534,
+      "calibration_points": 634,
+      "test_points": 12672,
+      "fit_positive_labels_posthoc": 0,
+      "calibration_positive_labels_posthoc": 0,
+      "thresholds": {
+        "z_tail99": 2.638597618613119,
+        "if_tail99": 0.042097348680311786
+      },
+      "counts": {
+        "z_fixed": {
+          "tp": 0,
+          "fp": 25,
+          "fn": 0,
+          "tn": 12647
+        },
+        "z_tail99": {
+          "tp": 0,
+          "fp": 298,
+          "fn": 0,
+          "tn": 12374
+        },
+        "if_fixed": {
+          "tp": 0,
+          "fp": 5027,
+          "fn": 0,
+          "tn": 7645
+        },
+        "if_tail99": {
+          "tp": 0,
+          "fp": 2,
+          "fn": 0,
+          "tn": 12670
+        },
+        "union_fixed": {
+          "tp": 0,
+          "fp": 5030,
+          "fn": 0,
+          "tn": 7642
+        },
+        "union_tail99": {
+          "tp": 0,
+          "fp": 300,
+          "fn": 0,
+          "tn": 12372
+        }
+      }
+    },
+    {
+      "series": "data-ingress-rate/ingress-04.csv",
+      "sha256": "7886f2e06c4a762a3d1c16e971ca026081fa8cf729b586a3952d85ac619fded4",
+      "fit_points": 2534,
+      "calibration_points": 634,
+      "test_points": 12672,
+      "fit_positive_labels_posthoc": 0,
+      "calibration_positive_labels_posthoc": 0,
+      "thresholds": {
+        "z_tail99": 4.315671791139898,
+        "if_tail99": 0.0038173247225335993
+      },
+      "counts": {
+        "z_fixed": {
+          "tp": 14,
+          "fp": 146,
+          "fn": 289,
+          "tn": 12223
+        },
+        "z_tail99": {
+          "tp": 12,
+          "fp": 113,
+          "fn": 291,
+          "tn": 12256
+        },
+        "if_fixed": {
+          "tp": 302,
+          "fp": 3837,
+          "fn": 1,
+          "tn": 8532
+        },
+        "if_tail99": {
+          "tp": 0,
+          "fp": 11,
+          "fn": 303,
+          "tn": 12358
+        },
+        "union_fixed": {
+          "tp": 303,
+          "fp": 3948,
+          "fn": 0,
+          "tn": 8421
+        },
+        "union_tail99": {
+          "tp": 12,
+          "fp": 122,
+          "fn": 291,
+          "tn": 12247
+        }
+      }
+    },
+    {
+      "series": "data-ingress-rate/ingress-05.csv",
+      "sha256": "838e5744c4e52f521d47d5277146031fb45e0b23c14da17be0b93ca14cc4f804",
+      "fit_points": 2534,
+      "calibration_points": 634,
+      "test_points": 12672,
+      "fit_positive_labels_posthoc": 2,
+      "calibration_positive_labels_posthoc": 0,
+      "thresholds": {
+        "z_tail99": 3.763157478538396,
+        "if_tail99": 0.03174556099456971
+      },
+      "counts": {
+        "z_fixed": {
+          "tp": 17,
+          "fp": 114,
+          "fn": 334,
+          "tn": 12207
+        },
+        "z_tail99": {
+          "tp": 18,
+          "fp": 131,
+          "fn": 333,
+          "tn": 12190
+        },
+        "if_fixed": {
+          "tp": 350,
+          "fp": 4614,
+          "fn": 1,
+          "tn": 7707
+        },
+        "if_tail99": {
+          "tp": 2,
+          "fp": 1633,
+          "fn": 349,
+          "tn": 10688
+        },
+        "union_fixed": {
+          "tp": 350,
+          "fp": 4689,
+          "fn": 1,
+          "tn": 7632
+        },
+        "union_tail99": {
+          "tp": 19,
+          "fp": 1733,
+          "fn": 332,
+          "tn": 10588
+        }
+      }
+    },
+    {
+      "series": "ecommerce-api-incoming-rps/api-01.csv",
+      "sha256": "d175b5ca4fdca29ad7d7a5b9ebaba440204c5b14872338492bfb084ebf7baf1c",
+      "fit_points": 990,
+      "calibration_points": 248,
+      "test_points": 4954,
+      "fit_positive_labels_posthoc": 37,
+      "calibration_positive_labels_posthoc": 2,
+      "thresholds": {
+        "z_tail99": 2.0563152981470187,
+        "if_tail99": -0.12364104323360788
+      },
+      "counts": {
+        "z_fixed": {
+          "tp": 12,
+          "fp": 1,
+          "fn": 69,
+          "tn": 4872
+        },
+        "z_tail99": {
+          "tp": 34,
+          "fp": 46,
+          "fn": 47,
+          "tn": 4827
+        },
+        "if_fixed": {
+          "tp": 39,
+          "fp": 28,
+          "fn": 42,
+          "tn": 4845
+        },
+        "if_tail99": {
+          "tp": 54,
+          "fp": 317,
+          "fn": 27,
+          "tn": 4556
+        },
+        "union_fixed": {
+          "tp": 40,
+          "fp": 29,
+          "fn": 41,
+          "tn": 4844
+        },
+        "union_tail99": {
+          "tp": 55,
+          "fp": 331,
+          "fn": 26,
+          "tn": 4542
+        }
+      }
+    },
+    {
+      "series": "middle-tier-api-dependency-latency/outbound-01.csv",
+      "sha256": "4507624af718e7d6dee7690bd6a71a0eaaba5e97a34146e56268c3eff7721b10",
+      "fit_points": 115,
+      "calibration_points": 29,
+      "test_points": 576,
+      "fit_positive_labels_posthoc": 3,
+      "calibration_positive_labels_posthoc": 0,
+      "thresholds": {
+        "z_tail99": 1.3588307112108662,
+        "if_tail99": -0.028189717688844245
+      },
+      "counts": {
+        "z_fixed": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 3,
+          "tn": 570
+        },
+        "z_tail99": {
+          "tp": 4,
+          "fp": 95,
+          "fn": 1,
+          "tn": 476
+        },
+        "if_fixed": {
+          "tp": 3,
+          "fp": 35,
+          "fn": 2,
+          "tn": 536
+        },
+        "if_tail99": {
+          "tp": 3,
+          "fp": 236,
+          "fn": 2,
+          "tn": 335
+        },
+        "union_fixed": {
+          "tp": 3,
+          "fp": 36,
+          "fn": 2,
+          "tn": 535
+        },
+        "union_tail99": {
+          "tp": 4,
+          "fp": 293,
+          "fn": 1,
+          "tn": 278
+        }
+      }
+    },
+    {
+      "series": "middle-tier-api-dependency-latency/outbound-02.csv",
+      "sha256": "35344d24c3b129c8e3e1a86a77219fe8730f2d24736320fa37f10488b304fee3",
+      "fit_points": 115,
+      "calibration_points": 29,
+      "test_points": 576,
+      "fit_positive_labels_posthoc": 0,
+      "calibration_positive_labels_posthoc": 0,
+      "thresholds": {
+        "z_tail99": 5.169668311427696,
+        "if_tail99": 0.09526264854120814
+      },
+      "counts": {
+        "z_fixed": {
+          "tp": 5,
+          "fp": 4,
+          "fn": 27,
+          "tn": 540
+        },
+        "z_tail99": {
+          "tp": 4,
+          "fp": 2,
+          "fn": 28,
+          "tn": 542
+        },
+        "if_fixed": {
+          "tp": 14,
+          "fp": 178,
+          "fn": 18,
+          "tn": 366
+        },
+        "if_tail99": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 32,
+          "tn": 544
+        },
+        "union_fixed": {
+          "tp": 14,
+          "fp": 178,
+          "fn": 18,
+          "tn": 366
+        },
+        "union_tail99": {
+          "tp": 4,
+          "fp": 2,
+          "fn": 28,
+          "tn": 542
+        }
+      }
+    },
+    {
+      "series": "middle-tier-api-dependency-latency/outbound-03.csv",
+      "sha256": "5a82df79f2f8ec393fe45047af36c4f61bef2383f036f8708a44e6bec69109b6",
+      "fit_points": 115,
+      "calibration_points": 29,
+      "test_points": 576,
+      "fit_positive_labels_posthoc": 3,
+      "calibration_positive_labels_posthoc": 0,
+      "thresholds": {
+        "z_tail99": 5.116945779577248,
+        "if_tail99": 0.01902502612010515
+      },
+      "counts": {
+        "z_fixed": {
+          "tp": 4,
+          "fp": 11,
+          "fn": 7,
+          "tn": 554
+        },
+        "z_tail99": {
+          "tp": 3,
+          "fp": 5,
+          "fn": 8,
+          "tn": 560
+        },
+        "if_fixed": {
+          "tp": 8,
+          "fp": 18,
+          "fn": 3,
+          "tn": 547
+        },
+        "if_tail99": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 11,
+          "tn": 565
+        },
+        "union_fixed": {
+          "tp": 8,
+          "fp": 23,
+          "fn": 3,
+          "tn": 542
+        },
+        "union_tail99": {
+          "tp": 3,
+          "fp": 5,
+          "fn": 8,
+          "tn": 560
+        }
+      }
+    },
+    {
+      "series": "middle-tier-api-dependency-latency/outbound-04.csv",
+      "sha256": "9bba4972c60501e1c11b6b94d86d2e1b02b9f7a7ff270acf4dd3f1bdd992bf8d",
+      "fit_points": 115,
+      "calibration_points": 29,
+      "test_points": 576,
+      "fit_positive_labels_posthoc": 3,
+      "calibration_positive_labels_posthoc": 0,
+      "thresholds": {
+        "z_tail99": 2.4797649368669927,
+        "if_tail99": 0.0014612054618154957
+      },
+      "counts": {
+        "z_fixed": {
+          "tp": 6,
+          "fp": 7,
+          "fn": 22,
+          "tn": 541
+        },
+        "z_tail99": {
+          "tp": 10,
+          "fp": 15,
+          "fn": 18,
+          "tn": 533
+        },
+        "if_fixed": {
+          "tp": 26,
+          "fp": 236,
+          "fn": 2,
+          "tn": 312
+        },
+        "if_tail99": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 28,
+          "tn": 548
+        },
+        "union_fixed": {
+          "tp": 26,
+          "fp": 236,
+          "fn": 2,
+          "tn": 312
+        },
+        "union_tail99": {
+          "tp": 10,
+          "fp": 15,
+          "fn": 18,
+          "tn": 533
+        }
+      }
+    },
+    {
+      "series": "middle-tier-api-dependency-latency/outbound-05.csv",
+      "sha256": "55f4d2b1c756eb4e7db37cc38da01d146ee3464c6817fe35b4f48d99c5095eca",
+      "fit_points": 115,
+      "calibration_points": 29,
+      "test_points": 576,
+      "fit_positive_labels_posthoc": 3,
+      "calibration_positive_labels_posthoc": 5,
+      "thresholds": {
+        "z_tail99": 8.205262160563707,
+        "if_tail99": 0.014780022888356448
+      },
+      "counts": {
+        "z_fixed": {
+          "tp": 8,
+          "fp": 9,
+          "fn": 20,
+          "tn": 539
+        },
+        "z_tail99": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 25,
+          "tn": 548
+        },
+        "if_fixed": {
+          "tp": 24,
+          "fp": 69,
+          "fn": 4,
+          "tn": 479
+        },
+        "if_tail99": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 28,
+          "tn": 548
+        },
+        "union_fixed": {
+          "tp": 24,
+          "fp": 69,
+          "fn": 4,
+          "tn": 479
+        },
+        "union_tail99": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 25,
+          "tn": 548
+        }
+      }
+    },
+    {
+      "series": "middle-tier-api-dependency-latency/outbound-06.csv",
+      "sha256": "6f6ca6f0cee3efafa2ad7c0e83839694d53e8fede35046b44c619b26d34f1a80",
+      "fit_points": 115,
+      "calibration_points": 29,
+      "test_points": 576,
+      "fit_positive_labels_posthoc": 3,
+      "calibration_positive_labels_posthoc": 0,
+      "thresholds": {
+        "z_tail99": 1.983288965912467,
+        "if_tail99": -0.054225184032949986
+      },
+      "counts": {
+        "z_fixed": {
+          "tp": 0,
+          "fp": 3,
+          "fn": 0,
+          "tn": 573
+        },
+        "z_tail99": {
+          "tp": 0,
+          "fp": 31,
+          "fn": 0,
+          "tn": 545
+        },
+        "if_fixed": {
+          "tp": 0,
+          "fp": 2,
+          "fn": 0,
+          "tn": 574
+        },
+        "if_tail99": {
+          "tp": 0,
+          "fp": 105,
+          "fn": 0,
+          "tn": 471
+        },
+        "union_fixed": {
+          "tp": 0,
+          "fp": 4,
+          "fn": 0,
+          "tn": 572
+        },
+        "union_tail99": {
+          "tp": 0,
+          "fp": 125,
+          "fn": 0,
+          "tn": 451
+        }
+      }
+    },
+    {
+      "series": "middle-tier-api-dependency-latency/outbound-07.csv",
+      "sha256": "1447a425fd76ec3ae39f174e4030bdf2fe5c62486aea17965054a6c494c2e9d2",
+      "fit_points": 115,
+      "calibration_points": 29,
+      "test_points": 576,
+      "fit_positive_labels_posthoc": 9,
+      "calibration_positive_labels_posthoc": 4,
+      "thresholds": {
+        "z_tail99": 1.9281953891788632,
+        "if_tail99": -0.10382475772898668
+      },
+      "counts": {
+        "z_fixed": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 13,
+          "tn": 563
+        },
+        "z_tail99": {
+          "tp": 0,
+          "fp": 6,
+          "fn": 13,
+          "tn": 557
+        },
+        "if_fixed": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 13,
+          "tn": 563
+        },
+        "if_tail99": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 13,
+          "tn": 563
+        },
+        "union_fixed": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 13,
+          "tn": 563
+        },
+        "union_tail99": {
+          "tp": 0,
+          "fp": 6,
+          "fn": 13,
+          "tn": 557
+        }
+      }
+    },
+    {
+      "series": "middle-tier-api-dependency-latency/outbound-08.csv",
+      "sha256": "a7653a7bc528f9abbda456633bc79694e8ccada5fed6e63f808492369f99c421",
+      "fit_points": 115,
+      "calibration_points": 29,
+      "test_points": 576,
+      "fit_positive_labels_posthoc": 0,
+      "calibration_positive_labels_posthoc": 0,
+      "thresholds": {
+        "z_tail99": 2.59038975131841,
+        "if_tail99": -0.09514900910874942
+      },
+      "counts": {
+        "z_fixed": {
+          "tp": 5,
+          "fp": 15,
+          "fn": 23,
+          "tn": 533
+        },
+        "z_tail99": {
+          "tp": 10,
+          "fp": 29,
+          "fn": 18,
+          "tn": 519
+        },
+        "if_fixed": {
+          "tp": 25,
+          "fp": 154,
+          "fn": 3,
+          "tn": 394
+        },
+        "if_tail99": {
+          "tp": 25,
+          "fp": 263,
+          "fn": 3,
+          "tn": 285
+        },
+        "union_fixed": {
+          "tp": 25,
+          "fp": 160,
+          "fn": 3,
+          "tn": 388
+        },
+        "union_tail99": {
+          "tp": 26,
+          "fp": 274,
+          "fn": 2,
+          "tn": 274
+        }
+      }
+    },
+    {
+      "series": "middle-tier-api-dependency-latency/outbound-09.csv",
+      "sha256": "1b58723b449d1fd9e1201b93f98d35b3103b2b4efa095ddd9460369096b52e37",
+      "fit_points": 115,
+      "calibration_points": 29,
+      "test_points": 576,
+      "fit_positive_labels_posthoc": 9,
+      "calibration_positive_labels_posthoc": 0,
+      "thresholds": {
+        "z_tail99": 1.3701334996604682,
+        "if_tail99": -0.09991443896090407
+      },
+      "counts": {
+        "z_fixed": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 4,
+          "tn": 570
+        },
+        "z_tail99": {
+          "tp": 3,
+          "fp": 102,
+          "fn": 3,
+          "tn": 468
+        },
+        "if_fixed": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 5,
+          "tn": 570
+        },
+        "if_tail99": {
+          "tp": 3,
+          "fp": 35,
+          "fn": 3,
+          "tn": 535
+        },
+        "union_fixed": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 4,
+          "tn": 570
+        },
+        "union_tail99": {
+          "tp": 3,
+          "fp": 105,
+          "fn": 3,
+          "tn": 465
+        }
+      }
+    },
+    {
+      "series": "middle-tier-api-dependency-latency/outbound-10.csv",
+      "sha256": "0f794ed53819b0a79da38f730dddd7424a555fa3ea479a23ba2df2bb8140929e",
+      "fit_points": 115,
+      "calibration_points": 29,
+      "test_points": 576,
+      "fit_positive_labels_posthoc": 3,
+      "calibration_positive_labels_posthoc": 4,
+      "thresholds": {
+        "z_tail99": 1.7035377108310423,
+        "if_tail99": -0.07384932832422146
+      },
+      "counts": {
+        "z_fixed": {
+          "tp": 2,
+          "fp": 6,
+          "fn": 6,
+          "tn": 562
+        },
+        "z_tail99": {
+          "tp": 7,
+          "fp": 56,
+          "fn": 1,
+          "tn": 512
+        },
+        "if_fixed": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 8,
+          "tn": 568
+        },
+        "if_tail99": {
+          "tp": 1,
+          "fp": 453,
+          "fn": 7,
+          "tn": 115
+        },
+        "union_fixed": {
+          "tp": 2,
+          "fp": 6,
+          "fn": 6,
+          "tn": 562
+        },
+        "union_tail99": {
+          "tp": 8,
+          "fp": 485,
+          "fn": 0,
+          "tn": 83
+        }
+      }
+    },
+    {
+      "series": "middle-tier-api-dependency-latency/outbound-11.csv",
+      "sha256": "516715af65e91bc3648fdca087e5c2199b84a277dc6f559af46c7bae96bec12c",
+      "fit_points": 115,
+      "calibration_points": 29,
+      "test_points": 576,
+      "fit_positive_labels_posthoc": 3,
+      "calibration_positive_labels_posthoc": 0,
+      "thresholds": {
+        "z_tail99": 1.4390901889919951,
+        "if_tail99": -0.17081171664394496
+      },
+      "counts": {
+        "z_fixed": {
+          "tp": 3,
+          "fp": 2,
+          "fn": 36,
+          "tn": 535
+        },
+        "z_tail99": {
+          "tp": 18,
+          "fp": 71,
+          "fn": 21,
+          "tn": 466
+        },
+        "if_fixed": {
+          "tp": 13,
+          "fp": 0,
+          "fn": 26,
+          "tn": 537
+        },
+        "if_tail99": {
+          "tp": 23,
+          "fp": 56,
+          "fn": 16,
+          "tn": 481
+        },
+        "union_fixed": {
+          "tp": 13,
+          "fp": 2,
+          "fn": 26,
+          "tn": 535
+        },
+        "union_tail99": {
+          "tp": 24,
+          "fp": 99,
+          "fn": 15,
+          "tn": 438
+        }
+      }
+    },
+    {
+      "series": "middle-tier-api-dependency-latency/outbound-12.csv",
+      "sha256": "ad5ccab530ed6118e468f52525703cd544d24ba3f9e22fb067973b81c7c9a14b",
+      "fit_points": 115,
+      "calibration_points": 29,
+      "test_points": 576,
+      "fit_positive_labels_posthoc": 41,
+      "calibration_positive_labels_posthoc": 27,
+      "thresholds": {
+        "z_tail99": 1.908515691261886,
+        "if_tail99": -0.24918161763641516
+      },
+      "counts": {
+        "z_fixed": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 576
+        },
+        "z_tail99": {
+          "tp": 0,
+          "fp": 23,
+          "fn": 0,
+          "tn": 553
+        },
+        "if_fixed": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 576
+        },
+        "if_tail99": {
+          "tp": 0,
+          "fp": 93,
+          "fn": 0,
+          "tn": 483
+        },
+        "union_fixed": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 576
+        },
+        "union_tail99": {
+          "tp": 0,
+          "fp": 111,
+          "fn": 0,
+          "tn": 465
+        }
+      }
+    },
+    {
+      "series": "middle-tier-api-dependency-latency/outbound-13.csv",
+      "sha256": "0bf071bb0ea85775d038785952c5ddee0982012eba6bdf414102821b2d6b1585",
+      "fit_points": 115,
+      "calibration_points": 29,
+      "test_points": 576,
+      "fit_positive_labels_posthoc": 3,
+      "calibration_positive_labels_posthoc": 0,
+      "thresholds": {
+        "z_tail99": 1.3552084889172082,
+        "if_tail99": -0.1780443279399137
+      },
+      "counts": {
+        "z_fixed": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 576
+        },
+        "z_tail99": {
+          "tp": 0,
+          "fp": 66,
+          "fn": 0,
+          "tn": 510
+        },
+        "if_fixed": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 576
+        },
+        "if_tail99": {
+          "tp": 0,
+          "fp": 31,
+          "fn": 0,
+          "tn": 545
+        },
+        "union_fixed": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 576
+        },
+        "union_tail99": {
+          "tp": 0,
+          "fp": 76,
+          "fn": 0,
+          "tn": 500
+        }
+      }
+    },
+    {
+      "series": "middle-tier-api-dependency-latency/outbound-14.csv",
+      "sha256": "5d7d9df009a5925a9a1df3af11b01f75d3f9f1c595caeb003f9b40cd7923c7e9",
+      "fit_points": 115,
+      "calibration_points": 29,
+      "test_points": 576,
+      "fit_positive_labels_posthoc": 3,
+      "calibration_positive_labels_posthoc": 0,
+      "thresholds": {
+        "z_tail99": 1.279624665821521,
+        "if_tail99": -0.09835398041064636
+      },
+      "counts": {
+        "z_fixed": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 576
+        },
+        "z_tail99": {
+          "tp": 0,
+          "fp": 105,
+          "fn": 0,
+          "tn": 471
+        },
+        "if_fixed": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "tn": 575
+        },
+        "if_tail99": {
+          "tp": 0,
+          "fp": 30,
+          "fn": 0,
+          "tn": 546
+        },
+        "union_fixed": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "tn": 575
+        },
+        "union_tail99": {
+          "tp": 0,
+          "fp": 107,
+          "fn": 0,
+          "tn": 469
+        }
+      }
+    },
+    {
+      "series": "middle-tier-api-dependency-latency/outbound-15.csv",
+      "sha256": "1ae961f1b6d9596cbae88af678544cac4d128f83533a3e3468e36b66420fbd0c",
+      "fit_points": 115,
+      "calibration_points": 29,
+      "test_points": 576,
+      "fit_positive_labels_posthoc": 38,
+      "calibration_positive_labels_posthoc": 0,
+      "thresholds": {
+        "z_tail99": 1.541087226735838,
+        "if_tail99": -0.2757969327439611
+      },
+      "counts": {
+        "z_fixed": {
+          "tp": 0,
+          "fp": 3,
+          "fn": 0,
+          "tn": 573
+        },
+        "z_tail99": {
+          "tp": 0,
+          "fp": 75,
+          "fn": 0,
+          "tn": 501
+        },
+        "if_fixed": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 576
+        },
+        "if_tail99": {
+          "tp": 0,
+          "fp": 257,
+          "fn": 0,
+          "tn": 319
+        },
+        "union_fixed": {
+          "tp": 0,
+          "fp": 3,
+          "fn": 0,
+          "tn": 573
+        },
+        "union_tail99": {
+          "tp": 0,
+          "fp": 267,
+          "fn": 0,
+          "tn": 309
+        }
+      }
+    },
+    {
+      "series": "middle-tier-api-dependency-latency/outbound-16.csv",
+      "sha256": "063f52f3dccf6ecc3096af0d440f81fdb2749dc526f0a1159a709ff24e0632c0",
+      "fit_points": 115,
+      "calibration_points": 29,
+      "test_points": 576,
+      "fit_positive_labels_posthoc": 0,
+      "calibration_positive_labels_posthoc": 0,
+      "thresholds": {
+        "z_tail99": 0.0,
+        "if_tail99": -0.0
+      },
+      "counts": {
+        "z_fixed": {
+          "tp": 0,
+          "fp": 4,
+          "fn": 0,
+          "tn": 572
+        },
+        "z_tail99": {
+          "tp": 0,
+          "fp": 124,
+          "fn": 0,
+          "tn": 452
+        },
+        "if_fixed": {
+          "tp": 0,
+          "fp": 4,
+          "fn": 0,
+          "tn": 572
+        },
+        "if_tail99": {
+          "tp": 0,
+          "fp": 4,
+          "fn": 0,
+          "tn": 572
+        },
+        "union_fixed": {
+          "tp": 0,
+          "fp": 4,
+          "fn": 0,
+          "tn": 572
+        },
+        "union_tail99": {
+          "tp": 0,
+          "fp": 124,
+          "fn": 0,
+          "tn": 452
+        }
+      }
+    },
+    {
+      "series": "middle-tier-api-dependency-latency/outbound-17.csv",
+      "sha256": "ff7b242051a5e4368a8d4f132120be4558099e6e0a9d0f9de5cefdb18bd58ce4",
+      "fit_points": 115,
+      "calibration_points": 29,
+      "test_points": 576,
+      "fit_positive_labels_posthoc": 3,
+      "calibration_positive_labels_posthoc": 0,
+      "thresholds": {
+        "z_tail99": 1.8456348009127272,
+        "if_tail99": -0.2851275229148584
+      },
+      "counts": {
+        "z_fixed": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "tn": 575
+        },
+        "z_tail99": {
+          "tp": 0,
+          "fp": 45,
+          "fn": 0,
+          "tn": 531
+        },
+        "if_fixed": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 576
+        },
+        "if_tail99": {
+          "tp": 0,
+          "fp": 61,
+          "fn": 0,
+          "tn": 515
+        },
+        "union_fixed": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "tn": 575
+        },
+        "union_tail99": {
+          "tp": 0,
+          "fp": 78,
+          "fn": 0,
+          "tn": 498
+        }
+      }
+    },
+    {
+      "series": "middle-tier-api-dependency-latency/outbound-18.csv",
+      "sha256": "31ea621476a59d41a929954b0e76db06ff6bb77407b7f80cb4242ec1aa018924",
+      "fit_points": 115,
+      "calibration_points": 29,
+      "test_points": 576,
+      "fit_positive_labels_posthoc": 38,
+      "calibration_positive_labels_posthoc": 0,
+      "thresholds": {
+        "z_tail99": 1.4688824546602814,
+        "if_tail99": -0.3072287847621623
+      },
+      "counts": {
+        "z_fixed": {
+          "tp": 0,
+          "fp": 7,
+          "fn": 0,
+          "tn": 569
+        },
+        "z_tail99": {
+          "tp": 0,
+          "fp": 103,
+          "fn": 0,
+          "tn": 473
+        },
+        "if_fixed": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 576
+        },
+        "if_tail99": {
+          "tp": 0,
+          "fp": 216,
+          "fn": 0,
+          "tn": 360
+        },
+        "union_fixed": {
+          "tp": 0,
+          "fp": 7,
+          "fn": 0,
+          "tn": 569
+        },
+        "union_tail99": {
+          "tp": 0,
+          "fp": 240,
+          "fn": 0,
+          "tn": 336
+        }
+      }
+    },
+    {
+      "series": "middle-tier-api-dependency-latency/outbound-19.csv",
+      "sha256": "81b25b9cada2e542f89eac8457e949d95365f3b99e7fa93f9027b75efc348b35",
+      "fit_points": 115,
+      "calibration_points": 29,
+      "test_points": 576,
+      "fit_positive_labels_posthoc": 31,
+      "calibration_positive_labels_posthoc": 0,
+      "thresholds": {
+        "z_tail99": 6.6135183376446305,
+        "if_tail99": -0.21146645816395931
+      },
+      "counts": {
+        "z_fixed": {
+          "tp": 2,
+          "fp": 10,
+          "fn": 5,
+          "tn": 559
+        },
+        "z_tail99": {
+          "tp": 2,
+          "fp": 2,
+          "fn": 5,
+          "tn": 567
+        },
+        "if_fixed": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 6,
+          "tn": 569
+        },
+        "if_tail99": {
+          "tp": 3,
+          "fp": 23,
+          "fn": 4,
+          "tn": 546
+        },
+        "union_fixed": {
+          "tp": 2,
+          "fp": 10,
+          "fn": 5,
+          "tn": 559
+        },
+        "union_tail99": {
+          "tp": 3,
+          "fp": 24,
+          "fn": 4,
+          "tn": 545
+        }
+      }
+    },
+    {
+      "series": "middle-tier-api-dependency-latency/outbound-20.csv",
+      "sha256": "38c7f09d35bf2fe85293677ec21575ebe8be72715b012609aeea1d0737cb76ad",
+      "fit_points": 115,
+      "calibration_points": 29,
+      "test_points": 576,
+      "fit_positive_labels_posthoc": 20,
+      "calibration_positive_labels_posthoc": 0,
+      "thresholds": {
+        "z_tail99": 1.2414474743909472,
+        "if_tail99": -0.2642900480006165
+      },
+      "counts": {
+        "z_fixed": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 18,
+          "tn": 553
+        },
+        "z_tail99": {
+          "tp": 12,
+          "fp": 106,
+          "fn": 11,
+          "tn": 447
+        },
+        "if_fixed": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 23,
+          "tn": 553
+        },
+        "if_tail99": {
+          "tp": 6,
+          "fp": 27,
+          "fn": 17,
+          "tn": 526
+        },
+        "union_fixed": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 18,
+          "tn": 553
+        },
+        "union_tail99": {
+          "tp": 12,
+          "fp": 114,
+          "fn": 11,
+          "tn": 439
+        }
+      }
+    },
+    {
+      "series": "middle-tier-api-dependency-latency/outbound-21.csv",
+      "sha256": "43cac959f153b9b4cf631fb8eaf5ac3d92cfc3e7f9fabe58f0811c78b00fdb39",
+      "fit_points": 115,
+      "calibration_points": 29,
+      "test_points": 576,
+      "fit_positive_labels_posthoc": 0,
+      "calibration_positive_labels_posthoc": 6,
+      "thresholds": {
+        "z_tail99": 94.27902752957763,
+        "if_tail99": 0.016912202989427083
+      },
+      "counts": {
+        "z_fixed": {
+          "tp": 1,
+          "fp": 9,
+          "fn": 36,
+          "tn": 530
+        },
+        "z_tail99": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 37,
+          "tn": 538
+        },
+        "if_fixed": {
+          "tp": 31,
+          "fp": 46,
+          "fn": 6,
+          "tn": 493
+        },
+        "if_tail99": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 37,
+          "tn": 539
+        },
+        "union_fixed": {
+          "tp": 31,
+          "fp": 49,
+          "fn": 6,
+          "tn": 490
+        },
+        "union_tail99": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 37,
+          "tn": 538
+        }
+      }
+    },
+    {
+      "series": "middle-tier-api-dependency-latency/outbound-22.csv",
+      "sha256": "e019106bb9241f9a63c67f7eb9e9aaf0d8c735657c9ab80cf5e890487ea77e19",
+      "fit_points": 115,
+      "calibration_points": 29,
+      "test_points": 576,
+      "fit_positive_labels_posthoc": 3,
+      "calibration_positive_labels_posthoc": 0,
+      "thresholds": {
+        "z_tail99": 1.7035377108310423,
+        "if_tail99": -0.07384932832422146
+      },
+      "counts": {
+        "z_fixed": {
+          "tp": 2,
+          "fp": 6,
+          "fn": 6,
+          "tn": 562
+        },
+        "z_tail99": {
+          "tp": 7,
+          "fp": 56,
+          "fn": 1,
+          "tn": 512
+        },
+        "if_fixed": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 8,
+          "tn": 568
+        },
+        "if_tail99": {
+          "tp": 1,
+          "fp": 453,
+          "fn": 7,
+          "tn": 115
+        },
+        "union_fixed": {
+          "tp": 2,
+          "fp": 6,
+          "fn": 6,
+          "tn": 562
+        },
+        "union_tail99": {
+          "tp": 8,
+          "fp": 485,
+          "fn": 0,
+          "tn": 83
+        }
+      }
+    },
+    {
+      "series": "middle-tier-api-dependency-latency/outbound-23.csv",
+      "sha256": "d3d0ae5082284119f4df8b995f97af1491e70a1d2e27acbd445e47d19caf64be",
+      "fit_points": 115,
+      "calibration_points": 29,
+      "test_points": 576,
+      "fit_positive_labels_posthoc": 0,
+      "calibration_positive_labels_posthoc": 0,
+      "thresholds": {
+        "z_tail99": 5.831941708503668,
+        "if_tail99": 0.01819500405690004
+      },
+      "counts": {
+        "z_fixed": {
+          "tp": 5,
+          "fp": 15,
+          "fn": 10,
+          "tn": 546
+        },
+        "z_tail99": {
+          "tp": 5,
+          "fp": 8,
+          "fn": 10,
+          "tn": 553
+        },
+        "if_fixed": {
+          "tp": 5,
+          "fp": 18,
+          "fn": 10,
+          "tn": 543
+        },
+        "if_tail99": {
+          "tp": 5,
+          "fp": 17,
+          "fn": 10,
+          "tn": 544
+        },
+        "union_fixed": {
+          "tp": 5,
+          "fp": 24,
+          "fn": 10,
+          "tn": 537
+        },
+        "union_tail99": {
+          "tp": 5,
+          "fp": 19,
+          "fn": 10,
+          "tn": 542
+        }
+      }
+    },
+    {
+      "series": "mongodb-application-rps/mongo-01.csv",
+      "sha256": "069d04b19b4830df1d1be608c00e841dde6dd7263e266993ca4b8706c875dd80",
+      "fit_points": 2534,
+      "calibration_points": 634,
+      "test_points": 12672,
+      "fit_positive_labels_posthoc": 0,
+      "calibration_positive_labels_posthoc": 0,
+      "thresholds": {
+        "z_tail99": 4.9404885972211074,
+        "if_tail99": 0.007944614730384214
+      },
+      "counts": {
+        "z_fixed": {
+          "tp": 0,
+          "fp": 345,
+          "fn": 0,
+          "tn": 12327
+        },
+        "z_tail99": {
+          "tp": 0,
+          "fp": 217,
+          "fn": 0,
+          "tn": 12455
+        },
+        "if_fixed": {
+          "tp": 0,
+          "fp": 938,
+          "fn": 0,
+          "tn": 11734
+        },
+        "if_tail99": {
+          "tp": 0,
+          "fp": 2,
+          "fn": 0,
+          "tn": 12670
+        },
+        "union_fixed": {
+          "tp": 0,
+          "fp": 1248,
+          "fn": 0,
+          "tn": 11424
+        },
+        "union_tail99": {
+          "tp": 0,
+          "fp": 219,
+          "fn": 0,
+          "tn": 12453
+        }
+      }
+    },
+    {
+      "series": "mongodb-application-rps/mongo-02.csv",
+      "sha256": "0e7601e16a001fdeda68a9ba51c909ca50739ba363d1af36ec71a1f5345ceb6f",
+      "fit_points": 2534,
+      "calibration_points": 634,
+      "test_points": 12672,
+      "fit_positive_labels_posthoc": 0,
+      "calibration_positive_labels_posthoc": 0,
+      "thresholds": {
+        "z_tail99": 5.056277652581573,
+        "if_tail99": 0.04215583493330044
+      },
+      "counts": {
+        "z_fixed": {
+          "tp": 2,
+          "fp": 94,
+          "fn": 4,
+          "tn": 12572
+        },
+        "z_tail99": {
+          "tp": 2,
+          "fp": 52,
+          "fn": 4,
+          "tn": 12614
+        },
+        "if_fixed": {
+          "tp": 1,
+          "fp": 368,
+          "fn": 5,
+          "tn": 12298
+        },
+        "if_tail99": {
+          "tp": 0,
+          "fp": 192,
+          "fn": 6,
+          "tn": 12474
+        },
+        "union_fixed": {
+          "tp": 2,
+          "fp": 450,
+          "fn": 4,
+          "tn": 12216
+        },
+        "union_tail99": {
+          "tp": 2,
+          "fp": 244,
+          "fn": 4,
+          "tn": 12422
+        }
+      }
+    },
+    {
+      "series": "mongodb-application-rps/mongo-03.csv",
+      "sha256": "f46aed042432a45e1d4dd484bcc4647c6eaf07b6ccbd0bb06a7fe316704bc307",
+      "fit_points": 2534,
+      "calibration_points": 634,
+      "test_points": 12672,
+      "fit_positive_labels_posthoc": 0,
+      "calibration_positive_labels_posthoc": 0,
+      "thresholds": {
+        "z_tail99": 4.7355557351853665,
+        "if_tail99": 0.020726986171098555
+      },
+      "counts": {
+        "z_fixed": {
+          "tp": 17,
+          "fp": 121,
+          "fn": 1075,
+          "tn": 11459
+        },
+        "z_tail99": {
+          "tp": 7,
+          "fp": 62,
+          "fn": 1085,
+          "tn": 11518
+        },
+        "if_fixed": {
+          "tp": 1004,
+          "fp": 7322,
+          "fn": 88,
+          "tn": 4258
+        },
+        "if_tail99": {
+          "tp": 998,
+          "fp": 6922,
+          "fn": 94,
+          "tn": 4658
+        },
+        "union_fixed": {
+          "tp": 1009,
+          "fp": 7384,
+          "fn": 83,
+          "tn": 4196
+        },
+        "union_tail99": {
+          "tp": 1000,
+          "fp": 6954,
+          "fn": 92,
+          "tn": 4626
+        }
+      }
+    },
+    {
+      "series": "mongodb-application-rps/mongo-04.csv",
+      "sha256": "2af90c8097ed0b70a3beb4d71560957a58d92cb33be51faff4f4623bf5661b2b",
+      "fit_points": 2534,
+      "calibration_points": 634,
+      "test_points": 12672,
+      "fit_positive_labels_posthoc": 0,
+      "calibration_positive_labels_posthoc": 0,
+      "thresholds": {
+        "z_tail99": 4.410715632951545,
+        "if_tail99": -0.021008957850053037
+      },
+      "counts": {
+        "z_fixed": {
+          "tp": 0,
+          "fp": 209,
+          "fn": 0,
+          "tn": 12463
+        },
+        "z_tail99": {
+          "tp": 0,
+          "fp": 178,
+          "fn": 0,
+          "tn": 12494
+        },
+        "if_fixed": {
+          "tp": 0,
+          "fp": 96,
+          "fn": 0,
+          "tn": 12576
+        },
+        "if_tail99": {
+          "tp": 0,
+          "fp": 137,
+          "fn": 0,
+          "tn": 12535
+        },
+        "union_fixed": {
+          "tp": 0,
+          "fp": 270,
+          "fn": 0,
+          "tn": 12402
+        },
+        "union_tail99": {
+          "tp": 0,
+          "fp": 273,
+          "fn": 0,
+          "tn": 12399
+        }
+      }
+    },
+    {
+      "series": "mongodb-machine-rps/machine-01.csv",
+      "sha256": "e7909a46deb6190b7f0f9df75c77d1390a5d721fa5f85e28f8766627be180e01",
+      "fit_points": 3225,
+      "calibration_points": 807,
+      "test_points": 16128,
+      "fit_positive_labels_posthoc": 5,
+      "calibration_positive_labels_posthoc": 127,
+      "thresholds": {
+        "z_tail99": 3.077236650823464,
+        "if_tail99": -0.040345688949526184
+      },
+      "counts": {
+        "z_fixed": {
+          "tp": 15,
+          "fp": 83,
+          "fn": 55,
+          "tn": 15975
+        },
+        "z_tail99": {
+          "tp": 20,
+          "fp": 255,
+          "fn": 50,
+          "tn": 15803
+        },
+        "if_fixed": {
+          "tp": 18,
+          "fp": 275,
+          "fn": 52,
+          "tn": 15783
+        },
+        "if_tail99": {
+          "tp": 21,
+          "fp": 502,
+          "fn": 49,
+          "tn": 15556
+        },
+        "union_fixed": {
+          "tp": 31,
+          "fp": 346,
+          "fn": 39,
+          "tn": 15712
+        },
+        "union_tail99": {
+          "tp": 35,
+          "fp": 728,
+          "fn": 35,
+          "tn": 15330
+        }
+      }
+    },
+    {
+      "series": "service-unavailable/unavail-01.csv",
+      "sha256": "8a202b580b024fbe227475dc0b84aaaa08f23b29cc91c5a6a0da5f1ac49fa6fc",
+      "fit_points": 2534,
+      "calibration_points": 634,
+      "test_points": 12672,
+      "fit_positive_labels_posthoc": 0,
+      "calibration_positive_labels_posthoc": 0,
+      "thresholds": {
+        "z_tail99": 0.0,
+        "if_tail99": -0.0
+      },
+      "counts": {
+        "z_fixed": {
+          "tp": 0,
+          "fp": 2,
+          "fn": 0,
+          "tn": 12670
+        },
+        "z_tail99": {
+          "tp": 0,
+          "fp": 62,
+          "fn": 0,
+          "tn": 12610
+        },
+        "if_fixed": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 12672
+        },
+        "if_tail99": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 12672
+        },
+        "union_fixed": {
+          "tp": 0,
+          "fp": 2,
+          "fn": 0,
+          "tn": 12670
+        },
+        "union_tail99": {
+          "tp": 0,
+          "fp": 62,
+          "fn": 0,
+          "tn": 12610
+        }
+      }
+    }
+  ],
+  "command": "python reproduction/microsoft_validation_tail.py"
+}
